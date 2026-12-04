@@ -25,5 +25,12 @@ try {
   assert.deepEqual(JSON.parse(check.stdout), { valid: false });
   assert.equal(check.stderr, '');
   assert.deepEqual(await readFile(join(tools, 'issue-control-read.mjs')), await readFile('src/workspace-tools/issue-control-read.mjs'));
+  for (const file of ['practice-read.mjs', 'practice-assessment.mjs'])
+    assert.deepEqual(await readFile(join(tools, file)), await readFile('src/workspace-tools/' + file));
+  const practices = spawnSync(process.execPath, [join(tools, 'practice-read.mjs')], {
+    cwd: directory, input: '{}\n', encoding: 'utf8', env: { PATH: process.env.PATH, NODE_NO_WARNINGS: '1' }, timeout: 10000,
+  });
+  assert.equal(practices.status, 0); assert.equal(JSON.parse(practices.stdout).result.availability, 'unavailable');
+  assert.equal(practices.stderr, '');
   console.log('Published workspace resolves its pinned SDK outside the checkout; no credentials or source calls used.');
 } finally { await rm(directory, { recursive: true, force: true }); }

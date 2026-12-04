@@ -12,15 +12,18 @@ internal sealed record ControlSourceLease(GitHubConnection Connection, ControlAu
 internal sealed class SourceControlAccess(WorkspaceOptions settings, OwnerSessions sessions, GitHubAuthorization authorization,
     RepositoryAccess access, GitHubTransport transport)
 {
-  internal async Task<ControlSourceResult> Open(GetIssueControls query, CancellationToken cancellationToken)
+  internal Task<ControlSourceResult> Open(GetIssueControls query, CancellationToken cancellationToken) => query.Number <= 0
+      ? Task.FromResult(new ControlSourceResult("invalid", Reason: "Choose a positive issue number."))
+      : OpenRepository(query.Session, query.Repository, cancellationToken);
+
+  internal async Task<ControlSourceResult> OpenRepository(OwnerSession record, string repository, CancellationToken cancellationToken)
   {
-    var record = query.Session;
     ControlSourceResult Failure(string availability, string reason)
     {
       lock (record.Sync) return new(availability, Reason: reason);
     }
-    if (query.Number <= 0 || !settings.Repositories.Contains(query.Repository, StringComparer.OrdinalIgnoreCase))
-      return Failure("invalid", "Choose a configured repository and positive issue number.");
+    if (!settings.Repositories.Contains(repository, StringComparer.OrdinalIgnoreCase))
+      return Failure("invalid", "Choose a configured repository.");
     if (settings.GitHubAppId is null) return Failure("unsupported", "Configure the intended GitHub App ID before inspecting shared control authority.");
     var connection = await authorization.CurrentAsync(record, cancellationToken).ConfigureAwait(false);
     if (connection is null) return Failure("disconnected", "Connect and verify the acting GitHub user.");
@@ -34,7 +37,7 @@ internal sealed class SourceControlAccess(WorkspaceOptions settings, OwnerSessio
     var guard = new SourceRequestGuard(record.Sync, Live, connection.Stopped.Token) { RejectCredential = credential => sessions.RevokeGitHubGrant(connection, credential) };
     bool SameScope(RepositoryAuthority value) => value.Controls is { } controls
         && controls.Generation == generation && controls.DataScope == connection.DataScope;
-    var authority = await access.CheckControlsAsync(record, query.Repository, cancellationToken).ConfigureAwait(false);
+    var authority = await access.CheckControlsAsync(record, repository, cancellationToken).ConfigureAwait(false);
     if (!Live()) return Failure("disconnected", "The source account or owner session changed.");
     if (authority.Availability == SourceAvailability.Denied || authority.Availability == SourceAvailability.Available && !authority.IssuesRead)
       return Failure("denied", "Current connected-user issue authority was denied.");
@@ -50,7 +53,7 @@ internal sealed class SourceControlAccess(WorkspaceOptions settings, OwnerSessio
       {
         if (!Fields(value, "actorId", "repositoryId") || SourceJson.Number(value, "actorId") != connection.UserId
             || SourceJson.Number(value, "repositoryId") != controls.RepositoryId) throw new InvalidDataException("Invalid source authority callback.");
-        var current = await access.CheckControlsAsync(record, query.Repository, token).ConfigureAwait(false);
+        var current = await access.CheckControlsAsync(record, repository, token).ConfigureAwait(false);
         if (!Live() || current.Availability != SourceAvailability.Available || !current.IssuesRead || !SameScope(current)
             || current.Controls!.RepositoryId != controls.RepositoryId) return new(false, Status: 403);
         return new(true, new
@@ -67,7 +70,7 @@ internal sealed class SourceControlAccess(WorkspaceOptions settings, OwnerSessio
             || SourceJson.Text(value, "member") is not ("request.json" or "envelope.json" or "result.json" or "dispatch.json"))
           throw new InvalidDataException("Invalid source artifact callback.");
         if (controls.ActionsRead != true) return new(false, Status: controls.ActionsRead == false ? 403 : 503);
-        var content = await transport.ReadArtifactAsync(query.Repository, SourceJson.Number(value, "artifactId")!.Value,
+        var content = await transport.ReadArtifactAsync(repository, SourceJson.Number(value, "artifactId")!.Value,
             connection.Tokens.Access, SourceJson.Text(value, "member")!, guard, token).ConfigureAwait(false);
         if (content.Availability == "disconnected") GitHubAuthorization.Invalidate(record, connection);
         return content.Availability == "available" ? new(true, content.Content) : new(false, Status: content.Availability == "disconnected" ? 401 : 503);
@@ -86,7 +89,7 @@ internal sealed class SourceControlAccess(WorkspaceOptions settings, OwnerSessio
             && (path.StartsWith("contents/", StringComparison.Ordinal) || path.StartsWith("commits/", StringComparison.Ordinal)
                 || path == "pulls?state=open&per_page=100");
         if (permission != true && !publicRead) return new(false, Status: permission == false ? 403 : 503);
-        target = "/repos/" + query.Repository + (path.Length == 0 ? "" : "/" + path);
+        target = "/repos/" + repository + (path.Length == 0 ? "" : "/" + path);
       }
       else throw new InvalidDataException("Unsupported source read path.");
       using var response = await transport.GetAsync(target, connection.Tokens.Access, guard, token).ConfigureAwait(false);
@@ -96,7 +99,7 @@ internal sealed class SourceControlAccess(WorkspaceOptions settings, OwnerSessio
       if (target == "/user" && (SourceJson.Number(response.Value, "id") != connection.UserId || SourceJson.Text(response.Value, "type") != "User"))
       { GitHubAuthorization.Invalidate(record, connection); return new(false, Status: 401); }
       if (path.Length == 0 && (SourceJson.Number(response.Value, "id") != controls.RepositoryId
-          || !string.Equals(SourceJson.Text(response.Value, "full_name"), query.Repository, StringComparison.OrdinalIgnoreCase)))
+          || !string.Equals(SourceJson.Text(response.Value, "full_name"), repository, StringComparison.OrdinalIgnoreCase)))
         return new(false, Status: 409);
       return new(true, response.Value.Clone());
     }
@@ -105,7 +108,7 @@ internal sealed class SourceControlAccess(WorkspaceOptions settings, OwnerSessio
     async Task<ControlSourceResult> Validate(CancellationToken token)
     {
       if (!Live()) return new ControlSourceResult("disconnected", Reason: "The source account or owner session changed.");
-      var final = await access.CheckControlsAsync(record, query.Repository, token).ConfigureAwait(false);
+      var final = await access.CheckControlsAsync(record, repository, token).ConfigureAwait(false);
       if (!Live()) return new ControlSourceResult("disconnected", Reason: "The source account or owner session changed.");
       if (final.Availability == SourceAvailability.Denied || final.Availability == SourceAvailability.Available && !final.IssuesRead)
         return new ControlSourceResult("denied", Reason: "Current connected-user authority was denied; earlier shared control facts are removed.");

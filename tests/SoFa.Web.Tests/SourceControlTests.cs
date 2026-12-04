@@ -239,6 +239,10 @@ public sealed class SourceControlTests
     var unsupported = await fixture.Query.Handle(new(session, "example/repository", 7), CancellationToken.None);
     Assert.Equal("unsupported", unsupported.Availability);
     Assert.Equal(session.GitHub.Current!.DataScope, unsupported.DataScope);
+    var practices = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+    Assert.Equal("unsupported", practices.Availability);
+    Assert.Equal(session.GitHub.Current.DataScope, practices.DataScope);
+    Assert.Equal(71, practices.ActingUserId);
     Assert.Equal("invalid", (await fixture.Query.Handle(new(session, "other/repository", 7), CancellationToken.None)).Availability);
     Assert.Equal("invalid", (await fixture.Query.Handle(new(session, "example/repository", 0), CancellationToken.None)).Availability);
     Assert.Empty(fixture.Handler.Paths);
@@ -271,6 +275,26 @@ public sealed class SourceControlTests
     Assert.DoesNotContain(fixture.Handler.Paths, path => path.Contains("/artifacts/", StringComparison.Ordinal));
   }
 
+  [Fact]
+  public async Task PracticeReadsUseCurrentRepositoryAuthorityAndTheBundledSdkWithoutEffects()
+  {
+    using var fixture = new Fixture(); var session = await fixture.Session();
+    var denied = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+    Assert.Equal("denied", denied.Availability); Assert.Null(denied.Facts);
+    Assert.DoesNotContain(fixture.Handler.Paths, path => path.Contains("/contents/", StringComparison.Ordinal));
+    fixture.Handler.ContentsGrant = "read";
+    var result = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+    Assert.Equal("available", result.Availability); Assert.Equal(71, result.ActingUserId);
+    Assert.Equal(session.GitHub.Current!.DataScope, result.DataScope);
+    var assessment = result.Facts!.Value.GetProperty("assessment");
+    Assert.Equal("unverified", assessment.GetProperty("level").GetString());
+    Assert.Equal(14, assessment.GetProperty("practices").GetArrayLength());
+    Assert.All(assessment.GetProperty("practices").EnumerateArray(), value => Assert.Equal("missing", value.GetProperty("state").GetString()));
+    fixture.Handler.BeforePracticeRead = () => { lock (session.Sync) session.GitHub.Current = null; };
+    var disconnected = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+    Assert.Equal("disconnected", disconnected.Availability); Assert.Null(disconnected.Facts);
+  }
+
   private sealed class Fixture : IDisposable
   {
     private readonly TestClock clock = new();
@@ -282,6 +306,7 @@ public sealed class SourceControlTests
     internal RepositoryAccess Access { get; }
     internal SourceControlAccess Source { get; }
     internal GetIssueControlsHandler Query { get; }
+    internal GetPracticeAssessmentHandler Practices { get; }
     internal Fixture(long? appId = 9001)
     {
       sessions = new(OwnerAdmissionTests.Profile(), clock);
@@ -298,6 +323,7 @@ public sealed class SourceControlTests
       Access = new(settings, sessions, authorization, transport, clock);
       Source = new(settings, sessions, authorization, Access, transport);
       Query = new(new(settings, sessions, authorization, Access, transport), bridge, journal, clock);
+      Practices = new(Source, Access, bridge, transport, clock);
     }
     internal async Task<OwnerSession> Session()
     {
@@ -327,6 +353,7 @@ public sealed class SourceControlTests
     internal string VariablesPermission { get; set; } = "actions_variables";
     internal string? VariablesGrant { get; set; } = "read";
     internal List<string> Paths { get; } = [];
+    internal Action? BeforePracticeRead { get; set; }
     internal void SetPublicRepository()
     {
       MetadataVisibility = ListedVisibility = "public";
@@ -338,6 +365,7 @@ public sealed class SourceControlTests
       Assert.Equal("api.github.com", request.RequestUri!.Host);
       Assert.Equal("isolated-source-access", request.Headers.Authorization?.Parameter);
       var path = request.RequestUri.AbsolutePath; Paths.Add(path);
+      if (path == "/repos/example/repository/contents/lighthouse.json") BeforePracticeRead?.Invoke();
       if (DenyPublicReads && (path.Contains("/commits/", StringComparison.Ordinal) || path.Contains("/contents/", StringComparison.Ordinal)
           || path.EndsWith("/pulls", StringComparison.Ordinal)))
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden) { Content = new StringContent("{}", Encoding.UTF8, "application/json") });
@@ -350,7 +378,7 @@ public sealed class SourceControlTests
       if (PullRequestsGrant is not null) grants["pull_requests"] = PullRequestsGrant;
       object data = path switch
       {
-        "/repos/example/repository" => new { id = 22, full_name = "example/repository", visibility = MetadataVisibility, @private = MetadataPrivate, permissions = new { pull = true, push = CanWrite, maintain = false, admin = false } },
+        "/repos/example/repository" => new { id = 22, full_name = "example/repository", default_branch = "main", visibility = MetadataVisibility, @private = MetadataPrivate, permissions = new { pull = true, push = CanWrite, maintain = false, admin = false } },
         "/user/installations" => new
         {
           total_count = 1,
@@ -359,11 +387,16 @@ public sealed class SourceControlTests
         },
         "/user/installations/9/repositories" => new { total_count = 1, repositories = new[] { new { id = AccessibleRepositoryId, full_name = "example/repository", visibility = ListedVisibility, @private = ListedPrivate } } },
         "/repos/example/repository/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" => new { sha = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+        "/repos/example/repository/commits/main" => new { sha = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+        "/repos/example/repository/contents/lighthouse.json" => Encoded("""{"application":{"shape":"full-stack"}}"""),
+        "/repos/example/repository/contents/package.json" => Encoded("""{"scripts":{"test":"node --test"}}"""),
+        "/repos/example/repository/actions/runs" => new { total_count = 0, workflow_runs = Array.Empty<object>() },
         "/repos/example/repository/contents/.lighthouse/issue-control.json" => new { name = "issue-control.json" },
         "/repos/example/repository/pulls" => new { total_count = 0, items = Array.Empty<object>() },
         _ => throw new InvalidOperationException("Unexpected source read")
       };
       return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(JsonSerializer.Serialize(data), Encoding.UTF8, "application/json") });
     }
+    private static object Encoded(string value) => new { encoding = "base64", size = Encoding.UTF8.GetByteCount(value), content = Convert.ToBase64String(Encoding.UTF8.GetBytes(value)) };
   }
 }

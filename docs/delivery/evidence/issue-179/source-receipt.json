@@ -1,0 +1,51 @@
+{
+  "repository": {
+    "id": 1425429121,
+    "fullName": "juangcarmona/lighthouse-control-center"
+  },
+  "base": "831dd0df8edb04e4ea5e112fbe3588efa6323775",
+  "method": "operator-implementation-with-local-review",
+  "independentReview": "pending",
+  "sources": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GetPracticeAssessmentHandler.cs",
+      "digest": "sha256:4e88ac01bf0e367c13d6276ef510697e7f23e4e308fceae60197453fe930e621"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/PracticeLogs.cs",
+      "digest": "sha256:7a7704dea432be787a83e278a2e24b5180fe8ba5af7c9465a4fc8d8fddae46cf"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs",
+      "digest": "sha256:3c6d1365977518ffffa966b7a842907865049c22080c4bd8f6870a0dd5d91a83"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/SourceControlBridge.cs",
+      "digest": "sha256:4f5180d808097d078269b805d3054071f9d107b38d14ecd4b4123c55f72f4121"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "digest": "sha256:71505e6f11b03b8f53e86fce4ac9ba7c3d5c7b3a43278c106882f1b03fafeafd"
+    },
+    {
+      "path": "src/SoFa.Web/SoFa.Web.csproj",
+      "digest": "sha256:625f35e69a9c463765717c213011a08053255f1b421ce7459802212759e5e78f"
+    },
+    {
+      "path": "src/workspace-tools/practice-assessment.mjs",
+      "digest": "sha256:5df0fe5e5667a15bfcbcfc26fa67668598e3ac01bd4bf2d81ca2dd21c23e5d67"
+    },
+    {
+      "path": "src/workspace-tools/practice-read.mjs",
+      "digest": "sha256:3750245e91ec7c69eefa6104d7a159ea7266d2b3e297575efb2e0a95b3f2502c"
+    },
+    {
+      "path": "src/web/public/health.js",
+      "digest": "sha256:c82a6efca0ef015e68e79c632680f458170bd2b1fe3e3aec75c1dbed3ea95bd8"
+    },
+    {
+      "path": "src/web/public/health.css",
+      "digest": "sha256:7716defb8ffd09a4c737bc41c011e3b01ab32d3eff198d45af32232ec96ca87f"
+    }
+  ]
+}
