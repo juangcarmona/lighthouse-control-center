@@ -42,8 +42,16 @@ internal sealed class SourceControlBridge : IDisposable
     finally { slots.Release(); }
   }
 
-  private static async Task<ControlReadResult> Run(object request, bool observation,
+  internal async Task<ControlReadResult> Practices(object request,
       Func<JsonElement, CancellationToken, Task<ControlCallbackResult>> callback, CancellationToken cancellationToken)
+  {
+    if (!await slots.WaitAsync(0, cancellationToken).ConfigureAwait(false)) return new("unavailable", Reason: "Source observation slots are occupied.");
+    try { return await Run(request, true, callback, cancellationToken, "practice-read.mjs").ConfigureAwait(false); }
+    finally { slots.Release(); }
+  }
+
+  private static async Task<ControlReadResult> Run(object request, bool observation,
+      Func<JsonElement, CancellationToken, Task<ControlCallbackResult>> callback, CancellationToken cancellationToken, string script = "issue-control-read.mjs")
   {
     var start = new ProcessStartInfo("node")
     {
@@ -54,7 +62,7 @@ internal sealed class SourceControlBridge : IDisposable
       CreateNoWindow = true,
     };
     start.ArgumentList.Add("--max-old-space-size=128");
-    start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "workspace-tools", "issue-control-read.mjs"));
+    start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "workspace-tools", script));
     var path = Environment.GetEnvironmentVariable("PATH");
     start.Environment.Clear();
     if (path is not null) start.Environment["PATH"] = path;

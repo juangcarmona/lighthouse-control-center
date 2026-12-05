@@ -16,3 +16,5 @@ The [Lighthouse Control Center evolution roadmap](roadmap/lighthouse-control-cen
 The [intervention inbox runbook](runbooks/intervention-inbox.md) explains the read-only wait projection and its source-confirmation limits.
 
 The [repository configuration guide](repository-configuration.md) describes the bounded, read-only configuration inspection and the values it leaves unknown.
+
+The [engineering practices runbook](runbooks/engineering-practices.md) explains on-demand Health assessments, source and enforcement gaps, freshness, supported test producers and acceptance limits.

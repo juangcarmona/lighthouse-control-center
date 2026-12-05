@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, rm, readFile } from 'node:fs/promises';
+import { mkdtemp, rm, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -25,5 +25,23 @@ try {
   assert.deepEqual(JSON.parse(check.stdout), { valid: false });
   assert.equal(check.stderr, '');
   assert.deepEqual(await readFile(join(tools, 'issue-control-read.mjs')), await readFile('src/workspace-tools/issue-control-read.mjs'));
+  for (const file of ['practice-read.mjs', 'practice-assessment.mjs'])
+    assert.deepEqual(await readFile(join(tools, file)), await readFile('src/workspace-tools/' + file));
+  const practices = spawnSync(process.execPath, [join(tools, 'practice-read.mjs')], {
+    cwd: directory, input: '{}\n', encoding: 'utf8', env: { PATH: process.env.PATH, NODE_NO_WARNINGS: '1' }, timeout: 10000,
+  });
+  assert.equal(practices.status, 0); assert.equal(JSON.parse(practices.stdout).result.availability, 'unavailable');
+  assert.equal(practices.stderr, '');
+  assert.equal(JSON.parse(await readFile(join(tools, 'node_modules/yaml/package.json'), 'utf8')).version,
+    JSON.parse(await readFile('node_modules/yaml/package.json', 'utf8')).version);
+  await writeFile(join(directory, 'practice-source.mjs'), await readFile('tests/fixtures/practice-source.mjs'));
+  const assessed = spawnSync(process.execPath, ['--input-type=module', '--eval', `
+    import { readPracticeAssessment } from './workspace-tools/practice-assessment.mjs';
+    import { input, fixture } from './practice-source.mjs';
+    const result = await readPracticeAssessment(input, fixture());
+    console.log(JSON.stringify(result.assessment.practices.find(value => value.practice === 'tests').state));
+  `], { cwd: directory, encoding: 'utf8', env: { PATH: process.env.PATH, NODE_NO_WARNINGS: '1' }, timeout: 10000 });
+  assert.equal(assessed.status, 0, 'Published practice reads must parse workflows outside the checkout.');
+  assert.equal(JSON.parse(assessed.stdout), 'met'); assert.equal(assessed.stderr, '');
   console.log('Published workspace resolves its pinned SDK outside the checkout; no credentials or source calls used.');
 } finally { await rm(directory, { recursive: true, force: true }); }

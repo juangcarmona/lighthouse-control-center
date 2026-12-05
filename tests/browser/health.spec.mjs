@@ -2,17 +2,22 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 import { mkdir } from 'node:fs/promises';
+import { readPracticeAssessment } from '../../src/workspace-tools/practice-assessment.mjs';
+import { input, fixture as practiceSource } from '../fixtures/practice-source.mjs';
 const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
 const repository = 'example/a-very-long-repository-name-for-engineering-health-evidence-inspection';
 const observedAt = '2026-11-11T00:00:00Z';
 const screenshotDir = process.env.LIGHTHOUSE_EVIDENCE_DIR || 'test-results/evidence/screenshots';
 async function fixture(page) {
-  const state = { denied: false, unavailable: false, accountUnavailable: false, scope: 'health-demo', sourceScope: 'health-demo', runName: 'Verify workspace', dashboardUrl: null, methods: [], paths: [] };
+  const state = { denied: false, unavailable: false, accountUnavailable: false, scope: 'health-demo', sourceScope: 'health-demo', practiceScope: 'health-demo', practiceDenied: false, practiceUnavailable: false,
+    practiceDelay: 0, runName: 'Verify workspace', dashboardUrl: null, methods: [], paths: [] };
+  state.practiceFacts = await readPracticeAssessment({ ...input, repository }, practiceSource({ repository }));
   await page.route('**/health.js', route => readFile(new URL('../../src/web/public/health.js', import.meta.url), 'utf8').then(body => route.fulfill({ body, contentType: 'text/javascript' })));
   await page.route('**/health.css', route => readFile(new URL('../../src/web/public/health.css', import.meta.url), 'utf8').then(body => route.fulfill({ body, contentType: 'text/css' })));
   await page.route('**/workspace/health**', async route => {
     const html = await readFile(new URL('../../src/web/public/health.html', import.meta.url), 'utf8');
-    const context = state.dashboardUrl ? `<meta name="lcc-display-context" content='${JSON.stringify({ dataScope: state.scope, actingUserId: 1, expiresAt: new Date(Date.now() + 60000).toISOString(), repositories: [], telemetryDashboardUrl: state.dashboardUrl })}'>` : '';
+    const context = state.dashboardUrl || state.withDisplayContext ? `<meta name="lcc-display-context" content='${JSON.stringify({ dataScope: state.scope, actingUserId: 1, expiresAt: new Date(Date.now() + 60000).toISOString(),
+      repositories: [{ repository, issuesRead: true, actionsRead: true }], telemetryDashboardUrl: state.dashboardUrl })}'>` : '';
     await route.fulfill({ body: html.replace('</head>', context + '</head>').replace('<div id="health-results">', '<p>Demonstration data · browser fixture</p><div id="health-results">'), contentType: 'text/html' });
   });
   await page.route('**/api/**', async route => {
@@ -22,6 +27,11 @@ async function fixture(page) {
       { repository, availability: state.denied ? 'denied' : 'available', actionsRead: true, issuesRead: true },
       { repository: 'example/denied', availability: 'denied' }, { repository: 'example/unavailable', availability: 'unavailable' }] } });
     if (state.unavailable) return route.fulfill({ status: 503, json: {} });
+    if (path.endsWith('/practices')) {
+      if (state.practiceDelay) await new Promise(resolve => setTimeout(resolve, state.practiceDelay));
+      return route.fulfill({ status: state.practiceDenied ? 403 : state.practiceUnavailable ? 503 : 200,
+        json: { repository, availability: 'available', dataScope: state.practiceScope, actingUserId: 1, observedAt, facts: state.practiceFacts } });
+    }
     return route.fulfill({ json: { dataScope: state.sourceScope, repositories: [{ repository, availability: 'available', observedAt,
       scope: 'Latest 20 workflow runs; not a complete delivery audit', runs: [{ id: 42, name: state.runName, status: 'completed', conclusion: 'failure', runAttempt: 2,
         url: 'https://github.com/' + repository + '/actions/runs/42', sourceRevision: 'a'.repeat(40), updatedAt: observedAt, event: 'workflow_dispatch' }] }] } });
@@ -95,8 +105,93 @@ test('mismatched source scope cannot populate health', async ({ page }) => {
   await expect(page.locator('#health-status')).toContainText('Source account changed');
   await expect(page.locator('.health-row')).toHaveCount(0);
 });
+test('practice read explains partial levels and exact source attempts without effects', async ({ page }) => {
+  const state = await fixture(page); state.withDisplayContext = true; await page.goto(origin + '/workspace/health/' + repository);
+  expect(state.paths.some(path => path.endsWith('/practices'))).toBe(false);
+  await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Engineering level · Unverified' })).toBeVisible();
+  await page.getByText('tests · met', { exact: true }).click();
+  const tests = page.locator('.health-practice').filter({ hasText: 'tests · met' });
+  await expect(tests).toContainText('configured CI and merge enforcement is missing or unavailable');
+  await expect(tests.getByRole('link', { name: 'Open exact practice execution' })).toHaveAttribute('href', `https://github.com/${repository}/actions/runs/7/attempts/2#job-9`);
+  await expect(page.getByText('secrets · missing', { exact: true })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Health breadcrumb' }).getByRole('link', { name: 'Health', exact: true }).click();
+  await expect(page.locator('.health-row').filter({ hasText: repository }).first()).toContainText('Unverified');
+  expect(state.methods.every(method => method === 'GET')).toBe(true);
+});
+test('practice failures, wrong scope and revoked authority do not retain private assessments', async ({ page }) => {
+  const state = await fixture(page); await page.goto(origin + '/workspace/health/' + repository);
+  state.practiceUnavailable = true;
+  await page.getByRole('button', { name: 'Read engineering practices' }).click();
+  await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  state.practiceUnavailable = false;
+  await page.getByRole('button', { name: 'Read engineering practices' }).click();
+  await expect(page.locator('.health-practice')).toHaveCount(14);
+  state.practiceScope = 'different';
+  await page.getByRole('button', { name: 'Read engineering practices' }).click();
+  await expect(page.locator('#health-status')).toContainText('Practice source account changed');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  state.practiceScope = state.scope;
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  state.practiceDenied = true;
+  await page.getByRole('button', { name: 'Read engineering practices' }).click();
+  await expect(page.locator('#health-status')).toContainText('Practice source authority changed');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+});
+for (const storageBlocked of [false, true]) test(`failed practice reread cannot restore an old assessment; cache writes blocked: ${storageBlocked}`, async ({ page }) => {
+  const state = await fixture(page); state.withDisplayContext = true;
+  await page.goto(origin + '/workspace/health/' + repository);
+  await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
+  await expect(page.getByText('tests · met', { exact: true })).toBeVisible();
+  await page.evaluate(() => {
+    sessionStorage.setItem('lcc:draft:v1:health-demo:1:example/repository#7', 'unsent comment');
+    sessionStorage.setItem('lcc:read-projection:v1:health-demo:operations', 'other view');
+  });
+  if (storageBlocked) await page.evaluate(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) { if (key.endsWith(':health')) throw Error('Storage unavailable'); return write.call(this, key, value); };
+  });
+  state.practiceUnavailable = true;
+  await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
+  await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  expect(await page.evaluate(() => sessionStorage.getItem('lcc:draft:v1:health-demo:1:example/repository#7'))).toBe('unsent comment');
+  expect(await page.evaluate(() => sessionStorage.getItem('lcc:read-projection:v1:health-demo:operations'))).toBe('other view');
+  const reads = state.paths.filter(path => path.endsWith('/practices')).length;
+  await page.reload();
+  await expect(page.locator('#health-status')).toContainText('Configured repositories only');
+  await expect(page.locator('#engineering')).toContainText(storageBlocked ? 'No practice assessment has been read' : 'Practice evidence could not be read');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'Health breadcrumb' }).getByRole('link', { name: 'Health', exact: true }).click();
+  await expect(page.locator('.health-row').filter({ hasText: repository }).first()).toContainText('Unavailable');
+  expect(state.paths.filter(path => path.endsWith('/practices')).length).toBe(reads);
+});
+test('practice loading and stale source states preserve keyboard focus and textual meaning', async ({ page }) => {
+  const state = await fixture(page);
+  const source = practiceSource({ repository }); source.state.date = '2026-11-01T11:00:00Z';
+  state.practiceFacts = await readPracticeAssessment({ ...input, repository }, source); state.practiceDelay = 300;
+  await page.goto(origin + '/workspace/health/' + repository);
+  await page.getByRole('button', { name: 'Read engineering practices' }).click();
+  await expect(page.getByRole('button', { name: 'Reading engineering practices…' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Read engineering practices', exact: true })).toBeFocused();
+  await expect(page.getByText('tests · stale', { exact: true })).toBeVisible();
+  await expect(page.locator('#engineering')).toContainText('Engineering level · Unverified');
+});
+test('refresh during a delayed practice read discards old scope facts and restores the read control', async ({ page }) => {
+  const state = await fixture(page); state.practiceDelay = 500;
+  await page.goto(origin + '/workspace/health/' + repository);
+  await page.getByRole('button', { name: 'Read engineering practices' }).click();
+  await expect(page.getByRole('button', { name: 'Reading engineering practices…' })).toBeDisabled();
+  state.scope = state.sourceScope = 'replacement-scope';
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.getByRole('button', { name: 'Read engineering practices', exact: true })).toBeEnabled();
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  await expect(page.locator('#engineering')).toContainText('No practice assessment has been read');
+});
 for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`health visual contract ${width} ${theme}`, async ({ page }) => {
-  await fixture(page); await page.setViewportSize({ width, height: 900 }); await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
+  const state = await fixture(page); state.withDisplayContext = true;
+  await page.setViewportSize({ width, height: 900 }); await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
   await expect(page.locator('.health-detail')).toBeVisible();
   await page.getByRole('button', { name: theme[0].toUpperCase() + theme.slice(1) + ' appearance' }).click();
   const source = page.getByRole('link', { name: 'Open exact contributing GitHub run' });
@@ -112,5 +207,25 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`he
   await page.screenshot({ path: `${screenshotDir}/health-fleet-${width}-${theme}.png`, fullPage: true });
   await page.getByRole('link', { name: repository, exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Resources', exact: true })).toBeVisible();
+  await page.screenshot({ path: `${screenshotDir}/health-project-unread-${width}-${theme}.png`, fullPage: true });
+  await page.getByRole('button', { name: 'Read engineering practices' }).click();
+  await expect(page.locator('.health-practice')).toHaveCount(14);
+  const tests = page.getByText('tests · met', { exact: true }); await tests.focus(); await page.keyboard.press('Enter');
+  await expect(page.getByRole('link', { name: 'Open exact practice execution' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations).toEqual([]);
   await page.screenshot({ path: `${screenshotDir}/health-project-${width}-${theme}.png`, fullPage: true });
+  await page.locator('#engineering').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${screenshotDir}/health-practices-${width}-${theme}.png`, fullPage: false });
+  state.practiceUnavailable = true;
+  await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
+  await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
+  await page.reload();
+  await expect(page.locator('#health-status')).toContainText('Configured repositories only');
+  await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations).toEqual([]);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: `${screenshotDir}/health-practices-unavailable-${width}-${theme}.png`, fullPage: true });
 });

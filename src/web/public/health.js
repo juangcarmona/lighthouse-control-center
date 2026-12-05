@@ -7,7 +7,7 @@ const time = formatDate;
 const path = location.pathname.match(/^\/workspace\/health\/([^/]+)\/([^/]+)(?:\/runs\/([1-9][0-9]*))?$/);
 const selected = path ? path.slice(1, 3).map(decodeURIComponent).join('/') : null;
 const runId = path?.[3];
-let repositories = new Map(), scope, busy = false, epoch = 0, deadline;
+let repositories = new Map(), scope, busy = false, practiceBusy = false, actingUserId, epoch = 0, deadline;
 let fleetFilter = new URL(location.href).searchParams.get('filter') || 'all', fleetQuery = new URL(location.href).searchParams.get('q') || '';
 function rememberFilter() { const url = new URL(location.href); fleetFilter === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', fleetFilter); fleetQuery ? url.searchParams.set('q', fleetQuery) : url.searchParams.delete('q'); history.replaceState(history.state, '', url); }
 function link(text, href) { const value = node('a', text); value.href = href; value.dataset.healthKey = href; return value; }
@@ -36,6 +36,96 @@ function metric(label, value, explanation) {
   const item = node('div', undefined, 'health-metric');
   item.append(node('span', label, 'health-metric-label'), node('strong', value), node('small', explanation));
   return item;
+}
+function practiceLevel(row) {
+  return row.practices?.facts?.assessment?.level === 'unverified' ? 'Unverified' : row.practices?.facts?.assessment?.level || 'Unavailable';
+}
+function practiceSource(label, href, repository) {
+  try {
+    const url = new URL(href);
+    if (url.protocol !== 'https:' || url.username || url.password
+        || !(url.origin === 'https://github.com' && url.pathname.startsWith('/' + repository + '/')
+          || url.origin === 'https://api.github.com' && url.pathname.startsWith('/repos/' + repository + '/'))) return null;
+    const source = link(label, url.href); source.rel = 'noreferrer noopener'; return source;
+  } catch { return null; }
+}
+function engineeringPractices(repository, row) {
+  const section = family('Engineering quality', 'Inspect source assessments and the controls needed to verify an engineering level.'); section.id = 'engineering';
+  const read = node('button', practiceBusy ? 'Reading engineering practices…' : 'Read engineering practices');
+  read.type = 'button'; read.id = 'read-practices'; read.disabled = practiceBusy || busy; read.dataset.healthKey = 'read-practices';
+  read.addEventListener('click', () => readPractices(repository)); section.append(read);
+  const value = row.practices, report = value?.facts?.assessment, catalog = value?.facts?.catalog;
+  const message = node('p', practiceBusy ? 'Verifying the source commit, executed tests and enforcement…'
+    : value?.reason || value?.facts?.reason || 'No practice assessment has been read. A workflow conclusion does not establish a passing gate.');
+  message.setAttribute('role', 'status'); section.append(message);
+  if (!report || !catalog) return section;
+  section.append(node('h3', 'Engineering level · ' + practiceLevel(row)));
+  const missing = report.practices.filter(item => !item.certified && item.requiredFrom !== null);
+  section.append(node('p', missing.length ? 'Required controls not certified: ' + missing.map(item => item.practice).join(', ') + '.' : 'All applicable level controls are source-certified.'));
+  if (row.practicesSaved) section.append(node('p', 'Saved assessment · read again to check the current source commit and freshness.', 'notice'));
+  const context = report.context;
+  const identity = node('details'); identity.append(node('summary', 'Assessment scope and definitions'), facts([
+    ['Decision', 'Identify missing or failing engineering controls and inspect their evidence.'],
+    ['Catalog / level version', report.catalogVersion + ' / ' + report.levelVersion],
+    ['Assessed', time(report.assessedAt)], ['Source observed', time(value.observedAt)],
+    ['Repository ID', String(context.repository.id)], ['Ref / commit', context.ref + '\n' + context.commit],
+    ['Scope', context.scope.id + ' · ' + context.scope.modules.join(', ')], ['Applicability profile', context.profile],
+    ['Current evidence limit', catalog.maximumAgeDays + ' days; source compatibility and exact revision are also required'],
+    ['Coverage', 'One bounded Node test-suite producer. Other practice producers and historical comparisons are not supplied.']
+  ])); section.append(identity);
+  const list = node('div', undefined, 'health-practices');
+  for (const practice of report.practices) {
+    const definition = catalog.practices.find(item => item.id === practice.practice), observation = practice.observation;
+    const item = node('details', undefined, 'health-practice');
+    item.append(node('summary', practice.practice + ' · ' + practice.state));
+    item.append(node('p', definition?.quality || 'Definition unavailable'));
+    item.append(facts([
+      ['Definition version', practice.definitionVersion], ['Required from', practice.requiredFrom === null ? 'Complementary; no level threshold' : 'L' + practice.requiredFrom],
+      ['State', practice.state], ['Certified control', practice.certified ? 'Yes' : 'No'],
+      ['Gaps', [...practice.gaps, ...practice.enforcementGaps].join('; ') || 'None reported'],
+      ['Source mode', observation?.mode || 'Unavailable'],
+      ['Applicability', observation ? observation.applicability.status + ' · ' + observation.applicability.reason : 'No source observation'],
+      ['Measurements', observation ? JSON.stringify(observation.measurements, null, 2) : 'Unavailable'],
+      ['Collection', observation ? `${observation.collection.collected} / ${observation.collection.expected}; exclusions: ${JSON.stringify(observation.collection.exclusions)}` : 'Unavailable'],
+      ['Source run / attempt / job', observation ? `${observation.source.runId} / ${observation.source.attempt} / ${observation.source.jobId}` : 'Unavailable'],
+      ['Source time', observation ? time(observation.source.observedAt) : 'Unavailable'],
+      ['CI / merge enforcement', practice.enforcement ? JSON.stringify(practice.enforcement) : 'Unavailable']
+    ]));
+    for (const [label, url] of [['Open exact practice execution', observation?.source.url], ['Open applicability source', observation?.applicability.source],
+      ...(practice.enforcement?.sources || []).map(url => ['Open enforcement source', url])]) {
+      const source = practiceSource(label, url, repository); if (source) item.append(source);
+    }
+    list.append(item);
+  }
+  section.append(list); return section;
+}
+async function readPractices(repository) {
+  if (practiceBusy || busy || !scope) return;
+  const requestEpoch = epoch, expectedScope = scope, generation = workspaceSourceIdentityGeneration();
+  practiceBusy = true; render();
+  try {
+    const response = await fetch('/api/health/' + repository.split('/').map(encodeURIComponent).join('/') + '/practices', { cache: 'no-store', signal: AbortSignal.timeout(35000) });
+    if (requestEpoch !== epoch || expectedScope !== scope) return;
+    if ([401, 403, 409].includes(response.status)) { clear('Practice source authority changed. Verify Account and refresh.'); return; }
+    const result = await response.json();
+    if (requestEpoch !== epoch || expectedScope !== scope) return;
+    const row = repositories.get(repository); if (!row) return;
+    if (!response.ok) throw Error();
+    if (!validateWorkspaceSourceIdentity(result, scope, actingUserId, generation) || result.dataScope !== scope || result.actingUserId !== actingUserId || result.repository !== repository) { clear('Practice source account changed. Verify Account and refresh.'); return; }
+    row.practices = result; row.practicesSaved = false;
+    writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
+  } catch {
+    if (requestEpoch === epoch && repositories.has(repository)) {
+      const row = repositories.get(repository);
+      row.practices = { availability: 'unavailable', reason: 'Practice evidence could not be read. Verify source access and use Read engineering practices to try again.' };
+      row.practicesSaved = false;
+      writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
+    }
+  } finally {
+    practiceBusy = false;
+    const returnFocus = requestEpoch === epoch && (document.activeElement === document.body || document.activeElement?.id === 'read-practices');
+    render(); if (returnFocus) byId('read-practices')?.focus();
+  }
 }
 function runStrip(row, repository) {
   const strip = node('div', undefined, 'health-run-strip');
@@ -104,7 +194,7 @@ function fleetView() {
   search.addEventListener('input', () => { fleetQuery = search.value; applyFleetFilter(); });
   toolbar.append(tabs, search); fragment.append(toolbar, node('p', '', 'health-filter-result'));
   const heading = node('div', undefined, 'health-list-head');
-  heading.append(node('span', 'Project'), node('span', 'Actions evidence'), node('span', 'Source coverage'), node('span', 'Details'));
+  heading.append(node('span', 'Project'), node('span', 'Actions evidence'), node('span', 'Engineering practices'), node('span', 'Details'));
   const list = node('section', undefined, 'health-list'); list.setAttribute('aria-label', 'Configured projects'); list.append(heading);
   for (const [repository, row] of rows) {
     const item = node('article', undefined, 'health-row'); item.dataset.repository = repository;
@@ -113,7 +203,7 @@ function fleetView() {
     const title = node('h3'); title.append(link(repository, healthHref(repository)));
     project.append(title, node('small', state(row) + ' · ' + age(row.observedAt)));
     const engineering = node('div', undefined, 'health-evidence-cell');
-    engineering.append(node('strong', observed(row) ? 'Partial collection' : 'Unavailable'), node('small', observed(row) ? 'Bounded source window' : 'Inspect repository access'));
+    engineering.append(node('strong', practiceLevel(row)), node('small', row.practices?.facts?.assessment ? 'Saved assessment · inspect scope and gaps' : 'No practice assessment read'), link('Inspect practices', healthHref(repository) + '#engineering'));
     const actions = node('div', undefined, 'health-evidence-cell');
     if (observed(row)) {
       actions.append(node('strong', `${failedRuns(row)} failed / ${row.runs.length} collected`), runStrip(row, repository));
@@ -162,7 +252,7 @@ function projectView(repository, row) {
   const summary = node('div', undefined, 'health-metrics');
   summary.append(metric('Actions runs', observed(row) ? String(row.runs.length) : 'Unavailable', 'Latest collected source records'),
     metric('Failed runs', observed(row) ? String(failedRuns(row)) : 'Unavailable', 'Source conclusions in this collection'),
-    metric('Engineering level', 'Unavailable', 'No comparable assessment source'),
+    metric('Engineering level', practiceLevel(row), 'Source assessment; inspect scope and gaps'),
     metric('Environment', 'Unknown', 'PRE / PRO / production not verified'));
   fragment.append(summary);
   const nav = node('nav', undefined, 'health-section-nav'); nav.setAttribute('aria-label', 'Project health sections');
@@ -186,8 +276,7 @@ function projectView(repository, row) {
   }
   if (!row.runs?.length) delivery.append(node('p', row.availability === 'available' ? 'No workflow runs in the successfully collected scope; this is not a health verdict.' : 'Workflow evidence unavailable; Actions and Issues read permission and a successful source observation are required.'));
   fragment.append(delivery);
-  const engineering = family('Engineering quality', 'Engineering level, gates, coverage, mutation and security are unavailable until their source assessments and definitions are supplied.');
-  engineering.id = 'engineering'; engineering.append(node('p', 'No engineering score, level or passing gate is inferred from workflow conclusions.', 'health-empty-signal'));
+  const engineering = engineeringPractices(repository, row);
   const adoption = family('Lighthouse adoption/autonomy', 'Agentic and code measurements are unavailable until telemetry is collected and correlated with source runs. Committed version inventory is separate from installed adoption.');
   adoption.id = 'adoption'; adoption.append(node('p', 'No agent success, autonomy, AI usage or code quality value is inferred from this Actions collection.', 'health-empty-signal'));
   const dashboardUrl = displayContext()?.telemetryDashboardUrl;
@@ -257,7 +346,7 @@ async function refresh() {
     const account = await accountResponse.json(); if (requestEpoch !== epoch) return;
     updateWorkspaceAccount(account);
     if (account.state === 'unavailable') {
-      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) row.availability = 'stale';
+      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; }
       render();
       byId('health-status').textContent = repositories.size
         ? 'Account verification unavailable. Previously shown observations may be stale; current authority is unknown.'
@@ -265,7 +354,7 @@ async function refresh() {
       return;
     }
     if (account.state !== 'linked' || typeof account.dataScope !== 'string' || !Array.isArray(account.repositories)) { clear('Connect and verify GitHub in Account to read Health.'); return; }
-    if (scope !== account.dataScope) repositories.clear(); scope = account.dataScope;
+    if (scope !== account.dataScope) repositories.clear(); scope = account.dataScope; actingUserId = account.userId;
     const catalog = account.repositories.filter(row => validRepository(row.repository));
     const previous = repositories; repositories = new Map();
     for (const row of catalog) {
@@ -284,7 +373,7 @@ async function refresh() {
     for (const row of data.repositories) {
       const permission = catalog.find(value => value.repository === row.repository);
       if (!permission || permission.availability !== 'available' || !permission.actionsRead || !permission.issuesRead) continue;
-      repositories.set(row.repository, ['available', 'stale'].includes(row.availability) && Array.isArray(row.runs) ? row
+      repositories.set(row.repository, ['available', 'stale'].includes(row.availability) && Array.isArray(row.runs) ? { ...row, practices: repositories.get(row.repository)?.practices, practicesSaved: true }
         : { ...row, runs: undefined, availability: 'unavailable' });
     }
     writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
@@ -293,7 +382,7 @@ async function refresh() {
     if (requestEpoch !== epoch) return;
     for (const row of repositories.values()) if (row.runs) row.availability = 'stale';
     render(); byId('health-status').textContent = 'Source check unavailable. Retained evidence is stale with original timestamps; current health is unknown.';
-  } finally { busy = false; byId('refresh').disabled = false; }
+  } finally { busy = false; byId('refresh').disabled = false; if (byId('read-practices')) byId('read-practices').disabled = practiceBusy; }
 }
 byId('refresh').addEventListener('click', refresh);
 const display = displayContext();
@@ -301,7 +390,7 @@ if (display) {
   const saved = readProjectionCache(display.dataScope, 'health');
   if (Array.isArray(saved?.repositories)) {
     const readable = new Set(display.repositories.filter(row => row.issuesRead && row.actionsRead).map(row => row.repository.toLowerCase()));
-    repositories = new Map(saved.repositories.filter(([repository]) => readable.has(repository.toLowerCase())).map(([repository, row]) => [repository, { ...row, availability: row.runs ? 'stale' : row.availability }]));
+    repositories = new Map(saved.repositories.filter(([repository]) => readable.has(repository.toLowerCase())).map(([repository, row]) => [repository, { ...row, practicesSaved: true, availability: row.runs ? 'stale' : row.availability }]));
     scope = display.dataScope; render(); byId('health-status').textContent = 'Saved project evidence · refreshing source authority…';
   }
 }

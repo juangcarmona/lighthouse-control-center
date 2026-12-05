@@ -1,0 +1,26 @@
+[WebServer] (node:3898270) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3898282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 1 worker
+
+(node:3898293) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/health.spec.mjs:41:1 › health fleet to project to exact contributing source is read-only and honest (1.2s)
+  ✓   2 tests/browser/health.spec.mjs:65:1 › health exposes only a configured secure Grafana dashboard link (311ms)
+  ✓   3 tests/browser/health.spec.mjs:73:1 › temporary account and source failure retain stale visible evidence but denied authority removes records (570ms)
+  ✓   4 tests/browser/health.spec.mjs:88:1 › initial account unavailability does not restore private cached observations (269ms)
+  ✓   5 tests/browser/health.spec.mjs:103:1 › mismatched source scope cannot populate health (246ms)
+  ✓   6 tests/browser/health.spec.mjs:108:1 › practice read explains partial levels and exact source attempts without effects (638ms)
+  ✓   7 tests/browser/health.spec.mjs:122:1 › practice failures, wrong scope and revoked authority do not retain private assessments (795ms)
+  ✓   8 tests/browser/health.spec.mjs:142:45 › failed practice reread cannot restore an old assessment; cache writes blocked: false (877ms)
+  ✓   9 tests/browser/health.spec.mjs:142:45 › failed practice reread cannot restore an old assessment; cache writes blocked: true (901ms)
+  ✓  10 tests/browser/health.spec.mjs:164:1 › practice loading and stale source states preserve keyboard focus and textual meaning (724ms)
+  ✓  11 tests/browser/health.spec.mjs:175:1 › refresh during a delayed practice read discards old scope facts and restores the read control (1.3s)
+  ✓  12 tests/browser/health.spec.mjs:186:73 › health visual contract 1440 light (4.7s)
+  ✓  13 tests/browser/health.spec.mjs:186:73 › health visual contract 1440 dark (4.7s)
+  ✓  14 tests/browser/health.spec.mjs:186:73 › health visual contract 390 light (4.3s)
+  ✓  15 tests/browser/health.spec.mjs:186:73 › health visual contract 390 dark (4.2s)
+
+  15 passed (28.3s)

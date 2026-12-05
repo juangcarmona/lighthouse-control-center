@@ -65,6 +65,13 @@
 #health-results dd {margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .health-summary {border:1px solid var(--lh-border);border-radius:2px;background:var(--lh-surface-muted);padding:1rem;margin:0}
 .health-provenance dl {margin:1rem 0 .25rem}
+.health-project>#engineering {grid-column:1/-1}
+.health-practices {margin-top:var(--lh-space-4,1rem)}
+.health-practice {border-top:1px solid var(--lh-border);padding:.25rem 0}
+.health-practice>summary {font-size:.85rem}
+.health-practice>p {font-size:.85rem;color:var(--lh-text-muted)}
+.health-practice>a {display:block;width:fit-content;margin:.5rem 0;font-size:.85rem}
+.health-evidence-cell>a {font-size:.8rem}
 @media(max-width:900px) {
   .health-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
   .health-list-head {display:none}

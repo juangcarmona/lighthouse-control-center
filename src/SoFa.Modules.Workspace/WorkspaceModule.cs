@@ -26,6 +26,7 @@ public static class WorkspaceModule
     services.AddSingleton<GetIssueEvidenceHandler>();
     services.AddSingleton<GetFactoryPageHandler>();
     services.AddSingleton<GetRepositoryConfigurationHandler>();
+    services.AddSingleton<GetPracticeAssessmentHandler>();
     services.AddSingleton<RuntimeReadSlots>();
     services.AddSingleton<GetHostInventoryHandler>();
     services.AddSingleton<GetRepositoryRunnersHandler>();
@@ -319,6 +320,13 @@ public static class WorkspaceModule
         HttpContext context, OwnerSessions sessions, GetIssueControlsHandler controls) =>
     {
       var result = await controls.Handle(new(sessions.Get(context.User)!, owner + "/" + repository, number), context.RequestAborted).ConfigureAwait(false);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
+    });
+    app.MapGet("/api/health/{owner}/{repository}/practices", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetPracticeAssessmentHandler practices) =>
+    {
+      var result = await practices.Handle(new(sessions.Get(context.User)!, owner + "/" + repository), context.RequestAborted).ConfigureAwait(false);
       return Results.Json(result, statusCode: result.Availability switch
       { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
     });

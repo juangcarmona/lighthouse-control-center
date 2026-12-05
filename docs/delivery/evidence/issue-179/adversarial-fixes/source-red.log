@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: real SDK preserves passing measurements, missing practices and unverified enforcement at the exact retry
+ok 1 - real SDK preserves passing measurements, missing practices and unverified enforcement at the exact retry
+  ---
+  duration_ms: 9.396999
+  type: 'test'
+  ...
+# Subtest: expired evidence is unavailable rather than an absent producer
+not ok 2 - expired evidence is unavailable rather than an absent producer
+  ---
+  duration_ms: 2.57165
+  type: 'test'
+  location: '/srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:20:64'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'available'
+    - 'unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'available'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:23:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mismatch evidence is unavailable rather than an absent producer
+not ok 3 - mismatch evidence is unavailable rather than an absent producer
+  ---
+  duration_ms: 0.782358
+  type: 'test'
+  location: '/srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:20:64'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'available'
+    - 'unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'available'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:23:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: incomplete evidence is unavailable rather than an absent producer
+not ok 4 - incomplete evidence is unavailable rather than an absent producer
+  ---
+  duration_ms: 1.74409
+  type: 'test'
+  location: '/srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:20:64'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'available'
+    - 'unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'available'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:23:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a command inside a YAML literal cannot authenticate the actual printf-only step
+not ok 5 - a command inside a YAML literal cannot authenticate the actual printf-only step
+  ---
+  duration_ms: 1.924744
+  type: 'test'
+  location: '/srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected "actual" to be strictly unequal to: true'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: true
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:40:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a genuine executed test step can still certify a required control
+ok 6 - a genuine executed test step can still certify a required control
+  ---
+  duration_ms: 1.284113
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid workflow structure is unavailable: "jobs: {verify: {steps: []}}\\njobs: {verify: {steps: []}}"
+not ok 7 - ambiguous or invalid workflow structure is unavailable: "jobs: {verify: {steps: []}}\\njobs: {verify: {steps: []}}"
+  ---
+  duration_ms: 0.636394
+  type: 'test'
+  location: '/srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:53:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'available'
+    - 'unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'available'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:56:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ambiguous or invalid workflow structure is unavailable: "jobs:\\n  verify:\\n    steps: &steps\\n      - name: Run checks\\n        run: npm run verify\\n  other:\\n    steps: *steps\\n"
+not ok 8 - ambiguous or invalid workflow structure is unavailable: "jobs:\\n  verify:\\n    steps: &steps\\n      - name: Run checks\\n        run: npm run verify\\n  other:\\n    steps: *steps\\n"
+  ---
+  duration_ms: 1.026635
+  type: 'test'
+  location: '/srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:53:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'available'
+    - 'unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'available'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:56:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ambiguous or invalid workflow structure is unavailable: "jobs:\\n  verify: ["
+not ok 9 - ambiguous or invalid workflow structure is unavailable: "jobs:\\n  verify: ["
+  ---
+  duration_ms: 0.63419
+  type: 'test'
+  location: '/srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:53:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'available'
+    - 'unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'available'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///srv/workspaces/lcc-179-practices/tests/practice-assessment.test.mjs:56:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: stale real-source measurements and unsupported profile remain explicit
+ok 10 - stale real-source measurements and unsupported profile remain explicit
+  ---
+  duration_ms: 1.294567
+  type: 'test'
+  ...
+# Subtest: SDK rejects wrong refs and changed definitions; duplicate observations do not inflate an assessment
+ok 11 - SDK rejects wrong refs and changed definitions; duplicate observations do not inflate an assessment
+  ---
+  duration_ms: 3.723056
+  type: 'test'
+  ...
+# Subtest: repository identity mismatch fails before collecting any test evidence
+ok 12 - repository identity mismatch fails before collecting any test evidence
+  ---
+  duration_ms: 0.604297
+  type: 'test'
+  ...
+# Subtest: incomplete collection and unjustified exemptions cannot certify an applicable control
+ok 13 - incomplete collection and unjustified exemptions cannot certify an applicable control
+  ---
+  duration_ms: 2.634864
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 6
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 297.157704
