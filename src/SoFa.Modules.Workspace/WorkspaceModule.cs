@@ -27,6 +27,7 @@ public static class WorkspaceModule
     services.AddSingleton<GetFactoryPageHandler>();
     services.AddSingleton<GetRepositoryConfigurationHandler>();
     services.AddSingleton<GetPracticeAssessmentHandler>();
+    services.AddSingleton<GetDeliveryHistoryHandler>();
     services.AddSingleton<RuntimeReadSlots>();
     services.AddSingleton<GetHostInventoryHandler>();
     services.AddSingleton<GetRepositoryRunnersHandler>();
@@ -330,6 +331,14 @@ public static class WorkspaceModule
       return Results.Json(result, statusCode: result.Availability switch
       { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
     });
+    app.MapGet("/api/health/{owner}/{repository}/delivery", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetDeliveryHistoryHandler history) =>
+    {
+      var result = await history.Handle(new(sessions.Get(context.User)!, owner + "/" + repository,
+          context.Request.Query["month"].ToString() is { Length: > 0 } month ? month : null), context.RequestAborted).ConfigureAwait(false);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
+    });
     app.MapGet("/api/controls/csrf", (HttpContext context, IAntiforgery antiforgery) =>
         Results.Json(new { token = antiforgery.GetAndStoreTokens(context).RequestToken }));
     app.MapPost("/api/issues/{owner}/{repository}/{number:int}/controls", async (string owner, string repository, int number,
@@ -433,6 +442,7 @@ public static class WorkspaceModule
             (Path: "/factory.css", File: "factory.css", Type: "text/css"),
             (Path: "/runtime.js", File: "runtime.js", Type: "text/javascript"), (Path: "/runtime.css", File: "runtime.css", Type: "text/css"),
             (Path: "/health.js", File: "health.js", Type: "text/javascript"), (Path: "/health.css", File: "health.css", Type: "text/css"),
+            (Path: "/delivery-history.js", File: "delivery-history.js", Type: "text/javascript"),
             (Path: "/issue.js", File: "issue.js", Type: "text/javascript"),
             (Path: "/issue-actions.js", File: "issue-actions.js", Type: "text/javascript"),
             (Path: "/markdown.js", File: "markdown.js", Type: "text/javascript"), (Path: "/issue.css", File: "issue.css", Type: "text/css"),

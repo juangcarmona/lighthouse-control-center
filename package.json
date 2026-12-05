@@ -27,7 +27,8 @@
     "prepare:aspire": "node scripts/prepare-aspire.mjs",
     "test:visual": "playwright test --grep \"visual contract\"",
     "test:e2e:live": "playwright test --config playwright.e2e.config.mjs",
-    "test:e2e:telemetry": "node scripts/verify-agent-telemetry.mjs"
+    "test:e2e:telemetry": "node scripts/verify-agent-telemetry.mjs",
+    "report:delivery": "node scripts/collect-delivery-history.mjs"
   },
   "repository": {
     "type": "git",

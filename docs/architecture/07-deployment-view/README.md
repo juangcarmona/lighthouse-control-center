@@ -31,6 +31,10 @@ The application process can read explicitly configured, operator-owned host regi
 
 <!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
 
+## Optional reporting snapshots
+
+The optional reporting collector retains 0600 monthly projections and immutable frozen-input archives in an operator-owned 0700 directory outside the checkout and publication assets. `SoFa:Reporting:Directory` grants the application read access through its existing private-directory checks, independently of command journals and telemetry stores. The [supplied user timer](../../../scripts/reporting/lcc-delivery-history.timer) schedules operator-side read-only collection; no scheduler or model executor is added to Control Center. Production custody, backup, archive retention and scheduled collector credentials require their own operational qualification. Setup and concrete limits are in the [delivery-history runbook](../../runbooks/delivery-history.md).
+
 ## Optional command persistence
 
 Explicit issue controls require two pre-created private Linux directories configured by `SoFa:Controls:JournalDirectory` and `SoFa:Controls:KeyDirectory`. SQLite files and the separate persistent protector ring live outside the checkout and published application. The single application instance owns them; the identity provider and repository runners do not. Missing/unsafe paths disable submission without blocking source observation. Deployments must retain both directories, preserve 0700/0600 ownership/modes and account for WAL/key storage independently of the logical database cap. See the [operating and recovery procedure](../../runbooks/issue-controls.md). This checkpoint does not establish production backup/custody readiness.

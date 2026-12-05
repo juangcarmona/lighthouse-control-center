@@ -14,6 +14,8 @@ description: The static decomposition of the system into building blocks.
 | Browser presentation | Source-keyed observations, account states and removal of data after authority loss | [Browser assets](../../../src/web/public/) |
 | Development composition | Workspace plus isolated identity container; external mode omits the provider | [AppHost composition](../../../src/SoFa.AppHost/WorkspaceComposition.cs) |
 | Historical observation CLI | Explicit operator-authorized GitHub reads outside the web application | [Legacy collector](../../../src/observation/github.mjs) |
+| Delivery reporting collector | Independent authenticated GET collection, shared SDK measurements and retained label-event journeys | [Collector](../../../scripts/collect-delivery-history.mjs), [projection](../../../src/reporting/delivery-history.mjs) |
+| Delivery snapshot query | Current connected-user authority checks and bounded reads from operator-owned private monthly snapshots | [Query and store](../../../src/SoFa.Modules.Workspace/Source/GetDeliveryHistoryHandler.cs) |
 
 The workspace module is an application library, not an independently deployed service. Its query handlers are internal and sealed; compiler checks enforce module boundaries. Session/source mechanisms have one canonical explanation in [section 08](../08-crosscutting-concepts/README.md). The AppHost does not reference or start the retained execution runtime.
 
