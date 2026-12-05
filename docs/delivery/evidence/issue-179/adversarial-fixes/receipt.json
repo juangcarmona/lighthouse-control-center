@@ -58,7 +58,11 @@
     },
     {
       "path": "src/web/public/health.js",
-      "digest": "sha256:1e68c2af5064f70b0a327966dad6120702f653017cb00c5615d3a1e7d5223c15"
+      "digest": "sha256:df4fcb9cfb49e04f4da08e4ce74fd664cee5691b9b8073740f20b7ccee517c4a"
+    },
+    {
+      "path": "src/web/public/read-projection-cache.js",
+      "digest": "sha256:4573e01313494fdd7346e9e8feb7a45c4dad9d18c09f69d8f52316bb229c03cf"
     },
     {
       "path": "src/workspace-tools/practice-assessment.mjs",
@@ -70,7 +74,7 @@
     },
     {
       "path": "tests/browser/health.spec.mjs",
-      "digest": "sha256:77f6ec409f244dc0cb6cd850254de29f5e1c49fe722873812eb03e2afcd234f2"
+      "digest": "sha256:db37e940424aaead40227023b39eaf2143917fb704da792d838607d3ffa76be6"
     },
     {
       "path": "tests/fixtures/practice-source.mjs",
@@ -79,6 +83,10 @@
     {
       "path": "tests/practice-assessment.test.mjs",
       "digest": "sha256:0c964fe7eb1bf722f5c8cc151f6530fa11865ab3c1b3059400c4aa2dad9cfc03"
+    },
+    {
+      "path": "tests/read-projection-cache.test.mjs",
+      "digest": "sha256:ecc8e132f6694d383fa4a14ee3832a213298b6ca224a664b33faf8a7f255419d"
     }
   ],
   "completeVerification": {
@@ -135,7 +143,7 @@
         }
       ]
     },
-    "scope": "Complete verifier before the final job-name ambiguity guard and final visual-state extensions"
+    "scope": "Frozen full-verifier inputs before final job-name ambiguity and cache write-isolation corrections"
   },
   "finalVerification": [
     {
@@ -181,6 +189,21 @@
       "command": "npm run product:citations",
       "exitCode": 0,
       "logDigest": "sha256:1098e7e4ddb3020c9b9399f8515686a46a5decdf7a0dd864796a10dee876ec4d"
+    },
+    {
+      "command": "TMPDIR=/tmp npm test",
+      "exitCode": 0,
+      "tests": 145,
+      "scope": "Final complete Node suite including source binding, cache/draft isolation and frontend architecture",
+      "logDigest": "sha256:dad160a77cf6c13eb03339ea54e5fe53776351d37637858d2038958627cea021"
+    },
+    {
+      "command": "LIGHTHOUSE_EVIDENCE_DIR=/tmp/lcc-pr268-fixes/storage-screenshots npx playwright test tests/browser/health.spec.mjs --reporter=list --output=/tmp/lcc-pr268-fixes/browser-storage-final",
+      "exitCode": 0,
+      "tests": 15,
+      "scope": "Final cache writer and Health source; preserved drafts and other views; all four visual captures",
+      "log": "browser-storage-final.log",
+      "logDigest": "sha256:7c4acafd1caac640c96d9323adbdcc9a5615508919a03d73f69948f2f2d1e8f5"
     }
   ],
   "redEvidence": [
@@ -278,5 +301,22 @@
   ],
   "forgeCI": "pending at local handoff",
   "sourceGrantChanges": false,
-  "mergeOrDeployment": false
+  "mergeOrDeployment": false,
+  "followup": {
+    "parent": "251d1fe017fd2f410b0d4314b473ab9675988e7e",
+    "finding": "A failed Health cache write used authority-loss cleanup and removed unrelated drafts/projections",
+    "correction": "The shared cache writer invalidates only its own failed snapshot; Health no longer clears the whole scope",
+    "redEvidence": [
+      {
+        "log": "storage-preservation-red.log",
+        "exitCode": 1,
+        "logDigest": "sha256:c0ecb7c934da86f0847a91a1483b9bd97c36c0ac203ce2b53a7386dbb4cf8226"
+      },
+      {
+        "log": "storage-unit-red.log",
+        "exitCode": 1,
+        "logDigest": "sha256:fe751b3c0ffdf5f3e6594bbca3bd8e5e4fd17de8a90db83de4695d96c780f6ef"
+      }
+    ]
+  }
 }

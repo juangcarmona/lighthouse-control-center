@@ -144,6 +144,10 @@ for (const storageBlocked of [false, true]) test(`failed practice reread cannot 
   await page.goto(origin + '/workspace/health/' + repository);
   await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
   await expect(page.getByText('tests · met', { exact: true })).toBeVisible();
+  await page.evaluate(() => {
+    sessionStorage.setItem('lcc:draft:v1:health-demo:1:example/repository#7', 'unsent comment');
+    sessionStorage.setItem('lcc:read-projection:v1:health-demo:operations', 'other view');
+  });
   if (storageBlocked) await page.evaluate(() => {
     const write = Storage.prototype.setItem;
     Storage.prototype.setItem = function(key, value) { if (key.endsWith(':health')) throw Error('Storage unavailable'); return write.call(this, key, value); };
@@ -152,6 +156,8 @@ for (const storageBlocked of [false, true]) test(`failed practice reread cannot 
   await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
   await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
   await expect(page.locator('.health-practice')).toHaveCount(0);
+  expect(await page.evaluate(() => sessionStorage.getItem('lcc:draft:v1:health-demo:1:example/repository#7'))).toBe('unsent comment');
+  expect(await page.evaluate(() => sessionStorage.getItem('lcc:read-projection:v1:health-demo:operations'))).toBe('other view');
   const reads = state.paths.filter(path => path.endsWith('/practices')).length;
   await page.reload();
   await expect(page.locator('#health-status')).toContainText('Configured repositories only');

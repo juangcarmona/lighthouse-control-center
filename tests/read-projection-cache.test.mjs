@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { clearProjectionCache, readProjectionCache, writeProjectionCache } from '../src/web/public/read-projection-cache.js';
+import { clearProjectionCache, readProjectionCache, writeProjectionCache, readDraft, writeDraft } from '../src/web/public/read-projection-cache.js';
 
 class Storage {
   values = new Map();
@@ -10,6 +10,25 @@ class Storage {
   setItem(key, value) { this.values.set(key, String(value)); }
   removeItem(key) { this.values.delete(key); }
 }
+
+test('a failed projection write removes only its previous snapshot and preserves drafts and other views', () => {
+  const originalStorage = globalThis.sessionStorage, storage = new Storage();
+  globalThis.sessionStorage = storage;
+  try {
+    writeProjectionCache('scope-a', { level: 'old assessment' }, 'health');
+    writeProjectionCache('scope-a', { runs: ['retained'] }, 'operations');
+    writeDraft('scope-a', 1, 'example/repository', 7, 'unsent comment');
+    const write = storage.setItem.bind(storage);
+    storage.setItem = (key, value) => { if (key.endsWith(':health')) throw Error('Storage unavailable'); write(key, value); };
+    assert.equal(writeProjectionCache('scope-a', { availability: 'unavailable' }, 'health'), false);
+    assert.equal(readProjectionCache('scope-a', 'health'), null);
+    assert.deepEqual(readProjectionCache('scope-a', 'operations'), { runs: ['retained'] });
+    assert.equal(readDraft('scope-a', 1, 'example/repository', 7), 'unsent comment');
+  } finally {
+    if (originalStorage === undefined) delete globalThis.sessionStorage;
+    else globalThis.sessionStorage = originalStorage;
+  }
+});
 
 test('read projections stay scoped, bounded, short-lived and clearable', () => {
   const originalStorage = globalThis.sessionStorage, originalNow = Date.now;

@@ -1,0 +1,40 @@
+[WebServer] (node:3907257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3907269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:3907300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/health.spec.mjs:142:45 › failed practice reread cannot restore an old assessment; cache writes blocked: true (785ms)
+
+
+  1) tests/browser/health.spec.mjs:142:45 › failed practice reread cannot restore an old assessment; cache writes blocked: true 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "unsent comment"
+    Received: null
+
+      157 |   await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
+      158 |   await expect(page.locator('.health-practice')).toHaveCount(0);
+    > 159 |   expect(await page.evaluate(() => sessionStorage.getItem('lcc:draft:v1:health-demo:1:example/repository#7'))).toBe('unsent comment');
+          |                                                                                                                ^
+      160 |   expect(await page.evaluate(() => sessionStorage.getItem('lcc:read-projection:v1:health-demo:operations'))).toBe('other view');
+      161 |   const reads = state.paths.filter(path => path.endsWith('/practices')).length;
+      162 |   await page.reload();
+        at /srv/workspaces/lcc-179-practices/tests/browser/health.spec.mjs:159:112
+
+    Error Context: ../../../tmp/lcc-pr268-fixes/storage-preservation-red/health-failed-practice-rer-f9043-t-cache-writes-blocked-true/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/lcc-pr268-fixes/storage-preservation-red/health-failed-practice-rer-f9043-t-cache-writes-blocked-true/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../tmp/lcc-pr268-fixes/storage-preservation-red/health-failed-practice-rer-f9043-t-cache-writes-blocked-true/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/health.spec.mjs:142:45 › failed practice reread cannot restore an old assessment; cache writes blocked: true 

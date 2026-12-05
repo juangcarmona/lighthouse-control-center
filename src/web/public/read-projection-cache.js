@@ -37,7 +37,10 @@ export function writeProjectionCache(scope, projection, view = 'factory') {
     sessionStorage.setItem(key, serialized);
     sessionStorage.setItem(activeKey, scope);
     return true;
-  } catch { return false; }
+  } catch {
+    try { sessionStorage.removeItem(key); } catch { /* Storage may also reject removal. */ }
+    return false;
+  }
 }
 
 export function clearProjectionCache(scope) {

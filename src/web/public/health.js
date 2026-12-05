@@ -119,7 +119,7 @@ async function readPractices(repository) {
       const row = repositories.get(repository);
       row.practices = { availability: 'unavailable', reason: 'Practice evidence could not be read. Verify source access and use Read engineering practices to try again.' };
       row.practicesSaved = false;
-      if (!writeProjectionCache(scope, { repositories: [...repositories] }, 'health')) clearProjectionCache(scope);
+      writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
     }
   } finally {
     practiceBusy = false;

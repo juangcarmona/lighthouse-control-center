@@ -18,7 +18,7 @@ Before invoking the pinned SDK's textual workflow check, parse the pinned workfl
 
 Extend the existing Engineering quality family with a Read engineering practices button and a flat list of native disclosures. Each row has a practice name and textual state; its disclosure gives the definition, scope, measurement and enforcement facts and exact source links. A summary explains the level and missing controls. Preserve keyboard focus on reads and show loading, unavailable and denied states locally. Fleet comparison shows only inspected assessments, marked as saved until refreshed; it never interprets a workflow conclusion as a level.
 
-A failed explicit practice read replaces the in-memory and saved assessment with an unavailable result. Reloading or returning to the fleet cannot restore the superseded verdict.
+A failed explicit practice read replaces the in-memory and saved assessment with an unavailable result. A failed projection write invalidates only that view's snapshot, preserving drafts and other same-scope projections. Reloading or returning to the fleet cannot restore the superseded verdict.
 
 <!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
 
