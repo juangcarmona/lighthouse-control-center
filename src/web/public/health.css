@@ -112,3 +112,33 @@
   .health-evidence-cell:nth-child(2)::before { content:'Actions evidence'; }
   .health-evidence-cell:nth-child(3)::before { content:'Source coverage'; }
 }
+
+.delivery-history { margin-block: var(--lh-space-4); border-block: 1px solid var(--lh-border); padding-block: var(--lh-space-4); min-width: 0; }
+.delivery-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--lh-space-3); }
+.delivery-toolbar label { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lh-space-1); min-width: 0; max-width: 100%; flex: 0 1 14rem; }
+.delivery-toolbar input { width: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--lh-border-strong); background: var(--lh-surface); color: var(--lh-text); font: inherit; }
+.delivery-toolbar button { max-width: 100%; white-space: normal; }
+#health-results .delivery-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: var(--lh-space-3); margin-block: var(--lh-space-4); }
+.delivery-summary small { font-size: var(--lh-text-small); color: var(--lh-text-muted); }
+.delivery-summary dd small { display: block; font-weight: 400; }
+.delivery-history h3 { scroll-margin-top: 136px; }
+.delivery-summary dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.delivery-summary dt, .delivery-issue small { color: var(--lh-text-muted); font-size: var(--lh-text-small); }
+.delivery-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(32px, 1fr)); gap: var(--lh-space-1); align-items: end; margin-block: var(--lh-space-3); }
+.lh-root .delivery-day { display: flex; flex-direction: column; justify-content: end; align-items: stretch; min-height: 100px; padding: 4px; font-size: var(--lh-text-small); background: var(--lh-surface); color: var(--lh-text); border-color: var(--lh-border); }
+.delivery-day[aria-pressed="true"] { outline: 2px solid var(--lh-focus); outline-offset: 2px; }
+.delivery-day-bar { display: block; min-height: 2px; background: var(--lh-action); margin-bottom: var(--lh-space-2); }
+.delivery-day.is-unknown .delivery-day-bar { background: repeating-linear-gradient(45deg, var(--lh-border-strong) 0 2px, var(--lh-surface) 2px 4px); }
+.delivery-legend { display: flex; flex-wrap: wrap; gap: var(--lh-space-2) var(--lh-space-4); list-style: none; padding: 0; font-size: var(--lh-text-small); }
+.delivery-issue { border-top: 1px solid var(--lh-border); padding-block: var(--lh-space-3); overflow-wrap: anywhere; }
+.delivery-issue summary { cursor: pointer; min-height: 32px; }
+.delivery-issue small { display: block; padding-block: var(--lh-space-1); }
+.delivery-timeline { position: relative; height: 28px; background: var(--lh-canvas); margin-block: var(--lh-space-2); overflow: hidden; }
+.delivery-timeline span { position: absolute; top: 0; bottom: 0; background: var(--lh-border); border: 1px solid var(--lh-border-strong); overflow: hidden; white-space: nowrap; font-size: var(--lh-text-small); padding-inline: 2px; }
+.delivery-timeline [data-state="agent-reserved"] { background: var(--lh-action-soft); color: var(--lh-text); }
+.delivery-timeline [data-state="human-reserved"], .delivery-timeline [data-state="review"] { background: var(--lh-caution-surface); color: var(--lh-caution); }
+.delivery-timeline [data-state="execution-failed"] { background: var(--lh-negative-surface); color: var(--lh-negative); }
+@media (pointer: coarse) {
+  .delivery-issue summary, .delivery-day { min-height: 44px; }
+  .delivery-days { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+}

@@ -41,6 +41,7 @@ The #48 development candidate uses the released public SDK selected in `package.
 - [`src/`](src/README.md): authenticated workspace, source observations, repository tooling and retained legacy execution code.
 - [`tests/`](tests/README.md): runtime, PostgreSQL, container, bridge and repository tests.
 - [`docs/runbooks/agent-telemetry.md`](docs/runbooks/agent-telemetry.md): optional Grafana/Loki telemetry stack, runner configuration and E2E verification.
+- [`docs/runbooks/delivery-history.md`](docs/runbooks/delivery-history.md): private daily GitHub collection, historical issue journeys, delivery measurements and source coverage in Health.
 
 ## Tooling
 

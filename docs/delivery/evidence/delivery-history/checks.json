@@ -1,0 +1,20 @@
+{
+  "fullVerification": {
+    "command": "TMPDIR=/tmp MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 DOTNET_PROCESSOR_COUNT=4 npm run verify",
+    "outcome": "passed",
+    "nodeTests": 156,
+    "webTests": 380,
+    "runtimeTests": 38,
+    "browserTests": 173
+  },
+  "finalScopedRechecks": {
+    "reason": "Final source adapter collision guard, fixture month-boundary stability and chart/grid specificity refinements",
+    "nodeTests": 156,
+    "browserDeliveryAndUsabilityTests": 14,
+    "outcome": "passed"
+  },
+  "limitations": [
+    "Existing 96 stale OpenSpec citations outside this change remain warnings; new requirement citations are current.",
+    "Source-bound forge CI, independent review, connected-user acceptance and human visual approval remain separately recorded gates."
+  ]
+}

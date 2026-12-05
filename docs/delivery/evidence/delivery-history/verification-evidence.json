@@ -1,0 +1,74 @@
+{
+  "format": "pdac-verification-evidence/v1alpha1",
+  "provider": "lcc-operator-executed-checks",
+  "run-id": "delivery-history-2026-12-05",
+  "revision": "45e7ade189df9d85f3c364a17dde5d2769084b5319966b1f619f3a51a187f47f",
+  "results": [
+    {
+      "test-id": "tests/delivery-history.test.mjs:11-source-projection-and-negative-boundary-tests",
+      "level": "component",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb"
+        }
+      ]
+    },
+    {
+      "test-id": "DeliveryHistoryTests.SnapshotBindingIsExactAndFrozenInputsStayPrivate",
+      "level": "component",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb"
+        }
+      ]
+    },
+    {
+      "test-id": "DeliveryHistoryTests.PrivateStoreRejectsSymlinksAndPublicPermissions",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb"
+        }
+      ]
+    },
+    {
+      "test-id": "SourceControlTests.DeliveryHistoryRechecksCurrentSourceAuthorityBeforeOpeningPrivateFiles",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb"
+        }
+      ]
+    },
+    {
+      "test-id": "SourceControlTests.DeliverySnapshotIsReturnedOnlyWithinTheVerifiedConnectionScope",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb"
+        }
+      ]
+    },
+    {
+      "test-id": "tests/browser/delivery-history.spec.mjs:7-fixture-interaction-authority-and-visual-tests",
+      "level": "end-to-end",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb"
+        }
+      ]
+    }
+  ]
+}

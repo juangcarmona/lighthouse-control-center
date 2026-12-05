@@ -1,4 +1,5 @@
 import { readProjectionCache, writeProjectionCache, clearProjectionCache } from './read-projection-cache.js';
+import { deliveryHistoryPanel, resetDeliveryHistory } from './delivery-history.js';
 import { displayContext, formatDate, relativeDate, updateWorkspaceAccount, workspaceSourceIdentityGeneration, validateWorkspaceSourceIdentity } from './workspace-ui.js';
 const byId = id => document.getElementById(id);
 const node = (tag, text, className) => { const value = document.createElement(tag); if (text !== undefined) value.textContent = text; if (className) value.className = className; return value; };
@@ -260,8 +261,9 @@ function projectView(repository, row) {
     const anchor = link(label, '#' + id); nav.append(anchor);
   }
   fragment.append(nav);
-  const delivery = family('Delivery', 'GitHub Actions workflow outcomes in the latest collected scope. These are execution results, not deployment or delivery acceptance.');
+  const delivery = family('Delivery', 'Retained activity and issue journeys, with source-defined delivery measurements. Latest workflow observations are shown separately below.');
   delivery.id = 'delivery';
+  delivery.append(deliveryHistoryPanel(repository, { scope, actor: actingUserId, authorityLost: clear }));
   if (observed(row) && row.runs.length) {
     const sampled = node('div', undefined, 'health-sample');
     sampled.append(node('div', `${row.runs.length} latest collected runs · ${failedRuns(row)} failed`, 'health-sample-label'), runStrip(row, repository));
@@ -314,7 +316,7 @@ function render() {
         fragment.append(link('Back to project health', healthHref(selected)));
         fragment.append(run ? detail(selected, row, run) : node('p', 'This run is unavailable in the current bounded collection. No result is inferred.'));
       } else fragment.append(projectView(selected, row));
-      fragment.append(node('p', 'Trends unavailable: no comparable historical samples or definition-change boundaries are supplied yet. No missing interval is treated as zero.', 'notice'));
+      fragment.append(node('p', 'Trends unavailable for engineering assessments until comparable historical samples and definition-change boundaries are supplied. Delivery history is collected separately.', 'notice'));
     }
   }
   root.replaceChildren(fragment);
@@ -323,12 +325,14 @@ function render() {
   if (key && !active.isConnected) ([...root.querySelectorAll('[data-health-key]')].find(value => value.dataset.healthKey === key) || byId('health-title')).focus();
 }
 function clear(message, expired = false) {
+  resetDeliveryHistory();
   clearProjectionCache(scope);
   epoch++; scope = undefined; repositories.clear(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
   render(); byId('health-status').textContent = message;
 }
 async function refresh() {
   if (busy) return; busy = true; const requestEpoch = ++epoch;
+  resetDeliveryHistory();
   byId('refresh').disabled = true; byId('health-status').textContent = repositories.size ? 'Showing saved observations while verifying current source authority…' : 'Verifying current source authority…';
   try {
     const sessionResponse = await fetch('/api/session', { cache: 'no-store', signal: AbortSignal.timeout(35000) });

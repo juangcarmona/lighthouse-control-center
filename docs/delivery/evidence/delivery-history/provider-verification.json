@@ -1,0 +1,111 @@
+{
+  "documents": [
+    {
+      "file": "docs/delivery/evidence/delivery-history/verification-evidence.json",
+      "modelRevision": "137df044e871cab6ead7222442a1fb064d611849",
+      "evidenceResults": [
+        {
+          "testId": "tests/delivery-history.test.mjs:11-source-projection-and-negative-boundary-tests",
+          "level": "component",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        },
+        {
+          "testId": "DeliveryHistoryTests.SnapshotBindingIsExactAndFrozenInputsStayPrivate",
+          "level": "component",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        },
+        {
+          "testId": "DeliveryHistoryTests.PrivateStoreRejectsSymlinksAndPublicPermissions",
+          "level": "integration",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        },
+        {
+          "testId": "SourceControlTests.DeliveryHistoryRechecksCurrentSourceAuthorityBeforeOpeningPrivateFiles",
+          "level": "integration",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        },
+        {
+          "testId": "SourceControlTests.DeliverySnapshotIsReturnedOnlyWithinTheVerifiedConnectionScope",
+          "level": "integration",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        },
+        {
+          "testId": "tests/browser/delivery-history.spec.mjs:7-fixture-interaction-authority-and-visual-tests",
+          "level": "end-to-end",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/delivery-history/verification-evidence.json",
+          "line": 1,
+          "form": "verification-evidence",
+          "evidenceField": "results[1].citations[1].id"
+        },
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/delivery-history/verification-evidence.json",
+          "line": 2,
+          "form": "verification-evidence",
+          "evidenceField": "results[2].citations[1].id"
+        },
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/delivery-history/verification-evidence.json",
+          "line": 3,
+          "form": "verification-evidence",
+          "evidenceField": "results[3].citations[1].id"
+        },
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/delivery-history/verification-evidence.json",
+          "line": 4,
+          "form": "verification-evidence",
+          "evidenceField": "results[4].citations[1].id"
+        },
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/delivery-history/verification-evidence.json",
+          "line": 5,
+          "form": "verification-evidence",
+          "evidenceField": "results[5].citations[1].id"
+        },
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/delivery-history/verification-evidence.json",
+          "line": 6,
+          "form": "verification-evidence",
+          "evidenceField": "results[6].citations[1].id"
+        }
+      ],
+      "diagnostics": [],
+      "runRevision": "45e7ade189df9d85f3c364a17dde5d2769084b5319966b1f619f3a51a187f47f"
+    }
+  ],
+  "diagnostics": []
+}
