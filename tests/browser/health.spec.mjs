@@ -139,6 +139,28 @@ test('practice failures, wrong scope and revoked authority do not retain private
   await expect(page.locator('#health-status')).toContainText('Practice source authority changed');
   await expect(page.locator('.health-practice')).toHaveCount(0);
 });
+for (const storageBlocked of [false, true]) test(`failed practice reread cannot restore an old assessment; cache writes blocked: ${storageBlocked}`, async ({ page }) => {
+  const state = await fixture(page); state.withDisplayContext = true;
+  await page.goto(origin + '/workspace/health/' + repository);
+  await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
+  await expect(page.getByText('tests · met', { exact: true })).toBeVisible();
+  if (storageBlocked) await page.evaluate(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) { if (key.endsWith(':health')) throw Error('Storage unavailable'); return write.call(this, key, value); };
+  });
+  state.practiceUnavailable = true;
+  await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
+  await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  const reads = state.paths.filter(path => path.endsWith('/practices')).length;
+  await page.reload();
+  await expect(page.locator('#health-status')).toContainText('Configured repositories only');
+  await expect(page.locator('#engineering')).toContainText(storageBlocked ? 'No practice assessment has been read' : 'Practice evidence could not be read');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'Health breadcrumb' }).getByRole('link', { name: 'Health', exact: true }).click();
+  await expect(page.locator('.health-row').filter({ hasText: repository }).first()).toContainText('Unavailable');
+  expect(state.paths.filter(path => path.endsWith('/practices')).length).toBe(reads);
+});
 test('practice loading and stale source states preserve keyboard focus and textual meaning', async ({ page }) => {
   const state = await fixture(page);
   const source = practiceSource({ repository }); source.state.date = '2026-11-01T11:00:00Z';
@@ -162,7 +184,8 @@ test('refresh during a delayed practice read discards old scope facts and restor
   await expect(page.locator('#engineering')).toContainText('No practice assessment has been read');
 });
 for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`health visual contract ${width} ${theme}`, async ({ page }) => {
-  await fixture(page); await page.setViewportSize({ width, height: 900 }); await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
+  const state = await fixture(page); state.withDisplayContext = true;
+  await page.setViewportSize({ width, height: 900 }); await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
   await expect(page.locator('.health-detail')).toBeVisible();
   await page.getByRole('button', { name: theme[0].toUpperCase() + theme.slice(1) + ' appearance' }).click();
   const source = page.getByRole('link', { name: 'Open exact contributing GitHub run' });
@@ -188,4 +211,15 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`he
   await page.screenshot({ path: `${screenshotDir}/health-project-${width}-${theme}.png`, fullPage: true });
   await page.locator('#engineering').scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${screenshotDir}/health-practices-${width}-${theme}.png`, fullPage: false });
+  state.practiceUnavailable = true;
+  await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
+  await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
+  await page.reload();
+  await expect(page.locator('#health-status')).toContainText('Configured repositories only');
+  await expect(page.locator('#engineering')).toContainText('Practice evidence could not be read');
+  await expect(page.locator('.health-practice')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations).toEqual([]);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: `${screenshotDir}/health-practices-unavailable-${width}-${theme}.png`, fullPage: true });
 });

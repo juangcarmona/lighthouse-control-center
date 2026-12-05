@@ -1,0 +1,282 @@
+{
+  "repository": {
+    "fullName": "juangcarmona/lighthouse-control-center",
+    "id": 1425429121
+  },
+  "pr": 268,
+  "reviewedParent": "3cb03474fa95de2ae09c48fc0bcdcba443f79e95",
+  "base": "831dd0df8edb04e4ea5e112fbe3588efa6323775",
+  "findings": [
+    {
+      "priority": "P1",
+      "status": "fixed",
+      "name": "Executable YAML producer binding, including ambiguous declared job names"
+    },
+    {
+      "priority": "P2",
+      "status": "fixed",
+      "name": "Failed reread invalidates the saved assessment"
+    },
+    {
+      "priority": "P2",
+      "status": "fixed",
+      "name": "Unavailable source is distinct from an absent producer"
+    }
+  ],
+  "finalSources": [
+    {
+      "path": "scripts/check-workspace-publish.mjs",
+      "digest": "sha256:d29bdb0478f58ef5851dcc36026e80c877d2c8701363608ffaed07257133ee33"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GetPracticeAssessmentHandler.cs",
+      "digest": "sha256:4e88ac01bf0e367c13d6276ef510697e7f23e4e308fceae60197453fe930e621"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/PracticeLogs.cs",
+      "digest": "sha256:7a7704dea432be787a83e278a2e24b5180fe8ba5af7c9465a4fc8d8fddae46cf"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs",
+      "digest": "sha256:3c6d1365977518ffffa966b7a842907865049c22080c4bd8f6870a0dd5d91a83"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/SourceControlBridge.cs",
+      "digest": "sha256:4f5180d808097d078269b805d3054071f9d107b38d14ecd4b4123c55f72f4121"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "digest": "sha256:71505e6f11b03b8f53e86fce4ac9ba7c3d5c7b3a43278c106882f1b03fafeafd"
+    },
+    {
+      "path": "src/SoFa.Web/SoFa.Web.csproj",
+      "digest": "sha256:4f88ce211548fe421723c57c0618b328d06fd09ed2ab9651f5c1febb3b7f3e01"
+    },
+    {
+      "path": "src/web/public/health.css",
+      "digest": "sha256:7716defb8ffd09a4c737bc41c011e3b01ab32d3eff198d45af32232ec96ca87f"
+    },
+    {
+      "path": "src/web/public/health.js",
+      "digest": "sha256:1e68c2af5064f70b0a327966dad6120702f653017cb00c5615d3a1e7d5223c15"
+    },
+    {
+      "path": "src/workspace-tools/practice-assessment.mjs",
+      "digest": "sha256:a6ddfb6ef40f808e425b73514bb9b0222097ded7c94d96bba7ec98f11f55ebf3"
+    },
+    {
+      "path": "src/workspace-tools/practice-read.mjs",
+      "digest": "sha256:3750245e91ec7c69eefa6104d7a159ea7266d2b3e297575efb2e0a95b3f2502c"
+    },
+    {
+      "path": "tests/browser/health.spec.mjs",
+      "digest": "sha256:77f6ec409f244dc0cb6cd850254de29f5e1c49fe722873812eb03e2afcd234f2"
+    },
+    {
+      "path": "tests/fixtures/practice-source.mjs",
+      "digest": "sha256:d8e932c63044093cecd2a454f1a1171ee1a2540433395cb433beba516c7dc67b"
+    },
+    {
+      "path": "tests/practice-assessment.test.mjs",
+      "digest": "sha256:0c964fe7eb1bf722f5c8cc151f6530fa11865ab3c1b3059400c4aa2dad9cfc03"
+    }
+  ],
+  "completeVerification": {
+    "command": "TMPDIR=/tmp MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 DOTNET_PROCESSOR_COUNT=4 npm run verify",
+    "exitCode": 0,
+    "nodeTests": 142,
+    "dotnetWebTests": 376,
+    "dotnetRuntimeTests": 38,
+    "browserTests": 166,
+    "logDigest": "sha256:b4d005719d460fa406d9ab83b7bb642d59d7717e0b17b2aa83d3b0b752a82413",
+    "inputs": {
+      "parent": "3cb03474fa95de2ae09c48fc0bcdcba443f79e95",
+      "scope": "Frozen modified inputs throughout the first complete verifier run",
+      "sources": [
+        {
+          "path": "openspec/changes/issue-179-engineering-practices/design.md",
+          "digest": "sha256:1b2100b8937cf2cb8e3cbf5e6e0c307414dd1790b2b3ece75af7644158d1a54d"
+        },
+        {
+          "path": "openspec/changes/issue-179-engineering-practices/specs/engineering-practices/spec.md",
+          "digest": "sha256:ac8ebc133be96d90118ed8b176f4f111ce443a876a08084c2e254740eb6c60b2"
+        },
+        {
+          "path": "openspec/changes/issue-179-engineering-practices/tasks.md",
+          "digest": "sha256:3982a694e1c5389efcc85fa220bb1cab6975c3d912626a7dc7d44841008d3555"
+        },
+        {
+          "path": "scripts/check-workspace-publish.mjs",
+          "digest": "sha256:d29bdb0478f58ef5851dcc36026e80c877d2c8701363608ffaed07257133ee33"
+        },
+        {
+          "path": "src/SoFa.Web/SoFa.Web.csproj",
+          "digest": "sha256:4f88ce211548fe421723c57c0618b328d06fd09ed2ab9651f5c1febb3b7f3e01"
+        },
+        {
+          "path": "src/web/public/health.js",
+          "digest": "sha256:1e68c2af5064f70b0a327966dad6120702f653017cb00c5615d3a1e7d5223c15"
+        },
+        {
+          "path": "src/workspace-tools/practice-assessment.mjs",
+          "digest": "sha256:447083371a227ace013c41f389bfff8cfe50016ae469651c994dec9cbe476707"
+        },
+        {
+          "path": "tests/browser/health.spec.mjs",
+          "digest": "sha256:336edead924119801feeec7857eedc60236e4506f140f54d13747ce57e008678"
+        },
+        {
+          "path": "tests/fixtures/practice-source.mjs",
+          "digest": "sha256:d8e932c63044093cecd2a454f1a1171ee1a2540433395cb433beba516c7dc67b"
+        },
+        {
+          "path": "tests/practice-assessment.test.mjs",
+          "digest": "sha256:28d7ee1c82af8199f525c8c153a7bdaf9dae8349a16056eeabf5a7aabd3211af"
+        }
+      ]
+    },
+    "scope": "Complete verifier before the final job-name ambiguity guard and final visual-state extensions"
+  },
+  "finalVerification": [
+    {
+      "command": "node --test tests/practice-assessment.test.mjs",
+      "exitCode": 0,
+      "tests": 17,
+      "log": "source-final.log",
+      "logDigest": "sha256:38f6b8ce052b5612c74abc5fd80909fc138e055ca367f7c997834707250643a6"
+    },
+    {
+      "command": "TMPDIR=/tmp MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 DOTNET_PROCESSOR_COUNT=4 node scripts/check-workspace-publish.mjs",
+      "exitCode": 0,
+      "logDigest": "sha256:71901891c6dd09b78198d5f298207f4225c49950d0837f5ea83c017944fd039b",
+      "scope": "Final published reader, SDK and YAML parser outside checkout ancestry"
+    },
+    {
+      "command": "LIGHTHOUSE_EVIDENCE_DIR=/tmp/lcc-pr268-fixes/screenshots npx playwright test tests/browser/health.spec.mjs --reporter=list --output=/tmp/lcc-pr268-fixes/browser-final",
+      "exitCode": 0,
+      "tests": 15,
+      "log": "browser-final.log",
+      "logDigest": "sha256:dc25f185f7c582858b615d2d213d20f819dd87a590238ced9d9dd13b87e545e8",
+      "scope": "Final production; before resetting restored scroll for the final full-page screenshots"
+    },
+    {
+      "command": "LIGHTHOUSE_EVIDENCE_DIR=/tmp/lcc-pr268-fixes/screenshots npx playwright test tests/browser/health.spec.mjs --grep 'health visual contract' --reporter=list --output=/tmp/lcc-pr268-fixes/browser-visual-final",
+      "exitCode": 0,
+      "tests": 4,
+      "scope": "Final screenshot capture and unchanged functional assertions",
+      "log": "browser-visual-final.log",
+      "logDigest": "sha256:6307149a65fc15425a1396d4e684678466a67eb222700b66df2b1e6657f80e1f"
+    },
+    {
+      "command": "npx --no -- markdownlint-cli2 affected-markdown-files",
+      "exitCode": 0,
+      "logDigest": "sha256:5ca81dc57e16badd269e4341d591729acac752308fa4cb62ca245b490782ab73"
+    },
+    {
+      "command": "npm run spec:validate",
+      "exitCode": 0,
+      "logDigest": "sha256:17fd1eb427186a537c8daf99d72381e8ea5e8f2dce358083c0c765cc10edaca5"
+    },
+    {
+      "command": "npm run product:citations",
+      "exitCode": 0,
+      "logDigest": "sha256:1098e7e4ddb3020c9b9399f8515686a46a5decdf7a0dd864796a10dee876ec4d"
+    }
+  ],
+  "redEvidence": [
+    {
+      "log": "source-red.log",
+      "exitCode": 1,
+      "logDigest": "sha256:c58d062d6c4d98cfbb6f41b7e9900470d720d17d462074c431a8b7f0717bd140"
+    },
+    {
+      "log": "job-binding-red.log",
+      "exitCode": 1,
+      "logDigest": "sha256:5463235ecff62c97f02ff01fdc7cbd86c25e95eab9b241c03b139324828c3a16"
+    }
+  ],
+  "browserRed": {
+    "command": "npx playwright test tests/browser/health.spec.mjs --grep 'failed practice reread' --reporter=list --output=/tmp/lcc-pr268-fixes/browser-red",
+    "exitCode": 1,
+    "logDigest": "sha256:7ee5717571d1813dba7fb4001693750a8ebea02b4491ed96d2096f673aeff9af",
+    "observed": "The old tests=met assessment reappeared after a failed reread and reload"
+  },
+  "visualEvidence": [
+    {
+      "path": "health-practices-unavailable-1440-light.png",
+      "digest": "sha256:5f5ba83755f09c111dd4869332741d204e8646ca15ca6d655474239bc9108d8a",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 1440,
+        "height": 1273
+      },
+      "appearance": "light",
+      "state": "failed explicit reread persisted across reload",
+      "fixture": true,
+      "capture": "full page after resetting restored scroll to the document start"
+    },
+    {
+      "path": "health-practices-unavailable-1440-dark.png",
+      "digest": "sha256:910e2012cc3d897bef00f4b03e089057710271d9e85aaa91c9ce2cab152501b2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 1440,
+        "height": 1273
+      },
+      "appearance": "dark",
+      "state": "failed explicit reread persisted across reload",
+      "fixture": true,
+      "capture": "full page after resetting restored scroll to the document start"
+    },
+    {
+      "path": "health-practices-unavailable-390-light.png",
+      "digest": "sha256:1d9535a57aa8b0938a9c9865acd14bef764fe6a9757db1436d7c82ddd230425c",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 390,
+        "height": 2010
+      },
+      "appearance": "light",
+      "state": "failed explicit reread persisted across reload",
+      "fixture": true,
+      "capture": "full page after resetting restored scroll to the document start"
+    },
+    {
+      "path": "health-practices-unavailable-390-dark.png",
+      "digest": "sha256:c02e7961036b0a15f12bb1d5d0120904757934805e783c799a947ec90489ac4c",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 390,
+        "height": 2010
+      },
+      "appearance": "dark",
+      "state": "failed explicit reread persisted across reload",
+      "fixture": true,
+      "capture": "full page after resetting restored scroll to the document start"
+    }
+  ],
+  "sdkVersion": "0.29.0",
+  "yamlVersion": "2.9.1",
+  "newDependencies": false,
+  "reviewMethod": "Author review; Lighthouse-authored Plain English and Humanizer fallback; existing Lighthouse visual contract",
+  "pendingReview": [
+    "independent source-bound review",
+    "connected App-user acceptance",
+    "human visual acceptance"
+  ],
+  "forgeCI": "pending at local handoff",
+  "sourceGrantChanges": false,
+  "mergeOrDeployment": false
+}

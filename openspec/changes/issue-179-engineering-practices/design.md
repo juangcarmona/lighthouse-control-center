@@ -10,11 +10,15 @@ Read practices only after an operator selects the project control. Resolve the d
 
 The host admits only fixed repository reads and repository-owned effective ruleset reads. Job-log redirects use the artifact transport's existing GitHub asset host constraints, without forwarding credentials. The child receives bounded text only and calls the public collector/evaluator. Source binding, definition compatibility, freshness and certification remain SDK decisions. No user-supplied assessment can authenticate itself.
 
+Before invoking the pinned SDK's textual workflow check, parse the pinned workflow as YAML and select an actual `jobs.*.steps[*].run` command, bound to its declared job and executed step. Literal documentation cannot authenticate an executable command. Invalid YAML, duplicate keys, aliases, dynamic job names and duplicate producer job names remain unavailable. Bundle the already installed YAML parser with published readers. Source collection failures, including expired logs, inconsistent attempts and incomplete job pages, return unavailable evidence without an empty assessment that would imply absent producers.
+
 <!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ## Presentation
 
 Extend the existing Engineering quality family with a Read engineering practices button and a flat list of native disclosures. Each row has a practice name and textual state; its disclosure gives the definition, scope, measurement and enforcement facts and exact source links. A summary explains the level and missing controls. Preserve keyboard focus on reads and show loading, unavailable and denied states locally. Fleet comparison shows only inspected assessments, marked as saved until refreshed; it never interprets a workflow conclusion as a level.
+
+A failed explicit practice read replaces the in-memory and saved assessment with an unavailable result. Reloading or returning to the fleet cannot restore the superseded verdict.
 
 <!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
 

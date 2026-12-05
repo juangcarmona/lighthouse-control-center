@@ -1,6 +1,7 @@
 import { practiceCatalog } from '@juangcarmona/lighthouse-sdlc/practice-catalog';
 import { evaluatePractices } from '@juangcarmona/lighthouse-sdlc/practice-evaluator';
 import { collectGithubTests, commandBlocksTestFailure } from '@juangcarmona/lighthouse-sdlc/practice-github';
+import { parseDocument } from 'yaml';
 
 const positive = value => Number.isSafeInteger(value) && value > 0;
 function jsonFile(value) {
@@ -11,6 +12,7 @@ function jsonFile(value) {
 
 // Only an explicitly declared application shape selects a shared applicability profile.
 const profiles = { 'full-stack': 'web-application', frontend: 'web-application', library: 'library', cli: 'cli' };
+const unavailable = reason => ({ availability: 'unavailable', catalog: practiceCatalog, reason });
 export async function readPracticeAssessment({ repository, repositoryId, now }, { request, readLog }) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository) || !positive(repositoryId) || !Number.isFinite(Date.parse(now))) throw Error('invalid-practice-request');
   const base = `repos/${repository}`;
@@ -37,27 +39,43 @@ export async function readPracticeAssessment({ repository, repositoryId, now }, 
     && value.status === 'completed' && positive(value.id) && positive(value.run_attempt));
   if (!run) return missing('No completed verification push run at the current default-branch commit was found in the latest ten records.');
   const workflow = jsonFile(await pinned(run.path));
-  const lines = workflow.split('\n'), candidates = [];
-  for (let index = 0; index < lines.length; index++) {
-    const match = /^\s*(?:- )?run: (npm (?:test|run [\w:-]+))\s*$/.exec(lines[index]);
-    if (!match || !commandBlocksTestFailure(match[1], manifest.scripts)) continue;
-    const named = /^\s*- name: (.+)$/.exec(lines[index - 1] ?? '');
-    const name = named?.[1] ?? (lines[index].trim().startsWith('- run: ') ? `Run ${match[1]}` : null);
-    if (name) candidates.push({ command: match[1], stepName: name });
+  let definition;
+  try {
+    const document = parseDocument(workflow);
+    if (document.errors.length || document.warnings.length) throw Error('invalid-workflow');
+    definition = document.toJS({ maxAliasCount: 0 });
+    if (!definition?.jobs || typeof definition.jobs !== 'object' || Array.isArray(definition.jobs)) throw Error('invalid-jobs');
+  } catch { return unavailable('The pinned workflow structure is invalid, ambiguous or uses unsupported YAML aliases.'); }
+  // SDK 0.29.0 checks workflow text; bind its candidate to real YAML steps first.
+  const declaredJobs = Object.entries(definition.jobs), candidates = [];
+  for (const [id, job] of declaredJobs) {
+    if (!Array.isArray(job?.steps)) continue;
+    for (const step of job.steps) {
+      const command = step?.run;
+      if (typeof command !== 'string' || !/^npm (?:test|run [\w:-]+)$/.test(command)
+          || !commandBlocksTestFailure(command, manifest.scripts)) continue;
+      const stepName = step.name ?? `Run ${command}`, jobName = job.name ?? id;
+      if (typeof stepName === 'string' && typeof jobName === 'string') candidates.push({ command, stepName, jobName });
+    }
   }
-  if (candidates.length !== 1) return missing('The pinned workflow does not identify one unambiguous supported test step.');
+  if (!candidates.length) return missing('The pinned workflow does not declare a supported executable test step.');
+  if (candidates.length !== 1) return unavailable('The pinned workflow does not identify one unambiguous supported test step.');
+  const { command, stepName, jobName } = candidates[0];
+  const jobNames = declaredJobs.map(([id, job]) => job?.name ?? id);
+  if (jobNames.some(name => typeof name !== 'string' || name.includes('${{')) || jobNames.filter(name => name === jobName).length !== 1)
+    return unavailable('Static, unique job names are required to bind the declared test producer to its executed job.');
   const jobs = await request(`${base}/actions/runs/${run.id}/attempts/${run.run_attempt}/jobs?per_page=100`);
   if (!Array.isArray(jobs.jobs) || jobs.jobs.length > 100 || jobs.total_count !== jobs.jobs.length)
-    return missing('The exact-attempt job collection is incomplete.');
-  const selected = jobs.jobs.filter(job => positive(job.id) && job.steps?.some(step => step.name === candidates[0].stepName));
-  if (selected.length !== 1) return missing('The executed test job is missing or ambiguous.');
+    return unavailable('The exact-attempt job collection is incomplete.');
+  const selected = jobs.jobs.filter(job => positive(job.id) && job.name === jobName && job.steps?.some(step => step.name === stepName));
+  if (selected.length !== 1) return unavailable('The declared test job or executed step is missing or ambiguous.');
   try {
     const collected = await collectGithubTests({ context, runId: run.id, attempt: run.run_attempt, jobId: selected[0].id,
-      workflow: run.path, ...candidates[0] }, { request, readLog });
+      workflow: run.path, command, stepName }, { request, readLog });
     return { availability: 'available', catalog: practiceCatalog,
       reason: 'Node test-suite scope only. Other practices need their own source producers; a passing measurement does not establish mandatory enforcement.',
       assessment: await evaluatePractices({ context, now, observations: collected.observations, resolveSource: collected.resolveSource }) };
   } catch {
-    return missing('The exact test execution could not be verified. Its log may be expired, inaccessible, malformed or inconsistent with the source run, revision or attempt.');
+    return unavailable('The exact test execution could not be verified. Its log may be expired, inaccessible, malformed or inconsistent with the source run, revision or attempt.');
   }
 }

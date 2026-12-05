@@ -115,8 +115,12 @@ async function readPractices(repository) {
     row.practices = result; row.practicesSaved = false;
     writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
   } catch {
-    if (requestEpoch === epoch && repositories.has(repository)) repositories.get(repository).practices = {
-      availability: 'unavailable', reason: 'Practice evidence could not be read. Verify source access and use Read engineering practices to try again.' };
+    if (requestEpoch === epoch && repositories.has(repository)) {
+      const row = repositories.get(repository);
+      row.practices = { availability: 'unavailable', reason: 'Practice evidence could not be read. Verify source access and use Read engineering practices to try again.' };
+      row.practicesSaved = false;
+      if (!writeProjectionCache(scope, { repositories: [...repositories] }, 'health')) clearProjectionCache(scope);
+    }
   } finally {
     practiceBusy = false;
     const returnFocus = requestEpoch === epoch && (document.activeElement === document.body || document.activeElement?.id === 'read-practices');

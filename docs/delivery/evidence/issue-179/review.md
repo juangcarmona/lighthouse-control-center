@@ -2,6 +2,8 @@
 
 Repository: `juangcarmona/lighthouse-control-center`, numeric ID `1425429121`. Base: `831dd0df8edb04e4ea5e112fbe3588efa6323775`. This is an operator implementation of the passed refinement, not a replay or successful relabelling of the failed native proposal. The existing checkout and worker history were preserved. Exact production-source digests are retained in [source-receipt.json](source-receipt.json).
 
+This record describes the initial candidate published as `3cb03474fa95de2ae09c48fc0bcdcba443f79e95`. The [adversarial corrections](adversarial-fixes.md) record the subsequent owner-requested fixes, final source fingerprints and separately scoped verification. Original results and captures remain historical evidence.
+
 ## Scope and trust boundary
 
 The first consumer uses the installed SDLC 0.29.0 practice catalog, GitHub collector and evaluator. The .NET host owns current-user HTTP, intended-App repository authority, generation checks, fixed read paths and bounded log downloads. The Node process receives no credentials and has no independent network transport. Health reads only after an operator requests it, keeps missing producers explicit, and restores inspected display data within the verified identity scope. No dependency, source grant, scanner, gate, execution setting or deployment changed.

@@ -18,3 +18,8 @@
 
 - [x] 3.1 Run repository verification and a real source diagnostic; preserve failed or unavailable checks and acceptance limits.
 - [x] 3.2 Review the diff, refresh affected citations and prepare the candidate for independent review and required CI. Those reviews and source-user acceptance remain separate from implementation completion.
+
+## 4. Adversarial review corrections
+
+- [x] 4.1 Bind supported commands to real YAML job/step definitions, preserve unavailable source failures and verify the published parser bundle.
+- [x] 4.2 Persist failed practice reads, cover reload/fleet restoration and retain the failing-then-passing regression evidence and final checks.

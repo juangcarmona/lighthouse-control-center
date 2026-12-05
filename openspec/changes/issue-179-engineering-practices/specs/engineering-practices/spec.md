@@ -24,6 +24,21 @@ Health SHALL present Lighthouse-evaluated practices and levels with source ident
 - **WHEN** the connected user's repository authority or account scope changes during a read
 - **THEN** no previous or in-flight practice facts are exposed under the changed scope
 
+#### Scenario: An executable command is only documented
+
+- **WHEN** a supported npm command appears inside a YAML literal but the actual executed step only prints a test summary
+- **THEN** that text cannot establish a test observation or certify the control
+
+#### Scenario: An exact log cannot be read
+
+- **WHEN** the declared test producer has an expired or inaccessible execution log
+- **THEN** the evidence is unavailable rather than an absent producer
+
+#### Scenario: A repeat read fails
+
+- **WHEN** an explicit practice read fails after a previous assessment was saved
+- **THEN** reloading the project or returning to the fleet cannot restore that superseded assessment
+
 #### Scenario: Inspect practices on a narrow screen
 
 - **WHEN** the operator opens practice details at 390px in either appearance
