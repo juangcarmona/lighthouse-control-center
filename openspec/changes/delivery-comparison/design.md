@@ -1,0 +1,11 @@
+## Design
+
+<!-- pdac-scope: cited -->
+
+<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
+
+Render the comparison in the Health fleet view using the existing authenticated per-repository monthly endpoint. Read at most twenty configured repositories, two periods each, sequentially; show any omitted projects explicitly. Do not retain raw snapshots or private inputs in browser storage. Reduce each response to the displayed period summary and activity days. Existing source-account generation checks and a reset epoch discard late responses on refresh or authority changes; failed rereads clear superseded values. A denied or mismatched response clears all private comparison data.
+
+Present compact project rows with two labelled periods that stack on narrow screens. Activity cells show observed event counts, distinguish absent days from zero observations and link to source-backed journeys. Counts, elapsed state totals and lead-time means retain their own sample and coverage explanations. PR merges are unique observed PR numbers, never accepted delivery. Issue closure counts are closure events, including repeat closes. State totals sum issue-seconds within each snapshot and are never active effort. SDK means retain status, measured denominator and censored count. No combined score, trend arrow, percentage change or autonomy rate is computed. Ongoing windows, different exposure, definition/package/workflow changes, missing days and incomplete or stale populations remain visible comparison limitations.
+
+Verification covers all five projects, one absent period, zero versus missing activity, duplicate PR observations, distinct closure/creation cohorts, censored lead times, incomplete issue histories, unequal windows, changed definitions, denied authority, failed rereads, late account responses and source links. Capture before and candidate fleet screens at 1440px and 390px in both themes and run accessibility, browser and deterministic repository checks. Actual connected-user acceptance remains separate from fixture evidence. No domain lifecycle transition occurs; no existing structured behaviour specifically describes historical fleet comparison, so requirement-level evidence records the scenario coverage.
