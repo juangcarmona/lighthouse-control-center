@@ -1,5 +1,6 @@
 import { readProjectionCache, writeProjectionCache, clearProjectionCache } from './read-projection-cache.js';
 import { deliveryHistoryPanel, resetDeliveryHistory } from './delivery-history.js';
+import { deliveryComparisonPanel, resetDeliveryComparison } from './delivery-comparison.js';
 import { displayContext, formatDate, relativeDate, updateWorkspaceAccount, workspaceSourceIdentityGeneration, validateWorkspaceSourceIdentity } from './workspace-ui.js';
 const byId = id => document.getElementById(id);
 const node = (tag, text, className) => { const value = document.createElement(tag); if (text !== undefined) value.textContent = text; if (className) value.className = className; return value; };
@@ -8,7 +9,8 @@ const time = formatDate;
 const path = location.pathname.match(/^\/workspace\/health\/([^/]+)\/([^/]+)(?:\/runs\/([1-9][0-9]*))?$/);
 const selected = path ? path.slice(1, 3).map(decodeURIComponent).join('/') : null;
 const runId = path?.[3];
-let repositories = new Map(), scope, busy = false, practiceBusy = false, actingUserId, epoch = 0, deadline;
+let repositories = new Map(), scope, busy = false, practiceBusy = false, actingUserId, epoch = 0, deadline, sourceVerified = false;
+let deliveryRepositories = [];
 let fleetFilter = new URL(location.href).searchParams.get('filter') || 'all', fleetQuery = new URL(location.href).searchParams.get('q') || '';
 function rememberFilter() { const url = new URL(location.href); fleetFilter === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', fleetFilter); fleetQuery ? url.searchParams.set('q', fleetQuery) : url.searchParams.delete('q'); history.replaceState(history.state, '', url); }
 function link(text, href) { const value = node('a', text); value.href = href; value.dataset.healthKey = href; return value; }
@@ -130,6 +132,7 @@ async function readPractices(repository) {
 }
 function runStrip(row, repository) {
   const strip = node('div', undefined, 'health-run-strip');
+  strip.setAttribute('role', 'group');
   strip.setAttribute('aria-label', 'Latest collected Actions runs, source order');
   for (const run of row.runs ?? []) {
     if (!Number.isSafeInteger(run.id) || run.id <= 0) continue;
@@ -170,6 +173,7 @@ function fleetView() {
     metric('Needs investigation', String(failures.length), 'A failure in the collected Actions runs'),
     metric('Evidence unknown', String(unknown.length), 'Denied or unavailable source read'));
   fragment.append(intro, summary);
+  fragment.append(deliveryComparisonPanel(rows.map(([repository]) => repository), { scope, actor: actingUserId, authorityLost: clear, enabled: sourceVerified, readable: deliveryRepositories }));
   if (failures.length) {
     const attention = node('section', undefined, 'health-attention');
     const header = node('div', undefined, 'health-section-head');
@@ -325,6 +329,7 @@ function render() {
   if (key && !active.isConnected) ([...root.querySelectorAll('[data-health-key]')].find(value => value.dataset.healthKey === key) || byId('health-title')).focus();
 }
 function clear(message, expired = false) {
+  sourceVerified = false; deliveryRepositories = []; resetDeliveryComparison();
   resetDeliveryHistory();
   clearProjectionCache(scope);
   epoch++; scope = undefined; repositories.clear(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
@@ -332,6 +337,7 @@ function clear(message, expired = false) {
 }
 async function refresh() {
   if (busy) return; busy = true; const requestEpoch = ++epoch;
+  sourceVerified = false; resetDeliveryComparison();
   resetDeliveryHistory();
   byId('refresh').disabled = true; byId('health-status').textContent = repositories.size ? 'Showing saved observations while verifying current source authority…' : 'Verifying current source authority…';
   try {
@@ -360,6 +366,7 @@ async function refresh() {
     if (account.state !== 'linked' || typeof account.dataScope !== 'string' || !Array.isArray(account.repositories)) { clear('Connect and verify GitHub in Account to read Health.'); return; }
     if (scope !== account.dataScope) repositories.clear(); scope = account.dataScope; actingUserId = account.userId;
     const catalog = account.repositories.filter(row => validRepository(row.repository));
+    deliveryRepositories = catalog.filter(row => row.availability === 'available' && row.actionsRead === true && row.issuesRead === true).map(row => row.repository);
     const previous = repositories; repositories = new Map();
     for (const row of catalog) {
       const allowed = row.availability === 'available' && row.actionsRead === true && row.issuesRead === true;
@@ -381,6 +388,7 @@ async function refresh() {
         : { ...row, runs: undefined, availability: 'unavailable' });
     }
     writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
+    sourceVerified = true;
     render(); byId('health-status').textContent = 'Configured repositories only · read-only observations · no overall health score.';
   } catch {
     if (requestEpoch !== epoch) return;

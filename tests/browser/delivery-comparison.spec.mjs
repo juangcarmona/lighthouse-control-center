@@ -1,0 +1,157 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+
+const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
+const repositories = ['example/control-center', 'example/lighthouse', 'example/domusmind', 'example/raccord', 'example/scoremap'];
+const now = new Date(), month = now.toISOString().slice(0, 7), previous = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+function report(repository, period) {
+  const start = period + '-01T00:00:00.000Z', end = period === previous ? month + '-01T00:00:00.000Z' : now.toISOString();
+  const days = Array.from({ length: Math.ceil((Date.parse(end) - Date.parse(start)) / 86400000) }, (_, index) => ({ date: new Date(Date.parse(start) + index * 86400000).toISOString().slice(0, 10), opened: index === 0 ? 1 : 0, closed: index === 0 ? 2 : 0, events: index === 0 ? 3 : 0, sources: index === 0 ? [{ kind: 'PR merged', number: 8 }, { kind: 'PR merged', number: 8 }] : [] }));
+  return { schemaVersion: 1, definitionVersion: 'lcc-label-history.v1', repository: { fullName: repository, id: repositories.indexOf(repository) + 1 }, window: { start, end }, observedAt: now.toISOString(), coverage: 'complete', packageVersion: '0.29.0', workflowScope: ['lighthouse-sdlc-implement.lock.yml'],
+    days, issues: [{ number: 7, title: '<img src=x> Source issue', createdAt: start, origin: 'person-opened', lineage: 'Lighthouse labels observed', coverage: 'complete', events: [], segments: [], totals: { 'human-reserved': 7200, 'agent-reserved': 3600, review: 10800, 'pr-wait': 14400, unknown: 1800 } }],
+    measurements: { metrics: [{ id: 'delivery.issue-to-integration.v1', status: 'incomplete', meanSeconds: 7200, denominator: 2, censored: 3, coverage: { eligible: 5 } }] },
+    measurementDefinitions: ['delivery.issue-to-pr.v1', 'delivery.issue-to-integration.v1'].map(id => ({ id, version: 1, formula: 'Source SDK arithmetic mean', unit: 'seconds' })), gaps: [] };
+}
+async function fixture(page, before = false) {
+  const state = { scope: 'comparison-demo', fail: new Set(), denied: false, delay: 0, reports: new Map(), requests: [], catalog: repositories.map(repository => ({ repository, availability: 'available', issuesRead: true, actionsRead: true })) };
+  for (const repository of repositories) for (const period of [previous, month]) state.reports.set(repository + ':' + period, report(repository, period));
+  if (before) await page.route('**/health.js', route => route.fulfill({ contentType: 'text/javascript', body: execFileSync('git', ['show', '3ef8fa5:src/web/public/health.js'], { encoding: 'utf8' }) }));
+  await page.route('**/workspace/health{,/**}', async route => route.fulfill({ contentType: 'text/html', body: (await readFile(new URL('../../src/web/public/health.html', import.meta.url), 'utf8')).replace('<div id="health-results">', '<p>Demonstration data · browser fixture</p><div id="health-results">') }));
+  await page.route('**/api/**', async route => {
+    const url = new URL(route.request().url()); state.requests.push({ method: route.request().method(), path: url.pathname, month: url.searchParams.get('month') });
+    if (url.pathname === '/api/session') return route.fulfill({ json: { authenticated: true, displayName: 'Demo operator', idleDeadline: new Date(Date.now() + 600000).toISOString(), absoluteDeadline: new Date(Date.now() + 600000).toISOString() } });
+    if (url.pathname === '/api/connections/github') return route.fulfill({ json: { state: 'linked', login: 'demo', dataScope: state.scope, userId: 1, repositories: state.catalog } });
+    if (url.pathname.endsWith('/delivery')) {
+      const repository = url.pathname.slice('/api/health/'.length, -'/delivery'.length), key = repository + ':' + url.searchParams.get('month');
+      if (state.delay) await new Promise(resolve => setTimeout(resolve, state.delay));
+      return route.fulfill({ status: state.denied ? 403 : 200, json: { dataScope: state.sourceScope ?? state.scope, actingUserId: 1, repository, availability: state.fail.has(key) ? 'unavailable' : 'available', reason: state.fail.has(key) ? 'No retained snapshot is available.' : null, facts: state.reports.get(key) } });
+    }
+    return route.fulfill({ json: { dataScope: state.scope, actingUserId: 1, repositories: state.catalog.map(({ repository }) => ({ repository, availability: 'available', observedAt: now.toISOString(), runs: [] })) } });
+  });
+  await page.goto(origin + '/workspace/health'); await expect(page.locator('#health-status')).toContainText('Configured repositories');
+  return state;
+}
+const card = (page, repository = repositories[0], period = previous) => page.getByRole('region', { name: repository + ' ' + period, exact: true });
+async function read(page) { await page.getByRole('button', { name: 'Read delivery comparison', exact: true }).click(); await expect(page.getByRole('button', { name: 'Read delivery comparison', exact: true })).toBeEnabled(); }
+
+test('five project periods show source counts, waiting, censored means and exact day navigation', async ({ page }) => {
+  const state = await fixture(page); await read(page);
+  await expect(page.getByRole('button', { name: 'Read delivery comparison', exact: true })).toBeFocused();
+  await expect(page.locator('.delivery-comparison-project')).toHaveCount(5);
+  await expect(page.locator('.delivery-period')).toHaveCount(10);
+  const period = card(page); await expect(period).toContainText('2 measured / 5 eligible · 3 censored');
+  await expect(period).toContainText('Human reservation · 2.0 h'); await expect(period).toContainText('Agent reservation · 1.0 h');
+  await expect(period.locator('dl>div').filter({ hasText: 'Issues created' }).locator('dd')).toHaveText('1');
+  await expect(period.locator('dl>div').filter({ hasText: 'Closure events' }).locator('dd')).toHaveText('2');
+  await expect(period.locator('dl>div').filter({ hasText: 'PRs merged' }).locator('dd')).toHaveText('1');
+  await expect(page.locator('.delivery-comparison-project').first()).toContainText('not a like-for-like trend');
+  const day = period.getByRole('link', { name: new RegExp(previous + '-01:') });
+  await expect(day).toHaveAttribute('href', '/workspace/health/example/control-center?deliveryMonth=' + previous + '&deliveryDay=' + previous + '-01#delivery');
+  await day.click(); await expect(page.locator('.delivery-history input')).toHaveValue(previous);
+  await page.getByRole('button', { name: 'Read delivery history', exact: true }).click();
+  await expect(page.getByText('Selected day: ' + previous + '-01', { exact: true })).toBeVisible();
+  await page.locator('.delivery-issue summary').click();
+  await expect(page.getByRole('link', { name: 'Open source issue #7' })).toHaveAttribute('href', 'https://github.com/example/control-center/issues/7');
+  await expect(page.locator('.delivery-issue img')).toHaveCount(0);
+  expect(state.requests.every(request => request.method === 'GET')).toBe(true);
+});
+
+test('zero observations, missing days and a missing period remain distinct; failed rereads remove old results', async ({ page }) => {
+  const state = await fixture(page), first = state.reports.get(repositories[0] + ':' + previous);
+  first.days.splice(1, 1); first.coverage = 'incomplete'; first.days[0].closed = null;
+  state.fail.add(repositories[1] + ':' + month); await read(page);
+  await expect(card(page).getByRole('link', { name: new RegExp(previous + '-02:') })).toHaveAttribute('aria-label', new RegExp('activity unavailable'));
+  await expect(card(page).locator('dl>div').filter({ hasText: 'Closure events' }).locator('dd')).toHaveText('Unknown');
+  await expect(card(page, repositories[2]).getByRole('link', { name: new RegExp(previous + '-02:') })).toHaveClass(/is-zero/);
+  await expect(card(page, repositories[1], month)).toContainText('No retained snapshot');
+  state.fail.add(repositories[0] + ':' + previous); await read(page);
+  await expect(card(page).locator('.delivery-calendar')).toHaveCount(0);
+  await expect(card(page)).not.toContainText('Human reservation · 2.0 h');
+});
+
+test('definition changes and stale samples stay visible and unavailable means never become zero', async ({ page }) => {
+  const state = await fixture(page), period = state.reports.get(repositories[0] + ':' + previous);
+  period.packageVersion = '0.28.0'; period.observedAt = month + '-01T00:00:00Z';
+  period.measurements.metrics[0] = { id: 'delivery.issue-to-integration.v1', status: 'unavailable', meanSeconds: 0, denominator: 0 };
+  await read(page);
+  await expect(page.locator('.delivery-comparison-project').first()).toContainText('Definitions or collection selection differ');
+  await expect(card(page).locator('dl>div').filter({ hasText: 'Issue → merge mean' }).locator('dd')).toContainText('Unavailable');
+  if (Date.now() - Date.parse(period.observedAt) > 48 * 3600000) await expect(card(page)).toContainText('Stale snapshot');
+  period.days.push(period.days[0]); await read(page);
+  await expect(card(page)).toContainText('definition is unsupported');
+  period.days.pop(); period.days[0].date = previous + '-99'; await read(page);
+  await expect(card(page)).toContainText('definition is unsupported');
+});
+
+test('denial clears all comparison data and a late response cannot restore a previous account', async ({ page }) => {
+  const state = await fixture(page); await read(page); state.denied = true; await page.getByRole('button', { name: 'Read delivery comparison', exact: true }).click();
+  await expect(page.locator('#health-status')).toContainText('authority changed'); await expect(page.locator('.delivery-period')).toHaveCount(0);
+  state.denied = false; await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.locator('#health-status')).toContainText('Configured repositories'); state.delay = 500;
+  await page.getByRole('button', { name: 'Read delivery comparison', exact: true }).click(); state.scope = 'replacement-account';
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.locator('#health-status')).toContainText('Configured repositories'); await page.waitForTimeout(600);
+  await expect(page.locator('.delivery-period')).toHaveCount(0);
+});
+
+test('known denied projects are not read and period changes remove superseded comparisons', async ({ page }) => {
+  const state = await fixture(page); state.catalog[1].availability = 'denied';
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click(); await expect(page.locator('#health-status')).toContainText('Configured repositories');
+  await read(page);
+  await expect(card(page, repositories[1])).toContainText('read authority is not confirmed');
+  expect(state.requests.filter(request => request.path.endsWith('/delivery'))).toHaveLength(8);
+  expect(state.requests.some(request => request.path.includes('/example/lighthouse/delivery'))).toBe(false);
+  await page.getByLabel('Baseline month', { exact: true }).fill(month);
+  await expect(page.locator('.delivery-period')).toHaveCount(0); await read(page);
+  expect(state.requests.filter(request => request.path.endsWith('/delivery'))).toHaveLength(12);
+});
+
+test('a mismatched source account clears previously shown comparisons', async ({ page }) => {
+  const state = await fixture(page); await read(page); state.sourceScope = 'unrelated-source-account';
+  await page.getByRole('button', { name: 'Read delivery comparison', exact: true }).click();
+  await expect(page.locator('#health-status')).toContainText('source authority changed');
+  await expect(page.locator('.delivery-period')).toHaveCount(0);
+});
+
+test('empty incomplete histories cannot imply zero state time and an old partial month is labelled partial', async ({ page }) => {
+  const state = await fixture(page), period = state.reports.get(repositories[0] + ':' + previous);
+  period.coverage = 'incomplete'; period.issues = []; period.days = period.days.slice(0, 1);
+  period.window.end = previous + '-02T00:00:00.000Z'; await read(page);
+  await expect(card(page)).toContainText('Partial month collected');
+  await expect(card(page)).toContainText('Human reservation · Unavailable');
+  await expect(card(page)).not.toContainText('Human reservation · 0.0 h');
+});
+
+test('comparison reads at most twenty configured projects and reports omitted projects', async ({ page }) => {
+  const state = await fixture(page);
+  state.catalog = Array.from({ length: 22 }, (_, index) => ({ repository: 'example/project-' + index, availability: 'available', issuesRead: true, actionsRead: true }));
+  for (const { repository } of state.catalog) for (const period of [previous, month]) state.reports.set(repository + ':' + period, report(repository, period));
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click(); await expect(page.locator('#health-status')).toContainText('Configured repositories');
+  await read(page); await expect(page.getByText('Showing the first 20 of 22 configured projects.', { exact: false })).toBeVisible();
+  expect(state.requests.filter(request => request.path.endsWith('/delivery'))).toHaveLength(40);
+});
+
+for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`delivery comparison visual contract ${width} ${theme}`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 }); await page.addInitScript(value => localStorage.setItem('lcc:appearance', value), theme);
+  const directory = process.env.LIGHTHOUSE_COMPARISON_EVIDENCE_DIR || 'test-results/delivery-comparison'; await mkdir(directory, { recursive: true });
+  await fixture(page, true); await page.screenshot({ path: `${directory}/before-${width}-${theme}.png`, fullPage: true });
+  await page.unroute('**/health.js'); await page.unroute('**/api/**'); await page.unroute('**/workspace/health{,/**}');
+  const state = await fixture(page); state.fail.add(repositories[4] + ':' + previous);
+  await expect(page.locator('html')).toHaveAttribute('data-lh-theme', theme);
+  state.reports.get(repositories[1] + ':' + previous).coverage = 'incomplete'; await read(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await expect(page.locator('.delivery-comparison-project')).toHaveCount(5);
+  const geometry = await page.evaluate(() => {
+    const header = document.querySelector('.topbar').getBoundingClientRect(), sidebar = document.querySelector('.site-sidebar').getBoundingClientRect();
+    return { theme: document.documentElement.dataset.lhTheme, font: getComputedStyle(document.body).fontSize, header: header.height, sidebar: sidebar.width, overflow: document.documentElement.scrollWidth > innerWidth };
+  });
+  expect(geometry.font).toBe('15px'); expect(geometry.header).toBe(48);
+  if (width === 1440) expect(geometry.sidebar).toBe(184);
+  await writeFile(`${directory}/layout-${width}-${theme}.json`, JSON.stringify(geometry, null, 2));
+  await test.info().attach('computed-layout', { body: JSON.stringify(geometry), contentType: 'application/json' });
+  await page.screenshot({ path: `${directory}/comparison-${width}-${theme}.png`, fullPage: true });
+  await page.screenshot({ path: `${directory}/viewport-${width}-${theme}.png` });
+});

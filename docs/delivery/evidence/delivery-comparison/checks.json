@@ -1,0 +1,43 @@
+{
+  "sourceRevision": "eb9c482e05a05ca7b440cb1ba87d3f193fa7ae768d3ee87a4ba23252b0b1f2d0",
+  "completedAt": "2026-12-05T22:22:09.217Z",
+  "dependencyInstallation": "npm ci",
+  "fullVerification": {
+    "command": "TMPDIR=/tmp npm run verify",
+    "exitCode": 0,
+    "node": 156,
+    "runtimeDotnet": 38,
+    "webDotnet": 380,
+    "browser": 185
+  },
+  "finalChangedSurface": {
+    "command": "TMPDIR=/tmp npm test; npm run lint:docs; npm run security:check; npx playwright test tests/browser/delivery-comparison.spec.mjs",
+    "exitCode": 0,
+    "browser": 12
+  },
+  "visual": {
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1440,
+      390
+    ],
+    "axeViolations": 0,
+    "horizontalOverflow": false,
+    "themePreferenceAsserted": true,
+    "manualReview": "Lighthouse shell, compact period rows, missing/zero activity, source disclosures and narrow stacking reviewed in all four captures"
+  },
+  "initialFailures": [
+    "Two identity setup tests rejected the inherited group-writable temporary ancestor; TMPDIR=/tmp preserves the existing source permission checks",
+    "Initial fleet accessibility check exposed an empty Actions strip without the group role required by its accessible name; role corrected",
+    "Initial capture setup used a stale theme preference key; changed to lcc:appearance and asserted actual theme before capture"
+  ],
+  "pending": [
+    "Independent PR review",
+    "Exact-head forge CI",
+    "Integration",
+    "Actual connected-user application acceptance and owner visual approval"
+  ]
+}
