@@ -114,6 +114,29 @@
 }
 
 .delivery-history { margin-block: var(--lh-space-4); border-block: 1px solid var(--lh-border); padding-block: var(--lh-space-4); min-width: 0; }
+.delivery-comparison { min-width: 0; margin-block: var(--lh-space-4); }
+.delivery-comparison h2 { font-size: 1rem; margin-block: var(--lh-space-2); }
+.delivery-comparison>p,.delivery-comparison-limit,.delivery-period-status { font-size: var(--lh-text-small); color: var(--lh-text-muted); }
+.delivery-comparison-project { border: 1px solid var(--lh-border); margin-block: var(--lh-space-3); background: var(--lh-surface); padding: var(--lh-space-3); min-width: 0; }
+.delivery-comparison-project h3 { font-size: .9rem; margin: 0; overflow-wrap: anywhere; }
+.delivery-comparison-limit { margin-block: var(--lh-space-2); }
+.delivery-periods { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--lh-space-4); }
+.delivery-period { min-width: 0; }
+.delivery-period h4 { font-size: .85rem; margin-block: var(--lh-space-2); }
+.delivery-period-status { min-height: 2.5em; margin-block: var(--lh-space-2); }
+.delivery-calendar { display: grid; grid-template-columns: repeat(16,minmax(0,1fr)); gap: var(--lh-space-1); }
+.delivery-calendar-day { display: flex; justify-content: center; align-items: center; min-height: 28px; font-size: .65rem; font-variant-numeric: tabular-nums; background: var(--lh-action); color: var(--lh-on-action); border: 1px solid var(--lh-border-strong); text-decoration: none!important; }
+.delivery-calendar-day.is-zero { background: var(--lh-surface); color: var(--lh-text-muted); }
+.delivery-calendar-day.is-unknown { background: repeating-linear-gradient(45deg,var(--lh-surface-muted) 0 3px,var(--lh-surface) 3px 6px); color: var(--lh-text); border-style: dashed; }
+#health-results .delivery-comparison-values { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--lh-space-2); margin-block: var(--lh-space-3); }
+.delivery-comparison-values dt { font-size: .7rem; }
+#health-results .delivery-comparison-values dd { margin: 0; font-size: .85rem; font-weight: 600; }
+.delivery-comparison-values small { display: block; font-size: .65rem; font-weight: 400; color: var(--lh-text-muted); }
+.delivery-comparison-waits { display: flex; flex-wrap: wrap; gap: var(--lh-space-1) var(--lh-space-3); padding: 0; list-style: none; font-size: .7rem; }
+.delivery-period details { font-size: var(--lh-text-small); overflow-wrap: anywhere; }
+@media(max-width:900px) { .delivery-calendar { grid-template-columns: repeat(8,minmax(0,1fr)); } }
+@media(max-width:700px) { .delivery-periods { grid-template-columns: minmax(0,1fr); } .delivery-period + .delivery-period { border-top: 1px solid var(--lh-border); padding-top: var(--lh-space-2); } }
+@media(pointer:coarse) { .delivery-calendar { grid-template-columns: repeat(auto-fit,minmax(44px,1fr)); } .delivery-calendar-day { min-height: 44px; } }
 .delivery-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--lh-space-3); }
 .delivery-toolbar label { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lh-space-1); min-width: 0; max-width: 100%; flex: 0 1 14rem; }
 .delivery-toolbar input { width: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--lh-border-strong); background: var(--lh-surface); color: var(--lh-text); font: inherit; }

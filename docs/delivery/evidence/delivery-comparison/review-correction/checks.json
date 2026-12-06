@@ -1,0 +1,43 @@
+{
+  "sourceRevision": "471930bfbad0c082ba41db4b4ab963eb839bc10e63cf42cc1f9edd5a6c88022c",
+  "completedAt": "2026-12-06T21:45:46.048Z",
+  "reviewer": {
+    "configuredModel": "openai/gpt-6-luna",
+    "reasoningEffort": "high",
+    "method": "installed Lighthouse independent-review, separate read-only execution"
+  },
+  "red": {
+    "candidate": "2945dd80db4d84c83fc3cd02329dcc4b0956b4fa",
+    "command": "npx playwright test --config /tmp/lcc-pr275-red/playwright.config.mjs --grep \"repository delivery denial\"",
+    "method": "Serve the original commit module to the two current regression cases; all other source and assertions stay unchanged",
+    "failed": 2,
+    "expectedFailure": true,
+    "regressionSha256": "7de02ae2994529160039804949648ae4a24589d93d9d20a3d7caf27c280a9bdc",
+    "setupFailureExcluded": "Initial scratch import used the CJS entrypoint; corrected to index.mjs before executing RED"
+  },
+  "green": {
+    "command": "npx playwright test tests/browser/delivery-comparison.spec.mjs",
+    "passed": 18,
+    "exitCode": 0,
+    "node": {
+      "command": "TMPDIR=/tmp npm test",
+      "passed": 156,
+      "exitCode": 0
+    },
+    "docs": "528 files; zero issues",
+    "security": "index and working-tree secret scans passed",
+    "specification": "strict delivery-comparison validation passed"
+  },
+  "inheritedEvidence": {
+    "candidate": "2945dd80db4d84c83fc3cd02329dcc4b0956b4fa",
+    "verifyRun": 47576970225,
+    "guardrailsRun": 47576970214,
+    "fullSuite": {
+      "node": 156,
+      "runtimeDotnet": 38,
+      "webDotnet": 380,
+      "browser": 185
+    },
+    "boundary": "The current correction changes the browser read adapter, regressions and explanatory docs. Backend, source authorization and metric calculations are unchanged. Exact current-head forge CI and final independent review remain separate pending gates."
+  }
+}

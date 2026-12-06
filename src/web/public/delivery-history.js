@@ -7,16 +7,32 @@ const duration = seconds => seconds >= 86400 ? (seconds / 86400).toFixed(1) + ' 
 const safeNumber = value => typeof value === 'number' && Number.isFinite(value) && value >= 0;
 export function resetDeliveryHistory() { epoch++; views.clear(); }
 
+export function validDeliveryReport(report, repository, month) {
+  const start = Date.parse(month + '-01T00:00:00.000Z'), end = Date.parse(report?.window?.end);
+  const next = new Date(start); next.setUTCMonth(next.getUTCMonth() + 1);
+  return report?.schemaVersion === 1 && report.definitionVersion === 'lcc-label-history.v1'
+    && report.repository?.fullName === repository && report.window?.start === month + '-01T00:00:00.000Z'
+    && end > start && end <= next.getTime() && Date.parse(report.observedAt) >= end
+    && ['complete', 'incomplete'].includes(report.coverage)
+    && Array.isArray(report.days) && report.days.length <= 31
+    && Array.isArray(report.issues) && report.issues.length <= 200;
+}
+
 export function deliveryHistoryPanel(repository, { scope, actor, authorityLost }) {
   const key = scope + ':' + actor + ':' + repository;
   let state = views.get(key);
-  if (!state) { state = { month: new Date().toISOString().slice(0, 7), busy: false, value: null, reason: 'Choose a period and read its retained delivery history.', day: null }; views.set(key, state); }
+  if (!state) {
+    const params = new URL(location.href).searchParams, selectedMonth = params.get('deliveryMonth'), selectedDay = params.get('deliveryDay');
+    const month = /^20\d{2}-(0[1-9]|1[0-2])$/.test(selectedMonth) ? selectedMonth : new Date().toISOString().slice(0, 7);
+    state = { month, busy: false, value: null, reason: 'Choose a period and read its retained delivery history.', day: /^20\d{2}-\d{2}-\d{2}$/.test(selectedDay) && selectedDay.startsWith(month + '-') ? selectedDay : null };
+    views.set(key, state);
+  }
   const root = el('section', undefined, 'delivery-history'); root.setAttribute('aria-label', 'Delivery history');
   const sourceLink = (text, path) => { const link = el('a', text); link.href = 'https://github.com/' + repository + path; link.rel = 'noreferrer noopener'; return link; };
   async function load() {
     if (state.busy) return;
     const requestEpoch = epoch, generation = workspaceSourceIdentityGeneration();
-    state.busy = true; state.value = null; state.day = null; state.reason = 'Reading the private collected snapshot…'; draw();
+    state.busy = true; state.value = null; state.reason = 'Reading the private collected snapshot…'; draw();
     try {
       const response = await fetch('/api/health/' + repository.split('/').map(encodeURIComponent).join('/') + '/delivery?month=' + encodeURIComponent(state.month), { cache: 'no-store', signal: AbortSignal.timeout(35000) });
       if (requestEpoch !== epoch) return;
@@ -26,8 +42,7 @@ export function deliveryHistoryPanel(repository, { scope, actor, authorityLost }
       if (!validateWorkspaceSourceIdentity(result, scope, actor, generation) || result.repository !== repository) { authorityLost('Delivery history source account changed. Verify Account and refresh.'); return; }
       if (!response.ok || result.availability !== 'available') { state.reason = result.reason || 'No collected snapshot is available. Run daily collection and retry.'; return; }
       const report = result.facts;
-      if (report?.definitionVersion !== 'lcc-label-history.v1' || report.repository?.fullName !== repository || report.window?.start?.slice(0, 7) !== state.month
-          || !Array.isArray(report.days) || report.days.length > 31 || !Array.isArray(report.issues) || report.issues.length > 200) throw Error('Unsupported report');
+      if (!validDeliveryReport(report, repository, state.month)) throw Error('Unsupported report');
       state.value = report; state.reason = '';
     } catch { if (requestEpoch === epoch) state.reason = 'Delivery history could not be read. Verify source access and retry.'; }
     finally { if (requestEpoch === epoch) { state.busy = false; draw(); } }

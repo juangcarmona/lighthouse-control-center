@@ -1,0 +1,19 @@
+{
+  "format": "pdac-verification-evidence/v1alpha1",
+  "provider": "lcc-operator-executed-checks",
+  "run-id": "delivery-comparison-2026-12-05",
+  "revision": "eb9c482e05a05ca7b440cb1ba87d3f193fa7ae768d3ee87a4ba23252b0b1f2d0",
+  "results": [
+    {
+      "test-id": "tests/browser/delivery-comparison.spec.mjs:12-fixture-calculation-navigation-authority-and-visual-tests",
+      "level": "end-to-end",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb"
+        }
+      ]
+    }
+  ]
+}

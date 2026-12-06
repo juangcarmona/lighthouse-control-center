@@ -443,6 +443,7 @@ public static class WorkspaceModule
             (Path: "/runtime.js", File: "runtime.js", Type: "text/javascript"), (Path: "/runtime.css", File: "runtime.css", Type: "text/css"),
             (Path: "/health.js", File: "health.js", Type: "text/javascript"), (Path: "/health.css", File: "health.css", Type: "text/css"),
             (Path: "/delivery-history.js", File: "delivery-history.js", Type: "text/javascript"),
+            (Path: "/delivery-comparison.js", File: "delivery-comparison.js", Type: "text/javascript"),
             (Path: "/issue.js", File: "issue.js", Type: "text/javascript"),
             (Path: "/issue-actions.js", File: "issue-actions.js", Type: "text/javascript"),
             (Path: "/markdown.js", File: "markdown.js", Type: "text/javascript"), (Path: "/issue.css", File: "issue.css", Type: "text/css"),
