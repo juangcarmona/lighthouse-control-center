@@ -1,0 +1,19 @@
+{
+  "format": "pdac-verification-evidence/v1alpha1",
+  "provider": "lcc-operator-executed-checks",
+  "run-id": "delivery-comparison-review-correction-2026-12-06",
+  "revision": "471930bfbad0c082ba41db4b4ab963eb839bc10e63cf42cc1f9edd5a6c88022c",
+  "results": [
+    {
+      "test-id": "tests/browser/delivery-comparison.spec.mjs:18-calculation-identity-scope-and-visual-tests",
+      "level": "end-to-end",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb"
+        }
+      ]
+    }
+  ]
+}

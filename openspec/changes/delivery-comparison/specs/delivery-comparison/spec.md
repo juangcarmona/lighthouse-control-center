@@ -23,5 +23,11 @@ Control Center SHALL compare two retained calendar periods across configured, au
 
 #### Scenario: Authority changes during collection
 
-- **WHEN** source authority is denied or the acting account changes while comparison reads are pending
+- **WHEN** an account denial has no verified current scope or the acting account changes while comparison reads are pending
 - **THEN** displayed comparison data is cleared and late responses cannot restore it
+
+#### Scenario: One repository denies delivery access
+
+- **WHEN** the delivery endpoint denies a project with an explicitly verified current scope, actor and repository
+- **THEN** every selected period of that project becomes unavailable, including an earlier successful period
+- **AND** other authorized projects remain inspectable and the denied project's remaining reads are skipped

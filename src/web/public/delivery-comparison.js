@@ -58,19 +58,31 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
     if (state.busy || !enabled) return;
     const requestEpoch = epoch, generation = workspaceSourceIdentityGeneration();
     state.busy = true; state.rows.clear(); state.reason = 'Reading retained periods…'; draw();
+    const denied = new Set();
     try {
       for (const repository of selected) for (const month of [...new Set(state.months)]) {
         if (requestEpoch !== epoch || current !== state) return;
+        if (denied.has(repository)) continue;
         if (!readable.includes(repository)) { state.rows.set(repository + ':' + month, { reason: 'Current Issues and Actions read authority is not confirmed for this project.' }); continue; }
         let value;
         try {
           const response = await fetch('/api/health/' + repository.split('/').map(encodeURIComponent).join('/') + '/delivery?month=' + month, { cache: 'no-store', signal: AbortSignal.timeout(35000) });
           if (requestEpoch !== epoch || current !== state) return;
-          if ([401, 403, 409].includes(response.status)) { authorityLost('Delivery comparison authority changed. Verify Account and refresh.'); return; }
-          const result = await response.json();
+          if ([401, 409].includes(response.status)) { authorityLost('Delivery comparison authority changed. Verify Account and refresh.'); return; }
+          let result;
+          try { result = await response.json(); }
+          catch (error) { if (response.status === 403) { authorityLost('Delivery comparison authority changed. Verify Account and refresh.'); return; } throw error; }
           if (requestEpoch !== epoch || current !== state) return;
-          if (!validateWorkspaceSourceIdentity(result, scope, actor, generation) || result.repository !== repository || result.availability === 'denied') {
+          if (!result || !validateWorkspaceSourceIdentity(result, scope, actor, generation) || result.repository !== repository) {
             authorityLost('Delivery comparison source authority changed. Verify Account and refresh.'); return;
+          }
+          if (response.status === 403 || result.availability === 'denied') {
+            if (result.availability !== 'denied' || !scope || !Number.isSafeInteger(actor) || actor <= 0 || result.dataScope !== scope || result.actingUserId !== actor) {
+              authorityLost('Delivery comparison authority changed. Verify Account and refresh.'); return;
+            }
+            denied.add(repository);
+            for (const period of state.months) state.rows.set(repository + ':' + period, { reason: result.reason || 'Current delivery history read authority was denied for this project.' });
+            continue;
           }
           value = response.ok && result.availability === 'available' ? { report: result.facts } : { reason: result.reason || 'No retained snapshot is available.' };
           if (value.report) {

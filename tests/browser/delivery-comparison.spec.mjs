@@ -15,7 +15,7 @@ function report(repository, period) {
     measurementDefinitions: ['delivery.issue-to-pr.v1', 'delivery.issue-to-integration.v1'].map(id => ({ id, version: 1, formula: 'Source SDK arithmetic mean', unit: 'seconds' })), gaps: [] };
 }
 async function fixture(page, before = false) {
-  const state = { scope: 'comparison-demo', fail: new Set(), denied: false, delay: 0, reports: new Map(), requests: [], catalog: repositories.map(repository => ({ repository, availability: 'available', issuesRead: true, actionsRead: true })) };
+  const state = { scope: 'comparison-demo', fail: new Set(), scopedDenied: new Set(), missingDeniedScope: false, denied: false, deniedStatus: 403, malformedDenied: false, delay: 0, reports: new Map(), requests: [], catalog: repositories.map(repository => ({ repository, availability: 'available', issuesRead: true, actionsRead: true })) };
   for (const repository of repositories) for (const period of [previous, month]) state.reports.set(repository + ':' + period, report(repository, period));
   if (before) await page.route('**/health.js', route => route.fulfill({ contentType: 'text/javascript', body: execFileSync('git', ['show', '3ef8fa5:src/web/public/health.js'], { encoding: 'utf8' }) }));
   await page.route('**/workspace/health{,/**}', async route => route.fulfill({ contentType: 'text/html', body: (await readFile(new URL('../../src/web/public/health.html', import.meta.url), 'utf8')).replace('<div id="health-results">', '<p>Demonstration data · browser fixture</p><div id="health-results">') }));
@@ -26,7 +26,10 @@ async function fixture(page, before = false) {
     if (url.pathname.endsWith('/delivery')) {
       const repository = url.pathname.slice('/api/health/'.length, -'/delivery'.length), key = repository + ':' + url.searchParams.get('month');
       if (state.delay) await new Promise(resolve => setTimeout(resolve, state.delay));
-      return route.fulfill({ status: state.denied ? 403 : 200, json: { dataScope: state.sourceScope ?? state.scope, actingUserId: 1, repository, availability: state.fail.has(key) ? 'unavailable' : 'available', reason: state.fail.has(key) ? 'No retained snapshot is available.' : null, facts: state.reports.get(key) } });
+      const denied = state.scopedDenied.has(key);
+      if (state.denied && state.malformedDenied) return route.fulfill({ status: 403, contentType: 'text/plain', body: 'Access denied' });
+      return route.fulfill({ status: state.denied ? state.deniedStatus : denied ? 403 : 200, json: { dataScope: denied && state.missingDeniedScope ? undefined : state.sourceScope ?? state.scope, actingUserId: 1, repository,
+        availability: denied ? 'denied' : state.fail.has(key) ? 'unavailable' : 'available', reason: denied ? 'Current Issues, Pull requests and Actions read authority is required for delivery history.' : state.fail.has(key) ? 'No retained snapshot is available.' : null, facts: denied ? undefined : state.reports.get(key) } });
     }
     return route.fulfill({ json: { dataScope: state.scope, actingUserId: 1, repositories: state.catalog.map(({ repository }) => ({ repository, availability: 'available', observedAt: now.toISOString(), runs: [] })) } });
   });
@@ -113,6 +116,32 @@ test('a mismatched source account clears previously shown comparisons', async ({
   await page.getByRole('button', { name: 'Read delivery comparison', exact: true }).click();
   await expect(page.locator('#health-status')).toContainText('source authority changed');
   await expect(page.locator('.delivery-period')).toHaveCount(0);
+});
+
+for (const deniedMonth of [previous, month]) test(`repository delivery denial in ${deniedMonth} clears that project and preserves other authorized periods`, async ({ page }) => {
+  const state = await fixture(page);
+  state.scopedDenied.add(repositories[1] + ':' + deniedMonth); await read(page);
+  for (const period of [previous, month]) {
+    await expect(card(page, repositories[1], period)).toContainText('Pull requests and Actions read authority is required');
+    await expect(card(page, repositories[1], period).locator('.delivery-calendar')).toHaveCount(0);
+    await expect(card(page, repositories[0], period).locator('.delivery-calendar')).toHaveCount(1);
+    await expect(card(page, repositories[2], period).locator('.delivery-calendar')).toHaveCount(1);
+  }
+  await expect(page.locator('#health-status')).toContainText('Configured repositories');
+  if (deniedMonth === previous) expect(state.requests.some(request => request.path.endsWith('/example/lighthouse/delivery') && request.month === month)).toBe(false);
+});
+
+test('a delivery denial without verified account scope cannot preserve private comparisons', async ({ page }) => {
+  const state = await fixture(page); state.scopedDenied.add(repositories[1] + ':' + month); state.missingDeniedScope = true;
+  await page.getByRole('button', { name: 'Read delivery comparison', exact: true }).click();
+  await expect(page.locator('#health-status')).toContainText('authority changed'); await expect(page.locator('.delivery-period')).toHaveCount(0);
+});
+
+for (const status of [401, 409, 'malformed403']) test(`global delivery rejection ${status} clears every private period`, async ({ page }) => {
+  const state = await fixture(page); await read(page); state.denied = true;
+  state.deniedStatus = typeof status === 'number' ? status : 403; state.malformedDenied = status === 'malformed403';
+  await page.getByRole('button', { name: 'Read delivery comparison', exact: true }).click();
+  await expect(page.locator('#health-status')).toContainText('authority changed'); await expect(page.locator('.delivery-period')).toHaveCount(0);
 });
 
 test('empty incomplete histories cannot imply zero state time and an old partial month is labelled partial', async ({ page }) => {
