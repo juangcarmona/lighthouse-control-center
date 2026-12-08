@@ -1,0 +1,31 @@
+{
+  "documents": [
+    {
+      "file": "docs/delivery/evidence/health-delivery-dashboard/verification-evidence.json",
+      "modelRevision": "8507ea6e1358526996d9d8a908c06fb622553108",
+      "evidenceResults": [
+        {
+          "testId": "tests/browser/delivery-comparison.spec.mjs:20-source-selection-authority-scale-coarse-pointer-and-visual-tests",
+          "level": "end-to-end",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/health-delivery-dashboard/verification-evidence.json",
+          "line": 1,
+          "form": "verification-evidence",
+          "evidenceField": "results[1].citations[1].id"
+        }
+      ],
+      "diagnostics": [],
+      "runRevision": "8c77a7cd38828240ecf2ce77c6f5c7ac9dabb8a2fb245113be494e06e8a96af3"
+    }
+  ],
+  "diagnostics": []
+}

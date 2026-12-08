@@ -17,7 +17,7 @@ function report(repository, period) {
 async function fixture(page, before = false) {
   const state = { scope: 'comparison-demo', fail: new Set(), scopedDenied: new Set(), missingDeniedScope: false, denied: false, deniedStatus: 403, malformedDenied: false, delay: 0, reports: new Map(), requests: [], catalog: repositories.map(repository => ({ repository, availability: 'available', issuesRead: true, actionsRead: true })) };
   for (const repository of repositories) for (const period of [previous, month]) state.reports.set(repository + ':' + period, report(repository, period));
-  if (before) await page.route('**/health.js', route => route.fulfill({ contentType: 'text/javascript', body: execFileSync('git', ['show', '3ef8fa5:src/web/public/health.js'], { encoding: 'utf8' }) }));
+  if (before) for (const file of ['delivery-comparison.js', 'health.css']) await page.route('**/' + file, route => route.fulfill({ contentType: file.endsWith('.css') ? 'text/css' : 'text/javascript', body: execFileSync('git', ['show', '8507ea6:src/web/public/' + file], { encoding: 'utf8' }) }));
   await page.route('**/workspace/health{,/**}', async route => route.fulfill({ contentType: 'text/html', body: (await readFile(new URL('../../src/web/public/health.html', import.meta.url), 'utf8')).replace('<div id="health-results">', '<p>Demonstration data · browser fixture</p><div id="health-results">') }));
   await page.route('**/api/**', async route => {
     const url = new URL(route.request().url()); state.requests.push({ method: route.request().method(), path: url.pathname, month: url.searchParams.get('month') });
@@ -36,7 +36,17 @@ async function fixture(page, before = false) {
   await page.goto(origin + '/workspace/health'); await expect(page.locator('#health-status')).toContainText('Configured repositories');
   return state;
 }
-const card = (page, repository = repositories[0], period = previous) => page.getByRole('region', { name: repository + ' ' + period, exact: true });
+function visualReports(state) {
+  state.fail.add(repositories[4] + ':' + previous);
+  state.reports.get(repositories[1] + ':' + previous).coverage = 'incomplete';
+  for (const report of state.reports.values()) for (const [index, day] of report.days.entries()) {
+    const offset = repositories.indexOf(report.repository.fullName);
+    day.opened = (index + offset) % 4 === 0 ? 2 : 0;
+    day.closed = (index + offset) % 3 === 0 ? 1 : 0;
+    day.events = (index + offset) % 6 === 2 ? 0 : (index * 7 + offset * 3) % 19;
+  }
+}
+const card = (page, repository = repositories[0], period = previous) => page.locator(`.delivery-period[aria-label="${repository} ${period}"]`);
 async function read(page) { await page.getByRole('button', { name: 'Read delivery comparison', exact: true }).click(); await expect(page.getByRole('button', { name: 'Read delivery comparison', exact: true })).toBeEnabled(); }
 
 test('five project periods show source counts, waiting, censored means and exact day navigation', async ({ page }) => {
@@ -61,13 +71,33 @@ test('five project periods show source counts, waiting, censored means and exact
   expect(state.requests.every(request => request.method === 'GET')).toBe(true);
 });
 
+test('compact project selection exposes one comparison and preserves the same activity and wait scales', async ({ page }) => {
+  const state = await fixture(page);
+  const other = state.reports.get(repositories[2] + ':' + month);
+  other.days[0].events = 18; other.issues[0].totals['human-reserved'] = 14400;
+  await read(page);
+  await expect(page.locator('.delivery-project-table tbody tr')).toHaveCount(5);
+  await expect(page.locator('.delivery-comparison-project:visible')).toHaveCount(1);
+  const reads = state.requests.length;
+  await page.getByRole('button', { name: 'Inspect delivery for ' + repositories[2], exact: true }).press('Enter');
+  await expect(page.locator('.delivery-comparison-project:visible h3')).toHaveText(repositories[2]);
+  await expect(page.locator('.delivery-comparison-project:visible h3')).toBeFocused();
+  await expect(card(page, repositories[2], previous)).toBeVisible();
+  await expect(card(page, repositories[2], month)).toBeVisible();
+  const baseline = card(page, repositories[2], previous), comparison = card(page, repositories[2], month);
+  expect(Number(await baseline.locator('.delivery-event-bar').first().getAttribute('height'))).toBeLessThan(Number(await comparison.locator('.delivery-event-bar').first().getAttribute('height')));
+  expect(Number(await baseline.locator('.delivery-wait-bar').first().getAttribute('width'))).toBe(200);
+  expect(Number(await comparison.locator('.delivery-wait-bar').first().getAttribute('width'))).toBe(400);
+  expect(state.requests.length).toBe(reads);
+});
+
 test('zero observations, missing days and a missing period remain distinct; failed rereads remove old results', async ({ page }) => {
   const state = await fixture(page), first = state.reports.get(repositories[0] + ':' + previous);
   first.days.splice(1, 1); first.coverage = 'incomplete'; first.days[0].closed = null;
   state.fail.add(repositories[1] + ':' + month); await read(page);
-  await expect(card(page).getByRole('link', { name: new RegExp(previous + '-02:') })).toHaveAttribute('aria-label', new RegExp('activity unavailable'));
+  await expect(card(page).getByRole('link', { name: new RegExp(previous + '-02:'), includeHidden: true })).toHaveAttribute('aria-label', new RegExp('activity unavailable'));
   await expect(card(page).locator('dl>div').filter({ hasText: 'Closure events' }).locator('dd')).toHaveText('Unknown');
-  await expect(card(page, repositories[2]).getByRole('link', { name: new RegExp(previous + '-02:') })).toHaveClass(/is-zero/);
+  await expect(card(page, repositories[2]).getByRole('link', { name: new RegExp(previous + '-02:'), includeHidden: true })).toHaveClass(/is-zero/);
   await expect(card(page, repositories[1], month)).toContainText('No retained snapshot');
   state.fail.add(repositories[0] + ':' + previous); await read(page);
   await expect(card(page).locator('.delivery-calendar')).toHaveCount(0);
@@ -165,10 +195,11 @@ test('comparison reads at most twenty configured projects and reports omitted pr
 for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`delivery comparison visual contract ${width} ${theme}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 }); await page.addInitScript(value => localStorage.setItem('lcc:appearance', value), theme);
   const directory = process.env.LIGHTHOUSE_COMPARISON_EVIDENCE_DIR || 'test-results/delivery-comparison'; await mkdir(directory, { recursive: true });
-  await fixture(page, true); await page.screenshot({ path: `${directory}/before-${width}-${theme}.png`, fullPage: true });
-  await page.unroute('**/health.js'); await page.unroute('**/api/**'); await page.unroute('**/workspace/health{,/**}');
+  const baseline = await fixture(page, true); visualReports(baseline); await read(page); await page.screenshot({ path: `${directory}/before-${width}-${theme}.png`, fullPage: true });
+  await page.unroute('**/delivery-comparison.js'); await page.unroute('**/health.css'); await page.unroute('**/api/**'); await page.unroute('**/workspace/health{,/**}');
   const state = await fixture(page); state.fail.add(repositories[4] + ':' + previous);
   await expect(page.locator('html')).toHaveAttribute('data-lh-theme', theme);
+  visualReports(state);
   state.reports.get(repositories[1] + ':' + previous).coverage = 'incomplete'; await read(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -178,9 +209,35 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`de
     return { theme: document.documentElement.dataset.lhTheme, font: getComputedStyle(document.body).fontSize, header: header.height, sidebar: sidebar.width, overflow: document.documentElement.scrollWidth > innerWidth };
   });
   expect(geometry.font).toBe('15px'); expect(geometry.header).toBe(48);
+  const labelsClipped = await page.locator('.delivery-comparison-project:visible .delivery-activity-plot a text').evaluateAll(nodes => nodes.some(node => {
+    const label = node.getBoundingClientRect(), plot = node.ownerSVGElement.getBoundingClientRect();
+    return label.left < plot.left - 1 || label.right > plot.right + 1;
+  }));
+  expect(labelsClipped).toBe(false);
   if (width === 1440) expect(geometry.sidebar).toBe(184);
   await writeFile(`${directory}/layout-${width}-${theme}.json`, JSON.stringify(geometry, null, 2));
   await test.info().attach('computed-layout', { body: JSON.stringify(geometry), contentType: 'application/json' });
   await page.screenshot({ path: `${directory}/comparison-${width}-${theme}.png`, fullPage: true });
   await page.screenshot({ path: `${directory}/viewport-${width}-${theme}.png` });
+});
+
+
+test.describe('coarse-pointer delivery exploration', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 900 } });
+  test('project comparison precedes detail and day targets retain touch size', async ({ page }) => {
+    await fixture(page); await read(page);
+    const portfolio = page.locator('.delivery-projects');
+    await expect(portfolio).not.toHaveAttribute('open', '');
+    const positions = await page.evaluate(() => [document.querySelector('.delivery-projects').getBoundingClientRect().top, document.querySelector('.delivery-dashboard-detail').getBoundingClientRect().top]);
+    expect(positions[0]).toBeLessThan(positions[1]);
+    const targets = await card(page).locator('.delivery-chart-target').evaluateAll(nodes => nodes.map(node => ({ width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height })));
+    expect(targets.length).toBeGreaterThan(0);
+    expect(targets.every(target => target.width >= 44 && target.height >= 44)).toBe(true);
+    await page.getByLabel('Inspect project', { exact: true }).selectOption(repositories[2]);
+    await expect(page.locator('.delivery-comparison-project:visible h3')).toHaveText(repositories[2]);
+    await page.getByText('Compare 5 projects', { exact: true }).click();
+    const structure = await page.locator('.delivery-project-table').ariaSnapshot();
+    expect(structure).toContain('columnheader "Issues created"');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
 });
