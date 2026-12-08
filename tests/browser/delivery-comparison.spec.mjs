@@ -17,7 +17,7 @@ function report(repository, period) {
 async function fixture(page, before = false) {
   const state = { scope: 'comparison-demo', fail: new Set(), scopedDenied: new Set(), missingDeniedScope: false, denied: false, deniedStatus: 403, malformedDenied: false, delay: 0, reports: new Map(), requests: [], catalog: repositories.map(repository => ({ repository, availability: 'available', issuesRead: true, actionsRead: true })) };
   for (const repository of repositories) for (const period of [previous, month]) state.reports.set(repository + ':' + period, report(repository, period));
-  if (before) for (const file of ['delivery-comparison.js', 'health.css']) await page.route('**/' + file, route => route.fulfill({ contentType: file.endsWith('.css') ? 'text/css' : 'text/javascript', body: execFileSync('git', ['show', '8507ea6:src/web/public/' + file], { encoding: 'utf8' }) }));
+  if (before) for (const file of ['delivery-comparison.js', 'health.css']) await page.route('**/' + file, route => route.fulfill({ contentType: file.endsWith('.css') ? 'text/css' : 'text/javascript', body: execFileSync('git', ['show', (process.env.LIGHTHOUSE_COMPARISON_BASE_REVISION || '8507ea6') + ':src/web/public/' + file], { encoding: 'utf8' }) }));
   await page.route('**/workspace/health{,/**}', async route => route.fulfill({ contentType: 'text/html', body: (await readFile(new URL('../../src/web/public/health.html', import.meta.url), 'utf8')).replace('<div id="health-results">', '<p>Demonstration data · browser fixture</p><div id="health-results">') }));
   await page.route('**/api/**', async route => {
     const url = new URL(route.request().url()); state.requests.push({ method: route.request().method(), path: url.pathname, month: url.searchParams.get('month') });
@@ -55,7 +55,9 @@ test('five project periods show source counts, waiting, censored means and exact
   await expect(page.locator('.delivery-comparison-project')).toHaveCount(5);
   await expect(page.locator('.delivery-period')).toHaveCount(10);
   const period = card(page); await expect(period).toContainText('2 measured / 5 eligible · 3 censored');
-  await expect(period).toContainText('Human reservation · 2.0 h'); await expect(period).toContainText('Agent reservation · 1.0 h');
+  const waiting = page.locator('.delivery-comparison-project:visible .delivery-wait-comparison');
+  await expect(waiting.getByRole('cell', { name: 'Human reservation · ' + new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(previous + '-01')) + ' · 2.0 h observed', exact: true })).toBeVisible();
+  await expect(waiting.getByRole('row', { name: /Agent reservation/ })).toContainText('1.0 h');
   await expect(period.locator('dl>div').filter({ hasText: 'Issues created' }).locator('dd')).toHaveText('1');
   await expect(period.locator('dl>div').filter({ hasText: 'Closure events' }).locator('dd')).toHaveText('2');
   await expect(period.locator('dl>div').filter({ hasText: 'PRs merged' }).locator('dd')).toHaveText('1');
@@ -86,9 +88,46 @@ test('compact project selection exposes one comparison and preserves the same ac
   await expect(card(page, repositories[2], month)).toBeVisible();
   const baseline = card(page, repositories[2], previous), comparison = card(page, repositories[2], month);
   expect(Number(await baseline.locator('.delivery-event-bar').first().getAttribute('height'))).toBeLessThan(Number(await comparison.locator('.delivery-event-bar').first().getAttribute('height')));
-  expect(Number(await baseline.locator('.delivery-wait-bar').first().getAttribute('width'))).toBe(200);
-  expect(Number(await comparison.locator('.delivery-wait-bar').first().getAttribute('width'))).toBe(400);
+  const waiting = page.locator('.delivery-comparison-project:visible .delivery-wait-comparison tbody tr').first();
+  expect(Number(await waiting.locator('td').nth(0).locator('.delivery-wait-bar').getAttribute('width'))).toBe(199);
+  expect(Number(await waiting.locator('td').nth(1).locator('.delivery-wait-bar').getAttribute('width'))).toBe(398);
   expect(state.requests.length).toBe(reads);
+});
+
+test('daily series reuse retained data, align calendar positions and expose exact values by keyboard', async ({ page }) => {
+  const state = await fixture(page);
+  await read(page);
+  const before = state.requests.length;
+  const baseline = card(page), comparison = card(page, repositories[0], month);
+  expect(await baseline.locator('.delivery-chart-target').first().getAttribute('width')).toBe(await comparison.locator('.delivery-chart-target').first().getAttribute('width'));
+  const retained = state.reports.get(repositories[0] + ':' + month).days.length;
+  await expect(comparison.locator('.delivery-day-link')).toHaveCount(retained);
+  if (retained < 31) await expect(comparison.locator('.delivery-outside-window')).toHaveCount(1);
+  await page.getByLabel('Daily measure', { exact: true }).selectOption('opened');
+  await expect(page.getByLabel('Daily measure', { exact: true })).toBeFocused();
+  await expect(baseline.getByRole('heading', { name: 'Issues created per day' })).toBeVisible();
+  const day = baseline.getByRole('link', { name: previous + '-01: 1 issues created; collected issue scope complete', exact: true });
+  await day.focus(); await expect(baseline.locator('.delivery-day-inspection')).toContainText(previous + '-01: 1 issues created');
+  await expect(day).toHaveAttribute('href', '/workspace/health/example/control-center?deliveryMonth=' + previous + '&deliveryDay=' + previous + '-01#delivery');
+  await page.getByLabel('Daily measure', { exact: true }).selectOption('closed');
+  await expect(baseline.getByRole('link', { name: previous + '-01: 2 closure events; collected issue scope complete', exact: true })).toBeVisible();
+  expect(state.requests.length).toBe(before);
+});
+
+test('daily values retain exact large counts, incomplete cells and source navigation', async ({ page }) => {
+  const state = await fixture(page), report = state.reports.get(repositories[0] + ':' + previous);
+  report.days[0].events = 100000; report.days[1].opened = null;
+  await read(page);
+  const period = card(page), values = period.locator('.delivery-daily-values');
+  await values.getByText('Daily values and sources', { exact: true }).click();
+  await expect(values.locator('tbody tr').first()).toContainText('100002');
+  await expect(values.locator('tbody tr').nth(1)).toContainText('Incomplete');
+  await expect(values.locator('tbody tr').nth(1)).toContainText('Unknown');
+  await expect(values.getByRole('link', { name: 'Inspect sources for ' + previous + '-01', exact: true })).toHaveAttribute('href', '/workspace/health/example/control-center?deliveryMonth=' + previous + '&deliveryDay=' + previous + '-01#delivery');
+  await period.locator('.delivery-day-link').first().focus();
+  await expect(period.locator('.delivery-day-inspection')).toContainText('100002 observed events');
+  const clipped = await period.locator('.delivery-activity-plot text').evaluateAll(nodes => nodes.some(node => node.getBoundingClientRect().left < node.ownerSVGElement.getBoundingClientRect().left - 1));
+  expect(clipped).toBe(false);
 });
 
 test('zero observations, missing days and a missing period remain distinct; failed rereads remove old results', async ({ page }) => {
@@ -101,7 +140,7 @@ test('zero observations, missing days and a missing period remain distinct; fail
   await expect(card(page, repositories[1], month)).toContainText('No retained snapshot');
   state.fail.add(repositories[0] + ':' + previous); await read(page);
   await expect(card(page).locator('.delivery-calendar')).toHaveCount(0);
-  await expect(card(page)).not.toContainText('Human reservation · 2.0 h');
+  await expect(page.locator('.delivery-comparison-project:visible .delivery-wait-comparison tbody tr').first().locator('td').first()).toHaveText('Unavailable');
 });
 
 test('definition changes and stale samples stay visible and unavailable means never become zero', async ({ page }) => {
@@ -179,8 +218,9 @@ test('empty incomplete histories cannot imply zero state time and an old partial
   period.coverage = 'incomplete'; period.issues = []; period.days = period.days.slice(0, 1);
   period.window.end = previous + '-02T00:00:00.000Z'; await read(page);
   await expect(card(page)).toContainText('Partial month collected');
-  await expect(card(page)).toContainText('Human reservation · Unavailable');
-  await expect(card(page)).not.toContainText('Human reservation · 0.0 h');
+  const waiting = page.locator('.delivery-comparison-project:visible .delivery-wait-comparison tbody tr').first();
+  await expect(waiting.locator('td').first()).toHaveText('Unavailable');
+  await expect(waiting.locator('td').first().locator('.delivery-wait-bar')).toHaveCount(0);
 });
 
 test('comparison reads at most twenty configured projects and reports omitted projects', async ({ page }) => {
@@ -209,16 +249,22 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`de
     return { theme: document.documentElement.dataset.lhTheme, font: getComputedStyle(document.body).fontSize, header: header.height, sidebar: sidebar.width, overflow: document.documentElement.scrollWidth > innerWidth };
   });
   expect(geometry.font).toBe('15px'); expect(geometry.header).toBe(48);
-  const labelsClipped = await page.locator('.delivery-comparison-project:visible .delivery-activity-plot a text').evaluateAll(nodes => nodes.some(node => {
+  const labelsClipped = await page.locator('.delivery-comparison-project:visible .delivery-activity-plot text').evaluateAll(nodes => nodes.some(node => {
     const label = node.getBoundingClientRect(), plot = node.ownerSVGElement.getBoundingClientRect();
     return label.left < plot.left - 1 || label.right > plot.right + 1;
   }));
   expect(labelsClipped).toBe(false);
+  const ticksOverlap = await page.locator('.delivery-comparison-project:visible .delivery-activity-plot').evaluateAll(plots => plots.some(plot => {
+    const ticks = [...plot.querySelectorAll('.delivery-day-tick')].map(node => node.getBoundingClientRect());
+    return ticks.some((tick, index) => index && tick.left < ticks[index - 1].right + 2);
+  }));
+  expect(ticksOverlap).toBe(false);
   if (width === 1440) expect(geometry.sidebar).toBe(184);
   await writeFile(`${directory}/layout-${width}-${theme}.json`, JSON.stringify(geometry, null, 2));
   await test.info().attach('computed-layout', { body: JSON.stringify(geometry), contentType: 'application/json' });
   await page.screenshot({ path: `${directory}/comparison-${width}-${theme}.png`, fullPage: true });
   await page.screenshot({ path: `${directory}/viewport-${width}-${theme}.png` });
+  await page.locator('.delivery-comparison-project:visible .delivery-wait-comparison').screenshot({ path: `${directory}/waits-${width}-${theme}.png` });
 });
 
 

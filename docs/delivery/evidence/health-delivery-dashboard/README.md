@@ -1,5 +1,7 @@
 # Health delivery dashboard evidence
 
+The [representation refinement](refinement/README.md) records the subsequent three design rounds and their current source binding. The receipts below describe the initial dashboard candidate.
+
 The owner requested implementation, display and upload of the previously discussed compact repository comparison, daily activity charts and elapsed-wait charts. This increment extends #54 and the retained comparison merged in #275, preserving the existing Lighthouse visual system and source definitions.
 
 ## Rendered implementation

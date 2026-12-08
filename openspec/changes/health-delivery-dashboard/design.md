@@ -4,6 +4,8 @@
 
 <!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
 
+The representation refinement keeps the same retained populations. A local activity selector explores observed events, issue creations or closure events without new reads. Daily plots align on day-of-month positions across both periods; the uncollected remainder is labelled outside the retained window and never becomes zero. Pointer and keyboard inspection expose exact day values. Elapsed states use paired rows, direct numeric labels and a shared zero-based maximum across both periods, with the month named on each value. The source definitions, incomplete samples and incompatible-exposure warnings remain visible. Health's two-series direct labels and horizontal comparisons inform this composition; no source metric or threshold is copied.
+
 The existing Lighthouse shell, 15px interface type, compact controls and semantic tokens remain the visual system. Project Health's fleet overview and project detail are the information-hierarchy reference. This Operate surface extends the current Health comparison; no new visual world or independent product definition is created.
 
 The first loaded viewport presents a compact comparison of all selected repositories. A keyboard-accessible project button selects the detail below and focuses its heading. All loaded summaries remain in the existing account-bound state; changing selection performs no new source reads. Authority loss clears the complete state and the displayed selection together. Existing limits, sequential GETs and repository-scoped denials remain unchanged.

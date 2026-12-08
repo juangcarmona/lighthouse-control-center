@@ -8,6 +8,7 @@ const monthPattern = /^20\d{2}-(0[1-9]|1[0-2])$/;
 const seconds = value => number(value) ? (value / 3600).toFixed(1) + ' h' : 'Unavailable';
 const monthName = month => new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(month + '-01T00:00:00Z'));
 const states = [['human-reserved', 'Human reservation'], ['agent-reserved', 'Agent reservation'], ['review', 'Review / information'], ['pr-wait', 'PR waiting'], ['unknown', 'Unattributed']];
+const activitySeries = { events: 'Observed events', opened: 'Issues created', closed: 'Closure events' };
 let epoch = 0, current;
 export function resetDeliveryComparison() { epoch++; current?.root?.replaceChildren(); current = undefined; }
 const href = (repository, month, day) => '/workspace/health/' + repository.split('/').map(encodeURIComponent).join('/') + '?deliveryMonth=' + month + (day ? '&deliveryDay=' + day : '') + '#delivery';
@@ -17,32 +18,47 @@ const svg = (tag, attributes = {}) => {
   return node;
 };
 
-function activityPlot(report, repository, month, maximum, compact = false) {
+function activityPlot(report, repository, month, maximum, compact = false, field = 'events', inspect) {
   const width = compact ? 720 : matchMedia('(pointer:coarse)').matches ? 1518 : 480;
-  const baseline = compact ? 30 : 130, height = compact ? 34 : 158, left = compact ? 0 : 30;
+  const baseline = compact ? 30 : 130, height = compact ? 34 : 158, left = compact ? 0 : 72;
   const plot = svg('svg', { viewBox: `0 0 ${width} ${height}`, class: compact ? 'delivery-sparkline' : 'delivery-activity-plot', role: compact ? 'img' : 'group',
-    'aria-label': compact ? `${repository}: daily observed events in ${month}; shared scale 0–${maximum}` : `${repository} daily activity ${month}` });
-  const step = (width - left) / report.days.length;
+    'aria-label': compact ? `${repository}: daily ${activitySeries[field].toLowerCase()} in ${month}; shared scale 0–${maximum}` : `${repository} daily activity ${month}` });
+  // Calendar positions remain aligned when one period contains fewer observed days.
+  const step = (width - left) / 31;
   if (!compact) {
-    for (const [y, label] of [[baseline, '0'], [12, String(maximum)]]) {
+    for (const value of [...new Set([0, Math.floor(maximum / 2), maximum])]) {
+      const y = baseline - value / maximum * (baseline - 12);
       plot.append(svg('line', { x1: left, x2: width, y1: y, y2: y, class: 'delivery-chart-axis' }));
-      const text = svg('text', { x: 0, y: y + 3 }); text.textContent = label; plot.append(text);
+      const text = svg('text', { x: left - 6, y: y + 3, 'text-anchor': 'end' }); text.textContent = new Intl.NumberFormat('en', { notation: 'compact' }).format(value); plot.append(text);
+    }
+  }
+  const monthDays = new Date(Number(month.slice(0, 4)), Number(month.slice(5)), 0).getDate();
+  if (report.days.length < monthDays) {
+    plot.append(svg('rect', { x: left + report.days.length * step, y: 12, width: (monthDays - report.days.length) * step, height: baseline - 12, class: 'delivery-outside-window', 'aria-hidden': 'true' }));
+    if (!compact && monthDays - report.days.length >= 15) {
+      const label = svg('text', { x: left + (report.days.length + (monthDays - report.days.length) / 2) * step, y: 70, 'text-anchor': 'middle', class: 'delivery-outside-label' }); label.textContent = 'Outside retained window'; plot.append(label);
+    }
+  }
+  if (!compact) {
+    const ticks = Array.from({ length: Math.ceil(monthDays / 5) }, (_, index) => index * 5).filter(index => monthDays - 1 - index >= 3);
+    ticks.push(monthDays - 1);
+    for (const index of ticks) {
+      const last = index === monthDays - 1;
+      const label = svg('text', { x: last ? left + (index + 1) * step - 2 : left + (index + .5) * step, y: 149, 'text-anchor': last ? 'end' : 'middle', class: 'delivery-day-tick' }); label.textContent = String(index + 1).padStart(2, '0'); plot.append(label);
     }
   }
   for (const [index, day] of report.days.entries()) {
-    const unknown = !day.known || day.events === null, barHeight = day.events === null ? baseline - 12 : Math.max(2, day.events / maximum * (baseline - 12));
-    const description = `${day.date}: ${day.events === null ? 'activity unavailable' : day.events + ' observed events'}${day.known ? '; collected issue scope complete' : '; incomplete or missing activity data'}`;
+    const value = day[field], unknown = !day.known || value === null, barHeight = value === null ? baseline - 12 : Math.max(2, value / maximum * (baseline - 12));
+    const description = `${day.date}: ${value === null ? 'activity unavailable' : value + ' ' + activitySeries[field].toLowerCase()}${day.known ? '; collected issue scope complete' : '; incomplete or missing activity data'}`;
     const bar = svg('rect', { x: left + index * step + 1, y: baseline - barHeight, width: Math.max(1, step - 3), height: barHeight,
-      class: 'delivery-event-bar' + (unknown ? ' is-unknown' : day.events === 0 ? ' is-zero' : '') });
+      class: 'delivery-event-bar' + (unknown ? ' is-unknown' : value === 0 ? ' is-zero' : '') });
     const title = svg('title'); title.textContent = description; bar.append(title);
     if (compact) plot.append(bar);
     else {
-      const link = svg('a', { href: href(repository, month, day.date), 'aria-label': description, class: 'delivery-day-link' + (unknown ? ' is-unknown' : day.events === 0 ? ' is-zero' : '') });
+      const link = svg('a', { href: href(repository, month, day.date), 'aria-label': description, class: 'delivery-day-link' + (unknown ? ' is-unknown' : value === 0 ? ' is-zero' : '') });
+      link.addEventListener('pointerenter', () => inspect?.(description));
+      link.addEventListener('focus', () => inspect?.(description));
       link.append(svg('rect', { x: left + index * step, y: 0, width: step, height, class: 'delivery-chart-target' }), bar);
-      if (index % 5 === 0 || index === report.days.length - 1) {
-        const last = index === report.days.length - 1;
-        const label = svg('text', { x: last ? width - 2 : left + (index + .5) * step, y: 149, 'text-anchor': last ? 'end' : 'middle' }); label.textContent = day.date.slice(8); link.append(label);
-      }
       plot.append(link);
     }
   }
@@ -86,7 +102,7 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
   const key = scope + ':' + actor + ':' + repositories.join(',');
   if (!current || current.key !== key) {
     const now = new Date(), previous = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
-    current = { key, months: [previous.toISOString().slice(0, 7), now.toISOString().slice(0, 7)], rows: new Map(), busy: false, selected: repositories[0], portfolioOpen: matchMedia('(min-width:1101px)').matches, reason: 'Compare retained delivery observations across projects.' };
+    current = { key, months: [previous.toISOString().slice(0, 7), now.toISOString().slice(0, 7)], rows: new Map(), busy: false, activity: 'events', selected: repositories[0], portfolioOpen: matchMedia('(min-width:1101px)').matches, reason: 'Compare retained delivery observations across projects.' };
   }
   const state = current, root = el('section', undefined, 'delivery-comparison'); root.setAttribute('aria-label', 'Fleet delivery comparison');
   state.root = root;
@@ -146,9 +162,10 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
     const stale = Date.now() - Date.parse(report.observedAt) > 48 * 3600000;
     card.append(el('p', `${report.coverage === 'complete' ? 'Collected issue scope' : 'Partial issue scope'} · ${report.exposure.toFixed(1)} days${report.partialMonth ? report.ongoing ? ' · Month in progress' : ' · Partial month collected' : ' · Closed month'}${stale ? ' · Stale snapshot' : ''}`, 'delivery-period-status'));
     const reports = state.months.map(period => state.rows.get(repository + ':' + period)?.summary).filter(Boolean);
-    const maximum = Math.max(1, ...reports.flatMap(item => item.days.map(day => day.events ?? 0)));
+    const maximum = Math.max(1, ...reports.flatMap(item => item.days.map(day => day[state.activity] ?? 0)));
     const chart = el('div', undefined, 'delivery-calendar');
-    chart.append(activityPlot(report, repository, month, maximum));
+    const inspection = el('p', 'Point to or focus a day for exact values; select it for sources.', 'delivery-day-inspection'); inspection.setAttribute('aria-live', 'polite');
+    chart.append(activityPlot(report, repository, month, maximum, false, state.activity, text => { inspection.textContent = text; }));
     const measures = el('dl', undefined, 'delivery-comparison-values');
     for (const [label, value] of [['Issues created', report.opened ?? 'Unknown'], ['Closure events', report.closed ?? 'Unknown'], ['PRs merged · observed', report.prMerges]]) {
       const pair = el('div'); pair.append(el('dt', label), el('dd', String(value))); measures.append(pair);
@@ -157,21 +174,22 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
       const pair = el('div'), label = metric.id === 'delivery.issue-to-pr.v1' ? 'Issue → PR mean' : 'Issue → merge mean', value = el('dd', seconds(metric.mean));
       value.append(el('small', `${metric.status} · ${metric.measured ?? '?'} measured / ${metric.eligible ?? '?'} eligible · ${metric.censored ?? '?'} censored`)); pair.append(el('dt', label), value); measures.append(pair);
     }
-    card.append(el('h5', 'Observed events per day'), chart);
-    card.append(el('p', 'Solid: collected scope · outline: no observed events · dashed: incomplete or missing. Select a day for sources.', 'delivery-chart-legend'));
+    card.append(el('h5', activitySeries[state.activity] + ' per day'), chart, inspection);
+    card.append(el('p', 'Solid: observed · outline: zero · dashed: incomplete / missing · shaded: outside window. Both periods share calendar positions and scale.', 'delivery-chart-legend'));
     card.append(measures);
-    const waits = el('ul', undefined, 'delivery-comparison-waits');
-    const waitMaximum = Math.max(1, ...reports.flatMap(item => item.totals.map(total => total.value ?? 0)));
-    for (const total of report.totals) {
-      const row = el('li'), label = el('span', total.label + ' · ' + seconds(total.value) + (number(total.value) ? ' observed' : ''));
-      row.append(label);
-      if (number(total.value)) {
-        const bar = svg('svg', { viewBox: '0 0 400 12', 'aria-hidden': 'true', class: 'delivery-wait-plot' });
-        bar.append(svg('rect', { width: 400, height: 12, class: 'delivery-wait-track' }), svg('rect', { width: total.value / waitMaximum * 400, height: 12, class: 'delivery-wait-bar' })); row.append(bar);
-      }
-      waits.append(row);
+    const values = el('details', undefined, 'delivery-daily-values'); values.append(el('summary', 'Daily values and sources'));
+    const table = el('table'); table.append(el('caption', `${monthName(month)} · counts within the retained scope; incomplete rows stay labelled.`));
+    const head = el('thead'), headings = el('tr');
+    for (const text of ['UTC day', 'Events', 'Created', 'Closures']) { const cell = el('th', text); cell.scope = 'col'; headings.append(cell); } head.append(headings); table.append(head);
+    const body = el('tbody');
+    for (const day of report.days) {
+      const row = el('tr'), date = el('th'), link = el('a', day.date.slice(8)); date.scope = 'row'; link.href = href(repository, month, day.date); link.setAttribute('aria-label', 'Inspect sources for ' + day.date); date.append(link);
+      if (!day.known) date.append(el('small', 'Incomplete'));
+      row.append(date);
+      for (const field of Object.keys(activitySeries)) row.append(el('td', day[field] ?? 'Unknown'));
+      body.append(row);
     }
-    card.append(el('h5', 'Where issues waited'), waits, el('p', 'Elapsed issue-hours · reservations do not measure active effort or implementation authorship.', 'delivery-chart-legend'));
+    table.append(body); values.append(table); card.append(values);
     const detail = el('details'); detail.append(el('summary', 'Sources, scope and calculation'), el('p', `Collected ${formatDate(report.observedAt)}. UTC window: ${report.window.start} ≤ time < ${report.window.end}. ${report.sample} issue journeys; ${report.incomplete} incomplete.`),
       el('p', `Definition ${report.version}; Lighthouse ${report.packageVersion}. Daily counts sum issue creations, retained timeline events, PR observations and selected workflow attempts; they do not enumerate commits or all work. Zero means no observed events within the collected scope.`),
       el('p', 'Created and closure totals sum the daily counts; a repeat close is another closure event. PR merges count unique observed PR numbers; PR and workflow inventories may be incomplete independently of issue coverage. Lead times use the retained SDK means and their own measured/eligible/censored populations.'),
@@ -181,6 +199,36 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
     for (const metric of report.metrics) if (metric.definition) detail.append(el('p', metric.definition));
     const sources = el('a', 'Inspect period journeys and exact sources'); sources.href = href(repository, month); detail.append(sources); card.append(detail);
     return card;
+  }
+  function waitingComparison(repository) {
+    const reports = state.months.map(month => state.rows.get(repository + ':' + month)?.summary);
+    const maximum = Math.max(1, ...reports.flatMap(report => report?.totals.map(total => total.value ?? 0) ?? []));
+    const section = el('section', undefined, 'delivery-wait-comparison'); section.setAttribute('aria-label', 'Compare elapsed issue time');
+    section.append(el('h4', 'Where issues waited'));
+    const table = el('table');
+    table.append(el('caption', `Elapsed issue-hours · shared scale 0–${seconds(maximum)}. Overlapping issue time is added; reservations do not measure active effort or implementation authorship.`));
+    const head = el('thead'), headings = el('tr');
+    for (const text of ['Observed state', ...state.months.map(monthName)]) { const cell = el('th', text); cell.scope = 'col'; headings.append(cell); }
+    head.append(headings); table.append(head);
+    const body = el('tbody');
+    for (const [index, [, title]] of states.entries()) {
+      const row = el('tr'), label = el('th', title); label.scope = 'row'; row.append(label);
+      for (const [period, report] of reports.entries()) {
+        const value = report?.totals[index].value, cell = el('td');
+        cell.setAttribute('aria-label', `${title} · ${monthName(state.months[period])} · ${seconds(value)}${number(value) ? ' observed' : ''}`);
+        cell.append(el('span', seconds(value)));
+        if (number(value)) {
+          const bar = svg('svg', { viewBox: '0 0 400 12', 'aria-hidden': 'true', class: 'delivery-wait-plot' });
+          bar.append(svg('rect', { width: 400, height: 12, class: 'delivery-wait-track' }), svg('rect', { x: 1, y: 1, width: value / maximum * 398, height: 10, class: 'delivery-wait-bar' + (period === 0 ? ' is-baseline' : '') })); cell.append(bar);
+        }
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    table.append(body); section.append(table);
+    const coverage = reports.map((report, index) => `${monthName(state.months[index])}: ${report ? `${report.sample} issue journeys · ${report.incomplete} incomplete · ${report.coverage === 'complete' ? 'collected' : 'partial'} issue scope` : 'period unavailable'}`);
+    section.append(el('p', coverage.join(' / ') + '. Same scale; different or partial populations can still be incompatible.', 'delivery-chart-legend'));
+    return section;
   }
   function draw() {
     root.replaceChildren();
@@ -200,7 +248,14 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
       select.addEventListener('change', () => [...root.querySelectorAll('.delivery-project-select')].find(button => button.dataset.repository === select.value)?.click());
       label.append(select); toolbar.append(label);
     }
-    header.append(toolbar); root.append(header);
+    if (state.rows.size) {
+      const label = el('label', 'Daily measure'), select = el('select'); select.setAttribute('aria-label', 'Daily measure');
+      for (const [value, title] of Object.entries(activitySeries)) { const option = el('option', title); option.value = value; option.selected = value === state.activity; select.append(option); }
+      select.disabled = state.busy;
+      select.addEventListener('change', () => { state.activity = select.value; draw(); root.querySelector('[aria-label="Daily measure"]').focus(); });
+      label.append(select); toolbar.append(label);
+    }
+    toolbar.append(read); header.append(toolbar); root.append(header);
     const status = el('p', enabled ? state.reason : 'Verify current source authority before reading delivery comparison.'); status.setAttribute('role', 'status'); root.append(status);
     if (repositories.length > selected.length) root.append(el('p', `Showing the first ${selected.length} of ${repositories.length} configured projects. Open other projects individually.`, 'notice'));
     if (!state.rows.size) return;
@@ -213,7 +268,7 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
     const head = el('thead'), headings = el('tr');
     for (const text of ['Project', 'Daily activity · comparison', 'Issues created', 'Closure events', 'PRs merged · observed']) { const cell = el('th', text); cell.scope = 'col'; headings.append(cell); }
     head.append(headings); table.append(head); const body = el('tbody');
-    const fleetMaximum = Math.max(1, ...selected.flatMap(repository => state.rows.get(repository + ':' + state.months[1])?.summary?.days.map(day => day.events ?? 0) ?? []));
+    const fleetMaximum = Math.max(1, ...selected.flatMap(repository => state.rows.get(repository + ':' + state.months[1])?.summary?.days.map(day => day[state.activity] ?? 0) ?? []));
     for (const repository of selected) {
       const row = el('tr'); row.dataset.selected = String(repository === state.selected);
       const project = el('th'), choose = el('button', repository.split('/').slice(1).join('/')); project.scope = 'row';
@@ -230,7 +285,7 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
       const [a, b] = state.months.map(month => state.rows.get(repository + ':' + month)?.summary);
       project.append(choose, el('small', repository.split('/')[0])); row.append(project);
       const activity = el('td'); activity.dataset.label = 'Daily activity';
-      if (b) { activity.append(activityPlot(b, repository, state.months[1], fleetMaximum, true), el('small', `${b.coverage === 'complete' ? 'Collected' : 'Partial'} · ${b.exposure.toFixed(1)} days${b.partialMonth ? ' · partial month' : ''}`)); }
+      if (b) { activity.append(activityPlot(b, repository, state.months[1], fleetMaximum, true, state.activity), el('small', `${b.coverage === 'complete' ? 'Collected' : 'Partial'} · ${b.exposure.toFixed(1)} days${b.partialMonth ? ' · partial month' : ''}`)); }
       else activity.append(el('small', state.rows.get(repository + ':' + state.months[1])?.reason || 'Unavailable'));
       row.append(activity);
       for (const [field, label] of [['opened', 'Issues created'], ['closed', 'Closure events'], ['prMerges', 'PRs merged · observed']]) {
@@ -255,7 +310,7 @@ export function deliveryComparisonPanel(repositories, { scope, actor, authorityL
         if ([a, b].some(report => report.metrics.some(metric => metric.status !== 'complete'))) limitations.push('Lead-time samples are incomplete, censored or unavailable; inspect their denominators.');
       }
       project.append(el('p', limitations.join(' ') || 'Same exposure and retained definitions; compare the source populations before drawing conclusions.', 'delivery-comparison-limit'));
-      const periods = el('div', undefined, 'delivery-periods'); for (const month of state.months) periods.append(period(repository, month)); project.append(periods); detail.append(project);
+      const periods = el('div', undefined, 'delivery-periods'); for (const month of state.months) periods.append(period(repository, month)); project.append(periods, waitingComparison(repository)); detail.append(project);
     }
   }
   draw(); return root;

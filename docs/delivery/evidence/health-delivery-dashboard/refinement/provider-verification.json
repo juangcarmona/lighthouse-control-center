@@ -1,0 +1,31 @@
+{
+  "documents": [
+    {
+      "file": "docs/delivery/evidence/health-delivery-dashboard/refinement/verification-evidence.json",
+      "modelRevision": "fdd8c1c06183cd8cde9489d47d3e384c4f3c8b10",
+      "evidenceResults": [
+        {
+          "testId": "tests/browser/delivery-comparison.spec.mjs:22-retained-series-calendar-waiting-source-and-authority-tests",
+          "level": "end-to-end",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/health-delivery-dashboard/refinement/verification-evidence.json",
+          "line": 1,
+          "form": "verification-evidence",
+          "evidenceField": "results[1].citations[1].id"
+        }
+      ],
+      "diagnostics": [],
+      "runRevision": "655b6c4b552a9807abe70242fe3bdc6296cb7dac1dedc05c28de1453b63c5bfd"
+    }
+  ],
+  "diagnostics": []
+}

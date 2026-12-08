@@ -26,3 +26,16 @@ Health SHALL present a compact repository comparison and reveal one selected pro
 - **WHEN** account authority changes during a comparison read
 - **THEN** both the compact observations and every selected or hidden project detail are cleared
 - **AND** a late response cannot restore them
+
+#### Scenario: Explore a daily series
+
+- **WHEN** an operator selects events, creations or closures
+- **THEN** the charts reuse the retained summaries without another source read
+- **AND** both periods align on calendar-day positions without filling the uncollected remainder with zeros
+- **AND** keyboard inspection and the daily-value table expose exact counts and the existing day source link
+
+#### Scenario: Compare elapsed states
+
+- **WHEN** an operator compares elapsed issue-state time
+- **THEN** each row names its state and shows both months on a shared zero-based scale with direct numeric values
+- **AND** unavailable state totals have no bar and remain distinct from observed zero
