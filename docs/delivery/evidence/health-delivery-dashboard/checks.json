@@ -1,0 +1,42 @@
+{
+  "fullVerify": {
+    "command": "npm run verify",
+    "exitCode": 0,
+    "counts": {
+      "node": 157,
+      "runtimeDotnet": 38,
+      "webDotnet": 380,
+      "browser": 192
+    },
+    "scope": "Initial implementation, before the independently requested visual corrections. TMPDIR was a private owner-only directory; its default ancestor is group writable on this host."
+  },
+  "correction": {
+    "command": "npx playwright test tests/browser/delivery-comparison.spec.mjs --reporter=list",
+    "exitCode": 0,
+    "browser": 20,
+    "additionalNodeChecks": 3,
+    "changes": "Accessible table headers and month names, narrow comparison disclosure, chart legibility and coarse-pointer dimensions, native selector name; source APIs and measurements unchanged."
+  },
+  "visual": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "height": 900,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "axeViolations": 0,
+    "pageOverflow": false,
+    "fixture": "Explicitly labelled demonstration data, same inputs before and candidate. Base8507ea6 JS/CSS served for baseline; current compiled browser assets for candidate."
+  },
+  "impeccable": {
+    "version": "4.10.0",
+    "context": "Canonical ProductShape/Lighthouse adapters; doctor findings[]",
+    "detector": [],
+    "scope": "One initial static detector run on changed JS/CSS before the visual correction; final correction checked through browser tests and independent visual review."
+  },
+  "runtime": "Local Codex checkout; /harness managed-command wrapper unavailable. Direct sequential command exit statuses and logs were retained by the host.",
+  "connectedOwnerAcceptance": "pending"
+}
