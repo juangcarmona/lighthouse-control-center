@@ -1,0 +1,22 @@
+{
+  "binding": {
+    "repository": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121,
+    "issue": 179,
+    "base": "6745103d1a25b46b1b908e4377fee4fde52a4e7d",
+    "head": "e459c8ecac006068424ba8da368494ef3c4539ae",
+    "tree": "c33778587ed2dfe9cd7224455e27a6a21a1cd2f9",
+    "purpose": "candidate"
+  },
+  "verdict": "request-changes",
+  "findings": [
+    "Filtering used only the selected practice observation. A practice without an observation could retain a superseded receipt as a calendar day. Filter the complete receipt by all source URLs while retaining genuinely source-less receipts."
+  ],
+  "correction": {
+    "used": 1,
+    "maximum": 1,
+    "regression": "tests/browser/practice-history.spec.mjs: absent practices exclude superseded receipt days and keep genuinely source-less assessments",
+    "red": "Original candidate rendered 2026-12-01 as a missing coverage capture despite SDK selection of the later retry. The unchanged assertion requires zero such buttons.",
+    "greenRequired": "Later retry day and genuinely source-less day remain visible; superseded day is absent. Full verification and final-head independent acceptance still required."
+  }
+}

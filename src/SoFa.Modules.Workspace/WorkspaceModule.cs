@@ -27,6 +27,7 @@ public static class WorkspaceModule
     services.AddSingleton<GetFactoryPageHandler>();
     services.AddSingleton<GetRepositoryConfigurationHandler>();
     services.AddSingleton<GetPracticeAssessmentHandler>();
+    services.AddSingleton<GetPracticeHistoryHandler>();
     services.AddSingleton<GetDeliveryHistoryHandler>();
     services.AddSingleton<RuntimeReadSlots>();
     services.AddSingleton<GetHostInventoryHandler>();
@@ -331,6 +332,14 @@ public static class WorkspaceModule
       return Results.Json(result, statusCode: result.Availability switch
       { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
     });
+    app.MapGet("/api/health/{owner}/{repository}/practice-history", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetPracticeHistoryHandler history) =>
+    {
+      var result = await history.Handle(new(sessions.Get(context.User)!, owner + "/" + repository,
+          context.Request.Query["month"].ToString() is { Length: > 0 } month ? month : null), context.RequestAborted).ConfigureAwait(false);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
+    });
     app.MapGet("/api/health/{owner}/{repository}/delivery", async (string owner, string repository,
         HttpContext context, OwnerSessions sessions, GetDeliveryHistoryHandler history) =>
     {
@@ -442,6 +451,7 @@ public static class WorkspaceModule
             (Path: "/factory.css", File: "factory.css", Type: "text/css"),
             (Path: "/runtime.js", File: "runtime.js", Type: "text/javascript"), (Path: "/runtime.css", File: "runtime.css", Type: "text/css"),
             (Path: "/health.js", File: "health.js", Type: "text/javascript"), (Path: "/health.css", File: "health.css", Type: "text/css"),
+            (Path: "/practice-history.js", File: "practice-history.js", Type: "text/javascript"),
             (Path: "/delivery-history.js", File: "delivery-history.js", Type: "text/javascript"),
             (Path: "/delivery-comparison.js", File: "delivery-comparison.js", Type: "text/javascript"),
             (Path: "/issue.js", File: "issue.js", Type: "text/javascript"),

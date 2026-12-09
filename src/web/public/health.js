@@ -1,4 +1,5 @@
 import { readProjectionCache, writeProjectionCache, clearProjectionCache } from './read-projection-cache.js';
+import { practiceHistoryPanel, resetPracticeHistory } from './practice-history.js';
 import { deliveryHistoryPanel, resetDeliveryHistory } from './delivery-history.js';
 import { deliveryComparisonPanel, resetDeliveryComparison } from './delivery-comparison.js';
 import { displayContext, formatDate, relativeDate, updateWorkspaceAccount, workspaceSourceIdentityGeneration, validateWorkspaceSourceIdentity } from './workspace-ui.js';
@@ -61,6 +62,7 @@ function engineeringPractices(repository, row) {
   const message = node('p', practiceBusy ? 'Verifying the source commit, executed tests and enforcement…'
     : value?.reason || value?.facts?.reason || 'No practice assessment has been read. A workflow conclusion does not establish a passing gate.');
   message.setAttribute('role', 'status'); section.append(message);
+  section.append(practiceHistoryPanel(repository, { scope, actor: actingUserId, authorityLost: clear, enabled: sourceVerified && row.availability !== 'denied' }));
   if (!report || !catalog) return section;
   section.append(node('h3', 'Engineering level · ' + practiceLevel(row)));
   const missing = report.practices.filter(item => !item.certified && item.requiredFrom !== null);
@@ -74,7 +76,7 @@ function engineeringPractices(repository, row) {
     ['Repository ID', String(context.repository.id)], ['Ref / commit', context.ref + '\n' + context.commit],
     ['Scope', context.scope.id + ' · ' + context.scope.modules.join(', ')], ['Applicability profile', context.profile],
     ['Current evidence limit', catalog.maximumAgeDays + ' days; source compatibility and exact revision are also required'],
-    ['Coverage', 'One bounded Node test-suite producer. Other practice producers and historical comparisons are not supplied.']
+    ['Coverage', 'One bounded Node test-suite producer. Other practice producers are not supplied. Retained history is read separately.']
   ])); section.append(identity);
   const list = node('div', undefined, 'health-practices');
   for (const practice of report.practices) {
@@ -320,7 +322,7 @@ function render() {
         fragment.append(link('Back to project health', healthHref(selected)));
         fragment.append(run ? detail(selected, row, run) : node('p', 'This run is unavailable in the current bounded collection. No result is inferred.'));
       } else fragment.append(projectView(selected, row));
-      fragment.append(node('p', 'Trends unavailable for engineering assessments until comparable historical samples and definition-change boundaries are supplied. Delivery history is collected separately.', 'notice'));
+      fragment.append(node('p', 'Engineering and delivery history use separate private collections. Historical assessments do not certify the current revision.', 'notice'));
     }
   }
   root.replaceChildren(fragment);
@@ -330,7 +332,7 @@ function render() {
 }
 function clear(message, expired = false) {
   sourceVerified = false; deliveryRepositories = []; resetDeliveryComparison();
-  resetDeliveryHistory();
+  resetDeliveryHistory(); resetPracticeHistory();
   clearProjectionCache(scope);
   epoch++; scope = undefined; repositories.clear(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
   render(); byId('health-status').textContent = message;
@@ -338,7 +340,7 @@ function clear(message, expired = false) {
 async function refresh() {
   if (busy) return; busy = true; const requestEpoch = ++epoch;
   sourceVerified = false; resetDeliveryComparison();
-  resetDeliveryHistory();
+  resetDeliveryHistory(); resetPracticeHistory();
   byId('refresh').disabled = true; byId('health-status').textContent = repositories.size ? 'Showing saved observations while verifying current source authority…' : 'Verifying current source authority…';
   try {
     const sessionResponse = await fetch('/api/session', { cache: 'no-store', signal: AbortSignal.timeout(35000) });
