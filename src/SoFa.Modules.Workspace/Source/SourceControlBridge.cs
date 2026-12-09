@@ -50,6 +50,13 @@ internal sealed class SourceControlBridge : IDisposable
     finally { slots.Release(); }
   }
 
+  internal async Task<ControlReadResult> PracticeHistory(object request, CancellationToken cancellationToken)
+  {
+    if (!await slots.WaitAsync(0, cancellationToken).ConfigureAwait(false)) return new("unavailable", Reason: "Source observation slots are occupied.");
+    try { return await Run(request, true, (_, _) => throw new InvalidDataException("Historical reader cannot request source transport."), cancellationToken, "practice-history-read.mjs").ConfigureAwait(false); }
+    finally { slots.Release(); }
+  }
+
   private static async Task<ControlReadResult> Run(object request, bool observation,
       Func<JsonElement, CancellationToken, Task<ControlCallbackResult>> callback, CancellationToken cancellationToken, string script = "issue-control-read.mjs")
   {

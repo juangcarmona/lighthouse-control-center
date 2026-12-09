@@ -222,3 +222,34 @@
 .delivery-daily-values a { display: inline-flex; min-height: 32px; min-width: 32px; align-items: center; justify-content: center; }
 @media(max-width:700px) { .delivery-comparison-header .delivery-toolbar>button { grid-column: 1 / -1; } }
 @media(pointer:coarse) { .delivery-daily-values a { min-height: 44px; min-width: 44px; } }
+
+/* Retained assessments share Operate's flat, source-first engineering surface. */
+.practice-history { border-block: 1px solid var(--lh-border); margin-block: 24px; padding-block: 16px; min-width: 0; }
+.practice-history h3 { margin-top: 0; }
+.practice-history .delivery-toolbar { align-items: end; }
+.practice-history label { min-width: 0; max-width: 100%; }
+.practice-history select { display: block; max-width: 100%; min-height: 44px; }
+.practice-history input, .practice-history button { min-height: 44px; }
+.practice-history-caption { font-variant-numeric: tabular-nums; }
+.practice-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; margin-block: 12px 24px; }
+.practice-day { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 60px; padding: 4px; border: 1px solid var(--lh-border); font-variant-numeric: tabular-nums; color: var(--lh-text); background: var(--lh-surface); }
+.practice-day small { font-size: 11px; }
+.practice-day[data-state="absent"] { border-style: dashed; color: var(--lh-text-muted); }
+.practice-day[data-state="met"] { background: var(--lh-positive-surface); color: var(--lh-positive); }
+.practice-day[data-state="failing"], .practice-day[data-state="below-standard"] { background: var(--lh-negative-surface); color: var(--lh-negative); }
+.practice-day[aria-pressed="true"] { outline: 2px solid var(--lh-action); outline-offset: 1px; }
+.practice-test-chart { display: grid; gap: 10px; margin-block: 12px 24px; font-variant-numeric: tabular-nums; }
+.practice-test-row { display: grid; grid-template-columns: minmax(150px, 1fr) 2fr minmax(110px, auto); gap: 12px; align-items: center; }
+.practice-test-track { height: 14px; background: var(--lh-surface-muted); }
+.practice-test-bar { display: block; height: 100%; background: var(--lh-action); }
+.practice-table-scroll { overflow-x: auto; margin-block: 12px; }
+.practice-table-scroll table { border-collapse: collapse; width: 100%; min-width: 680px; text-align: left; font-variant-numeric: tabular-nums; }
+.practice-table-scroll th, .practice-table-scroll td { vertical-align: top; border-bottom: 1px solid var(--lh-border); padding: 10px; max-width: 320px; overflow-wrap: anywhere; }
+.practice-table-scroll caption { text-align: left; margin-bottom: 12px; }
+@media (max-width: 600px) {
+  .practice-days { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); }
+  .practice-test-row { grid-template-columns: 1fr auto; gap: 6px; }
+  .practice-test-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.health-project>#engineering { grid-column: 1 / -1; }

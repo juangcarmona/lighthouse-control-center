@@ -25,13 +25,15 @@ try {
   assert.deepEqual(JSON.parse(check.stdout), { valid: false });
   assert.equal(check.stderr, '');
   assert.deepEqual(await readFile(join(tools, 'issue-control-read.mjs')), await readFile('src/workspace-tools/issue-control-read.mjs'));
-  for (const file of ['practice-read.mjs', 'practice-assessment.mjs'])
+  for (const file of ['practice-read.mjs', 'practice-assessment.mjs', 'practice-history-read.mjs'])
     assert.deepEqual(await readFile(join(tools, file)), await readFile('src/workspace-tools/' + file));
   const practices = spawnSync(process.execPath, [join(tools, 'practice-read.mjs')], {
     cwd: directory, input: '{}\n', encoding: 'utf8', env: { PATH: process.env.PATH, NODE_NO_WARNINGS: '1' }, timeout: 10000,
   });
   assert.equal(practices.status, 0); assert.equal(JSON.parse(practices.stdout).result.availability, 'unavailable');
   assert.equal(practices.stderr, '');
+  const history = spawnSync(process.execPath, [join(tools, 'practice-history-read.mjs')], { cwd: directory, input: '{}\n', encoding: 'utf8', env: { PATH: process.env.PATH }, timeout: 10000 });
+  assert.equal(history.status, 0); assert.equal(JSON.parse(history.stdout).result.availability, 'unavailable'); assert.equal(history.stderr, '');
   assert.equal(JSON.parse(await readFile(join(tools, 'node_modules/yaml/package.json'), 'utf8')).version,
     JSON.parse(await readFile('node_modules/yaml/package.json', 'utf8')).version);
   await writeFile(join(directory, 'practice-source.mjs'), await readFile('tests/fixtures/practice-source.mjs'));

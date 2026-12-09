@@ -1,0 +1,597 @@
+{
+  "repository": {
+    "id": 1425429121,
+    "fullName": "juangcarmona/lighthouse-control-center"
+  },
+  "collector": "scripts/collect-practice-history.mjs",
+  "sourceRevision": "6745103d1a25b46b1b908e4377fee4fde52a4e7d",
+  "collectedAt": "2026-12-09T05:33:17.075Z",
+  "transport": "operator-authorized GitHub CLI GETs; not connected App-user acceptance",
+  "requests": 18,
+  "retainedProjectionSha256": "84d6415de3fa53aec8957e10448310966a2b6832bc84e338fc3402ec52c65577",
+  "assessment": {
+    "schemaVersion": 1,
+    "kind": "current-practice-assessment",
+    "catalogVersion": "1.0.0",
+    "levelVersion": "1.0.0",
+    "assessedAt": "2026-12-09T05:33:07.613Z",
+    "context": {
+      "repository": {
+        "id": 1425429121,
+        "fullName": "juangcarmona/lighthouse-control-center"
+      },
+      "ref": "refs/heads/main",
+      "commit": "6745103d1a25b46b1b908e4377fee4fde52a4e7d",
+      "scope": {
+        "id": "repository-node-tests",
+        "modules": [
+          "node-test-suite"
+        ]
+      },
+      "profile": "web-application"
+    },
+    "level": "unverified",
+    "levels": {
+      "L1": {
+        "demonstrated": false,
+        "gaps": [
+          {
+            "practice": "secrets",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "vulnerabilities",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "sast",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          }
+        ]
+      },
+      "L2": {
+        "demonstrated": false,
+        "gaps": [
+          {
+            "practice": "secrets",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "vulnerabilities",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "sast",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "coverage",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "specifications",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "sbom",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "licenses",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          }
+        ]
+      },
+      "L3": {
+        "demonstrated": false,
+        "gaps": [
+          {
+            "practice": "secrets",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "vulnerabilities",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "sast",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "coverage",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "specifications",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "sbom",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "licenses",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "complexity",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          },
+          {
+            "practice": "dast",
+            "state": "missing",
+            "reasons": [
+              "no exact repository/revision/scope observation"
+            ]
+          }
+        ]
+      }
+    },
+    "practices": [
+      {
+        "practice": "secrets",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 1,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "vulnerabilities",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 1,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "sast",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 1,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "tests",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 1,
+        "state": "met",
+        "gaps": [],
+        "enforcement": {
+          "status": "verified",
+          "merge": true,
+          "sources": [
+            "https://api.github.com/repos/juangcarmona/lighthouse-control-center/rulesets/25811673"
+          ],
+          "ci": true
+        },
+        "enforcementGaps": [],
+        "certified": true,
+        "observation": {
+          "schemaVersion": 1,
+          "catalogVersion": "1.0.0",
+          "definitionVersion": "1.0.0",
+          "practice": "tests",
+          "repository": {
+            "id": 1425429121,
+            "fullName": "juangcarmona/lighthouse-control-center"
+          },
+          "ref": "refs/heads/main",
+          "commit": "6745103d1a25b46b1b908e4377fee4fde52a4e7d",
+          "scope": {
+            "id": "repository-node-tests",
+            "modules": [
+              "node-test-suite"
+            ]
+          },
+          "mode": "blocking",
+          "applicability": {
+            "status": "applicable",
+            "profile": "web-application",
+            "reason": "Declared tests in native step: Verify repository, specifications and product citations",
+            "source": "https://github.com/juangcarmona/lighthouse-control-center/blob/6745103d1a25b46b1b908e4377fee4fde52a4e7d/.github/workflows/verify.yml"
+          },
+          "collection": {
+            "expected": 1,
+            "collected": 1,
+            "exclusions": []
+          },
+          "measurements": {
+            "declared": 157,
+            "executed": 157,
+            "passed": 157,
+            "failed": 0,
+            "skipped": 0,
+            "todo": 0,
+            "cancelled": 0
+          },
+          "source": {
+            "workflow": ".github/workflows/verify.yml",
+            "runId": 48232590076,
+            "attempt": 1,
+            "jobId": 148059863988,
+            "url": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988",
+            "result": "success",
+            "observedAt": "2026-12-09T05:08:50Z",
+            "producer": {
+              "name": "github-actions-tap",
+              "version": "1.0.0"
+            },
+            "reportDigest": "sha256:3c9ea1b57cc5829e5ea537ceec75eb79aa9e5e590f156236694671853538bbc9"
+          }
+        }
+      },
+      {
+        "practice": "coverage",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 2,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "specifications",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 2,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "sbom",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 2,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "licenses",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 2,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "complexity",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 3,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "dast",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": 3,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "mutation",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": null,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "hygiene",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": null,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "performance",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": null,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      },
+      {
+        "practice": "restoration",
+        "definitionVersion": "1.0.0",
+        "requiredFrom": null,
+        "state": "missing",
+        "gaps": [
+          "no exact repository/revision/scope observation"
+        ],
+        "enforcement": null,
+        "enforcementGaps": [],
+        "certified": false,
+        "observation": null
+      }
+    ],
+    "states": [
+      "met",
+      "below-standard",
+      "failing",
+      "missing",
+      "partial",
+      "stale",
+      "unavailable",
+      "not-applicable"
+    ]
+  },
+  "summary": {
+    "schemaVersion": 1,
+    "kind": "historical-practice-summary",
+    "currentCertification": false,
+    "period": {
+      "start": "2026-12-01T00:00:00.000Z",
+      "end": "2027-01-01T00:00:00.000Z"
+    },
+    "groups": [
+      {
+        "context": {
+          "repository": {
+            "id": 1425429121,
+            "fullName": "juangcarmona/lighthouse-control-center"
+          },
+          "ref": "refs/heads/main",
+          "scope": {
+            "id": "repository-node-tests",
+            "modules": [
+              "node-test-suite"
+            ]
+          },
+          "profile": "web-application"
+        },
+        "catalogVersion": "1.0.0",
+        "levelVersion": "1.0.0",
+        "coverage": {
+          "expectedSamples": null,
+          "observedSamples": 1,
+          "missingSamples": null,
+          "unknownSamplingCoverage": true,
+          "expectedPracticeSlots": 14,
+          "observedPractices": 1,
+          "missingPractices": 13,
+          "unknownPractices": 0
+        },
+        "observedDefinitions": {
+          "tests@1.0.0/1.0.0": 1
+        },
+        "incompatibleObservations": 0,
+        "levelDistribution": {
+          "unverified": 1,
+          "L0": 0,
+          "L1": 0,
+          "L2": 0,
+          "L3": 0
+        },
+        "practiceStates": {
+          "met": 1,
+          "below-standard": 0,
+          "failing": 0,
+          "missing": 13,
+          "partial": 0,
+          "stale": 0,
+          "unavailable": 0,
+          "not-applicable": 0
+        },
+        "gaps": {
+          "secrets: no exact repository/revision/scope observation": 1,
+          "vulnerabilities: no exact repository/revision/scope observation": 1,
+          "sast: no exact repository/revision/scope observation": 1,
+          "coverage: no exact repository/revision/scope observation": 1,
+          "specifications: no exact repository/revision/scope observation": 1,
+          "sbom: no exact repository/revision/scope observation": 1,
+          "licenses: no exact repository/revision/scope observation": 1,
+          "complexity: no exact repository/revision/scope observation": 1,
+          "dast: no exact repository/revision/scope observation": 1,
+          "mutation: no exact repository/revision/scope observation": 1,
+          "hygiene: no exact repository/revision/scope observation": 1,
+          "performance: no exact repository/revision/scope observation": 1,
+          "restoration: no exact repository/revision/scope observation": 1
+        },
+        "measurementTrends": {
+          "tests.cancelled": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "first": 0,
+            "last": 0,
+            "firstAt": "2026-12-09T05:08:50Z",
+            "lastAt": "2026-12-09T05:08:50Z",
+            "firstSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988",
+            "lastSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988"
+          },
+          "tests.declared": {
+            "count": 1,
+            "min": 157,
+            "max": 157,
+            "first": 157,
+            "last": 157,
+            "firstAt": "2026-12-09T05:08:50Z",
+            "lastAt": "2026-12-09T05:08:50Z",
+            "firstSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988",
+            "lastSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988"
+          },
+          "tests.executed": {
+            "count": 1,
+            "min": 157,
+            "max": 157,
+            "first": 157,
+            "last": 157,
+            "firstAt": "2026-12-09T05:08:50Z",
+            "lastAt": "2026-12-09T05:08:50Z",
+            "firstSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988",
+            "lastSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988"
+          },
+          "tests.failed": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "first": 0,
+            "last": 0,
+            "firstAt": "2026-12-09T05:08:50Z",
+            "lastAt": "2026-12-09T05:08:50Z",
+            "firstSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988",
+            "lastSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988"
+          },
+          "tests.passed": {
+            "count": 1,
+            "min": 157,
+            "max": 157,
+            "first": 157,
+            "last": 157,
+            "firstAt": "2026-12-09T05:08:50Z",
+            "lastAt": "2026-12-09T05:08:50Z",
+            "firstSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988",
+            "lastSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988"
+          },
+          "tests.skipped": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "first": 0,
+            "last": 0,
+            "firstAt": "2026-12-09T05:08:50Z",
+            "lastAt": "2026-12-09T05:08:50Z",
+            "firstSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988",
+            "lastSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988"
+          },
+          "tests.todo": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "first": 0,
+            "last": 0,
+            "firstAt": "2026-12-09T05:08:50Z",
+            "lastAt": "2026-12-09T05:08:50Z",
+            "firstSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988",
+            "lastSource": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988"
+          }
+        },
+        "sources": [
+          "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/48232590076/attempts/1#job-148059863988"
+        ],
+        "supersededSources": []
+      }
+    ],
+    "retention": "Source receipts remain subject to existing retention obligations; this summary authorizes no deletion"
+  },
+  "timerActivated": false,
+  "productionDeployment": false
+}
