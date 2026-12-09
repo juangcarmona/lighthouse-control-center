@@ -1,0 +1,24 @@
+{
+  "demonstrationData": true,
+  "browserSpecification": "tests/browser/practice-history.spec.mjs",
+  "layouts": [
+    1440,
+    390
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "capturesSha256": {
+    "before-1440-dark.png": "02abde9a9bf057ff130658b48b68bcbf5203ab340b3091d930ba97f3e297ccad",
+    "before-1440-light.png": "b0c5498e859b17006be5566c811c6a34926f62fd53c8d7154c14f8c14c0184df",
+    "before-390-dark.png": "dc1c1fcb9412aec5aa47b8de21c560d2681e33d712fcfad18c2646199cd53985",
+    "before-390-light.png": "e75e5086e19561cad451ccd5b15aa8e990600d1208bb7a6ecb322375a9665320",
+    "history-1440-dark.png": "81bbc010cf48cf5c34386e16fbe7f4a5d941deaae86972cbe79c3b1123970085",
+    "history-1440-light.png": "28263f49fc14cc03b809af7a34999b92e8cd6831e0e1dcf78ab5a9897e9ee2e5",
+    "history-390-dark.png": "54bc6a5cfbbcb7464fe1ee86035039dbd0ce55fd2abe44fd264e6eced2331b8c",
+    "history-390-light.png": "8d7f759ca5de30f2412210360cb1d6b5061e91ac229557541febc734458730ed"
+  },
+  "ownerVisualApproval": false,
+  "connectedAppUserAcceptance": false
+}

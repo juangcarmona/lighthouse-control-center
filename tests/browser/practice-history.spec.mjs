@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile, mkdir } from 'node:fs/promises';
+import { readPracticeAssessment } from '../../src/workspace-tools/practice-assessment.mjs';
+import { fixture as practiceSource } from '../fixtures/practice-source.mjs';
 import { appendPracticeAssessment } from '../../src/reporting/practice-history.mjs';
 import { practiceHistoryFixture } from '../fixtures/practice-history.mjs';
 const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
@@ -79,6 +81,23 @@ test('history completion reaches the current Engineering view after another asse
   await page.getByRole('button', { name: 'Read engineering practices', exact: true }).click();
   await expect(page.locator('.practice-test-row')).toHaveCount(3);
   await expect(page.getByRole('button', { name: 'Read practice history', exact: true })).toBeEnabled();
+});
+test('absent practices exclude superseded receipt days and keep genuinely source-less assessments', async ({ page }) => {
+  const state = await fixture(page), original = state.facts.assessments[0], retry = structuredClone(original);
+  retry.assessedAt = '2026-12-04T12:00:00Z';
+  const observation = retry.practices.find(p => p.observation).observation;
+  observation.source.attempt = 3; observation.source.url = observation.source.url.replace('attempts/2', 'attempts/3'); observation.source.observedAt = '2026-12-04T11:00:00Z';
+  state.facts = appendPracticeAssessment(null, original, original.assessedAt).value;
+  state.facts = appendPracticeAssessment(state.facts, retry, retry.assessedAt).value;
+  const adapter = practiceSource({ repository }), now = '2026-12-05T12:00:00Z';
+  const missing = await readPracticeAssessment({ repository, repositoryId: 42, now }, { ...adapter,
+    request: path => path.includes('/actions/runs?') ? { total_count: 0, workflow_runs: [] } : adapter.request(path) });
+  state.facts = appendPracticeAssessment(state.facts, missing.assessment, now).value;
+  await page.getByRole('button', { name: 'Read practice history', exact: true }).click();
+  await page.getByLabel('Practice', { exact: true }).selectOption('coverage');
+  await expect(page.getByRole('button', { name: '2026-12-01: missing', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '2026-12-04: missing', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: '2026-12-05: missing', exact: true })).toBeVisible();
 });
 for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`practice history visual contract ${width} ${theme}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 1000 }); await fixture(page);

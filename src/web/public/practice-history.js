@@ -62,7 +62,11 @@ export function practiceHistoryPanel(repository, { scope, actor, authorityLost, 
       && g.context.ref === first.context.ref && g.context.profile === first.context.profile && g.context.scope.id === first.context.scope.id
       && JSON.stringify(g.context.scope.modules) === JSON.stringify(first.context.scope.modules));
     const sources = new Set(matching?.sources ?? []);
-    const active = rows.filter(({ p }) => !p.observation || sources.has(p.observation.source.url)).sort((a, b) => Date.parse(a.receipt.assessedAt) - Date.parse(b.receipt.assessedAt));
+    const active = rows.filter(({ receipt }) => {
+      const observations = receipt.practices.filter(p => p.observation).map(p => p.observation);
+      // Retry selection belongs to the whole receipt, including when the selected practice has no producer.
+      return observations.every(o => sources.has(o.source.url));
+    }).sort((a, b) => Date.parse(a.receipt.assessedAt) - Date.parse(b.receipt.assessedAt));
     const days = new Map(); for (const row of active) days.set(row.receipt.assessedAt.slice(0, 10), row);
     root.append(el('h4', 'Daily assessment states'), el('p', 'UTC collection dates · latest retained assessment per day in this scope. Select a captured day to inspect every receipt for it. No interpolation between captures.'));
     const calendar = el('div', undefined, 'practice-days'); calendar.setAttribute('role', 'group'); calendar.setAttribute('aria-label', 'Daily assessment states');
