@@ -1,5 +1,5 @@
 import { test as base, expect } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const repository = process.env.LCC_E2E_REPOSITORY;
 const issue = Number(process.env.LCC_E2E_ISSUE);
@@ -102,6 +102,87 @@ test('live anonymous denial returns no protected issue information', async ({ re
   const response = await request.get('/api/issues/' + repository + '/' + issue, { maxRedirects: 0 });
   expect([401, 403]).toContain(response.status());
   expect(await response.text()).not.toContain('"issue"');
+});
+
+test('live delivery evidence distinguishes an exact integrated result from an unmerged proposal', async ({ signedPage: page }, info) => {
+  const pullNumber = Number(process.env.LCC_E2E_DELIVERY_PR);
+  const proposalNumber = Number(process.env.LCC_E2E_UNMERGED_PROPOSAL_PR);
+  const mergedRevision = process.env.LCC_E2E_MERGE_REVISION;
+  test.skip(!process.env.LCC_E2E_DELIVERY_PR || !process.env.LCC_E2E_UNMERGED_PROPOSAL_PR || !mergedRevision,
+    'Select an integrated PR, an unmerged proposal and an independently observed merge revision.');
+  expect(Number.isSafeInteger(pullNumber) && pullNumber > 0).toBe(true);
+  expect(Number.isSafeInteger(proposalNumber) && proposalNumber > 0 && proposalNumber !== pullNumber).toBe(true);
+  expect(mergedRevision).toMatch(/^[a-f0-9]{40}$/);
+  info.annotations.push({ type: 'requirement', description: 'FR-DELIVERY-EVIDENCE / issue #56' });
+  const methods = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.origin === new URL(origin).origin && url.pathname.startsWith('/api/')) methods.push(request.method());
+  });
+  const evidencePath = '/api/issues/' + repository + '/' + issue + '/evidence';
+  await page.goto(issuePath);
+  await expect(page.locator('#issue-body')).not.toBeEmpty();
+  const pending = page.waitForResponse(response => new URL(response.url()).pathname === evidencePath
+    && response.request().method() === 'GET', { timeout: 60000 });
+  await page.locator('.issue-evidence-details > summary').click();
+  const response = await pending;
+  expect(response.status()).toBe(200);
+  const evidence = await response.json();
+  expect(evidence.availability).toBe('available');
+  expect(Number.isSafeInteger(evidence.repositoryId) && evidence.repositoryId > 0).toBe(true);
+  expect(Number.isSafeInteger(evidence.issueId) && evidence.issueId > 0).toBe(true);
+  const pull = evidence.pullRequests.find(value => value.number === pullNumber);
+  const proposal = evidence.pullRequests.find(value => value.number === proposalNumber);
+  expect(pull?.availability).toBe('available');
+  expect(pull.sourceUrl).toBe('https://github.com/' + repository + '/pull/' + pullNumber);
+  expect(pull.headRevision).toMatch(/^[a-f0-9]{40}$/);
+  expect(proposal?.integration.availability).toBe('unconfirmed');
+  expect(proposal.integration.revision).toBeNull();
+  const integrated = pull.integration;
+  expect(integrated.availability).toBe('available');
+  expect(integrated.revision).toBe(mergedRevision);
+  expect(integrated.targetBranch).toBe(integrated.defaultBranch);
+  expect(integrated.checks.some(check => check.revisionBinding === 'exact'
+    && check.headRevision === mergedRevision && check.status === 'completed' && check.conclusion === 'success')).toBe(true);
+  expect(integrated.runs.length).toBeGreaterThan(0);
+  for (const run of integrated.runs) {
+    expect(run.revision).toBe(mergedRevision);
+    expect(run.branch).toBe(integrated.defaultBranch);
+    expect(run.event).toBe('push');
+    expect(Number.isSafeInteger(run.attempt) && run.attempt > 0).toBe(true);
+    expect(run.sourceUrl).toBe('https://github.com/' + repository + '/actions/runs/' + run.id);
+  }
+  const card = page.locator('#related-pr-' + pullNumber);
+  await card.getByText('Integration and exact-commit observations', { exact: true }).click();
+  await expect(card).toContainText('Integrated revision: ' + mergedRevision);
+  await expect(card.getByRole('link', { name: 'Inspect integrated commit' }))
+    .toHaveAttribute('href', 'https://github.com/' + repository + '/commit/' + mergedRevision);
+  await expect(card).toContainText('Deployment evidence is unavailable');
+  await expect(card).toContainText('not delivery acceptance');
+  await expect(page.locator('#later-stage-capabilities')).toContainText('does not expose typed Implement, Integrate or Review actions');
+  await expect(page.locator('#later-stage-capabilities button')).toHaveCount(0);
+  for (const width of [1440, 390]) for (const theme of ['light', 'dark']) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(value => document.documentElement.dataset.lhTheme = value, theme);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await card.locator('h3').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath('live-integration-' + width + '-' + theme + '.png') });
+  }
+  expect(methods.length).toBeGreaterThan(0);
+  expect(methods.every(method => method === 'GET')).toBe(true);
+  const sourceEvidence = {
+    requirement: 'FR-DELIVERY-EVIDENCE',
+    repository, issue, repositoryId: evidence.repositoryId, issueId: evidence.issueId,
+    observedAt: evidence.observedAt, conversationPage: evidence.conversationPage,
+    pullRequest: pullNumber, headRevision: pull.headRevision, mergedRevision,
+    unmergedProposal: proposalNumber, checks: integrated.checks, runs: integrated.runs,
+    reports: evidence.reports.map(report => ({ commentId: report.commentId, availability: report.availability,
+      runId: report.runId, attempt: report.attempt, reason: report.reason })),
+    sourceWritePerformed: false, limits: evidence.scope,
+  };
+  const evidenceFile = info.outputPath('source-delivery.json');
+  await writeFile(evidenceFile, JSON.stringify(sourceEvidence, null, 2) + '\n');
+  await info.attach('source-delivery', { path: evidenceFile, contentType: 'application/json' });
 });
 
 test('live prepared comment recovery keeps confirmation beside the editor without sending', async ({ signedPage: page }, info) => {
