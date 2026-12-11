@@ -1,0 +1,314 @@
+{
+  "requirement": "FR-DELIVERY-EVIDENCE",
+  "repository": "juangcarmona/lighthouse-control-center",
+  "issue": 53,
+  "repositoryId": 1425429121,
+  "issueId": 6042250368,
+  "observedAt": "2026-12-11T12:35:16.5425124+00:00",
+  "conversationPage": 1,
+  "pullRequest": 197,
+  "headRevision": "1884d299db40aace5d0867b3c2499de412e75ce8",
+  "mergedRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+  "unmergedProposal": 147,
+  "checks": [
+    {
+      "name": "📥 Dispatch selected stage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:32:01Z",
+      "completedAt": "2026-11-16T21:32:00Z",
+      "id": 133628157935,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43960955572/job/133628157935",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "epic-triage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:31:34Z",
+      "completedAt": "2026-11-16T21:31:33Z",
+      "id": 133627891913,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43960955572/job/133627891913",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "client-control",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:31:34Z",
+      "completedAt": "2026-11-16T21:31:33Z",
+      "id": 133627890594,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43960955572/job/133627890594",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "route",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:31:37Z",
+      "completedAt": "2026-11-16T21:32:00Z",
+      "id": 133627889424,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43960955572/job/133627889424",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "pr-state",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:31:37Z",
+      "completedAt": "2026-11-16T21:32:10Z",
+      "id": 133627888925,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43960955572/job/133627888925",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "📥 Dispatch selected stage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:17:30Z",
+      "completedAt": "2026-11-16T21:17:29Z",
+      "id": 133619531569,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43958526515/job/133619531569",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "epic-triage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:17:16Z",
+      "completedAt": "2026-11-16T21:17:15Z",
+      "id": 133619393395,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43958526515/job/133619393395",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "client-control",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:17:16Z",
+      "completedAt": "2026-11-16T21:17:15Z",
+      "id": 133619392807,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43958526515/job/133619392807",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "pr-state",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:17:18Z",
+      "completedAt": "2026-11-16T21:17:38Z",
+      "id": 133619391469,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43958526515/job/133619391469",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "route",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:17:18Z",
+      "completedAt": "2026-11-16T21:17:29Z",
+      "id": 133619391148,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43958526515/job/133619391148",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "route",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:13:32Z",
+      "completedAt": "2026-11-16T21:13:27Z",
+      "id": 133617127704,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957858079/job/133617127704",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "📥 Dispatch selected stage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:13:27Z",
+      "completedAt": "2026-11-16T21:13:27Z",
+      "id": 133617076188,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957858079/job/133617076188",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "epic-triage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:13:27Z",
+      "completedAt": "2026-11-16T21:13:27Z",
+      "id": 133617075035,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957858079/job/133617075035",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "pr-state",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-11-16T21:13:27Z",
+      "completedAt": "2026-11-16T21:13:27Z",
+      "id": 133617074169,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957858079/job/133617074169",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "client-control",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:13:29Z",
+      "completedAt": "2026-11-16T21:13:38Z",
+      "id": 133617072216,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957858079/job/133617072216",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:09:40Z",
+      "completedAt": "2026-11-16T21:17:12Z",
+      "id": 133614733909,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957187988/job/133614733909",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    },
+    {
+      "name": "Verify Lighthouse foundation",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:09:38Z",
+      "completedAt": "2026-11-16T21:09:59Z",
+      "id": 133614733191,
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957187915/job/133614733191",
+      "headRevision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "revisionBinding": "exact"
+    }
+  ],
+  "runs": [
+    {
+      "id": 43957187915,
+      "attempt": 1,
+      "revision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:09:35Z",
+      "updatedAt": "2026-11-16T21:10:00Z",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957187915",
+      "artifactsAvailability": "available",
+      "artifacts": []
+    },
+    {
+      "id": 43957187988,
+      "attempt": 1,
+      "revision": "0069825d17719f4cee07672b7c8461e43f6f1322",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-16T21:09:35Z",
+      "updatedAt": "2026-11-16T21:17:12Z",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957187988",
+      "artifactsAvailability": "available",
+      "artifacts": [
+        {
+          "name": "sofa-web-evidence",
+          "id": 14272284019,
+          "expired": false,
+          "compressedBytes": 11835263,
+          "availability": "listed"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "commentId": 6864654436,
+      "availability": "unavailable",
+      "runId": 43502235307,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6881940158,
+      "availability": "unavailable",
+      "runId": 43620828254,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6882716196,
+      "availability": "unavailable",
+      "runId": 43627239386,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6883446336,
+      "availability": "unavailable",
+      "runId": 43632242715,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6886924537,
+      "availability": "unavailable",
+      "runId": 43657973447,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6887175943,
+      "availability": "unavailable",
+      "runId": 43661067629,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6887506523,
+      "availability": "unavailable",
+      "runId": 43662642723,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6887856155,
+      "availability": "unavailable",
+      "runId": 43665138937,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6888166439,
+      "availability": "unavailable",
+      "runId": 43667517738,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    },
+    {
+      "commentId": 6889537115,
+      "availability": "unavailable",
+      "runId": 43675653513,
+      "attempt": 1,
+      "reason": "Required artifact is missing, expired, ambiguous or beyond 2 MiB compressed."
+    }
+  ],
+  "sourceWritePerformed": false,
+  "limits": "At most 10 Lighthouse reports and 10 explicitly referenced PRs from this conversation page. Additional references and other pages may contain more evidence; current command eligibility remains a separate source decision."
+}
