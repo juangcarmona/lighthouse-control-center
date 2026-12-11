@@ -1,5 +1,7 @@
 # Lighthouse skill catalog adoption — issue #124
 
+Historical December 10 receipt. The [December 11 published upgrade](published-upgrade-20261211.md) supersedes this package selection and resolves the remaining workflow pins. The original limitations and failed checks below retain their observation scope.
+
 ## Result
 
 This draft adopts the published Lighthouse skill catalog into the Control Center checkout on branch `chore/124-skills-catalog-adoption`, based on Control Center `main` `2c0c1e89023de42bdf6576848f2dcbcce4498791`. The migration is installed and idempotent. One workflow-pin update remains blocked because the SDLC workflow installer would change repository-owned controls; the exact conflict is recorded below. This is source and local verification evidence only.
