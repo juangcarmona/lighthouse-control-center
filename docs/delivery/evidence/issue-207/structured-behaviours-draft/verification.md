@@ -28,3 +28,11 @@ Each positive scenario now starts with authoritative source evidence correlated 
 ## Limits
 
 The seven new work-command examples remain unimplemented, unmapped to executable cases and without run evidence. At receipt creation, no product approval, apply, archive, baseline edit, push or issue write had occurred. This corrective commit remains unpublished; no approval, application or issue write has since been performed. Historical green verification and standalone profile checks do not replace a green full verify on the final tree.
+
+## Post-receipt integration — 2026-12-13 (local only)
+
+- Merged `origin/main` at `f79343aaee6643eebc16835cb4780e484a46c046` into this branch with ordinary merge commit `6f160f93c45529abadc6d53230313cd44928629c`; no conflicts. The merge adds dependency/security records and tooling documentation. It does not change the Product Change, accepted model, overlay, or bindings.
+- `npm ci` passed with Node `v24.22.3` and npm `11.19.1`; 461 packages added, 0 vulnerabilities.
+- `prodshape change validate chg-lcc-structured-behaviours-001`: 0 errors and 0 warnings across 87 accepted artifacts and 1 live change. Product validation has 0 errors and 4 existing `PRODUCT029` warnings in the separate `chg-access-continuity-001`; ProductShape doctor and managed integration checks passed.
+- Strict OpenSpec validation passed 27/27. Citation verification exited successfully: 83 consumer documents classified, 73 bound and 10 exempt; 386 citations include 96 existing stale references, with 0 tampered or unresolved. Security scan passed; Markdown lint passed (556 files, 0 issues); `git diff --check` passed.
+- No full verification rerun is claimed. The earlier full-verify failure and historical successful checks above remain unchanged. These are local integration results only; no push, product approval, apply, archive, baseline edit, or issue write occurred.
