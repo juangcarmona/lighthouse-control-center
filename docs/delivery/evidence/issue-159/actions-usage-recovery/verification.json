@@ -4,7 +4,7 @@
   "issue": 159,
   "pullRequest": 200,
   "sourceHead": "f2db77f3b509fbf75b0edc480b7b64c440f704cb",
-  "integrationBase": "26ba59eb169312b70a34217062aea91178517288",
+  "integrationBase": "f79343aaee6643eebc16835cb4780e484a46c046",
   "fixtureOnly": true,
   "ownerAcceptance": "pending",
   "inputHashes": [
@@ -52,5 +52,22 @@
       "path": "docs/delivery/evidence/issue-159/actions-usage-recovery/actions-usage-390-light.png",
       "sha256": "f6c4edc52ff0867ac7e47926855cab19f3bd83802c854272c807ac3203630d07"
     }
-  ]
+  ],
+  "reviewCandidate": "1e4cffb35dc6ee2bf4bf42a4a18ef83833e868d8",
+  "previousCandidate": "18b48b6ac88af77c7eac65d146fd0be1e19774cb",
+  "verification": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "command": "TMPDIR=/tmp/lcc-159-tests.qQgbkY npm run verify",
+    "result": "passed",
+    "nodeTests": "161/161",
+    "browserTests": "218/218",
+    "dotnetRuntimeTests": "38/38",
+    "dotnetWebTests": "397/397",
+    "openspec": "28/28",
+    "securityHistoryCommits": "543",
+    "npmAuditVulnerabilities": 0,
+    "postMergeMainCi": "passed; verify 49132357053; foundation 49132357108",
+    "ownerAcceptance": "pending; fixture screenshots only"
+  }
 }

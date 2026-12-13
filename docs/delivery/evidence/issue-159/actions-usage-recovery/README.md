@@ -5,7 +5,7 @@ This receipt records local review evidence for the Actions usage read surface. T
 ## Source and limits
 
 - PR #200 source: `f2db77f3b509fbf75b0edc480b7b64c440f704cb`.
-- Integrated review base: `main` at `26ba59eb169312b70a34217062aea91178517288`.
+- Review candidate: `1e4cffb35dc6ee2bf4bf42a4a18ef83833e868d8`, merging the PR work with `main` at `f79343aaee6643eebc16835cb4780e484a46c046`.
 - The feature reads Actions usage through a connected GitHub user grant and labels coverage, source timestamps, and limitations. Billing remains unsupported/unknown; elapsed job intervals, cache bytes, and listed artifact bytes do not imply cost or complete account usage.
 - The exact PR run/attempt is inspected only when selected. The source query is bounded to the first 100 jobs or artifacts. Partial, malformed, missing, and unavailable values remain distinct.
 - Temporary source failures retain a prior sample only as stale with its original observation times. Permission or account-scope loss clears it; a same-scope permission restoration or explicit retry performs a fresh read. A delayed rejection of an old credential does not revoke a replacement grant.
@@ -13,17 +13,15 @@ This receipt records local review evidence for the Actions usage read surface. T
 
 ## Verification
 
-Commands ran in `/home/juan/worktrees/lcc-159-actions-usage`, using the owned mode-0700 temporary directory `/tmp/lcc-159-tests.qQgbkY` where noted. No live provider, shared infrastructure, dispatch, or source write was used.
+Commands ran in `/home/juan/worktrees/lcc-159-actions-usage`. `npm ci` and `npm run verify` used Node `v24.22.3`, npm `11.19.1`, and the owned mode-0700 temporary directory `/tmp/lcc-159-tests.qQgbkY`. No live provider, shared infrastructure, dispatch, or source write was used.
 
-1. `npm ci` — passed; npm reported 9 dependency audit advisories, left unchanged.
-2. `TMPDIR=/tmp/lcc-159-tests.qQgbkY dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter FullyQualifiedName~ActionsUsageTests` — 15 passed.
-3. `TMPDIR=/tmp/lcc-159-tests.qQgbkY npx playwright test tests/browser/actions-usage.spec.mjs` — 14 passed. This includes delayed permission loss, pending-read cancellation, same-scope restoration, transient failure retry, exact-run disclosure, and four viewport/theme variants.
-4. `TMPDIR=/tmp/lcc-159-tests.qQgbkY npm run verify` — documentation lint passed; all 161 Node tests passed; the required secret scanner then stopped the sequence after reporting four history findings with redacted diagnostics. No scanner configuration or allowlist was changed. Checks later in the command chain therefore were run separately.
-5. `TMPDIR=/tmp/lcc-159-tests.qQgbkY npm run verify:dotnet` — Release build passed; Runtime tests 38/38 and Web tests 397/397 passed (435 total).
-6. `TMPDIR=/tmp/lcc-159-tests.qQgbkY npm run test:visual` — 50 passed, including the 4 Actions Usage screenshots.
-7. `TMPDIR=/tmp/lcc-159-tests.qQgbkY npm run test:browser` — 218 passed.
-8. Product validation, integration integrity, product doctor, strict OpenSpec validation (28/28), product citation verification, and ArcShape link validation exited successfully. Existing ProductShape/citation warnings remain in their outputs (4 impact warnings and 105 stale citations); they were not changed by this work.
-9. Impeccable detector `4.10.0` ran explicitly. It warned that the linked `/tokens.css` resolves to a missing `src/web/public/tokens.css`, so color/custom-property analysis is incomplete, and reported existing findings in shared app styles and other pages. No visual style changes were made to address unrelated findings.
+1. `npm ci` — passed; 461 packages installed and npm reported 0 audit vulnerabilities. The existing Puppeteer install-script approval warning was not changed.
+2. Before PR #281 reached `main`, full `npm run verify` stopped at the secret scanner, which reported four redacted history findings. No scanner configuration or allowlist was changed. That result is retained as historical evidence; after merging the reviewed #281 scanner correction, the same full command passed.
+3. An intervening Node 24 verification attempt used a private temp directory below a shared cache path whose ancestor was mode 0775. It produced 157/161 Node passes and four temp-parent/identity setup failures. Re-running with the private `/tmp/lcc-159-tests.qQgbkY` directory passed all Node checks; no source or test change was made to address the environment failure.
+4. On candidate `1e4cffb35dc6ee2bf4bf42a4a18ef83833e868d8`, `TMPDIR=/tmp/lcc-159-tests.qQgbkY npm run verify` — passed: documentation lint; Node tests 161/161; secret scan over 543 commits/history, index, and worktree; ProductShape validation, integration integrity, and doctor; strict OpenSpec 28/28; product citation verification; ArcShape validation; .NET Release build with 0 warnings/errors; Runtime tests 38/38; Web tests 397/397; browser tests 218/218. ProductShape validation emitted 4 existing impact warnings and citation verification emitted 105 existing stale-citation warnings; neither blocked the command.
+5. The focused feature checks and four fixture screenshots were also run before this updated base: Actions usage .NET tests 15/15, focused browser tests 14/14, and visual tests 50/50. The full browser run on the review candidate includes the Actions Usage scenarios and their four viewport/theme variants.
+6. Impeccable detector `4.10.0` ran explicitly. It warned that linked `/tokens.css` resolves to missing `src/web/public/tokens.css`, so color/custom-property analysis is incomplete, and reported existing findings in shared app styles and other pages. No unrelated visual styles were changed.
+7. The merged #281 main commit's post-merge CI later completed successfully (verify run `49132357053`; foundation run `49132357108`). This local run does not replace owner-side source qualification.
 
 ## Fixture screenshots
 
