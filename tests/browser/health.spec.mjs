@@ -59,7 +59,7 @@ test('health fleet to project to exact contributing source is read-only and hone
   await expect(page.locator('.health-detail')).toContainText('Not supplied by this source observation');
   await expect(page.locator('.health-detail')).toContainText('numeric unit not applicable');
   await expect(page.locator('.health-detail img')).toHaveCount(0);
-  await expect(page.locator('#health-results')).toContainText('Trends unavailable');
+  await expect(page.locator('#health-results')).toContainText('Engineering and delivery history use separate private collections');
   expect(state.methods.every(method => method === 'GET')).toBe(true);
 });
 test('health exposes only a configured secure Grafana dashboard link', async ({ page }) => {

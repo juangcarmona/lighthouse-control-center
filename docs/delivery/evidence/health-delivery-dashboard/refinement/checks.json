@@ -1,0 +1,83 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "focus": "Daily series exploration, stable calendar positions and exact-value inspection",
+      "browserPassed": 21,
+      "log": "/tmp/lcc-dashboard-round1.log"
+    },
+    {
+      "round": 2,
+      "focus": "Paired elapsed-state comparisons with explicit month, units and population",
+      "browserPassed": 21,
+      "log": "/tmp/lcc-dashboard-round2.log"
+    },
+    {
+      "round": 3,
+      "focus": "Readable calendar ticks, large axis values, daily source table and narrow controls",
+      "browserPassed": 22,
+      "log": "/tmp/lcc-dashboard-round3-final.log"
+    }
+  ],
+  "verification": {
+    "initialFullCommand": "npm run verify",
+    "initialExitCode": 1,
+    "passedStages": [
+      "docs lint",
+      "Node tests:157",
+      "secret checks",
+      "ProductShape validation/integration/doctor",
+      "strict OpenSpec",
+      "ProductShape citations",
+      "arc42 link validation"
+    ],
+    "interruption": "Internal CLR error 0x80131506 during .NET build, before .NET tests; source unchanged for the retry",
+    "remainingCommands": [
+      {
+        "command": "npm run verify:dotnet",
+        "exitCode": 0,
+        "log": "/tmp/lcc-dashboard-refinement-verify-dotnet.log"
+      },
+      {
+        "command": "npm run test:browser",
+        "exitCode": 0,
+        "log": "/tmp/lcc-dashboard-refinement-test-browser.log"
+      }
+    ],
+    "retryEnvironment": {
+      "DOTNET_PROCESSOR_COUNT": "4",
+      "TMPDIR": "Private owner-only temporary directory directly under home; removed afterwards"
+    },
+    "passedTests": {
+      "node": 157,
+      "runtimeDotnet": 38,
+      "webDotnet": 380,
+      "browser": 195
+    },
+    "preExistingWarnings": "Product validation:4; provider OpenSpec citation scan:96 stale historical citations, no unresolved/tampered references. Changed FR-PROJECT-HEALTH citations remain current."
+  },
+  "visual": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "height": 900,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "axeViolations": 0,
+    "pageOverflow": false,
+    "fixture": "Explicitly labelled demonstration data; actual product browser assets. Before=fdd8c1c, candidate=current. Same inputs in each pair.",
+    "review": "Separate read-only reviewer inspected all12 viewport/full/waits captures; ship recommendation with no findings, pending final exact-head receipts in PR."
+  },
+  "impeccable": {
+    "version": "4.10.0",
+    "manualDetector": [],
+    "runs": 1,
+    "automaticHooks": false
+  },
+  "runtime": "Direct sequential host commands; /harness managed-command wrapper unavailable. No claim of harness receipts.",
+  "connectedOwnerAcceptance": "pending; source review and fixture proof do not establish connected-owner acceptance",
+  "mergeAndProduction": "Not authorized or claimed"
+}

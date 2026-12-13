@@ -1,0 +1,17 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "base": "8507ea6e1358526996d9d8a908c06fb622553108",
+  "purpose": "candidate-review",
+  "sourceDigest": "8c77a7cd38828240ecf2ce77c6f5c7ac9dabb8a2fb245113be494e06e8a96af3",
+  "files": {
+    "src/web/public/delivery-comparison.js": "84452b60008aaa8a54f4067ff9873517ddd135f924b150b165a211e8bcf59c1c",
+    "src/web/public/health.css": "aeede10de9630b9814afe4d0879c22e12c7fd470209b0e129689e3d4c94593e6",
+    "tests/browser/delivery-comparison.spec.mjs": "944ca55bb7e7873251399240bb9fb3eb0ff4155f17882f0c7494033e1d8fd8a9",
+    ".agents/context/PRODUCT.md": "5d954ee09fd89e0b8860cda9aac97d4e7709e8bce2d9ab54200e09a5fd7feae7",
+    ".agents/context/DESIGN.md": "ba6e88eecff1792218cbf35ce87d5a5e0c7f3d9587affd4ac1c16ad928b4a934",
+    ".impeccable/config.json": "96e7f74185615a3a1b471733a2a061d99c6606d23ded1d7981e288026919cc75",
+    "docs/design/impeccable.md": "f38699150e5c7f72a31e05d424003fede87c1fc58e6d4d383ef9c7564206de49",
+    "tests/impeccable-integration.test.mjs": "75f9a315d4b5734240af111bee19980dd2fccce626bee393d936ff4405163380"
+  }
+}

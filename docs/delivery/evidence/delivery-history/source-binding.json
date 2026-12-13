@@ -1,0 +1,26 @@
+{
+  "base": "137df044e871cab6ead7222442a1fb064d611849",
+  "revision": "45e7ade189df9d85f3c364a17dde5d2769084b5319966b1f619f3a51a187f47f",
+  "method": "SHA-256 of sorted compact JSON file fingerprint map; exact Git commit and CI are recorded separately on the PR",
+  "files": {
+    "package.json": "9d97d6aa58e51e6cd08c5511053afca0bcb654684937950e24162daa470b69cb",
+    "scripts/collect-delivery-history.mjs": "1eb15178f220bcbab00ed3d63a05f2612fc8a1239a8a6482d4eb66f17ee20739",
+    "scripts/reporting/lcc-delivery-history.service": "63d1c16a44975e1b103e6f5e0bf9e02a66b6dac2277d6cace329d442991d3427",
+    "scripts/reporting/lcc-delivery-history.timer": "ebc428b6e151c8177f6bff2a363ada5975d3e94381fc012c0efe0e6536655d06",
+    "src/SoFa.Modules.Workspace/Source/GetDeliveryHistoryHandler.cs": "3e0fee6395fbec99648424b2039653e590c6f578836d858fa92b7c37cf2de8f8",
+    "src/SoFa.Modules.Workspace/WorkspaceModule.cs": "8bee9d62402fcf859c00c36017b7b2b06ce03fcf215a13585fc270005954f3c1",
+    "src/SoFa.Modules.Workspace/WorkspaceOptions.cs": "598016bc60bbb75994c216ef53f860b8c681bf8982ba53751b09b27b3fbfa04e",
+    "src/SoFa.Web/SoFa.Web.csproj": "e6a3b682f5ce89e23a58fb5188e2772ca6f558901fc3018a25e44c3b934ebde9",
+    "src/reporting/collect.mjs": "a6a6dd4635f8c37cfd1ebfbe0a392ff0769d9fd97d7380fd796ef41bd08130cc",
+    "src/reporting/delivery-history.mjs": "23e5953d06d7daa1baa55044a378ae7dfccf737780d7734b2fb9f9154b2a1ac5",
+    "src/web/public/delivery-history.js": "8f79f06b3156f6464b705785f872f0081610eb1c02131f27b8862e3d56699bf4",
+    "src/web/public/health.css": "66081067f0a51d24391b9a00d0a7f81f49b80cec886d1cbe2e2ea44e568721d1",
+    "src/web/public/health.js": "b955fa4dd49f19d89f4c8183dceb47e159b261ef78d942a15e91b69874b6b349",
+    "tests/SoFa.Web.Tests/DeliveryHistoryTests.cs": "a2b6c1546769526968e78241dd8296773aeb885592c0bcfba9a65fca5550a71b",
+    "tests/SoFa.Web.Tests/SourceControlTests.cs": "bb4e3afe136c6c35c793017e0b3b17c1c0170f58b90e764eed675e2b327b62a0",
+    "tests/browser/delivery-history.spec.mjs": "addfae9f6e9a361933be9959f9c24bf2b77a2d187812fc8c484b8b4a714d143b",
+    "tests/browser/issue-fixture-server.mjs": "52992323eeb0b80b6ef5cc9eea321092dabd0fdc0a049dfdf1b80bfd53ab677e",
+    "tests/delivery-history.test.mjs": "b19938daeb108a0bd578c93ed57e0890dfa55725778bf3eb3dac1a46a80711b6",
+    "tests/frontend-architecture.test.mjs": "2ff2da47e8bf801f3be291145b1d2a60684cf089b04eb2410f6ff4b872483aff"
+  }
+}

@@ -10,7 +10,23 @@ Current Actions and Contents authority is required, with the existing explicit-p
 
 Expand a practice to inspect its measurement state, certification, definition, applicability, measurements, collection, source run/attempt/job and enforcement. A `met` measurement with unknown merge enforcement is not a certified mandatory control. The SDK's age and definition checks govern freshness. Missing security evidence keeps an overall level unverified; absence never implies L0. Mutation and other complementary practices retain the installed catalog's semantics.
 
-Fleet rows show only explicitly inspected assessments. Saved assessments retain their source time and must be read again to check the current branch commit and freshness. A refresh does not download all projects' logs. Account or repository authority loss removes the affected facts; a failed explicit read replaces the in-memory and saved result with an unavailable state. If saving fails, the old snapshot is removed. Reloading or returning to the fleet cannot restore that superseded verdict. Historical trends remain unavailable because this increment supplies no retained assessment history.
+Fleet rows show only explicitly inspected assessments. Saved assessments retain their source time and must be read again to check the current branch commit and freshness. A refresh does not download all projects' logs. Account or repository authority loss removes the affected facts; a failed explicit read replaces the in-memory and saved result with an unavailable state. If saving fails, the old snapshot is removed. Reloading or returning to the fleet cannot restore that superseded verdict. Retained history is collected and read separately; it never certifies the current revision.
+
+## Retained monthly history
+
+An independent operator collects the same SDK assessment with GET-only GitHub CLI credentials. The web application still reads through the connected user; it cannot start collection or use the operator credential. From a checked-out, installed repository:
+
+```sh
+npm run report:practices -- --repo owner/repository --directory /absolute/private/reporting
+```
+
+Use the existing `SoFa:Reporting:Directory` for the application reader. The Linux directory must belong to the service/operator user, have mode `0700`, safe parents and no symlinks. Files are `0600`. The collector keeps immutable `repositoryId-practices-YYYY-MM-UUID.json` receipts and atomically publishes `repositoryId-practices-YYYY-MM.json`. A writer lock prevents simultaneous updates; after a crash, inspect the originals and ensure no collector is running before explicitly removing its `.lock` member. The feature authorizes no deletion. Limit collection to 64 receipts and 2 MiB per month; reaching either limit stops collection while preserving the previous projection. Failed, contradictory and unavailable reads cannot erase history.
+
+Each invocation allows at most 64 GETs, 1 MiB per response/log, 30 seconds per request and a 60-second source budget. Raw logs and credentials are excluded from receipts. Re-reading identical source evidence does not add a sample. Changed evidence for the same identity stops as a conflict; later retry attempts remain retained, while the shared SDK chooses the effective attempt. No collection cadence is assumed, so sampling coverage stays unknown.
+
+For optional daily scheduling, an operator may use a user timer with `OnCalendar=*-*-* 02:00:00 UTC` and `Persistent=true`, pointing its oneshot `ExecStart` at the absolute Node executable, this checkout's `scripts/collect-practice-history.mjs`, the explicit repository and private directory. Use `UMask=0077`. Authenticate `gh` separately as the operator; never place tokens in a command, timer or retained receipt. This change does not install or activate a timer.
+
+In project Engineering quality, select a month and **Read practice history**. The read-only endpoint rechecks current Actions/Contents authority and reaggregates original receipts through the installed SDK. Calendar dates refer to UTC assessment collection dates; the evidence table separately shows source execution dates. The latest retained assessment per day is selectable. No capture is not zero; unsupported measurements stay unavailable. Graphs show SDK-selected source attempts, with exact zero-based test counts, and separate incompatible scopes and definitions. The evidence table retains older attempts and exact commits, source links, definitions and scope. No historical level average is computed. A failed read or authority change clears the visible history; it is not browser-cached.
 
 ## Verification
 

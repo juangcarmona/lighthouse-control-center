@@ -14,6 +14,7 @@ internal sealed class WorkspaceOptions
   public string? GitHubClientId { get; init; }
   public long? GitHubAppId { get; init; }
   public string? TelemetryDashboardUrl { get; init; }
+  public string? DeliveryHistoryDirectory { get; init; }
   [System.Text.Json.Serialization.JsonIgnore]
   public RuntimeOptions Runtime { get; init; } = new();
   [System.Text.Json.Serialization.JsonIgnore]
@@ -103,6 +104,9 @@ internal sealed class WorkspaceOptions
       GitHubAppId = section["GitHub:AppId"] is { } appId
           ? long.TryParse(appId, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var parsed) && parsed is > 0 and <= 9_007_199_254_740_991
               ? parsed : throw new InvalidOperationException("Configure a valid numeric GitHub App ID.") : null,
+      DeliveryHistoryDirectory = string.IsNullOrWhiteSpace(section["Reporting:Directory"]) ? null
+          : PrivateDirectory(section["Reporting:Directory"]) ? section["Reporting:Directory"]
+          : throw new InvalidOperationException("Configure an absolute private reporting directory."),
       Runtime = RuntimeOptions.Load(section.GetSection("Runtime"), repositories),
     };
   }

@@ -6,6 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="../SoFa.Modules.Workspace/SoFa.Modules.Workspace.csproj" />
     <Content Include="../../scripts/validate-stage-result.mjs" Link="workspace-tools/validate-stage-result.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../reporting/*.mjs" Link="workspace-tools/reporting/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../workspace-tools/runtime-inventory.mjs" Link="workspace-tools/runtime-inventory.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 
     <Content Include="../workspace-tools/issue-control-read.mjs" Link="workspace-tools/issue-control-read.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
