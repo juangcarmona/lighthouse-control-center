@@ -1,0 +1,66 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "mainRevision": "2c0c1e89023de42bdf6576848f2dcbcce4498791",
+  "servedRevision": "9a91bf1621b4e81404a69515a147d1f377d0d220",
+  "sharedGitTree": "acec20a98cacd1a9a8bdcd1b5e810329fd4cf50c",
+  "live": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "sourceWritePerformed": false
+  },
+  "browserHandling": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "kind": "synthetic responses"
+  },
+  "nativeHandling": {
+    "passed": 46,
+    "failed": 0,
+    "skipped": 0,
+    "kind": "retained Release test assembly from lcc-179-practice-history; not rebuilt in this increment"
+  },
+  "nodeProjectionChecks": {
+    "passed": 8,
+    "failed": 0
+  },
+  "harnessSha256": "5e8d9c6e9359c71686d0ee3c71fe2db29f41322d1723669f1736fd46b09f66ff",
+  "files": {
+    "live-integration-390-light.png": "433012697fec0e840f5645dc1d7960c03d35925080364edeb8a1f1e3b72fc882",
+    "live-integration-390-dark.png": "67e7c5a2e8a29f04e850b0d5aeaf090cbe9fa179cf443337e9e5b17eb3f72005",
+    "live-integration-1440-light.png": "1cbec1fe2bbdb0b4cb8ce579ac9935a0f8ef2639f55f98ee19d085e6767c6b15",
+    "source-delivery.json": "868ca0fbeb42b15df142a6ce404656f8c6b5a9c313469a059525a7b37bf6f161",
+    "live-integration-1440-dark.png": "08a7792d6bf40836f49f1d1316a18e3197d02b75caded5977374f5e54df5bcb8"
+  },
+  "nodeSuite": {
+    "passed": 161,
+    "failed": 0,
+    "skipped": 0,
+    "privateTemporaryDirectory": true
+  },
+  "verificationInterruptions": [
+    "Three protected-storage/setup tests failed under group-writable temporary parents; the final unchanged-source suite passed using an owned 0700 temporary directory."
+  ],
+  "fullVerification": {
+    "exitCode": 0,
+    "nodePassed": 161,
+    "nativePassed": 420,
+    "browserPassed": 204,
+    "browserDurationMinutes": 7.0,
+    "logSha256": "877ab959bbcc1f234fb53fb8965ff018424fc4bf63e8451a4881f5699e20cb73"
+  },
+  "lockedRestore": {
+    "exitCode": 0,
+    "package": "Microsoft.Bcl.Cryptography",
+    "version": "10.0.16",
+    "samePatchAsPr278": true
+  },
+  "lighthouseVersions": {
+    "cli": "0.13.25",
+    "sdlc": "0.29.0",
+    "ui": "0.2.1",
+    "changed": false
+  }
+}

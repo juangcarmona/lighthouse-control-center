@@ -36,3 +36,7 @@ For unattended work, read [the current delivery grant](docs/runbooks/lighthouse-
 For every interface change, read [the Lighthouse design guide](docs/design/DESIGN.md) and [the Control Center visual contract](docs/design/control-center.md). Use the Lighthouse website as the visual reference for shell, density, typography and component shape. Verify the changed screen in light/dark and narrow/desktop layouts with the visual and browser checks. Token usage and green accessibility checks alone do not establish visual conformance. For an action, separately prove its source result or report the exact unresolved failure; a visible disabled form is not a working action.
 
 Use `npm run verify` for the scaffold's deterministic checks. Update it and the CI workflow when new build, test, lint, or security tools are adopted. Report checks actually run and any known limitations.
+
+## Impeccable context
+
+Impeccable reads `.agents/context/PRODUCT.md` and `.agents/context/DESIGN.md` as adapters to the canonical ProductShape model, Lighthouse guide and Control Center visual contract. Read the relevant linked documents; the tool does not expand them automatically. Do not create a competing product definition with Impeccable init or overwrite managed design files with document. Follow [the integration guide](docs/design/impeccable.md). Automatic design hooks remain intentionally disabled; run the detector explicitly after UI changes.

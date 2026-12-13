@@ -1,0 +1,16 @@
+{
+  "base": "3ef8fa5f65acaa43aa1371a8a2a9257b8bb5b2fc",
+  "correctionParent": "2945dd80db4d84c83fc3cd02329dcc4b0956b4fa",
+  "method": "SHA-256 of sorted compact JSON file fingerprint map; exact Git candidate and CI are recorded on the PR",
+  "revision": "471930bfbad0c082ba41db4b4ab963eb839bc10e63cf42cc1f9edd5a6c88022c",
+  "files": {
+    "src/SoFa.Modules.Workspace/WorkspaceModule.cs": "2a03070ba4ab1327b742976e6cc6f244ca204dd1d562ddba5a2af8278aa92a01",
+    "src/web/public/delivery-comparison.js": "88d43181ab0abe0280d9752583b60647573abe1e41fcc33461999e9c83c35a83",
+    "src/web/public/delivery-history.js": "d991056696391bf7b32fc82e58eaaacfa7ab036e824bc54d405174475e0380e8",
+    "src/web/public/health.css": "79f428f37bc8f2b1e28da431e179b00a7b13e63b7fecfb1fda8629f54ad7a480",
+    "src/web/public/health.js": "f9a797f96980ba9a328bfa79b6c4321aab55acbb3931edf9f54683bfa569140d",
+    "tests/browser/delivery-comparison.spec.mjs": "59897483b300ae9307311e84847c33348a8d7a3706ee7b24674e0ab48741e8f1",
+    "tests/browser/issue-fixture-server.mjs": "4b03f4ccab6c85a74d8394f8d6ebae1298018be49889a0c2978531a0c4536fa7",
+    "tests/frontend-architecture.test.mjs": "a90db3a0ff70448cbcdbec9b1fe3912dac2fd691ba1b7844f8f20efd328c5590"
+  }
+}

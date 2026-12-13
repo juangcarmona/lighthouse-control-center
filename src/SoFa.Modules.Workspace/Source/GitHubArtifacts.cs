@@ -12,7 +12,7 @@ internal sealed partial class GitHubTransport
   internal async Task<ArtifactJson> ReadArtifactAsync(string repository, long artifactId, string token, string member,
       SourceRequestGuard guard, CancellationToken cancellationToken)
   {
-    if (artifactId <= 0 || member is not ("request.json" or "envelope.json" or "result.json"))
+    if (artifactId <= 0 || member is not ("request.json" or "envelope.json" or "result.json" or "dispatch.json"))
       return new("unavailable", "Unsupported artifact identity or member.");
     using var request = new HttpRequestMessage(HttpMethod.Get,
         "https://api.github.com/repos/" + repository + "/actions/artifacts/" + artifactId.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/zip");
@@ -26,7 +26,9 @@ internal sealed partial class GitHubTransport
       var pendingSource = BeginRequest(guard, () => client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, readToken));
       if (pendingSource is null) return new("disconnected", "The acting account changed.");
       using var source = await pendingSource.ConfigureAwait(false);
-      if (source.StatusCode == HttpStatusCode.Unauthorized) return new("disconnected", "GitHub rejected the connected-user credential.");
+      if (source.StatusCode == HttpStatusCode.Unauthorized) return guard.RejectCredential?.Invoke(token) == false
+          ? new("unavailable", "Source authorization changed during the read; refresh the observation.")
+          : new("disconnected", "GitHub rejected the connected-user credential.");
       if (source.StatusCode != HttpStatusCode.Found || source.Headers.Location is not { IsAbsoluteUri: true } location
           || location.Scheme != "https" || location.UserInfo.Length != 0
           || !(location.Host.EndsWith(".blob.core.windows.net", StringComparison.OrdinalIgnoreCase)
@@ -74,7 +76,8 @@ internal sealed partial class GitHubTransport
             || ((entry.ExternalAttributes >> 16) & 0xF000) == 0xA000)
           return new("unavailable", "Artifact member paths, uniqueness or 4 MiB expanded bound are invalid.");
         if (!entry.FullName.EndsWith('/') && !(path.EndsWith(".json", StringComparison.Ordinal)
-            || path.EndsWith(".md", StringComparison.Ordinal) || path.EndsWith(".txt", StringComparison.Ordinal)))
+            || path.EndsWith(".md", StringComparison.Ordinal) || path.EndsWith(".txt", StringComparison.Ordinal)
+            || path == "reserved" && entry.Length == 64))
           return new("unavailable", "Artifact contains an unsupported member type.");
       }
       var selected = archive.GetEntry(member);

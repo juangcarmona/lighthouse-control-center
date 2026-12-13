@@ -1,0 +1,142 @@
+{
+  "kind": "operator-read-only-diagnostic",
+  "observedAt": "2026-12-04T15:17:13.165Z",
+  "acceptance": "Not a connected App-user application acceptance",
+  "context": {
+    "repository": {
+      "id": 1425429121,
+      "fullName": "juangcarmona/lighthouse-control-center"
+    },
+    "ref": "refs/heads/main",
+    "commit": "831dd0df8edb04e4ea5e112fbe3588efa6323775",
+    "scope": {
+      "id": "repository-node-tests",
+      "modules": [
+        "node-test-suite"
+      ]
+    },
+    "profile": "web-application"
+  },
+  "catalogVersion": "1.0.0",
+  "levelVersion": "1.0.0",
+  "level": "unverified",
+  "tests": {
+    "practice": "tests",
+    "definitionVersion": "1.0.0",
+    "requiredFrom": 1,
+    "state": "stale",
+    "gaps": [
+      "evidence is future-dated or exceeds 14 days"
+    ],
+    "enforcement": null,
+    "enforcementGaps": [],
+    "certified": false,
+    "observation": {
+      "schemaVersion": 1,
+      "catalogVersion": "1.0.0",
+      "definitionVersion": "1.0.0",
+      "practice": "tests",
+      "repository": {
+        "id": 1425429121,
+        "fullName": "juangcarmona/lighthouse-control-center"
+      },
+      "ref": "refs/heads/main",
+      "commit": "831dd0df8edb04e4ea5e112fbe3588efa6323775",
+      "scope": {
+        "id": "repository-node-tests",
+        "modules": [
+          "node-test-suite"
+        ]
+      },
+      "mode": "blocking",
+      "applicability": {
+        "status": "applicable",
+        "profile": "web-application",
+        "reason": "Declared tests in native step: Verify repository, specifications and product citations",
+        "source": "https://github.com/juangcarmona/lighthouse-control-center/blob/831dd0df8edb04e4ea5e112fbe3588efa6323775/.github/workflows/verify.yml"
+      },
+      "collection": {
+        "expected": 1,
+        "collected": 1,
+        "exclusions": []
+      },
+      "measurements": {
+        "declared": 127,
+        "executed": 127,
+        "passed": 127,
+        "failed": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "source": {
+        "workflow": ".github/workflows/verify.yml",
+        "runId": 44466274594,
+        "attempt": 1,
+        "jobId": 135364703166,
+        "url": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/44466274594/attempts/1#job-135364703166",
+        "result": "success",
+        "observedAt": "2026-11-19T05:43:01Z",
+        "producer": {
+          "name": "github-actions-tap",
+          "version": "1.0.0"
+        },
+        "reportDigest": "sha256:f070dfcb196390770c117b024fcaf5fe7bb4894dda113659901d5b03e996f3ac"
+      }
+    }
+  },
+  "otherPractices": [
+    {
+      "practice": "secrets",
+      "state": "missing"
+    },
+    {
+      "practice": "vulnerabilities",
+      "state": "missing"
+    },
+    {
+      "practice": "sast",
+      "state": "missing"
+    },
+    {
+      "practice": "coverage",
+      "state": "missing"
+    },
+    {
+      "practice": "specifications",
+      "state": "missing"
+    },
+    {
+      "practice": "sbom",
+      "state": "missing"
+    },
+    {
+      "practice": "licenses",
+      "state": "missing"
+    },
+    {
+      "practice": "complexity",
+      "state": "missing"
+    },
+    {
+      "practice": "dast",
+      "state": "missing"
+    },
+    {
+      "practice": "mutation",
+      "state": "missing"
+    },
+    {
+      "practice": "hygiene",
+      "state": "missing"
+    },
+    {
+      "practice": "performance",
+      "state": "missing"
+    },
+    {
+      "practice": "restoration",
+      "state": "missing"
+    }
+  ]
+}

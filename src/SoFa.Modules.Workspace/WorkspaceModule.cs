@@ -25,6 +25,10 @@ public static class WorkspaceModule
     services.AddSingleton<GetIssueContextHandler>();
     services.AddSingleton<GetIssueEvidenceHandler>();
     services.AddSingleton<GetFactoryPageHandler>();
+    services.AddSingleton<GetRepositoryConfigurationHandler>();
+    services.AddSingleton<GetPracticeAssessmentHandler>();
+    services.AddSingleton<GetPracticeHistoryHandler>();
+    services.AddSingleton<GetDeliveryHistoryHandler>();
     services.AddSingleton<RuntimeReadSlots>();
     services.AddSingleton<GetHostInventoryHandler>();
     services.AddSingleton<GetRepositoryRunnersHandler>();
@@ -85,11 +89,14 @@ public static class WorkspaceModule
     {
       if (context.User.Identity?.IsAuthenticated == true && sessions.Get(context.User) is { } current
           && await provider.EnsureCurrentAsync(current, context.RequestAborted).ConfigureAwait(false) == ProviderAuthority.Current)
-      { context.Response.Redirect("/workspace/operations"); return Results.Empty; }
+      { context.Response.Redirect(ReturnPath(context.Request.Query["returnUrl"].ToString(), settings.Origin)); return Results.Empty; }
       var token = antiforgery.GetAndStoreTokens(context).RequestToken!;
+      var localSignOut = sessions.GetAuthenticatedRequest(context) is not null
+          ? Form("/auth/logout", token, "Sign out locally") : "";
       return Html("Lighthouse Control Center", "<p>Sign in with your configured identity provider to open the private workspace.</p>"
               + (context.Request.Query["access"] == "denied" ? "<p role=\"alert\">Sign-in was not accepted. Use the configured owner account and complete the required sign-in.</p>" : "")
-              + Form("/auth/login", token, "Sign in"));
+              + Form("/auth/login", token, "Sign in", ReturnPath(context.Request.Query["returnUrl"].ToString(), settings.Origin))
+              + localSignOut);
     }).AllowAnonymous();
     app.MapGet("/health/live", () => Results.Text("live")).AllowAnonymous();
     foreach (var asset in new[] { (Path: "/workspace-ui.js", File: "workspace-ui.js", Type: "text/javascript"),
@@ -100,7 +107,10 @@ public static class WorkspaceModule
     app.MapPost("/auth/login", async (HttpContext context, IAntiforgery antiforgery) =>
     {
       if (!await Csrf(context, antiforgery).ConfigureAwait(false)) return;
-      await context.ChallengeAsync(IdentitySchemes.Oidc, new AuthenticationProperties { RedirectUri = "/workspace" }).ConfigureAwait(false);
+      var form = await context.Request.ReadFormAsync(context.RequestAborted).ConfigureAwait(false);
+      if (form["returnUrl"].Count > 1) { context.Response.StatusCode = 400; return; }
+      await context.ChallengeAsync(IdentitySchemes.Oidc, new AuthenticationProperties
+      { RedirectUri = ReturnPath(form["returnUrl"].ToString(), settings.Origin) }).ConfigureAwait(false);
     }).AllowAnonymous();
     app.MapPost("/auth/logout", async (HttpContext context, IAntiforgery antiforgery, OwnerSessions sessions) =>
     {
@@ -119,6 +129,8 @@ public static class WorkspaceModule
       var feedback = context.Request.Query["connection"].ToString() switch
       {
         "connected" => "GitHub account connected. Current repository authority is shown below.",
+        "refreshed" => "GitHub credentials refreshed. Repository permissions are checked again below.",
+        "refreshunavailable" => "GitHub credentials could not be refreshed. Retry or reconnect your account.",
         "confirmationrequired" => "Review the verified replacement account and confirm it explicitly below.",
         "rejected" => "The connection request was not accepted. Start a new connection if needed.",
         "unavailable" => "GitHub authorization could not be verified. Try connecting again.",
@@ -149,6 +161,7 @@ public static class WorkspaceModule
               + (string.IsNullOrEmpty(settings.GitHubClientId) ? "<h2>GitHub setup required</h2><p>Register the development GitHub App, then connect your GitHub account to load repository operations.</p>"
                   : Form("/connections/github/start", token, "Connect GitHub account"))
               + "<div id=\"github-disconnect\"" + (canDisconnect ? "" : " hidden") + ">"
+              + Form("/connections/github/refresh", token, "Refresh GitHub permissions")
               + Form("/connections/github/disconnect", token, "Disconnect GitHub") + "</div>"
               + "<p><a href=\"/workspace/operations\">Open fleet operations</a></p>"
               + "<p>Disconnect removes the locally stored GitHub grant for this owner across active sessions. To revoke the provider-side grant too, use <a href=\"https://github.com/settings/apps/authorizations\" rel=\"noreferrer\">GitHub authorized Apps</a>.</p>"
@@ -184,6 +197,14 @@ public static class WorkspaceModule
       await sessions.RotateCookieAsync(context, record).ConfigureAwait(false);
       sessions.TouchUserActivity(record.Id);
       context.Response.Redirect("/workspace");
+    });
+    app.MapPost("/connections/github/refresh", async (HttpContext context, IAntiforgery antiforgery, OwnerSessions sessions, GitHubAuthorization github) =>
+    {
+      if (!await Csrf(context, antiforgery).ConfigureAwait(false)) return;
+      var record = sessions.Get(context.User)!;
+      var connection = await github.RefreshAsync(record, context.RequestAborted).ConfigureAwait(false);
+      sessions.TouchUserActivity(record.Id);
+      context.Response.Redirect("/workspace?connection=" + (connection is null ? "refreshunavailable" : "refreshed"));
     });
     app.MapPost("/connections/github/disconnect", async (HttpContext context, IAntiforgery antiforgery, OwnerSessions sessions) =>
     {
@@ -235,10 +256,27 @@ public static class WorkspaceModule
       return Results.Json(result, statusCode: result.Availability switch
       { "invalid" => 400, "denied" => 403, "disconnected" => 409, "unavailable" => 503, _ => 200 });
     });
+    app.MapGet("/api/repositories/{owner}/{repository}/configuration", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetRepositoryConfigurationHandler configuration) =>
+    {
+      var result = await configuration.Handle(new(sessions.Get(context.User)!, owner + "/" + repository), context.RequestAborted).ConfigureAwait(false);
+      var payload = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(result);
+      if (payload.Length > 2 * 1024 * 1024)
+        return Results.Json(result with
+        {
+          Availability = "unavailable",
+          Coverage = "unknown",
+          Sources = [],
+          Facts = [],
+          Reasons = ["The projected configuration exceeded the 2 MiB response limit; no partial facts were returned."]
+        }, statusCode: 503);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "invalid" => 400, "denied" => 403, "disconnected" => 409, "unavailable" => 503, _ => 200 });
+    });
     app.MapGet("/workspace/attention", async (HttpContext context, OwnerSessions sessions) =>
     {
       sessions.TouchUserActivity(sessions.Get(context.User)!.Id);
-      return Results.Content(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", "attention.html"), context.RequestAborted).ConfigureAwait(false), "text/html");
+      return await WorkspacePage(context, sessions.Get(context.User)!, "attention.html").ConfigureAwait(false);
     });
     foreach (var route in new[] { "/workspace/factory", "/workspace/repositories", "/workspace/repositories/{owner}/{repository}" })
     {
@@ -247,7 +285,7 @@ public static class WorkspaceModule
         sessions.TouchUserActivity(sessions.Get(context.User)!.Id);
         if (context.Request.RouteValues["owner"] is string owner && context.Request.RouteValues["repository"] is string repository
             && !settings.Repositories.Contains(owner + "/" + repository, StringComparer.OrdinalIgnoreCase)) return (IResult)Results.NotFound();
-        return Results.Content(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", "factory.html"), context.RequestAborted).ConfigureAwait(false), "text/html");
+        return await WorkspacePage(context, sessions.Get(context.User)!, "factory.html").ConfigureAwait(false);
       });
     }
     app.MapGet("/api/issues/{owner}/{repository}/{number:int}", async (string owner, string repository, int number,
@@ -287,6 +325,29 @@ public static class WorkspaceModule
       return Results.Json(result, statusCode: result.Availability switch
       { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
     });
+    app.MapGet("/api/health/{owner}/{repository}/practices", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetPracticeAssessmentHandler practices) =>
+    {
+      var result = await practices.Handle(new(sessions.Get(context.User)!, owner + "/" + repository), context.RequestAborted).ConfigureAwait(false);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
+    });
+    app.MapGet("/api/health/{owner}/{repository}/practice-history", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetPracticeHistoryHandler history) =>
+    {
+      var result = await history.Handle(new(sessions.Get(context.User)!, owner + "/" + repository,
+          context.Request.Query["month"].ToString() is { Length: > 0 } month ? month : null), context.RequestAborted).ConfigureAwait(false);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
+    });
+    app.MapGet("/api/health/{owner}/{repository}/delivery", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetDeliveryHistoryHandler history) =>
+    {
+      var result = await history.Handle(new(sessions.Get(context.User)!, owner + "/" + repository,
+          context.Request.Query["month"].ToString() is { Length: > 0 } month ? month : null), context.RequestAborted).ConfigureAwait(false);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "denied" => 403, "disconnected" => 409, "unavailable" => 503, "invalid" => 400, _ => 200 });
+    });
     app.MapGet("/api/controls/csrf", (HttpContext context, IAntiforgery antiforgery) =>
         Results.Json(new { token = antiforgery.GetAndStoreTokens(context).RequestToken }));
     app.MapPost("/api/issues/{owner}/{repository}/{number:int}/controls", async (string owner, string repository, int number,
@@ -321,17 +382,17 @@ public static class WorkspaceModule
     app.MapGet("/workspace/issues", async (HttpContext context, OwnerSessions sessions) =>
     {
       sessions.TouchUserActivity(sessions.Get(context.User)!.Id);
-      return Results.Content(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", "factory.html"), context.RequestAborted).ConfigureAwait(false), "text/html");
+      return await WorkspacePage(context, sessions.Get(context.User)!, "factory.html").ConfigureAwait(false);
     });
     app.MapGet("/workspace/issues/{owner}/{repository}/{number:int}", async (HttpContext context, OwnerSessions sessions) =>
     {
       sessions.TouchUserActivity(sessions.Get(context.User)!.Id);
-      return Results.Content(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", "issue.html"), context.RequestAborted).ConfigureAwait(false), "text/html");
+      return await WorkspacePage(context, sessions.Get(context.User)!, "issue.html").ConfigureAwait(false);
     });
     app.MapGet("/workspace/operations", async (HttpContext context, OwnerSessions sessions) =>
     {
       sessions.TouchUserActivity(sessions.Get(context.User)!.Id);
-      return Results.Content(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", "index.html"), context.RequestAborted).ConfigureAwait(false), "text/html");
+      return await WorkspacePage(context, sessions.Get(context.User)!, "factory.html").ConfigureAwait(false);
     });
     foreach (var route in new[] { "/workspace/health", "/workspace/health/{owner}/{repository}", "/workspace/health/{owner}/{repository}/runs/{run:long}" })
     {
@@ -340,13 +401,13 @@ public static class WorkspaceModule
         sessions.TouchUserActivity(sessions.Get(context.User)!.Id);
         if (context.Request.RouteValues["owner"] is string owner && context.Request.RouteValues["repository"] is string repository
             && !settings.Repositories.Contains(owner + "/" + repository, StringComparer.OrdinalIgnoreCase)) return (IResult)Results.NotFound();
-        return Results.Content(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", "health.html"), context.RequestAborted).ConfigureAwait(false), "text/html");
+        return await WorkspacePage(context, sessions.Get(context.User)!, "health.html").ConfigureAwait(false);
       });
     }
     app.MapGet("/workspace/runtime", async (HttpContext context, OwnerSessions sessions) =>
     {
       sessions.TouchUserActivity(sessions.Get(context.User)!.Id);
-      return Results.Content(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", "runtime.html"), context.RequestAborted).ConfigureAwait(false), "text/html");
+      return await WorkspacePage(context, sessions.Get(context.User)!, "runtime.html").ConfigureAwait(false);
     });
     app.MapGet("/api/repositories/{owner}/{repository}/adoption", async (string owner, string repository,
         HttpContext context, OwnerSessions sessions, RepositoryAccess access, GetHostInventoryHandler host) =>
@@ -390,6 +451,9 @@ public static class WorkspaceModule
             (Path: "/factory.css", File: "factory.css", Type: "text/css"),
             (Path: "/runtime.js", File: "runtime.js", Type: "text/javascript"), (Path: "/runtime.css", File: "runtime.css", Type: "text/css"),
             (Path: "/health.js", File: "health.js", Type: "text/javascript"), (Path: "/health.css", File: "health.css", Type: "text/css"),
+            (Path: "/practice-history.js", File: "practice-history.js", Type: "text/javascript"),
+            (Path: "/delivery-history.js", File: "delivery-history.js", Type: "text/javascript"),
+            (Path: "/delivery-comparison.js", File: "delivery-comparison.js", Type: "text/javascript"),
             (Path: "/issue.js", File: "issue.js", Type: "text/javascript"),
             (Path: "/issue-actions.js", File: "issue-actions.js", Type: "text/javascript"),
             (Path: "/markdown.js", File: "markdown.js", Type: "text/javascript"), (Path: "/issue.css", File: "issue.css", Type: "text/css"),
@@ -399,15 +463,36 @@ public static class WorkspaceModule
     return app;
   }
 
+  private static async Task<IResult> WorkspacePage(HttpContext context, OwnerSession record, string file)
+  {
+    var html = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", file), context.RequestAborted).ConfigureAwait(false);
+    var options = context.RequestServices.GetRequiredService<WorkspaceOptions>();
+    var display = WorkspaceDisplayContext.Create(record, options.Repositories,
+        context.RequestServices.GetRequiredService<TimeProvider>().GetUtcNow(), options.TelemetryDashboardUrl);
+    var value = System.Text.Json.JsonSerializer.Serialize(display, System.Text.Json.JsonSerializerOptions.Web);
+    return Results.Content(html.Replace("</head>", "<meta name=\"lcc-display-context\" content=\"" + Encode(value) + "\"></head>", StringComparison.Ordinal), "text/html");
+  }
+
   private static IResult Html(string title, string body, bool account = false) => Results.Content(
       "<!doctype html><html lang=\"en\" data-lh-theme=\"dark\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Lighthouse Control Center · "
       + title + "</title><link rel=\"icon\" href=\"/lighthouse.svg\" type=\"image/svg+xml\"><link rel=\"stylesheet\" href=\"/tokens.css\"><link rel=\"stylesheet\" href=\"/app.css\"><link rel=\"stylesheet\" href=\"/account.css\">"
       + "<script type=\"module\" src=\"/workspace-ui.js\"></script>" + (account ? "<script type=\"module\" src=\"/account.js\"></script>" : "")
       + "</head><body><a class=\"skip\" href=\"#account\">Skip to account</a><header class=\"topbar\"><a class=\"brand\" href=\"/\">Lighthouse Control Center</a><nav aria-label=\"Workspace navigation\"><a href=\"/workspace/attention\">Attention</a> <a href=\"/workspace\">Account</a> <a href=\"/workspace/operations\">Operations</a> <a href=\"/workspace/repositories\">Repositories</a> <a href=\"/workspace/issues\">Issues</a> <a href=\"/workspace/runtime\">Runtime</a></nav></header><main id=\"account\" class=\"account-panel\" tabindex=\"-1\"><h1>" + title + "</h1>" + body + "</main></body></html>", "text/html");
 
-  private static string Form(string action, string token, string label) => "<form method=\"post\" action=\"" + action
-      + "\"><input type=\"hidden\" name=\"__RequestVerificationToken\" value=\"" + HtmlEncoder.Default.Encode(token)
-      + "\"><button type=\"submit\">" + label + "</button></form>";
+  private static string Form(string action, string token, string label, string? returnUrl = null) => "<form method=\"post\" action=\"" + action
+      + "\"><input type=\"hidden\" name=\"__RequestVerificationToken\" value=\"" + HtmlEncoder.Default.Encode(token) + "\">"
+      + (returnUrl is null ? "" : "<input type=\"hidden\" name=\"returnUrl\" value=\"" + Encode(returnUrl) + "\">")
+      + "<button type=\"submit\">" + label + "</button></form>";
+
+  internal static string ReturnPath(string? value, Uri origin)
+  {
+    if (string.IsNullOrEmpty(value) || value.Length > 2048 || value.Any(char.IsControl) || value.Contains('\\')
+        || !value.StartsWith("/workspace", StringComparison.Ordinal) || !Uri.TryCreate(origin, value, out var target)
+        || target.Scheme != origin.Scheme || target.Authority != origin.Authority || target.UserInfo.Length != 0
+        || !(target.AbsolutePath == "/workspace" || target.AbsolutePath.StartsWith("/workspace/", StringComparison.Ordinal)))
+      return "/workspace/operations";
+    return target.PathAndQuery + target.Fragment;
+  }
 
   private static string Encode(string value) => HtmlEncoder.Default.Encode(value);
 
