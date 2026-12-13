@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: real SDK preserves passing measurements, missing practices and unverified enforcement at the exact retry
+ok 1 - real SDK preserves passing measurements, missing practices and unverified enforcement at the exact retry
+  ---
+  duration_ms: 17.508273
+  type: 'test'
+  ...
+# Subtest: expired evidence is unavailable rather than an absent producer
+ok 2 - expired evidence is unavailable rather than an absent producer
+  ---
+  duration_ms: 2.509468
+  type: 'test'
+  ...
+# Subtest: mismatch evidence is unavailable rather than an absent producer
+ok 3 - mismatch evidence is unavailable rather than an absent producer
+  ---
+  duration_ms: 0.865336
+  type: 'test'
+  ...
+# Subtest: incomplete evidence is unavailable rather than an absent producer
+ok 4 - incomplete evidence is unavailable rather than an absent producer
+  ---
+  duration_ms: 0.739115
+  type: 'test'
+  ...
+# Subtest: a command inside a YAML literal cannot authenticate the actual printf-only step
+ok 5 - a command inside a YAML literal cannot authenticate the actual printf-only step
+  ---
+  duration_ms: 2.413686
+  type: 'test'
+  ...
+# Subtest: a genuine executed test step can still certify a required control
+ok 6 - a genuine executed test step can still certify a required control
+  ---
+  duration_ms: 2.005434
+  type: 'test'
+  ...
+# Subtest: the supported step must belong to its declared job, not just share a step name
+ok 7 - the supported step must belong to its declared job, not just share a step name
+  ---
+  duration_ms: 3.207675
+  type: 'test'
+  ...
+# Subtest: an absent executable producer stays missing rather than unavailable
+ok 8 - an absent executable producer stays missing rather than unavailable
+  ---
+  duration_ms: 2.196071
+  type: 'test'
+  ...
+# Subtest: job names must identify the producer unambiguously: verify
+ok 9 - job names must identify the producer unambiguously: verify
+  ---
+  duration_ms: 1.455969
+  type: 'test'
+  ...
+# Subtest: job names must identify the producer unambiguously: ${{ vars.CHECK_NAME }}
+ok 10 - job names must identify the producer unambiguously: ${{ vars.CHECK_NAME }}
+  ---
+  duration_ms: 1.092433
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid workflow structure is unavailable: "jobs: {verify: {steps: []}}\\njobs: {verify: {steps: []}}"
+ok 11 - ambiguous or invalid workflow structure is unavailable: "jobs: {verify: {steps: []}}\\njobs: {verify: {steps: []}}"
+  ---
+  duration_ms: 2.472433
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid workflow structure is unavailable: "jobs:\\n  verify:\\n    steps: &steps\\n      - name: Run checks\\n        run: npm run verify\\n  other:\\n    steps: *steps\\n"
+ok 12 - ambiguous or invalid workflow structure is unavailable: "jobs:\\n  verify:\\n    steps: &steps\\n      - name: Run checks\\n        run: npm run verify\\n  other:\\n    steps: *steps\\n"
+  ---
+  duration_ms: 0.919878
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid workflow structure is unavailable: "jobs:\\n  verify: ["
+ok 13 - ambiguous or invalid workflow structure is unavailable: "jobs:\\n  verify: ["
+  ---
+  duration_ms: 0.410273
+  type: 'test'
+  ...
+# Subtest: stale real-source measurements and unsupported profile remain explicit
+ok 14 - stale real-source measurements and unsupported profile remain explicit
+  ---
+  duration_ms: 1.094445
+  type: 'test'
+  ...
+# Subtest: SDK rejects wrong refs and changed definitions; duplicate observations do not inflate an assessment
+ok 15 - SDK rejects wrong refs and changed definitions; duplicate observations do not inflate an assessment
+  ---
+  duration_ms: 2.891838
+  type: 'test'
+  ...
+# Subtest: repository identity mismatch fails before collecting any test evidence
+ok 16 - repository identity mismatch fails before collecting any test evidence
+  ---
+  duration_ms: 0.576843
+  type: 'test'
+  ...
+# Subtest: incomplete collection and unjustified exemptions cannot certify an applicable control
+ok 17 - incomplete collection and unjustified exemptions cannot certify an applicable control
+  ---
+  duration_ms: 3.085962
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 290.428509

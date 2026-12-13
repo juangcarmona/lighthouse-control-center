@@ -1,0 +1,201 @@
+{
+  "classification": "Controlled browser fixtures rendered with the application assets; not connected-user acceptance",
+  "baseline": "831dd0df8edb04e4ea5e112fbe3588efa6323775",
+  "sourceReceipt": "source-receipt.json",
+  "command": "LIGHTHOUSE_EVIDENCE_DIR=test-results/evidence/final-health npx playwright test tests/browser/health.spec.mjs --output=/tmp/lcc-179-health-final-artifacts --reporter=list --workers=1",
+  "exitCode": 0,
+  "items": [
+    {
+      "path": "visual/before-1440-light.png",
+      "kind": "before",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "light",
+      "fullPage": true,
+      "digest": "sha256:794a2ce398cfd49c5f7b6548ffe03399bcb6a5d54c6cbaa4e6b2ed0a5079d4b8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 1440,
+        "height": 1288
+      }
+    },
+    {
+      "path": "visual/candidate-unread-1440-light.png",
+      "kind": "candidate-unread",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "light",
+      "fullPage": true,
+      "digest": "sha256:af32d53e7adf929c06ccf2a53efbc27ae20bbd4d39e7534dabff5bca24d1340b",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 1440,
+        "height": 1273
+      }
+    },
+    {
+      "path": "visual/candidate-practices-1440-light.png",
+      "kind": "candidate-practices",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "light",
+      "fullPage": false,
+      "digest": "sha256:c535ce032c8a787d544ec98fb10f6a6e14c14efcdcbeb493474082e61a2fbe05",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "visual/before-1440-dark.png",
+      "kind": "before",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "dark",
+      "fullPage": true,
+      "digest": "sha256:93e0724e763d1d376017e0ac7718567abff8bd1dbde14e790fd7fff9fcf2f1c5",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 1440,
+        "height": 1288
+      }
+    },
+    {
+      "path": "visual/candidate-unread-1440-dark.png",
+      "kind": "candidate-unread",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "dark",
+      "fullPage": true,
+      "digest": "sha256:c5d1a07fc4f12042ad8941fc1a7c63566d048e6f9d5498f1c2b15e099a9c4747",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 1440,
+        "height": 1273
+      }
+    },
+    {
+      "path": "visual/candidate-practices-1440-dark.png",
+      "kind": "candidate-practices",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "dark",
+      "fullPage": false,
+      "digest": "sha256:e4e90bf8766823b83bbe6e5206ab74b61dd3713662b317ddb5eef957a57832ed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "visual/before-390-light.png",
+      "kind": "before",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "light",
+      "fullPage": true,
+      "digest": "sha256:d20df1312dc7a894a617cd2b026c0f2858b5ca0435a045104068e61128b8628f",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 390,
+        "height": 1985
+      }
+    },
+    {
+      "path": "visual/candidate-unread-390-light.png",
+      "kind": "candidate-unread",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "light",
+      "fullPage": true,
+      "digest": "sha256:ac1eacd8f71efba3c4734e0bc015818b7cc5dfd33cb9e31d0690708941efd17c",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 390,
+        "height": 1990
+      }
+    },
+    {
+      "path": "visual/candidate-practices-390-light.png",
+      "kind": "candidate-practices",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "light",
+      "fullPage": false,
+      "digest": "sha256:d98bb763776141474eeca7a9211e449426f932d8d76dee4928969efbd2ff8682",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 390,
+        "height": 900
+      }
+    },
+    {
+      "path": "visual/before-390-dark.png",
+      "kind": "before",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "dark",
+      "fullPage": true,
+      "digest": "sha256:c8317212c437572fce7e4f413dbc91d62ed07fdd64309816e7a0017a1bf97103",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 390,
+        "height": 1985
+      }
+    },
+    {
+      "path": "visual/candidate-unread-390-dark.png",
+      "kind": "candidate-unread",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "dark",
+      "fullPage": true,
+      "digest": "sha256:005a74e885a0d6eda6213abcff94c2f7261cdad9d37d43b04f5b6a2e97edef31",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 390,
+        "height": 1990
+      }
+    },
+    {
+      "path": "visual/candidate-practices-390-dark.png",
+      "kind": "candidate-practices",
+      "view": "/workspace/health/example/a-very-long-repository-name-for-engineering-health-evidence-inspection",
+      "theme": "dark",
+      "fullPage": false,
+      "digest": "sha256:e7cc628c1ce3905db54fdd1befd478d1c66ed6da2c97020b92dc0b69b00132a2",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "imageSize": {
+        "width": 390,
+        "height": 900
+      }
+    }
+  ]
+}

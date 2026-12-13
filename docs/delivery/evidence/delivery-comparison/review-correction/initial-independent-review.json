@@ -1,0 +1,14 @@
+{
+  "binding": {
+    "repository": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121,
+    "base": "3ef8fa5f65acaa43aa1371a8a2a9257b8bb5b2fc",
+    "head": "2945dd80db4d84c83fc3cd02329dcc4b0956b4fa",
+    "tree": "d06ba412cf0babb41311aae0e5bb3da643853761",
+    "purpose": "candidate-review"
+  },
+  "verdict": "request-changes",
+  "findings": [
+    "When a configured repository has Issues and Actions access but lacks Pull requests access, the comparison includes it using the catalog capabilities in src/web/public/health.js:369. Its delivery request is denied by src/SoFa.Modules.Workspace/Source/GetDeliveryHistoryHandler.cs:27-28 and returned as HTTP 403 by src/SoFa.Modules.Workspace/WorkspaceModule.cs:339-340. src/web/public/delivery-comparison.js:69 treats every 403 as global authority loss and clears the comparison. Reproduce with two readable repositories where one lacks Pull requests access: that repository's denied read clears results for the other repository and reports an account-authority change. Handle repository-level denial as that period's unavailable result, preserving other authorized periods; reserve global clearing for actual account or connection loss. The browser cases cover catalog-denied projects and global denial, but not this endpoint-level repository denial."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "base": "8507ea6e1358526996d9d8a908c06fb622553108",
+  "incrementBase": "fdd8c1c06183cd8cde9489d47d3e384c4f3c8b10",
+  "purpose": "candidate-review",
+  "sourceDigest": "655b6c4b552a9807abe70242fe3bdc6296cb7dac1dedc05c28de1453b63c5bfd",
+  "sourceDigestMethod": "sha256 of sorted path-to-sha256 JSON with comma/colon separators",
+  "files": {
+    ".agents/context/DESIGN.md": "ba6e88eecff1792218cbf35ce87d5a5e0c7f3d9587affd4ac1c16ad928b4a934",
+    ".agents/context/PRODUCT.md": "5d954ee09fd89e0b8860cda9aac97d4e7709e8bce2d9ab54200e09a5fd7feae7",
+    ".impeccable/config.json": "96e7f74185615a3a1b471733a2a061d99c6606d23ded1d7981e288026919cc75",
+    "docs/design/impeccable.md": "f38699150e5c7f72a31e05d424003fede87c1fc58e6d4d383ef9c7564206de49",
+    "openspec/changes/health-delivery-dashboard/design.md": "f0fdd95fde7089c6624831bedddf4b79296ef1fa6d38d8291a638d87dba85bdc",
+    "openspec/changes/health-delivery-dashboard/specs/health-delivery-dashboard/spec.md": "1c431989a503a6fa7a969d54c01188dadb51eb3dc14fa71251516b36f1d441a8",
+    "openspec/changes/health-delivery-dashboard/tasks.md": "f5c9c7158386a1eabb8c3ba652f24089a56ea22c90a57f4ef02a9b8b5af0d6d8",
+    "src/web/public/delivery-comparison.js": "d21e36a3d56852bd8a7d5f988e7d417c6ef3939d6e28499f498c8692d3bfc27f",
+    "src/web/public/health.css": "5f4a06d8831250d4803d435859abc1d6136f1bd4ca2e09502cd455e8152448eb",
+    "tests/browser/delivery-comparison.spec.mjs": "b0bb3bfbfdda4d969a453b6c92f649b5d8a00b8dc61ff9e9625aec11876782b2",
+    "tests/impeccable-integration.test.mjs": "75f9a315d4b5734240af111bee19980dd2fccce626bee393d936ff4405163380"
+  }
+}
