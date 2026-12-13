@@ -70,41 +70,13 @@
     "Pairing and bounded ZIP parsing behavior remains unchanged."
   ],
   "checks": [
-    {
-      "order": 1,
-      "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter FullyQualifiedName~RunOutputTokensTests",
-      "result": "passed: 28/28"
-    },
-    {
-      "order": 2,
-      "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npx playwright test tests/browser/health.spec.mjs",
-      "result": "passed: 18/18 including four visual contract viewports/themes"
-    },
-    {
-      "order": 3,
-      "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt node scripts/verify-runtime.mjs",
-      "result": "passed: SoFa.Runtime.Tests 38/38; SoFa.Web.Tests 410/410"
-    },
-    {
-      "order": 4,
-      "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm exec --yes --package=impeccable@4.10.0 -- impeccable detect --json --changed",
-      "result": "passed: []"
-    },
-    {
-      "order": 5,
-      "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm test",
-      "result": "passed: 161/161"
-    },
-    {
-      "order": 6,
-      "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm run lint:docs",
-      "result": "passed: 546 Markdown files, 0 issues"
-    },
-    {
-      "order": 7,
-      "command": "node -e 'JSON.parse(require(\"fs\").readFileSync(\"docs/delivery/evidence/issue-54/output-tokens-recovery/verification.json\"))'; git diff --check; sha256sum changed inputs and screenshots",
-      "result": "passed; changed-source and screenshot SHA-256 values recorded above and in screenshots array"
-    }
+    { "order": 1, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter FullyQualifiedName~RunOutputTokensTests", "result": "passed: 28/28" },
+    { "order": 2, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npx playwright test tests/browser/health.spec.mjs", "result": "passed: 18/18 including four visual contract viewports/themes" },
+    { "order": 3, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt node scripts/verify-runtime.mjs", "result": "passed: SoFa.Runtime.Tests 38/38; SoFa.Web.Tests 410/410" },
+    { "order": 4, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm exec --yes --package=impeccable@4.10.0 -- impeccable detect --json --changed", "result": "passed: []" },
+    { "order": 5, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm test", "result": "passed: 161/161" },
+    { "order": 6, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm run lint:docs", "result": "passed: 546 Markdown files, 0 issues" },
+    { "order": 7, "command": "node -e 'JSON.parse(require(\"fs\").readFileSync(\"docs/delivery/evidence/issue-54/output-tokens-recovery/verification.json\"))'; git diff --check; sha256sum changed inputs and screenshots", "result": "passed; changed-source and screenshot SHA-256 values recorded above and in screenshots array" }
   ],
   "knownPriorFailure": {
     "command": "npm run verify",
@@ -113,26 +85,10 @@
   },
   "acceptanceLimit": "The application-user fixture and provider data remain unqualified; no live provider call, user acceptance, or issue closure is claimed.",
   "screenshots": [
-    {
-      "path": "screenshots/health-1440-light.png",
-      "sha256": "aa74659c1383987ba35ff9b5b8c5c530a241447ed9d4fe065adeb594d215336b",
-      "fixture": "Demonstration data · browser fixture"
-    },
-    {
-      "path": "screenshots/health-1440-dark.png",
-      "sha256": "cd99ede0b21af28718cf8ddf859e4d173f5b8a4f4536a3f0ff2e6c0b0a5583ea",
-      "fixture": "Demonstration data · browser fixture"
-    },
-    {
-      "path": "screenshots/health-390-light.png",
-      "sha256": "736693444c5fe767e6f1e4e8d44eac023c2d8ba6a7a6d44962bfe86c57a2fd88",
-      "fixture": "Demonstration data · browser fixture"
-    },
-    {
-      "path": "screenshots/health-390-dark.png",
-      "sha256": "e0d2b71e000b3b8d8e254d63109d15919d0826626e7d458df568b6c445604a92",
-      "fixture": "Demonstration data · browser fixture"
-    }
+    { "path": "screenshots/health-1440-light.png", "sha256": "aa74659c1383987ba35ff9b5b8c5c530a241447ed9d4fe065adeb594d215336b", "fixture": "Demonstration data · browser fixture" },
+    { "path": "screenshots/health-1440-dark.png", "sha256": "cd99ede0b21af28718cf8ddf859e4d173f5b8a4f4536a3f0ff2e6c0b0a5583ea", "fixture": "Demonstration data · browser fixture" },
+    { "path": "screenshots/health-390-light.png", "sha256": "736693444c5fe767e6f1e4e8d44eac023c2d8ba6a7a6d44962bfe86c57a2fd88", "fixture": "Demonstration data · browser fixture" },
+    { "path": "screenshots/health-390-dark.png", "sha256": "e0d2b71e000b3b8d8e254d63109d15919d0826626e7d458df568b6c445604a92", "fixture": "Demonstration data · browser fixture" }
   ],
   "postMergeIntegration": {
     "date": "2026-12-13",
