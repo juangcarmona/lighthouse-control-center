@@ -104,5 +104,23 @@
       "diffCheck": "passed"
     },
     "limits": "Local only; no push, PR update, connected-user acceptance, or full verification rerun is claimed."
+  },
+  "formatCorrection": {
+    "ciRun": 49133161583,
+    "result": "Failed at .NET whitespace verification only; source build succeeded and no functional test failure was reported.",
+    "correction": "Applied the owning dotnet whitespace formatter to indent stepStarts, stepFinishes and tokens object fields by two spaces.",
+    "formatCommand": "dotnet format whitespace . --folder --include tests/SoFa.Web.Tests/RunOutputTokensTests.cs --verbosity quiet",
+    "files": [
+      {
+        "path": "tests/SoFa.Web.Tests/RunOutputTokensTests.cs",
+        "sha256Before": "e0577d20e48e83f64a71bc8ffeb8a119ff9ae2834537ebc15d50836b2cd8c03e",
+        "sha256After": "9fb352c4656c938b764948b8c2cc3a5f7a072ce8d293beca807fb80ddc8b95ba"
+      }
+    ],
+    "checks": [
+      "dotnet format whitespace . --folder --include tests/SoFa.Web.Tests/RunOutputTokensTests.cs --verify-no-changes --verbosity quiet: passed",
+      "RunOutputTokensTests: passed 28/28"
+    ],
+    "limits": "Whitespace-only correction; full suite not repeated. Historical implementation hashes and earlier verification outcomes remain unchanged. Local only; no push or PR update."
   }
 }

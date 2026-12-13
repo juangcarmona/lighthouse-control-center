@@ -265,9 +265,9 @@ public sealed class RunOutputTokensTests
           schemaVersion = 1,
           source = "opencode-native",
           coverage,
-        stepStarts = variant == "parent-child" ? 2 : 1,
-        stepFinishes = variant == "parent-child" ? 2 : 1,
-        tokens = new { inputTokens = 20, outputTokens = variant == "summary" ? outputTokens + 1 : outputTokens }
+          stepStarts = variant == "parent-child" ? 2 : 1,
+          stepFinishes = variant == "parent-child" ? 2 : 1,
+          tokens = new { inputTokens = 20, outputTokens = variant == "summary" ? outputTokens + 1 : outputTokens }
         }));
       using (var writer = new StreamWriter(archive.CreateEntry(runFolder + "/evidence/host/telemetry.jsonl").Open(), new UTF8Encoding(false)))
       {
