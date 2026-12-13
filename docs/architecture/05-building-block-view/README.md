@@ -14,6 +14,8 @@ description: The static decomposition of the system into building blocks.
 | Browser presentation | Source-keyed observations, account states and removal of data after authority loss | [Browser assets](../../../src/web/public/) |
 | Development composition | Workspace plus isolated identity container; external mode omits the provider | [AppHost composition](../../../src/SoFa.AppHost/WorkspaceComposition.cs) |
 | Historical observation CLI | Explicit operator-authorized GitHub reads outside the web application | [Legacy collector](../../../src/observation/github.mjs) |
+| Delivery reporting collector | Independent authenticated GET collection, shared SDK measurements and retained label-event journeys | [Collector](../../../scripts/collect-delivery-history.mjs), [projection](../../../src/reporting/delivery-history.mjs) |
+| Delivery snapshot query | Current connected-user authority checks and bounded reads from operator-owned private monthly snapshots | [Query and store](../../../src/SoFa.Modules.Workspace/Source/GetDeliveryHistoryHandler.cs) |
 
 The workspace module is an application library, not an independently deployed service. Its query handlers are internal and sealed; compiler checks enforce module boundaries. Session/source mechanisms have one canonical explanation in [section 08](../08-crosscutting-concepts/README.md). The AppHost does not reference or start the retained execution runtime.
 
@@ -28,6 +30,12 @@ The issue reader implements bounded conversation pages and optional source-assoc
 ## Implemented discovery projection
 
 The [factory query](../../../src/SoFa.Modules.Workspace/Source/GetFactoryPageHandler.cs) reuses current repository authority and atomic request admission for fixed metadata and ordinary-issue reads. It returns bounded explicit pages or an exact-number result, connection scope, coverage and separate configured/observed branch facts. The [browser view](../../../src/web/public/factory.js) uses one predicate for list/state-board views and preserves shared issue identities; evidence reads reuse #50. No database, source mutation or new execution component is introduced. Actual connected-user acceptance remains open.
+
+## Source-backed engineering assessments
+
+The [practice query](../../../src/SoFa.Modules.Workspace/Source/GetPracticeAssessmentHandler.cs) reuses the repository source lease and bounded tokenless bridge. Its [SDK adapter](../../../src/workspace-tools/practice-assessment.mjs) consumes the installed catalog, GitHub test collector and evaluator; the .NET host retains current-user credentials, fixed read paths and bounded credential-free asset downloads. [Health](../../../src/web/public/health.js) presents the assessment's exact revision, scope, source attempt, freshness and enforcement gaps. The first adapter assesses one declared Node test suite, leaving other producers missing and unsupported application profiles unavailable. It changes no policy, scanner or execution authority. Connected App-user acceptance remains pending; operator diagnostics and browser fixtures are separate evidence.
+
+The independent [practice collector](../../../src/reporting/collect-practices.mjs) invokes that same adapter with bounded GET-only CLI reads. Its [private store](../../../src/reporting/practice-store.mjs) retains immutable receipts and atomically publishes a bounded monthly projection under the existing reporting directory. The [historical query](../../../src/SoFa.Modules.Workspace/Source/GetPracticeHistoryHandler.cs) opens a pinned private numeric-repository/month member after checking current source authority, invokes a fixed tokenless bridge to recompute the SDK summary and revalidates the source lease before returning it. The [history component](../../../src/web/public/practice-history.js) separates scopes and definitions, absent captures, exact source counts and superseded attempts. No new service, automatic collection schedule or historical certification is introduced; configuration and optional scheduling belong to the [engineering runbook](../../runbooks/engineering-practices.md).
 
 ## Implemented runtime inventory adapter
 

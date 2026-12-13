@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "@juangcarmona/lighthouse",
-    "version": "0.12.65"
+    "version": "0.13.25"
   },
   "baseline": "0.1.0",
   "capabilities": {
@@ -35,10 +35,10 @@
     "harness": "1",
     "sdlc": "1"
   },
-  "lastAppliedMigration": "upgrade-0.12.65",
+  "lastAppliedMigration": "upgrade-0.13.25",
   "files": {
     "LIGHTHOUSE.md": {
-      "hash": "f77cf015a3facaa7cec4d6356d52e2ef18504661038d9d80acad5aec1a162e7f",
+      "hash": "5f183a75a62e79f47d673a0f93ee9cbc613ac5efb3fc374b1f9f88609b96d2dd",
       "scope": "harness"
     },
     "scripts/lighthouse-guard.mjs": {
@@ -74,7 +74,7 @@
       "scope": "harness"
     },
     "docs/profiles/dotnet/adoption.md": {
-      "hash": "712222b6cfcd0fba940c82c41cb25101e3635e1809794c6fa79805bb34a0eaac",
+      "hash": "f939e9d8226e02c42cf59a420506cec381426eb9c418f941d7dedb0d47064e33",
       "scope": "harness"
     },
     "docs/profiles/dotnet/architecture.md": {
@@ -102,11 +102,19 @@
       "scope": "harness"
     },
     ".lighthouse/sdlc.json": {
-      "hash": "017be70eccfc5da6bbba8d82e1a1c6fe25057906c3b4e9bfc90118130459df95",
+      "hash": "649d329b381c0df4c6524edc5cd99e288fc2158d7693557b4b71440f06789dae",
+      "scope": "sdlc"
+    },
+    ".github/workflows/lighthouse-worker-maintenance.yml": {
+      "hash": "98dc4ad0e6e495e427fc1d56e39be32d815d1699948f5d83d0f6402cd4dc6284",
+      "scope": "sdlc"
+    },
+    ".lighthouse/housekeeping.json": {
+      "hash": "ed16ddfc9a8388ac63af340ed1690a477f05039ad6f9201d011a3c3fa6f8a761",
       "scope": "sdlc"
     },
     ".lighthouse/commands.json": {
-      "hash": "ed5639551964e018bb3d859e3d536b51d7cb8d41f703519676831da9a2a07408",
+      "hash": "1a7fb111972789a14b26d975ab9e44b469487ef252b851b5052f6cea624742f5",
       "scope": "sdlc"
     }
   }
