@@ -36,7 +36,7 @@ Conventional Commit messages are checked locally by Husky and commitlint. The pr
 
 ## Delivery specifications
 
-OpenSpec 1.15.0 is pinned as a local development dependency. Its official initializer and `prodshape integration add openspec` generate the adopter configuration, integration metadata and product schemas. `npm run spec:validate` and `npm run product:citations` are part of the full `verify` chain. They validate delivery artifacts and their product bindings; installing these tools grants no product approval or additional execution authority. See the [OpenSpec entrypoint](../openspec/README.md) for the initial empty specification inventory and planning commands.
+OpenSpec 2.3.0 is pinned as a local development dependency. The existing adopter configuration, ProductShape integration metadata and product schemas remain managed by their owning tools; this dependency update does not run OpenSpec's project-file migration. `npm run spec:validate` and `npm run product:citations` are part of the full `verify` chain. They validate delivery artifacts and their product bindings; installing these tools grants no product approval or additional execution authority. See the [OpenSpec entrypoint](../openspec/README.md) for the initial empty specification inventory and planning commands.
 
 ## Secret scanning
 

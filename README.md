@@ -45,7 +45,7 @@ The #48 development candidate uses the released public SDK selected in `package.
 
 ## Tooling
 
-Verification requires Node.js 22 or newer, .NET 10 and Docker. Install dependencies and run the checks with:
+Verification requires Node.js 22.20 or newer, .NET 10 and Docker. Install dependencies and run the checks with:
 
 ```sh
 npm ci
