@@ -1,0 +1,15 @@
+[Unit]
+Description=Collect private Lighthouse delivery observations
+
+[Service]
+Type=oneshot
+Environment=LCC_WORKFLOWS=all
+EnvironmentFile=%h/.lighthouse-control-center-private/reporting.env
+ExecStart=/usr/bin/node ${LCC_COLLECTOR} --repo ${LCC_REPOSITORY} --directory ${LCC_REPORT_DIRECTORY} --months 2 --workflows ${LCC_WORKFLOWS}
+UMask=0077
+TimeoutStartSec=45min
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+MemoryMax=1G
+TasksMax=64

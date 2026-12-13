@@ -11,6 +11,92 @@ namespace SoFa.Web.Tests;
 
 public sealed class SourceControlTests
 {
+  [Fact]
+  public async Task DeliveryHistoryRechecksCurrentSourceAuthorityBeforeOpeningPrivateFiles()
+  {
+    using var fixture = new Fixture(); var session = await fixture.Session();
+    var unavailable = await fixture.Delivery.Handle(new(session, "example/repository", "2026-11"), CancellationToken.None);
+    Assert.Equal("unavailable", unavailable.Availability);
+    Assert.Contains("not configured", unavailable.Reason);
+    fixture.Handler.PullRequestsGrant = null;
+    var denied = await fixture.Delivery.Handle(new(session, "example/repository", "2026-11"), CancellationToken.None);
+    Assert.Equal("denied", denied.Availability); Assert.Null(denied.Facts);
+    var invalid = await fixture.Delivery.Handle(new(session, "other/repository", "2026-11"), CancellationToken.None);
+    Assert.Equal("invalid", invalid.Availability); Assert.Null(invalid.Facts);
+    Assert.Equal("invalid", (await fixture.Delivery.Handle(new(session, "example/repository", "../../keys"), CancellationToken.None)).Availability);
+  }
+
+  [Fact]
+  public async Task DeliverySnapshotIsReturnedOnlyWithinTheVerifiedConnectionScope()
+  {
+    if (!OperatingSystem.IsLinux()) return;
+    var path = Path.Combine(Path.GetTempPath(), "lcc-delivery-source-" + Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(path); File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+    var file = Path.Combine(path, "22-2026-11.json");
+    await File.WriteAllTextAsync(file, """
+        {"schemaVersion":1,"definitionVersion":"lcc-label-history.v1","repository":{"id":22,"fullName":"example/repository"},"window":{"start":"2026-11-01T00:00:00.000Z","end":"2026-11-02T00:00:00Z"},"observedAt":"2026-11-03T00:00:00Z","coverage":"complete","issues":[],"days":[],"measurements":{},"frozen":{"private":"input"}}
+        """);
+    File.SetUnixFileMode(file, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+    try
+    {
+      using var fixture = new Fixture(reportingDirectory: path); var session = await fixture.Session();
+      var result = await fixture.Delivery.Handle(new(session, "example/repository", "2026-11"), CancellationToken.None);
+      Assert.Equal("available", result.Availability); Assert.Equal(71, result.ActingUserId);
+      Assert.Equal(session.GitHub.Current!.DataScope, result.DataScope); Assert.False(result.Facts!.Value.TryGetProperty("frozen", out _));
+      fixture.Handler.PullRequestsGrant = null;
+      Assert.Null((await fixture.Delivery.Handle(new(session, "example/repository", "2026-11"), CancellationToken.None)).Facts);
+    }
+    finally { Directory.Delete(path, true); }
+  }
+  [Fact]
+  public async Task PracticeHistoryRequiresCurrentActionsAndContentsBeforeOpeningPrivateStorage()
+  {
+    using var fixture = new Fixture(); var session = await fixture.Session(); fixture.Handler.ContentsGrant = "read";
+    Assert.Contains("not configured", (await fixture.PracticeHistory.Handle(new(session, "example/repository", "2026-12"), CancellationToken.None)).Reason);
+    fixture.Handler.ContentsGrant = null;
+    var denied = await fixture.PracticeHistory.Handle(new(session, "example/repository", "2026-12"), CancellationToken.None);
+    Assert.Equal("denied", denied.Availability); Assert.Null(denied.Facts);
+    fixture.Handler.SetPublicRepository();
+    Assert.Equal("unavailable", (await fixture.PracticeHistory.Handle(new(session, "example/repository", "2026-12"), CancellationToken.None)).Availability);
+    fixture.Handler.ActionsGrant = "none";
+    Assert.Equal("denied", (await fixture.PracticeHistory.Handle(new(session, "example/repository", "2026-12"), CancellationToken.None)).Availability);
+    Assert.Equal("invalid", (await fixture.PracticeHistory.Handle(new(session, "example/repository", "../../keys"), CancellationToken.None)).Availability);
+    Assert.Null((await fixture.PracticeHistory.Handle(new(session, "other/repository", "2026-12"), CancellationToken.None)).Facts);
+  }
+
+  [Fact]
+  public async Task RetainedPracticesAreReaggregatedAndBoundToTheCurrentSourceLease()
+  {
+    if (!OperatingSystem.IsLinux()) return;
+    var path = Path.Combine(Path.GetTempPath(), "lcc-practice-source-" + Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(path); File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+    try
+    {
+      using var fixture = new Fixture(reportingDirectory: path); var session = await fixture.Session(); fixture.Handler.ContentsGrant = "read";
+      var assessment = (await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None)).Facts!.Value.GetProperty("assessment");
+      var assessedAt = assessment.GetProperty("assessedAt").GetString()!; var month = assessedAt[..7];
+      var file = Path.Combine(path, "22-practices-" + month + ".json");
+      var snapshot = JsonSerializer.Serialize(new { schemaVersion = 1, kind = "lcc-practice-history", repository = new { id = 22, fullName = "example/repository" }, month, collectedAt = assessedAt, assessments = new[] { assessment }, summary = new { currentCertification = true } });
+      await File.WriteAllTextAsync(file, snapshot); File.SetUnixFileMode(file, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+      var result = await fixture.PracticeHistory.Handle(new(session, "example/repository", month), CancellationToken.None);
+      Assert.Equal("available", result.Availability); Assert.Equal(71, result.ActingUserId); Assert.Equal(session.GitHub.Current!.DataScope, result.DataScope);
+      Assert.False(result.Facts!.Value.GetProperty("summary").GetProperty("currentCertification").GetBoolean());
+      var reads = 0;
+      fixture.Handler.BeforeRepositoryRead = () => { if (++reads == 2) { lock (session.Sync) session.GitHub.Current = null; } };
+      var late = await fixture.PracticeHistory.Handle(new(session, "example/repository", month), CancellationToken.None);
+      Assert.NotEqual("available", late.Availability); Assert.Null(late.Facts);
+      fixture.Handler.BeforeRepositoryRead = null;
+      session = await fixture.Session();
+      await File.WriteAllTextAsync(file, snapshot.Replace("\"id\":22", "\"id\":23", StringComparison.Ordinal));
+      Assert.Null((await fixture.PracticeHistory.Handle(new(session, "example/repository", month), CancellationToken.None)).Facts);
+      await File.WriteAllTextAsync(file, "{");
+      Assert.Null((await fixture.PracticeHistory.Handle(new(session, "example/repository", month), CancellationToken.None)).Facts);
+      await File.WriteAllTextAsync(file, snapshot); File.SetUnixFileMode(file, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.OtherRead);
+      Assert.Null((await fixture.PracticeHistory.Handle(new(session, "example/repository", month), CancellationToken.None)).Facts);
+    }
+    finally { Directory.Delete(path, true); }
+  }
+
   [Theory]
   [InlineData("")]
   [InlineData("issues/7")]
@@ -91,6 +177,25 @@ public sealed class SourceControlTests
     result = await fixture.Access.CheckControlsAsync(session, "example/repository", CancellationToken.None);
     Assert.False(result.Controls!.CommentWrite);
     Assert.False(result.Controls.DispatchWrite);
+  }
+
+  [Theory]
+  [InlineData("actions_variables", "read", true)]
+  [InlineData("actions_variables", "write", true)]
+  [InlineData("variables", "read", false)]
+  [InlineData("actions_variables", null, false)]
+  [InlineData("actions_variables", "invalid", null)]
+  public async Task VariablesAuthorityUsesTheGitHubActionsPermissionKey(string permission, string? grant, bool? expected)
+  {
+    using var fixture = new Fixture();
+    fixture.Handler.VariablesPermission = permission;
+    fixture.Handler.VariablesGrant = grant;
+    var session = await fixture.Session();
+
+    var result = await fixture.Access.CheckControlsAsync(session, "example/repository", CancellationToken.None);
+
+    Assert.Equal(SourceAvailability.Available, result.Availability);
+    Assert.Equal(expected, result.Controls!.VariablesRead);
   }
 
   [Theory]
@@ -220,9 +325,60 @@ public sealed class SourceControlTests
     var unsupported = await fixture.Query.Handle(new(session, "example/repository", 7), CancellationToken.None);
     Assert.Equal("unsupported", unsupported.Availability);
     Assert.Equal(session.GitHub.Current!.DataScope, unsupported.DataScope);
+    var practices = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+    Assert.Equal("unsupported", practices.Availability);
+    Assert.Equal(session.GitHub.Current.DataScope, practices.DataScope);
+    Assert.Equal(71, practices.ActingUserId);
     Assert.Equal("invalid", (await fixture.Query.Handle(new(session, "other/repository", 7), CancellationToken.None)).Availability);
     Assert.Equal("invalid", (await fixture.Query.Handle(new(session, "example/repository", 0), CancellationToken.None)).Availability);
     Assert.Empty(fixture.Handler.Paths);
+  }
+
+  [Fact]
+  public async Task NativeDispatchArtifactUsesTheExistingSourceLease()
+  {
+    using var fixture = new Fixture();
+    var session = await fixture.Session();
+    var opened = await fixture.Source.Open(new(session, "example/repository", 7), CancellationToken.None);
+    using var request = JsonDocument.Parse("{\"type\":\"request\",\"id\":1,\"kind\":\"artifact\",\"artifactId\":9,\"member\":\"dispatch.json\"}");
+    var result = await opened.Lease!.Callback(request.RootElement, CancellationToken.None);
+    Assert.False(result.Ok); // The fixture source refuses the archive; the callback must reach it.
+    Assert.Equal(503, result.Status);
+    Assert.Contains("/repos/example/repository/actions/artifacts/9/zip", fixture.Handler.Paths);
+  }
+
+  [Theory]
+  [InlineData("../dispatch.json")]
+  [InlineData("nested/dispatch.json")]
+  [InlineData("other.json")]
+  public async Task NonContractArtifactMembersStopBeforeTheSourceRead(string member)
+  {
+    using var fixture = new Fixture();
+    var session = await fixture.Session();
+    var opened = await fixture.Source.Open(new(session, "example/repository", 7), CancellationToken.None);
+    using var request = JsonDocument.Parse(JsonSerializer.Serialize(new { type = "request", id = 1, kind = "artifact", artifactId = 9, member }));
+    await Assert.ThrowsAsync<InvalidDataException>(() => opened.Lease!.Callback(request.RootElement, CancellationToken.None));
+    Assert.DoesNotContain(fixture.Handler.Paths, path => path.Contains("/artifacts/", StringComparison.Ordinal));
+  }
+
+  [Fact]
+  public async Task PracticeReadsUseCurrentRepositoryAuthorityAndTheBundledSdkWithoutEffects()
+  {
+    using var fixture = new Fixture(); var session = await fixture.Session();
+    var denied = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+    Assert.Equal("denied", denied.Availability); Assert.Null(denied.Facts);
+    Assert.DoesNotContain(fixture.Handler.Paths, path => path.Contains("/contents/", StringComparison.Ordinal));
+    fixture.Handler.ContentsGrant = "read";
+    var result = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+    Assert.Equal("available", result.Availability); Assert.Equal(71, result.ActingUserId);
+    Assert.Equal(session.GitHub.Current!.DataScope, result.DataScope);
+    var assessment = result.Facts!.Value.GetProperty("assessment");
+    Assert.Equal("unverified", assessment.GetProperty("level").GetString());
+    Assert.Equal(14, assessment.GetProperty("practices").GetArrayLength());
+    Assert.All(assessment.GetProperty("practices").EnumerateArray(), value => Assert.Equal("missing", value.GetProperty("state").GetString()));
+    fixture.Handler.BeforePracticeRead = () => { lock (session.Sync) session.GitHub.Current = null; };
+    var disconnected = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+    Assert.Equal("disconnected", disconnected.Availability); Assert.Null(disconnected.Facts);
   }
 
   private sealed class Fixture : IDisposable
@@ -236,7 +392,10 @@ public sealed class SourceControlTests
     internal RepositoryAccess Access { get; }
     internal SourceControlAccess Source { get; }
     internal GetIssueControlsHandler Query { get; }
-    internal Fixture(long? appId = 9001)
+    internal GetPracticeAssessmentHandler Practices { get; }
+    internal GetDeliveryHistoryHandler Delivery { get; }
+    internal GetPracticeHistoryHandler PracticeHistory { get; }
+    internal Fixture(long? appId = 9001, string? reportingDirectory = null)
     {
       sessions = new(OwnerAdmissionTests.Profile(), clock);
       transport = new(Handler);
@@ -246,12 +405,16 @@ public sealed class SourceControlTests
         IdentityMode = "Development",
         Identity = OwnerAdmissionTests.Profile(),
         Repositories = ["example/repository"],
-        GitHubAppId = appId
+        GitHubAppId = appId,
+        DeliveryHistoryDirectory = reportingDirectory
       };
       var authorization = new GitHubAuthorization(settings, sessions, transport, clock);
       Access = new(settings, sessions, authorization, transport, clock);
       Source = new(settings, sessions, authorization, Access, transport);
       Query = new(new(settings, sessions, authorization, Access, transport), bridge, journal, clock);
+      Practices = new(Source, Access, bridge, transport, clock);
+      Delivery = new(settings, Source, clock);
+      PracticeHistory = new(settings, Source, bridge, clock);
     }
     internal async Task<OwnerSession> Session()
     {
@@ -278,7 +441,11 @@ public sealed class SourceControlTests
     internal string? ListedVisibility { get; set; }
     internal bool ListedPrivate { get; set; } = true;
     internal bool DenyPublicReads { get; set; }
+    internal string VariablesPermission { get; set; } = "actions_variables";
+    internal string? VariablesGrant { get; set; } = "read";
     internal List<string> Paths { get; } = [];
+    internal Action? BeforePracticeRead { get; set; }
+    internal Action? BeforeRepositoryRead { get; set; }
     internal void SetPublicRepository()
     {
       MetadataVisibility = ListedVisibility = "public";
@@ -290,16 +457,21 @@ public sealed class SourceControlTests
       Assert.Equal("api.github.com", request.RequestUri!.Host);
       Assert.Equal("isolated-source-access", request.Headers.Authorization?.Parameter);
       var path = request.RequestUri.AbsolutePath; Paths.Add(path);
+      if (path == "/repos/example/repository") BeforeRepositoryRead?.Invoke();
+      if (path == "/repos/example/repository/contents/lighthouse.json") BeforePracticeRead?.Invoke();
       if (DenyPublicReads && (path.Contains("/commits/", StringComparison.Ordinal) || path.Contains("/contents/", StringComparison.Ordinal)
           || path.EndsWith("/pulls", StringComparison.Ordinal)))
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden) { Content = new StringContent("{}", Encoding.UTF8, "application/json") });
+      if (path == "/repos/example/repository/actions/artifacts/9/zip")
+        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
       var grants = new Dictionary<string, object?>
-      { ["metadata"] = "read", ["issues"] = IssuesGrant, ["actions"] = ActionsGrant, ["variables"] = "read" };
+      { ["metadata"] = "read", ["issues"] = IssuesGrant, ["actions"] = ActionsGrant };
+      if (VariablesGrant is not null) grants[VariablesPermission] = VariablesGrant;
       if (ContentsGrant is not null) grants["contents"] = ContentsGrant;
       if (PullRequestsGrant is not null) grants["pull_requests"] = PullRequestsGrant;
       object data = path switch
       {
-        "/repos/example/repository" => new { id = 22, full_name = "example/repository", visibility = MetadataVisibility, @private = MetadataPrivate, permissions = new { pull = true, push = CanWrite, maintain = false, admin = false } },
+        "/repos/example/repository" => new { id = 22, full_name = "example/repository", default_branch = "main", visibility = MetadataVisibility, @private = MetadataPrivate, permissions = new { pull = true, push = CanWrite, maintain = false, admin = false } },
         "/user/installations" => new
         {
           total_count = 1,
@@ -308,11 +480,16 @@ public sealed class SourceControlTests
         },
         "/user/installations/9/repositories" => new { total_count = 1, repositories = new[] { new { id = AccessibleRepositoryId, full_name = "example/repository", visibility = ListedVisibility, @private = ListedPrivate } } },
         "/repos/example/repository/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" => new { sha = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+        "/repos/example/repository/commits/main" => new { sha = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+        "/repos/example/repository/contents/lighthouse.json" => Encoded("""{"application":{"shape":"full-stack"}}"""),
+        "/repos/example/repository/contents/package.json" => Encoded("""{"scripts":{"test":"node --test"}}"""),
+        "/repos/example/repository/actions/runs" => new { total_count = 0, workflow_runs = Array.Empty<object>() },
         "/repos/example/repository/contents/.lighthouse/issue-control.json" => new { name = "issue-control.json" },
         "/repos/example/repository/pulls" => new { total_count = 0, items = Array.Empty<object>() },
         _ => throw new InvalidOperationException("Unexpected source read")
       };
       return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(JsonSerializer.Serialize(data), Encoding.UTF8, "application/json") });
     }
+    private static object Encoded(string value) => new { encoding = "base64", size = Encoding.UTF8.GetByteCount(value), content = Convert.ToBase64String(Encoding.UTF8.GetBytes(value)) };
   }
 }

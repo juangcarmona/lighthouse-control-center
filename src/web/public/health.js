@@ -1,19 +1,24 @@
-import { updateWorkspaceAccount, workspaceSourceIdentityGeneration, validateWorkspaceSourceIdentity } from './workspace-ui.js';
+import { readProjectionCache, writeProjectionCache, clearProjectionCache } from './read-projection-cache.js';
+import { practiceHistoryPanel, resetPracticeHistory } from './practice-history.js';
+import { deliveryHistoryPanel, resetDeliveryHistory } from './delivery-history.js';
+import { deliveryComparisonPanel, resetDeliveryComparison } from './delivery-comparison.js';
+import { displayContext, formatDate, relativeDate, updateWorkspaceAccount, workspaceSourceIdentityGeneration, validateWorkspaceSourceIdentity } from './workspace-ui.js';
 const byId = id => document.getElementById(id);
 const node = (tag, text, className) => { const value = document.createElement(tag); if (text !== undefined) value.textContent = text; if (className) value.className = className; return value; };
 const validRepository = name => typeof name === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(name);
-const time = value => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : 'Unknown';
+const time = formatDate;
 const path = location.pathname.match(/^\/workspace\/health\/([^/]+)\/([^/]+)(?:\/runs\/([1-9][0-9]*))?$/);
 const selected = path ? path.slice(1, 3).map(decodeURIComponent).join('/') : null;
 const runId = path?.[3];
-let repositories = new Map(), scope, busy = false, epoch = 0, deadline, fleetFilter = 'all', fleetQuery = '';
+let repositories = new Map(), scope, busy = false, practiceBusy = false, actingUserId, epoch = 0, deadline, sourceVerified = false;
+let deliveryRepositories = [];
+let fleetFilter = new URL(location.href).searchParams.get('filter') || 'all', fleetQuery = new URL(location.href).searchParams.get('q') || '';
+function rememberFilter() { const url = new URL(location.href); fleetFilter === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', fleetFilter); fleetQuery ? url.searchParams.set('q', fleetQuery) : url.searchParams.delete('q', fleetQuery); history.replaceState(history.state, '', url); }
 let tokenReadKey, tokenReadController, tokenReadResult;
 function link(text, href) { const value = node('a', text); value.href = href; value.dataset.healthKey = href; return value; }
 function healthHref(repository) { return '/workspace/health/' + repository.split('/').map(encodeURIComponent).join('/'); }
-function age(value) {
-  const elapsed = Date.now() - Date.parse(value);
-  return Number.isFinite(elapsed) && elapsed >= 0 ? Math.floor(elapsed / 60000) + ' min ago' : 'Unknown age';
-}
+const age = relativeDate;
+
 function facts(rows) {
   const value = node('dl'); for (const [key, text] of rows) value.append(node('dt', key), node('dd', text ?? 'Unknown')); return value;
 }
@@ -37,8 +42,100 @@ function metric(label, value, explanation) {
   item.append(node('span', label, 'health-metric-label'), node('strong', value), node('small', explanation));
   return item;
 }
+function practiceLevel(row) {
+  return row.practices?.facts?.assessment?.level === 'unverified' ? 'Unverified' : row.practices?.facts?.assessment?.level || 'Unavailable';
+}
+function practiceSource(label, href, repository) {
+  try {
+    const url = new URL(href);
+    if (url.protocol !== 'https:' || url.username || url.password
+        || !(url.origin === 'https://github.com' && url.pathname.startsWith('/' + repository + '/')
+          || url.origin === 'https://api.github.com' && url.pathname.startsWith('/repos/' + repository + '/'))) return null;
+    const source = link(label, url.href); source.rel = 'noreferrer noopener'; return source;
+  } catch { return null; }
+}
+function engineeringPractices(repository, row) {
+  const section = family('Engineering quality', 'Inspect source assessments and the controls needed to verify an engineering level.'); section.id = 'engineering';
+  const read = node('button', practiceBusy ? 'Reading engineering practices…' : 'Read engineering practices');
+  read.type = 'button'; read.id = 'read-practices'; read.disabled = practiceBusy || busy; read.dataset.healthKey = 'read-practices';
+  read.addEventListener('click', () => readPractices(repository)); section.append(read);
+  const value = row.practices, report = value?.facts?.assessment, catalog = value?.facts?.catalog;
+  const message = node('p', practiceBusy ? 'Verifying the source commit, executed tests and enforcement…'
+    : value?.reason || value?.facts?.reason || 'No practice assessment has been read. A workflow conclusion does not establish a passing gate.');
+  message.setAttribute('role', 'status'); section.append(message);
+  section.append(practiceHistoryPanel(repository, { scope, actor: actingUserId, authorityLost: clear, enabled: sourceVerified && row.availability !== 'denied' }));
+  if (!report || !catalog) return section;
+  section.append(node('h3', 'Engineering level · ' + practiceLevel(row)));
+  const missing = report.practices.filter(item => !item.certified && item.requiredFrom !== null);
+  section.append(node('p', missing.length ? 'Required controls not certified: ' + missing.map(item => item.practice).join(', ') + '.' : 'All applicable level controls are source-certified.'));
+  if (row.practicesSaved) section.append(node('p', 'Saved assessment · read again to check the current source commit and freshness.', 'notice'));
+  const context = report.context;
+  const identity = node('details'); identity.append(node('summary', 'Assessment scope and definitions'), facts([
+    ['Decision', 'Identify missing or failing engineering controls and inspect their evidence.'],
+    ['Catalog / level version', report.catalogVersion + ' / ' + report.levelVersion],
+    ['Assessed', time(report.assessedAt)], ['Source observed', time(value.observedAt)],
+    ['Repository ID', String(context.repository.id)], ['Ref / commit', context.ref + '\n' + context.commit],
+    ['Scope', context.scope.id + ' · ' + context.scope.modules.join(', ')], ['Applicability profile', context.profile],
+    ['Current evidence limit', catalog.maximumAgeDays + ' days; source compatibility and exact revision are also required'],
+    ['Coverage', 'One bounded Node test-suite producer. Other practice producers are not supplied. Retained history is read separately.']
+  ])); section.append(identity);
+  const list = node('div', undefined, 'health-practices');
+  for (const practice of report.practices) {
+    const definition = catalog.practices.find(item => item.id === practice.practice), observation = practice.observation;
+    const item = node('details', undefined, 'health-practice');
+    item.append(node('summary', practice.practice + ' · ' + practice.state));
+    item.append(node('p', definition?.quality || 'Definition unavailable'));
+    item.append(facts([
+      ['Definition version', practice.definitionVersion], ['Required from', practice.requiredFrom === null ? 'Complementary; no level threshold' : 'L' + practice.requiredFrom],
+      ['State', practice.state], ['Certified control', practice.certified ? 'Yes' : 'No'],
+      ['Gaps', [...practice.gaps, ...practice.enforcementGaps].join('; ') || 'None reported'],
+      ['Source mode', observation?.mode || 'Unavailable'],
+      ['Applicability', observation ? observation.applicability.status + ' · ' + observation.applicability.reason : 'No source observation'],
+      ['Measurements', observation ? JSON.stringify(observation.measurements, null, 2) : 'Unavailable'],
+      ['Collection', observation ? `${observation.collection.collected} / ${observation.collection.expected}; exclusions: ${JSON.stringify(observation.collection.exclusions)}` : 'Unavailable'],
+      ['Source run / attempt / job', observation ? `${observation.source.runId} / ${observation.source.attempt} / ${observation.source.jobId}` : 'Unavailable'],
+      ['Source time', observation ? time(observation.source.observedAt) : 'Unavailable'],
+      ['CI / merge enforcement', practice.enforcement ? JSON.stringify(practice.enforcement) : 'Unavailable']
+    ]));
+    for (const [label, url] of [['Open exact practice execution', observation?.source.url], ['Open applicability source', observation?.applicability.source],
+      ...(practice.enforcement?.sources || []).map(url => ['Open enforcement source', url])]) {
+      const source = practiceSource(label, url, repository); if (source) item.append(source);
+    }
+    list.append(item);
+  }
+  section.append(list); return section;
+}
+async function readPractices(repository) {
+  if (practiceBusy || busy || !scope) return;
+  const requestEpoch = epoch, expectedScope = scope, generation = workspaceSourceIdentityGeneration();
+  practiceBusy = true; render();
+  try {
+    const response = await fetch('/api/health/' + repository.split('/').map(encodeURIComponent).join('/') + '/practices', { cache: 'no-store', signal: AbortSignal.timeout(35000) });
+    if (requestEpoch !== epoch || expectedScope !== scope) return;
+    if ([401, 403, 409].includes(response.status)) { clear('Practice source authority changed. Verify Account and refresh.'); return; }
+    const result = await response.json();
+    if (requestEpoch !== epoch || expectedScope !== scope) return;
+    const row = repositories.get(repository); if (!row) return;
+    if (!response.ok) throw Error();
+    if (!validateWorkspaceSourceIdentity(result, scope, actingUserId, generation) || result.dataScope !== scope || result.actingUserId !== actingUserId || result.repository !== repository) { clear('Practice source account changed. Verify Account and refresh.'); return; }
+    row.practices = result; row.practicesSaved = false;
+    writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
+  } catch {
+    if (requestEpoch === epoch && repositories.has(repository)) {
+      const row = repositories.get(repository);
+      row.practices = { availability: 'unavailable', reason: 'Practice evidence could not be read. Verify source access and use Read engineering practices to try again.' };
+      row.practicesSaved = false;
+      writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
+    }
+  } finally {
+    practiceBusy = false;
+    const returnFocus = requestEpoch === epoch && (document.activeElement === document.body || document.activeElement?.id === 'read-practices');
+    render(); if (returnFocus) byId('read-practices')?.focus();
+  }
+}
 function runStrip(row, repository) {
   const strip = node('div', undefined, 'health-run-strip');
+  strip.setAttribute('role', 'group');
   strip.setAttribute('aria-label', 'Latest collected Actions runs, source order');
   for (const run of row.runs ?? []) {
     if (!Number.isSafeInteger(run.id) || run.id <= 0) continue;
@@ -51,6 +148,7 @@ function runStrip(row, repository) {
   return strip;
 }
 function applyFleetFilter() {
+  rememberFilter();
   const rows = [...byId('health-results').querySelectorAll('.health-row')];
   for (const row of rows) row.hidden = (fleetFilter === 'attention' && row.dataset.attention !== 'true')
     || (fleetFilter === 'unknown' && row.dataset.unknown !== 'true')
@@ -78,6 +176,7 @@ function fleetView() {
     metric('Needs investigation', String(failures.length), 'A failure in the collected Actions runs'),
     metric('Evidence unknown', String(unknown.length), 'Denied or unavailable source read'));
   fragment.append(intro, summary);
+  fragment.append(deliveryComparisonPanel(rows.map(([repository]) => repository), { scope, actor: actingUserId, authorityLost: clear, enabled: sourceVerified, readable: deliveryRepositories }));
   if (failures.length) {
     const attention = node('section', undefined, 'health-attention');
     const header = node('div', undefined, 'health-section-head');
@@ -103,7 +202,7 @@ function fleetView() {
   search.addEventListener('input', () => { fleetQuery = search.value; applyFleetFilter(); });
   toolbar.append(tabs, search); fragment.append(toolbar, node('p', '', 'health-filter-result'));
   const heading = node('div', undefined, 'health-list-head');
-  heading.append(node('span', 'Project'), node('span', 'Engineering'), node('span', 'Actions evidence'), node('span', 'Environment'));
+  heading.append(node('span', 'Project'), node('span', 'Actions evidence'), node('span', 'Engineering practices'), node('span', 'Details'));
   const list = node('section', undefined, 'health-list'); list.setAttribute('aria-label', 'Configured projects'); list.append(heading);
   for (const [repository, row] of rows) {
     const item = node('article', undefined, 'health-row'); item.dataset.repository = repository;
@@ -112,20 +211,21 @@ function fleetView() {
     const title = node('h3'); title.append(link(repository, healthHref(repository)));
     project.append(title, node('small', state(row) + ' · ' + age(row.observedAt)));
     const engineering = node('div', undefined, 'health-evidence-cell');
-    engineering.append(node('strong', 'Unavailable'), node('small', 'No comparable engineering assessment'));
+    engineering.append(node('strong', practiceLevel(row)), node('small', row.practices?.facts?.assessment ? 'Saved assessment · inspect scope and gaps' : 'No practice assessment read'), link('Inspect practices', healthHref(repository) + '#engineering'));
     const actions = node('div', undefined, 'health-evidence-cell');
     if (observed(row)) {
       actions.append(node('strong', `${failedRuns(row)} failed / ${row.runs.length} collected`), runStrip(row, repository));
     } else actions.append(node('strong', state(row)), node('small', 'Workflow results unknown'));
     const environment = node('div', undefined, 'health-evidence-cell');
     environment.append(node('strong', 'Unknown'), node('small', 'PRE / PRO / production not verified'));
-    item.append(project, engineering, actions, environment, provenance(row)); list.append(item);
+    const details = provenance(row); details.append(node('p', 'Engineering assessment and deployment environment are not reported by these Actions observations.'));
+    item.append(project, actions, engineering, details); list.append(item);
   }
   fragment.append(list);
   return fragment;
 }
 function detail(repository, row, run) {
-  const section = node('section', undefined, 'health-detail'); section.append(node('h2', run.name || 'Workflow run ' + run.id));
+  const section = node('section', undefined, 'health-detail'); section.dataset.observedAt = row.observedAt || ''; section.append(node('h2', run.name || 'Workflow run ' + run.id));
   section.append(node('p', 'GitHub Actions · exact contributing run', 'health-kicker'));
   const summary = facts([
     ['Source result', (run.status || 'Unknown status') + ' · ' + (run.conclusion || 'Conclusion unknown')],
@@ -201,7 +301,7 @@ function projectView(repository, row) {
   const summary = node('div', undefined, 'health-metrics');
   summary.append(metric('Actions runs', observed(row) ? String(row.runs.length) : 'Unavailable', 'Latest collected source records'),
     metric('Failed runs', observed(row) ? String(failedRuns(row)) : 'Unavailable', 'Source conclusions in this collection'),
-    metric('Engineering level', 'Unavailable', 'No comparable assessment source'),
+    metric('Engineering level', practiceLevel(row), 'Source assessment; inspect scope and gaps'),
     metric('Environment', 'Unknown', 'PRE / PRO / production not verified'));
   fragment.append(summary);
   const nav = node('nav', undefined, 'health-section-nav'); nav.setAttribute('aria-label', 'Project health sections');
@@ -209,8 +309,9 @@ function projectView(repository, row) {
     const anchor = link(label, '#' + id); nav.append(anchor);
   }
   fragment.append(nav);
-  const delivery = family('Delivery', 'GitHub Actions workflow outcomes in the latest collected scope. These are execution results, not deployment or delivery acceptance.');
+  const delivery = family('Delivery', 'Retained activity and issue journeys, with source-defined delivery measurements. Latest workflow observations are shown separately below.');
   delivery.id = 'delivery';
+  delivery.append(deliveryHistoryPanel(repository, { scope, actor: actingUserId, authorityLost: clear }));
   if (observed(row) && row.runs.length) {
     const sampled = node('div', undefined, 'health-sample');
     sampled.append(node('div', `${row.runs.length} latest collected runs · ${failedRuns(row)} failed`, 'health-sample-label'), runStrip(row, repository));
@@ -225,11 +326,21 @@ function projectView(repository, row) {
   }
   if (!row.runs?.length) delivery.append(node('p', row.availability === 'available' ? 'No workflow runs in the successfully collected scope; this is not a health verdict.' : 'Workflow evidence unavailable; Actions and Issues read permission and a successful source observation are required.'));
   fragment.append(delivery);
-  const engineering = family('Engineering quality', 'Engineering level, gates, coverage, mutation and security are unavailable until their source assessments and definitions are supplied.');
-  engineering.id = 'engineering'; engineering.append(node('p', 'No engineering score, level or passing gate is inferred from workflow conclusions.', 'health-empty-signal'));
-  const adoption = family('Lighthouse adoption/autonomy', 'Agentic and code measurements are unavailable. Committed version inventory is separate from installed adoption.');
+  const engineering = engineeringPractices(repository, row);
+  const adoption = family('Lighthouse adoption/autonomy', 'Agentic and code measurements are unavailable until telemetry is collected and correlated with source runs. Committed version inventory is separate from installed adoption.');
   adoption.id = 'adoption'; adoption.append(node('p', 'No agent success, autonomy, AI usage or code quality value is inferred from this Actions collection.', 'health-empty-signal'));
-  const resources = family('Resources', 'One exact run detail may show matching OpenCode output tokens. Cost, billing, CPU, memory, storage and comparable history are unavailable.');
+  const dashboardUrl = displayContext()?.telemetryDashboardUrl;
+  if (typeof dashboardUrl === 'string') {
+    try {
+      const dashboard = new URL(dashboardUrl);
+      if (dashboard.protocol === 'https:' || dashboard.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(dashboard.hostname)) {
+        dashboard.pathname = dashboard.pathname.replace(/\/$/, '') + '/d/lighthouse-agent-usage/lighthouse-agent-usage';
+        const report = link('Open agent usage and runner telemetry in Grafana', dashboard.href);
+        report.target = '_blank'; report.rel = 'noreferrer noopener'; adoption.append(report);
+      }
+    } catch { /* invalid configured URLs are omitted */ }
+  }
+  const resources = family('Resources', 'An exact run detail may show matching OpenCode output tokens. Provider cost, billing, CPU, memory and storage measurements are unavailable. Runner registration does not establish free capacity.');
   resources.id = 'resources'; resources.append(node('p', 'Environment deployment is unknown: no verified PRE, PRO or production target result is in this collection.', 'health-empty-signal'));
   fragment.append(engineering, adoption, resources, link('Inspect runtime and version inventory', '/workspace/runtime'));
   return fragment;
@@ -253,7 +364,7 @@ function render() {
         fragment.append(link('Back to project health', healthHref(selected)));
         fragment.append(run ? detail(selected, row, run) : node('p', 'This run is unavailable in the current bounded collection. No result is inferred.'));
       } else fragment.append(projectView(selected, row));
-      fragment.append(node('p', 'Trends unavailable: no comparable historical samples or definition-change boundaries are supplied yet. No missing interval is treated as zero.', 'notice'));
+      fragment.append(node('p', 'Engineering and delivery history use separate private collections. Historical assessments do not certify the current revision.', 'notice'));
     }
   }
   root.replaceChildren(fragment);
@@ -266,12 +377,25 @@ function render() {
   if (key && !active.isConnected) ([...root.querySelectorAll('[data-health-key]')].find(value => value.dataset.healthKey === key) || byId('health-title')).focus();
 }
 function clear(message, expired = false) {
-  epoch++; scope = undefined; repositories.clear(); resetOutputTokens(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
+  const dashboardUrl = displayContext()?.telemetryDashboardUrl;
+  if (typeof dashboardUrl === 'string') {
+    try {
+      const dashboard = new URL(dashboardUrl);
+      if (dashboard.protocol === 'https:' || dashboard.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(dashboard.hostname)) {
+        dashboard.pathname = dashboard.pathname.replace(/\/$/, '') + '/d/lighthouse-agent-usage/lighthouse-agent-usage';
+        const report = link('Open agent usage and runner telemetry in Grafana', dashboard.href);
+        report.target = '_blank'; report.rel = 'noreferrer noopener'; adoption.append(report);
+      }
+    } catch { /* invalid configured URLs are omitted */ }
+  }
+  const resources = family('Resources', 'An exact run detail may show matching OpenCode output tokens. Provider cost, billing, CPU, memory and storage measurements are unavailable. Runner registration does not establish free capacity.');
   render(); byId('health-status').textContent = message;
 }
 async function refresh() {
   if (busy) return; busy = true; const requestEpoch = ++epoch;
-  byId('refresh').disabled = true; byId('health-status').textContent = 'Verifying current source authority…';
+  sourceVerified = false; resetDeliveryComparison();
+  resetDeliveryHistory(); resetPracticeHistory();
+  byId('refresh').disabled = true; byId('health-status').textContent = repositories.size ? 'Showing saved observations while verifying current source authority…' : 'Verifying current source authority…';
   try {
     const sessionResponse = await fetch('/api/session', { cache: 'no-store', signal: AbortSignal.timeout(35000) });
     if ([401, 403].includes(sessionResponse.status)) { clear('Sign in again to read Health.', true); return; }
@@ -288,8 +412,10 @@ async function refresh() {
     const account = await accountResponse.json(); if (requestEpoch !== epoch) return;
     updateWorkspaceAccount(account);
     if (account.state === 'unavailable') {
-      resetOutputTokens();
-      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) row.availability = 'stale';
+  sourceVerified = false; deliveryRepositories = []; resetDeliveryComparison();
+  resetDeliveryHistory(); resetPracticeHistory();
+  clearProjectionCache(scope);
+  epoch++; scope = undefined; repositories.clear(); resetOutputTokens(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
       render();
       byId('health-status').textContent = repositories.size
         ? 'Account verification unavailable. Previously shown observations may be stale; current authority is unknown.'
@@ -297,9 +423,10 @@ async function refresh() {
       return;
     }
     if (account.state !== 'linked' || typeof account.dataScope !== 'string' || !Array.isArray(account.repositories)) { clear('Connect and verify GitHub in Account to read Health.'); return; }
-    if (scope !== account.dataScope) repositories.clear();
-    resetOutputTokens(); scope = account.dataScope;
+      resetOutputTokens();
+      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; }
     const catalog = account.repositories.filter(row => validRepository(row.repository));
+    deliveryRepositories = catalog.filter(row => row.availability === 'available' && row.actionsRead === true && row.issuesRead === true).map(row => row.repository);
     const previous = repositories; repositories = new Map();
     for (const row of catalog) {
       const allowed = row.availability === 'available' && row.actionsRead === true && row.issuesRead === true;
@@ -317,15 +444,26 @@ async function refresh() {
     for (const row of data.repositories) {
       const permission = catalog.find(value => value.repository === row.repository);
       if (!permission || permission.availability !== 'available' || !permission.actionsRead || !permission.issuesRead) continue;
-      repositories.set(row.repository, ['available', 'stale'].includes(row.availability) && Array.isArray(row.runs) ? row
+      repositories.set(row.repository, ['available', 'stale'].includes(row.availability) && Array.isArray(row.runs) ? { ...row, practices: repositories.get(row.repository)?.practices, practicesSaved: true }
         : { ...row, runs: undefined, availability: 'unavailable' });
     }
+    writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
+    sourceVerified = true;
     render(); byId('health-status').textContent = 'Configured repositories only · read-only observations · no overall health score.';
   } catch {
     if (requestEpoch !== epoch) return;
     for (const row of repositories.values()) if (row.runs) row.availability = 'stale';
     render(); byId('health-status').textContent = 'Source check unavailable. Retained evidence is stale with original timestamps; current health is unknown.';
-  } finally { busy = false; byId('refresh').disabled = false; }
+  } finally { busy = false; byId('refresh').disabled = false; if (byId('read-practices')) byId('read-practices').disabled = practiceBusy; }
 }
 byId('refresh').addEventListener('click', refresh);
+const display = displayContext();
+if (display) {
+  const saved = readProjectionCache(display.dataScope, 'health');
+  if (Array.isArray(saved?.repositories)) {
+    const readable = new Set(display.repositories.filter(row => row.issuesRead && row.actionsRead).map(row => row.repository.toLowerCase()));
+    repositories = new Map(saved.repositories.filter(([repository]) => readable.has(repository.toLowerCase())).map(([repository, row]) => [repository, { ...row, practicesSaved: true, availability: row.runs ? 'stale' : row.availability }]));
+    scope = display.dataScope; render(); byId('health-status').textContent = 'Saved project evidence · refreshing source authority…';
+  }
+}
 refresh();

@@ -18,10 +18,22 @@ internal sealed class RepositoryAccess(WorkspaceOptions settings, OwnerSessions 
 {
   private static readonly string[] WritePermissions = ["push", "maintain", "admin"];
   internal Task<RepositoryAuthority> CheckAsync(OwnerSession record, string repository, CancellationToken cancellationToken) =>
-      CheckCoreAsync(record, repository, false, cancellationToken);
+      CheckAndRememberAsync(record, repository, false, cancellationToken);
+
+  private async Task<RepositoryAuthority> CheckAndRememberAsync(OwnerSession record, string repository, bool controls, CancellationToken cancellationToken)
+  {
+    var authority = await CheckCoreAsync(record, repository, controls, cancellationToken).ConfigureAwait(false);
+    lock (record.Sync)
+    {
+      if (authority.Availability == SourceAvailability.Denied) record.GitHub.DisplayAuthorities.Remove(repository);
+      else if (authority.Availability == SourceAvailability.Available && record.GitHub.Current?.DataScope == authority.DataScope
+          && record.GitHub.Generation == authority.Generation) record.GitHub.DisplayAuthorities[repository] = authority;
+    }
+    return authority;
+  }
 
   internal Task<RepositoryAuthority> CheckControlsAsync(OwnerSession record, string repository, CancellationToken cancellationToken) =>
-      CheckCoreAsync(record, repository, true, cancellationToken);
+      CheckAndRememberAsync(record, repository, true, cancellationToken);
 
   private async Task<RepositoryAuthority> CheckCoreAsync(OwnerSession record, string repository, bool controls, CancellationToken cancellationToken)
   {
@@ -38,7 +50,7 @@ internal sealed class RepositoryAccess(WorkspaceOptions settings, OwnerSessions 
       lock (record.Sync) return ReferenceEquals(sessions.Get(record.Id), record)
           && ReferenceEquals(record.GitHub.Current, connection) && record.GitHub.Generation == generation;
     }
-    var guard = new SourceRequestGuard(record.Sync, Live, connection.Stopped.Token);
+    var guard = new SourceRequestGuard(record.Sync, Live, connection.Stopped.Token) { RejectCredential = credential => sessions.RevokeGitHubGrant(connection, credential) };
     if (!Live()) return Unknown(SourceAvailability.Unavailable);
     using var repo = await transport.GetAsync("/repos/" + repository, connection.Tokens.Access, guard, cancellationToken).ConfigureAwait(false);
     if (!repo.Successful)
@@ -100,7 +112,7 @@ internal sealed class RepositoryAccess(WorkspaceOptions settings, OwnerSessions 
                   && SourceJson.Number(repo.Value, "id") == SourceJson.Number(item, "id")
                   && string.Equals(SourceJson.Text(repo.Value, "full_name"), repository, StringComparison.OrdinalIgnoreCase))
                 controlAuthority = new(SourceJson.Number(repo.Value, "id")!.Value, settings.GitHubAppId!.Value, connection.DataScope, generation,
-                    ReadGrant(grants, "contents"), ReadGrant(grants, "pull_requests"), ReadGrant(grants, "variables"), ReadGrant(grants, "actions"),
+                    ReadGrant(grants, "contents"), ReadGrant(grants, "pull_requests"), ReadGrant(grants, "actions_variables"), ReadGrant(grants, "actions"),
                     Both(WriteGrant(grants, "issues"), UserWrite(userPermissions)), Both(WriteGrant(grants, "actions"), UserWrite(userPermissions)),
                     PublicRepository(repo.Value) && PublicRepository(item));
               return new RepositoryAuthority(repository, metadata ? SourceAvailability.Available : SourceAvailability.Denied,
