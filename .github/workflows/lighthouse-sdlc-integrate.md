@@ -22,7 +22,7 @@ on:
         required: true
         type: string
   needs: [prepare]
-if: needs.prepare.outputs.eligible == 'true'
+if: github.run_attempt == 1 && needs.prepare.outputs.eligible == 'true'
 runs-on: [self-hosted, linux, lighthouse-workflow]
 runs-on-slim: ubuntu-24.04
 timeout-minutes: 15
@@ -52,6 +52,7 @@ safe-outputs:
   report-incomplete: false
   threat-detection: false
   report-failure-as-issue: false
+  report-failed-jobs: false
   report-missing-tool: false
   report-missing-data: false
   noop:
@@ -68,7 +69,7 @@ steps:
     uses: actions/checkout@v5
     with:
       repository: juangcarmona/lighthouse
-      ref: 97f8c97cbdfb5c398adfe713877d4e18d2ba998d
+      ref: 157c078635ceb17e36a4ff792c072cf02222f7f6
       path: .lighthouse-harness
       persist-credentials: false
   - name: Load the authorized issue context
@@ -100,6 +101,7 @@ post-steps:
       retention-days: 14
 jobs:
   prepare:
+    if: github.run_attempt == 1
     outputs:
       eligible: ${{ steps.prepare.outputs.eligible }}
       revision: ${{ steps.prepare.outputs.revision }}
@@ -117,7 +119,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: juangcarmona/lighthouse
-          ref: 97f8c97cbdfb5c398adfe713877d4e18d2ba998d
+          ref: 157c078635ceb17e36a4ff792c072cf02222f7f6
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:
@@ -165,7 +167,7 @@ jobs:
       cancel-in-progress: false
     name: Validate, publish and release
     needs: [prepare, agent]
-    if: always() && needs.prepare.result == 'success' && needs.prepare.outputs.eligible == 'true'
+    if: always() && github.run_attempt == 1 && needs.prepare.result == 'success' && needs.prepare.outputs.eligible == 'true'
     runs-on: ubuntu-24.04
     permissions:
       actions: write
@@ -179,7 +181,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: juangcarmona/lighthouse
-          ref: 97f8c97cbdfb5c398adfe713877d4e18d2ba998d
+          ref: 157c078635ceb17e36a4ff792c072cf02222f7f6
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:

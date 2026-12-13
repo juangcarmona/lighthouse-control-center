@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Reviewable metadata-only removal plan for the prohibited copied skill; this file does not perform removal.",
+  "repository": {
+    "fullName": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121,
+    "baselineCommit": "26ba59eb169312b70a34217062aea91178517288",
+    "issue": 124
+  },
+  "prohibitedResource": {
+    "name": "architecture-docs",
+    "lockFile": "skills-lock.json",
+    "source": "juangcarmona/agent-toolkit",
+    "sourceType": "github",
+    "sourceSkillPath": "skills/architecture-docs/SKILL.md",
+    "lockVersion": 1,
+    "expectedComputedHash": "2aeee0c07f37f9fe29485fd07c96f3466cab7d5295ea413c0d9849d72d99fbc8",
+    "currentOpaqueComputedHash": "bba80a86c5611e25ef450e0fe45d4e7bc07568171c1ddf5de289ef41ef17a999",
+    "hashMatches": false,
+    "hashAlgorithm": "skills@1.9.0 lock content digest: exclude metadata.json, .git, __pycache__, __pypackages__; sort UTF-8 relative paths; normalize CRLF in text; hash path NUL byte-length NUL content with SHA-256.",
+    "rawContentWasReadOnlyForHashing": true,
+    "contentWasNotDisplayedOrInterpreted": true,
+    "canonicalDirectory": {
+      "path": ".agents/skills/architecture-docs",
+      "isRealDirectory": true,
+      "realPathRelativeToRepository": ".agents/skills/architecture-docs",
+      "fileCount": 23,
+      "files": [
+        {
+          "path": ".agents/skills/architecture-docs/SKILL.md",
+          "opaqueSha256": "243bc871ea3788511b3b78a710d3020f54ed96b1df612f8bc5a4103691cefaab",
+          "gitBlobId": "8f4dff7632793b7ba6b3b860b6f08a51f25bfc77"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-01-introduction-and-goals.md",
+          "opaqueSha256": "4726b344b065fe54abff87713938ac00b904f8f24dd38b139a53787d899c9794",
+          "gitBlobId": "81754ee502ae7a671c43795b37b73ea1513ec05f"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-02-constraints.md",
+          "opaqueSha256": "a69e729ddef51ed5a3799eadea161e76cd2ac791eaac1c8dc8a77f799605a9a7",
+          "gitBlobId": "21a9df3e6671c9450b6dbf1a8da0b316b7a00e82"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-03-context-and-scope.md",
+          "opaqueSha256": "9c08201483e311a9dc011ce173e4f692d33908cbf0d690cd229a991deb0f8929",
+          "gitBlobId": "cc5c7eaee93510eae20b86c518f5048b6c1844e5"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-04-solution-strategy.md",
+          "opaqueSha256": "ca9971115bef6ecd95993f98e71e8bc7c1b2f6288693e8cc2da5b4c0537fc7a9",
+          "gitBlobId": "4bdf87041692fe51efc62f89d89c48f79a482f68"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-05-building-block-view.md",
+          "opaqueSha256": "05d21a5704e48a854d81862645bd84b10aedb9662203893afe28dbb18ebd1d8f",
+          "gitBlobId": "b904c44bd8daae6608e06714b477090883f4f370"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-06-runtime-view.md",
+          "opaqueSha256": "99716a884b5839f1fa7c5ebe9917d681b384dcdd373878c0d0c2df29133ff943",
+          "gitBlobId": "3b7e3b6bc99d0f6b89f134ba444abdb5686fe7d3"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-07-deployment-view.md",
+          "opaqueSha256": "af8eee3c63d26537c0c6908d8ca9fd1705c999afafa2bbfe07d6502f9bed8ef5",
+          "gitBlobId": "0c4c3b1584079e45438c1f1c489f7874ce10e20b"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-08-crosscutting-concepts.md",
+          "opaqueSha256": "a8189c26c8b1482a73ca55cb4c99287c46dd9038dcbf770e40d211ff5e175dc6",
+          "gitBlobId": "3dabdacdc3551df54d41ebe8fc4e23b5591960e8"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-09-architecture-decisions.md",
+          "opaqueSha256": "bd0c644683d2a3da151a89f1247952fb1b74bf6bdfd8ca4252506bd7fb181ed7",
+          "gitBlobId": "62a395543a2358835fb0707bd11c5e564220e8f9"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-10-quality-requirements.md",
+          "opaqueSha256": "4303bf1a2a1daa5218ebf72db600309972211a2ab529c687a2de90d5fe061c59",
+          "gitBlobId": "f36d3b0251df68e24a2bd823c10d3dc917ee47de"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-11-risks-and-technical-debt.md",
+          "opaqueSha256": "9cd71294bae5d7954bf77334224bb962a1d6925727f290930a892f8c45908e92",
+          "gitBlobId": "75ab7a156094ddac53787235b80c2a3d96786e59"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-12-glossary.md",
+          "opaqueSha256": "7354fbcb2369f9d6a4ebc2f0f114e9ea2beed88a2825554dacc1774f851b7320",
+          "gitBlobId": "abdbddd3e659534608fc41804ac34e794b8fb2be"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/arc42-snapshot.md",
+          "opaqueSha256": "6ca2ca304b2e25f7681dc833304b249359ab599615dab1cc0726634c27c4ca97",
+          "gitBlobId": "f02789fd7d129f65e486d9282b42278f99a36019"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/references/product-intent-citations.md",
+          "opaqueSha256": "2d9ee50d29a322af9cb674b3af9078b0d632fb787ba1394eb2d9919c3d67cd51",
+          "gitBlobId": "5f6992f947873a9df4352750707f0d0b4b6b2b41"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/snapshot/generate.mjs",
+          "opaqueSha256": "6b356742ec1b07bd4617a84ddcb867f58c74489ebb7c4cbdf22940ef69df1934",
+          "gitBlobId": "4a1cc459a34e5c578effae0f12a7348838eebe0d"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/snapshot/loadDocs.mjs",
+          "opaqueSha256": "f600a5a471d3e1d478a28fa9a2c9755bccefa3cdb2aa01266583d6d2ceb81aff",
+          "gitBlobId": "01066b510cc942e8ea3a73af6618e097cb4a8538"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/snapshot/package-lock.json",
+          "opaqueSha256": "5c1c7ffb7fc70f28d0396affc42d9d5a2376484617bd3d925a761217dfd862c0",
+          "gitBlobId": "1071127f01086f0561c8abbfbc590099fc87047a"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/snapshot/package.json",
+          "opaqueSha256": "181c4221871b03ad275eb82886b4bf3b45d9a0b405e78a5bf4735ff31b177a9d",
+          "gitBlobId": "8f69802c58f0edf90ea634b2070d3fa624cd4caa"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/snapshot/render.mjs",
+          "opaqueSha256": "8d41168fee40af23eb65d0f942bf95550a5fbabb0ecec7b4dc5be09f930a7e66",
+          "gitBlobId": "2dd15a917b7dc79944d841c0f3aaafeec931e7e9"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/snapshot/shell.mjs",
+          "opaqueSha256": "de5403cc484e72df7943acdd8a590c512d71058b5a3f014eab5d07bfbd30eae3",
+          "gitBlobId": "cde22521e608a916b2bd720b24757660df81f479"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/snapshot/test/render.test.mjs",
+          "opaqueSha256": "0a8e4e891ec421310503362d16d2ec33ee936c4ed129084b91b06db8b9706507",
+          "gitBlobId": "02f179a212924cda1a54b647a62334d9e063b931"
+        },
+        {
+          "path": ".agents/skills/architecture-docs/snapshot/test/shell.test.mjs",
+          "opaqueSha256": "bb797a38349f1498f64deb08f19e765097ded8c41a9aebe95251534f302cb2ad",
+          "gitBlobId": "f319bd4843389fda4c72cb41cad4a51d6c8dcdf3"
+        }
+      ]
+    }
+  },
+  "projectAliases": {
+    "codex": {
+      "path": ".agents/skills/architecture-docs",
+      "consumption": "canonical directory directly",
+      "isDirectory": true,
+      "isSymlink": false
+    },
+    "claudeCode": {
+      "path": ".claude/skills/architecture-docs",
+      "type": "symlink",
+      "target": "../../.agents/skills/architecture-docs",
+      "targetSha256": "a5bd8d4697b06a2d3abea16f7fc54ab2cee45a866dcb57928b783811cc1797bc",
+      "gitBlobId": "d258bdb1f65733254bb9c89b36acb4f63dd4213f",
+      "resolvesWithinCanonicalDirectory": true
+    }
+  },
+  "pendingGitHubDependabotAlerts": {
+    "manifestPath": ".agents/skills/architecture-docs/snapshot/package-lock.json",
+    "snapshotContentInspected": false,
+    "count": 4,
+    "advisories": [
+      "GHSA-hrxw-jjj6-2g2j",
+      "GHSA-qm7q-q8h9-jg8q",
+      "GHSA-37g9-w4hg-h9qr",
+      "GHSA-238p-pmpm-9mq7"
+    ],
+    "snapshotContentDisplayedOrInterpreted": false,
+    "snapshotBytesReadOnlyForOpaqueHashing": true
+  },
+  "proposedRemoval": {
+    "requiresExplicitOwnerReviewAndApproval": true,
+    "installerPackage": "skills@1.9.0",
+    "publicApi": "removeSkills",
+    "exactName": "architecture-docs",
+    "options": {
+      "scope": "project",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "telemetry": false
+    },
+    "preflight": {
+      "requireLockEntrySourceAndExpectedHashUnchanged": true,
+      "requireCurrentOpaqueHashEqualsThisReviewedRecord": true,
+      "requireCanonicalPathStillContainedAndReal": true,
+      "requireClaudeSymlinkTargetAndHashUnchanged": true,
+      "requireCodexStillConsumesCanonicalDirectoryDirectly": true,
+      "stopOnAnyDifference": true
+    },
+    "allowlist": [
+      ".agents/skills/architecture-docs",
+      "skills-lock.json:architecture-docs entry",
+      ".claude/skills/architecture-docs"
+    ],
+    "excluded": [
+      "wildcards",
+      "global paths",
+      "unmanaged skills",
+      "any other project skill",
+      "snapshot file reads",
+      "install/update/restore operations"
+    ],
+    "effectWhenSeparatelyAuthorized": "Remove only the exact project Codex/Claude-code architecture-docs installation through the owning public API; leave unrelated or unmanaged paths untouched."
+  },
+  "actionTaken": "No resource removal, installation, restoration, or skill-content edit was performed; repository guidance and this metadata-only receipt were updated."
+}

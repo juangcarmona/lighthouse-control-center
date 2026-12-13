@@ -10,6 +10,19 @@ internal sealed record ControlReadResult(string Availability, JsonElement? Facts
 
 internal sealed class SourceControlBridge : IDisposable
 {
+  internal static string? InstalledSdkVersion()
+  {
+    try
+    {
+      using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "workspace-tools", "node_modules", "@juangcarmona", "lighthouse-sdlc", "package.json"));
+      if (stream.Length > 65536) return null;
+      using var package = JsonDocument.Parse(stream);
+      var version = SourceJson.Text(package.RootElement, "version");
+      return version is { Length: > 0 and <= 64 } && Version.TryParse(version, out _) ? version : null;
+    }
+    catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException) { return null; }
+  }
+
   private readonly SemaphoreSlim slots = new(2, 2);
   public void Dispose() => slots.Dispose();
   internal async Task<ControlReadResult> Observe(string repository, int number,
@@ -29,8 +42,23 @@ internal sealed class SourceControlBridge : IDisposable
     finally { slots.Release(); }
   }
 
-  private static async Task<ControlReadResult> Run(object request, bool observation,
+  internal async Task<ControlReadResult> Practices(object request,
       Func<JsonElement, CancellationToken, Task<ControlCallbackResult>> callback, CancellationToken cancellationToken)
+  {
+    if (!await slots.WaitAsync(0, cancellationToken).ConfigureAwait(false)) return new("unavailable", Reason: "Source observation slots are occupied.");
+    try { return await Run(request, true, callback, cancellationToken, "practice-read.mjs").ConfigureAwait(false); }
+    finally { slots.Release(); }
+  }
+
+  internal async Task<ControlReadResult> PracticeHistory(object request, CancellationToken cancellationToken)
+  {
+    if (!await slots.WaitAsync(0, cancellationToken).ConfigureAwait(false)) return new("unavailable", Reason: "Source observation slots are occupied.");
+    try { return await Run(request, true, (_, _) => throw new InvalidDataException("Historical reader cannot request source transport."), cancellationToken, "practice-history-read.mjs").ConfigureAwait(false); }
+    finally { slots.Release(); }
+  }
+
+  private static async Task<ControlReadResult> Run(object request, bool observation,
+      Func<JsonElement, CancellationToken, Task<ControlCallbackResult>> callback, CancellationToken cancellationToken, string script = "issue-control-read.mjs")
   {
     var start = new ProcessStartInfo("node")
     {
@@ -41,13 +69,13 @@ internal sealed class SourceControlBridge : IDisposable
       CreateNoWindow = true,
     };
     start.ArgumentList.Add("--max-old-space-size=128");
-    start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "workspace-tools", "issue-control-read.mjs"));
+    start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "workspace-tools", script));
     var path = Environment.GetEnvironmentVariable("PATH");
     start.Environment.Clear();
     if (path is not null) start.Environment["PATH"] = path;
     start.Environment["NODE_NO_WARNINGS"] = "1";
     using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-    budget.CancelAfter(TimeSpan.FromSeconds(20));
+    budget.CancelAfter(TimeSpan.FromSeconds(30));
     using var process = new Process { StartInfo = start };
     Task<bool>? stderr = null;
     try

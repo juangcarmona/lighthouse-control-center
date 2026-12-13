@@ -4,10 +4,14 @@ using System.Text.RegularExpressions;
 
 namespace JuanGCarmona.SoFa.Modules.Workspace.Source;
 
-internal sealed record SourceCheck(string Name, string? Status, string? Conclusion, string? StartedAt, string? CompletedAt, long? Id = null, string? SourceUrl = null);
+internal sealed record SourceCheck(string Name, string? Status, string? Conclusion, string? StartedAt, string? CompletedAt, long? Id = null, string? SourceUrl = null,
+    string? HeadRevision = null, string RevisionBinding = "unknown");
+internal sealed record SourceReview(long? Id, string? Actor, string? ActorType, string? State, string? SubmittedAt, string? CommitId, string? SourceUrl);
 internal sealed record RelatedPullRequest(int Number, string Availability, string SourceUrl, IReadOnlyList<string> ReferencedBy,
     string? Title = null, string? State = null, bool? Draft = null, string? HeadRevision = null, string? UpdatedAt = null,
-    string? ChecksAvailability = null, IReadOnlyList<SourceCheck>? Checks = null, string? Reason = null);
+    string? ChecksAvailability = null, IReadOnlyList<SourceCheck>? Checks = null, string? Reason = null,
+    string? CreatedAt = null, string? MergedAt = null, string? MergeRevision = null,
+    string ReviewsAvailability = "unavailable", IReadOnlyList<SourceReview>? Reviews = null, IntegrationObservation? Integration = null);
 
 internal sealed partial class GetIssueEvidenceHandler
 {
@@ -16,7 +20,7 @@ internal sealed partial class GetIssueEvidenceHandler
       && url.AbsolutePath.StartsWith("/" + repository + "/", StringComparison.OrdinalIgnoreCase) ? url.AbsoluteUri : null;
 
   private async Task<IReadOnlyList<RelatedPullRequest>> ReadRelatedPullRequests(string repository, IssueContext page,
-      GitHubConnection connection, SourceRequestGuard guard, CancellationToken cancellationToken)
+      GitHubConnection connection, SourceRequestGuard guard, bool reviewsAllowed, CancellationToken cancellationToken)
   {
     var references = new Dictionary<int, List<string>>();
     var rows = new[] { (Body: page.Issue!.Body, Url: page.Issue.SourceUrl) }
@@ -42,7 +46,10 @@ internal sealed partial class GetIssueEvidenceHandler
       try
       {
         if (!guard.IsLive()) { related.Add(new(number, "disconnected", source, sources)); break; }
-        using var pull = await transport.GetAsync("/repos/" + repository + "/pulls/" + number.ToString(CultureInfo.InvariantCulture), connection.Tokens.Access, guard, cancellationToken).ConfigureAwait(false);
+        // This supported response contract retains merge_commit_sha, removed in 2026-03-10.
+        // Migrate this read before GitHub retires 2022-11-28 on 2028-03-10.
+        using var pull = await transport.GetAsync("/repos/" + repository + "/pulls/" + number.ToString(CultureInfo.InvariantCulture),
+            connection.Tokens.Access, guard, cancellationToken, apiVersion: "2022-11-28").ConfigureAwait(false);
         if (pull.Status == System.Net.HttpStatusCode.Unauthorized)
         { related.Add(new(number, "disconnected", source, sources)); break; }
         if (!pull.Successful || SourceJson.Number(pull.Value, "number") != number
@@ -59,14 +66,36 @@ internal sealed partial class GetIssueEvidenceHandler
         { related.Add(new(number, "disconnected", source, sources)); break; }
         var available = checks.Successful && checks.Value.ValueKind == JsonValueKind.Object
             && checks.Value.TryGetProperty("check_runs", out var checkRows) && checkRows.ValueKind == JsonValueKind.Array && checkRows.GetArrayLength() <= 100;
-        var mapped = available ? checks.Value.GetProperty("check_runs").EnumerateArray().Select(row => new SourceCheck(
-            SourceJson.Text(row, "name") ?? "Unnamed source check", SourceJson.Text(row, "status"), SourceJson.Text(row, "conclusion"),
-            SourceJson.Text(row, "started_at"), SourceJson.Text(row, "completed_at"),
-            SourceJson.Number(row, "id"), CheckUrl(SourceJson.Text(row, "html_url"), repository))).ToArray() : [];
+        var mapped = available ? MapChecks(checks.Value, repository, revision) : [];
         var complete = available && SourceJson.Number(checks.Value, "total_count") == mapped.Length;
+        var reviewsAvailability = "unavailable";
+        SourceReview[] reviews = [];
+        if (reviewsAllowed)
+        {
+          if (!guard.IsLive()) { related.Add(new(number, "disconnected", source, sources)); break; }
+          using var response = await transport.GetAsync("/repos/" + repository + "/pulls/" + number.ToString(CultureInfo.InvariantCulture)
+              + "/reviews?per_page=20&page=1", connection.Tokens.Access, guard, cancellationToken).ConfigureAwait(false);
+          if (response.Status == System.Net.HttpStatusCode.Unauthorized)
+          { related.Add(new(number, "disconnected", source, sources)); break; }
+          if (response.Successful && response.Value.ValueKind == JsonValueKind.Array && response.Value.GetArrayLength() <= 20)
+          {
+            // A short first page does not establish historical completeness or protected approval.
+            reviewsAvailability = "partial";
+            reviews = response.Value.EnumerateArray().Select(row => new SourceReview(SourceJson.Number(row, "id"),
+                row.TryGetProperty("user", out var user) ? SourceJson.Text(user, "login") : null,
+                row.TryGetProperty("user", out var actor) ? SourceJson.Text(actor, "type") : null,
+                SourceJson.Text(row, "state"), SourceJson.Text(row, "submitted_at"), SourceJson.Text(row, "commit_id"),
+                CheckUrl(SourceJson.Text(row, "html_url"), repository))).ToArray();
+          }
+        }
+        var integration = await ReadIntegration(repository, pull.Value, connection, guard, cancellationToken).ConfigureAwait(false);
+        if (integration.Availability == "disconnected")
+        { related.Add(new(number, "disconnected", source, sources)); break; }
         related.Add(new(number, "available", source, sources, title, state, draft, revision, SourceJson.Text(pull.Value, "updated_at"),
             available ? complete ? "available" : "partial" : "unavailable", mapped,
-            "PR referenced explicitly by this issue/conversation. Check observations bind to the displayed head revision; missing permissions or incomplete inventory do not imply passing checks."));
+            "PR referenced explicitly by this issue/conversation. Check observations bind to the displayed head revision; missing permissions or incomplete inventory do not imply passing checks. Reviews cover only the first 20; protected approval and accepted delivery remain unknown.",
+            SourceJson.Text(pull.Value, "created_at"), SourceJson.Text(pull.Value, "merged_at"), SourceJson.Text(pull.Value, "merge_commit_sha"),
+            reviewsAvailability, reviews, integration));
       }
       catch (OperationCanceledException) { related.Add(new(number, "unavailable", source, sources, Reason: "The evidence read budget was reached.")); break; }
       catch (InvalidOperationException) { related.Add(new(number, "unavailable", source, sources, Reason: "Source PR/check metadata is malformed.")); }

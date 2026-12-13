@@ -1,0 +1,32 @@
+{
+  "verification": {
+    "command": "TMPDIR=/tmp MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 DOTNET_PROCESSOR_COUNT=4 npm run verify",
+    "exitCode": 0,
+    "nodeTests": 135,
+    "dotnetWebTests": 376,
+    "dotnetRuntimeTests": 38,
+    "browserTests": 163,
+    "logDigest": "sha256:cfb2d4ad1e7e01b4736136725574175dfb9846df996d597d17587528f35eeeb6",
+    "scope": "Complete verifier on the preceding candidate; the final browser concurrency correction was verified separately below."
+  },
+  "finalHealth": {
+    "command": "LIGHTHOUSE_EVIDENCE_DIR=test-results/evidence/final-health npx playwright test tests/browser/health.spec.mjs --output=/tmp/lcc-179-health-final-artifacts --reporter=list --workers=1",
+    "exitCode": 0,
+    "tests": 13,
+    "scope": "Final production source, including late old-scope responses and refresh during an in-flight read",
+    "logDigest": "sha256:974c9dc96ea504a30914eabe9282d0f8336a603c98374098121ebdac75e4ddbd"
+  },
+  "lighthouseVerify": {
+    "exitCode": 0,
+    "unconfigured": [
+      "foundation.github-profile",
+      "foundation.evidence"
+    ]
+  },
+  "impeccableDetector": {
+    "findings": []
+  },
+  "independentReview": "pending",
+  "connectedAppUserAcceptance": "pending",
+  "forgeCI": "pending"
+}

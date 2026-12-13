@@ -1,0 +1,63 @@
+{
+  "method": "Retained SDK observations plus authenticated run/attempt/job GET metadata enrichment. Original private collection archives preserved. Counts describe selected populations; run-title association does not verify result payload or accepted delivery.",
+  "collections": [
+    {
+      "repository": {
+        "id": 1425429121,
+        "fullName": "juangcarmona/lighthouse-control-center"
+      },
+      "month": "2026-11",
+      "issues": 101,
+      "journeyCoverage": "complete",
+      "linkedExecutionDeclarations": 48,
+      "snapshotSha256": "e18428baaa16e59dd4ce2c0459a16e4f7423925fd595782a52110f8b628a2594",
+      "frozenSha256": "3a2c81199c03de44e6ec0647b210888ef0ab32ea4e6e303c6354a39fbb514e4b",
+      "observedAt": "2026-12-05T14:56:07.154Z",
+      "attributionObservedAt": "2026-12-05T14:56:07.154Z",
+      "workflowScope": [
+        "lighthouse-sdlc-apply-review.lock.yml",
+        "lighthouse-sdlc-implement.lock.yml",
+        "lighthouse-sdlc-integrate.lock.yml",
+        "lighthouse-sdlc-propose.lock.yml",
+        "lighthouse-sdlc-refine.lock.yml",
+        "lighthouse-sdlc-review.lock.yml",
+        "lighthouse-sdlc-triage.lock.yml",
+        "lighthouse-sdlc-unattended.yml"
+      ],
+      "metricStatus": {
+        "delivery.issue-to-pr.v1": "incomplete",
+        "delivery.issue-to-integration.v1": "incomplete",
+        "delivery.confirmed-reverts.v1": "unavailable"
+      }
+    },
+    {
+      "repository": {
+        "id": 1425429121,
+        "fullName": "juangcarmona/lighthouse-control-center"
+      },
+      "month": "2026-12",
+      "issues": 37,
+      "journeyCoverage": "complete",
+      "linkedExecutionDeclarations": 0,
+      "snapshotSha256": "da7264a2aed22a62197a78b8c9bd370f599915805a619c9e5f011bbc54ebd8f9",
+      "frozenSha256": "702116baa938baaed7b2e9957d63ac01ee972d5024820e96928b51850494a53c",
+      "observedAt": "2026-12-05T14:56:07.205Z",
+      "attributionObservedAt": "2026-12-05T14:56:07.205Z",
+      "workflowScope": [
+        "lighthouse-sdlc-apply-review.lock.yml",
+        "lighthouse-sdlc-implement.lock.yml",
+        "lighthouse-sdlc-integrate.lock.yml",
+        "lighthouse-sdlc-propose.lock.yml",
+        "lighthouse-sdlc-refine.lock.yml",
+        "lighthouse-sdlc-review.lock.yml",
+        "lighthouse-sdlc-triage.lock.yml",
+        "lighthouse-sdlc-unattended.yml"
+      ],
+      "metricStatus": {
+        "delivery.issue-to-pr.v1": "unavailable",
+        "delivery.issue-to-integration.v1": "unavailable",
+        "delivery.confirmed-reverts.v1": "unavailable"
+      }
+    }
+  ]
+}
