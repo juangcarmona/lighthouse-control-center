@@ -62,7 +62,7 @@
     "skillsSource": {
       "repository": "https://github.com/juangcarmona/skills",
       "repositoryId": 1480468681,
-      "revision": "9e712556cf157527961038f8962f81e909df1c4418",
+      "revision": "9e712556cf157527961038f8962f81e909df1c44",
       "methods": 18,
       "resources": 70,
       "resourceHashesMatched": 70,
