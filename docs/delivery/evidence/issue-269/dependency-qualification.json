@@ -1,0 +1,92 @@
+{
+  "issue": 269,
+  "scope": "Dependency upgrade qualification; local evidence only, not hosted CI or merge approval",
+  "observedAt": "2026-12-13T15:06:47Z",
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "reviewedBase": "70b708e825b49614a8649a89529a3d9e1e536552",
+  "mergePrecursor": "56bf53d7efc252255bb6cdfaa4fc16a550322d59",
+  "verifiedInputFiles": {
+    "package.json": "sha256:74ebf2d0ff7582bb26236a0892acec8f6c013a8a41f347f0dc091f32b66984ef",
+    "package-lock.json": "sha256:90e304b8b0f0d89df70b7cf6d137f9e155797f4dad40dc36e59c070bf7b7115f",
+    "README.md": "sha256:b4644cb9423079c22e38109d88481101d1ecdf4cfa480cc1ce6e760a7a0c34d6",
+    "docs/tooling.md": "sha256:f9be572947060ce49360cdff35c9c9e86e669fd408410f1576fe97310d2fdbb3"
+  },
+  "runtime": {
+    "node": "22.22.1",
+    "npm": "9.2.0",
+    "dotnetSdk": "10.0.116"
+  },
+  "packages": [
+    {
+      "name": "@fission-ai/openspec",
+      "version": "2.3.0",
+      "integrity": "sha512-WhV/S7DBDKW0ukNjfIXV8nNpmUCK6u/1xGvpudWBgztnBNbwMsBCjuwL56InmIwhXQI9iEC8IWo9wrfrcLs6VQ==",
+      "license": "MIT",
+      "engines": "node >=22.20.0"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+      "license": "MIT",
+      "engines": "node >=8"
+    },
+    {
+      "name": "skills",
+      "version": "1.9.0",
+      "integrity": "sha512-8p27fa6SnpDLrGIpqbhNIHg8+uukR2lg/0qDoKPk85pU3/zyXiU67tEjvXHLrzybBefIAWpWZ2Oc+enlvSSVqg==",
+      "license": "MIT",
+      "engines": "node >=22.20.0"
+    },
+    {
+      "name": "tar",
+      "version": "8.0.2",
+      "integrity": "sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==",
+      "license": "BlueOak-1.0.0",
+      "engines": "node >=22",
+      "resolution": "exact override scoped to skills@1.9.0"
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm ci",
+      "exitCode": 0,
+      "result": "461 packages installed without engine warnings"
+    },
+    {
+      "command": "npm ls --all @fission-ai/openspec cross-spawn skills tar",
+      "exitCode": 0,
+      "result": "OpenSpec 2.3.0 -> cross-spawn 7.1.2 and skills 1.9.0 -> tar 8.0.2; cross-spawn is deduped at 7.1.2"
+    },
+    {
+      "command": "Local tar API compatibility smoke using skills@1.9.0 extraction options",
+      "exitCode": 0,
+      "result": "tar.x async strict/filter/cwd/preservePaths:false/noChmod:true/file succeeded; tar.ReadEntry export and instanceof filter worked; safe file and directory contents extracted; rejected entry was not written. No skill was invoked or installed."
+    },
+    {
+      "command": "npm audit --json on base and candidate lockfiles",
+      "exitCode": 1,
+      "result": "Baseline: 11 advisories (5 low, 2 moderate, 2 high, 2 critical). Candidate: 9 (5 low, 2 moderate, 2 high, 0 critical); candidate advisory names are a subset of baseline, with no new skills/tar advisories.",
+      "baselineReportSha256": "3ec3d00a1bbaa47c61db4d29b1624441ae23e6e48bb3ac18193b109adb163754",
+      "candidateReportSha256": "5ce2da452f1719de3bb6f2157f77a884e82f05268840efd0e3a4c9cea20fc56a"
+    },
+    {
+      "command": "npm run verify",
+      "exitCode": 0,
+      "logSha256": "b7ca5ce4ee11028f85bea8c6017712d3587b620f7c68cc8828d8151f82986799",
+      "result": "Markdown lint, Node tests, security check, ProductShape validation/integrity/doctor, strict OpenSpec validation (27/27), citations (83/83 documents current; 386 citations, 290 current, 96 pre-existing stale, none tampered or unresolved), ArcShape validation (12 sections), .NET build (0 warnings/errors), .NET tests (420 passed), and Playwright (204 passed) all passed.",
+      "environment": "Task-owned TMPDIR mode 0700; full unfiltered command. No provider/live acceptance tests were run."
+    }
+  ],
+  "recovery": [
+    "An initial full verify using shared /tmp mode 1777 stopped after 158/161 Node tests because three environment-sensitive tests failed (two development identity setup tests and one practice-history test reported an unsafe reporting parent).",
+    "A subsequent verify attempt was cancelled during markdown lint before Node tests began; it is not counted as a verification result.",
+    "The next full verify with task-owned TMPDIR mode 0700 stopped at child dotnet restore with transient CLR error 0x80131506. A direct `dotnet restore SoFa.slnx --locked-mode` then passed.",
+    "The final complete, unmodified `npm run verify` with task-owned TMPDIR mode 0700 passed."
+  ],
+  "limitations": [
+    "Local checks do not establish hosted PR CI, review approval, merge, or release.",
+    "Nine npm audit advisories remain; all were present in the base audit and are not suppressed."
+  ]
+}
