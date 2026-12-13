@@ -1,0 +1,120 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "issue": 55,
+  "pullRequest": 198,
+  "sourceHead": "40eeb4942a13668ae867fb6bb7a61ec0d4ddd3ec",
+  "integrationBase": "f79343aaee6643eebc16835cb4780e484a46c046",
+  "integrationMerge": "bd5bddb1265ce726317444eda766bd2564f13258",
+  "temporaryDirectory": "/tmp/lcc55-tests.6TRqUW",
+  "fixtureOnly": true,
+  "ownerAcceptance": "pending; no connected App user create or link performed",
+  "fullVerification": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "firstAttempt": "failed at verify:dotnet with CLR internal error 0x80131506 after Node 161/161 and prior gates passed",
+    "retry": "passed without code, script, or flag changes",
+    "nodeTests": "161/161",
+    "dotnetRuntimeTests": "38/38",
+    "dotnetWebTests": "387/387",
+    "browserTests": "210/210",
+    "openspec": "28/28",
+    "securityHistoryCommits": 549
+  },
+  "focusedTests": {
+    "ideaDotnet": "5/5",
+    "ideaBrowser": "6/6",
+    "frontendArchitecture": "5/5"
+  },
+  "detector": {
+    "name": "impeccable",
+    "version": "4.10.0",
+    "findings": [
+      "linked /tokens.css missing; color/custom-property detection incomplete",
+      "10px shared Control Center label in ideas and factory",
+      "11px body text in factory"
+    ]
+  },
+  "inputHashes": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/IdeaCommands.cs",
+      "sha256": "4a51da14aafd1c59dd43f61d2863c6cbc5dcf2927fbe6e0554cd61e08b356716"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/IdeaDrafts.cs",
+      "sha256": "c88d90f4c32426e4774b7f6267ef1da10fda5d38548290f049f21ad6e26d8835"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs",
+      "sha256": "3c6d1365977518ffffa966b7a842907865049c22080c4bd8f6870a0dd5d91a83"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/ControlJournal.cs",
+      "sha256": "8038958830d4cc21626fe7473a8401ecec99c17104564625cb0e7a1e1dbb6e21"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "sha256": "369242f84f451d1d5a3215068f6087fad8a1100a0cd36df5a10c217a775399f5"
+    },
+    {
+      "path": "src/web/public/ideas.html",
+      "sha256": "904b9f434c11d5e8b610e489cff60dc79e75f5c4505f0f72d725118ba010a479"
+    },
+    {
+      "path": "src/web/public/ideas.css",
+      "sha256": "b5aa3364731ccd7f77b4386c08cedac30883907f26c7006ec1cd5099bd3e39f8"
+    },
+    {
+      "path": "src/web/public/ideas.js",
+      "sha256": "956cdfc2a49aa5477334639b25622971ef1ab16755723875debd90576a0afec6"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/IdeaCommandsTests.cs",
+      "sha256": "01144c5e7d9587bf69a6561e46928242b26b9f5f8359ee17294090d533572bf1"
+    },
+    {
+      "path": "tests/browser/ideas.spec.mjs",
+      "sha256": "01c59b8febec3d96d93b05fbf33698337a91fc6e2815d8deed4011e0651248a7"
+    },
+    {
+      "path": "tests/frontend-architecture.test.mjs",
+      "sha256": "bee5b4f4011de7c8e30d0e2861c65fd7648f7fd7b644fef27e9793a7bd6c1493"
+    },
+    {
+      "path": "openspec/changes/issue-55-proposal/proposal.md",
+      "sha256": "8c39f5811d429b6d35b1009e8208932b4555f423032adf1d03702cec287a1505"
+    },
+    {
+      "path": "openspec/changes/issue-55-proposal/design.md",
+      "sha256": "82aa462c0813fe69c9b9be93b300edaefcf1dd8b00d87994eeee970e2e3b12df"
+    },
+    {
+      "path": "openspec/changes/issue-55-proposal/tasks.md",
+      "sha256": "3669662e06e1db0c031306f589d6b4a69b92ccb6657a154d7066118a115e01cf"
+    },
+    {
+      "path": "openspec/changes/issue-55-proposal/specs/idea-promotion/spec.md",
+      "sha256": "4dabc8f6bce4fb227cc0af0d0af2f1957c8650455f69f7c95501d732bd8f3640"
+    },
+    {
+      "path": "docs/runbooks/idea-promotion.md",
+      "sha256": "bfb10478140f9195bd03e19019cb7733bf2fc42bfce2e4c1881ed2a80d2820c7"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/ideas-1280-light.png",
+      "sha256": "b288f723b40802128fb97278d158c124147fa9386130755311697c8452796ff9"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/ideas-1280-dark.png",
+      "sha256": "1697921b078692c273f5ee9b5cb6cb3a5754d87fd90f2bfbbc8085d50c8c316e"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/ideas-390-light.png",
+      "sha256": "ee48f66b5b57767318db8f3197f5539af988510cab32e9754e73997be4bbc812"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/ideas-390-dark.png",
+      "sha256": "ef7cbb4f09f80da69f49a87af4eb76152346d4a0db7c4e489c2a61b1db70e7d1"
+    }
+  ]
+}
