@@ -141,12 +141,21 @@
       "failed": 0
     },
     "branchAndConventions": {
-      "commands": [
-        "npm run check:branch",
-        "node --test tests/branch-name.test.mjs tests/commit-conventions.test.mjs"
-      ],
-      "passed": 6,
-      "failed": 0
+      "branchNameTests": {
+        "command": "node --test tests/branch-name.test.mjs",
+        "passed": 3,
+        "failed": 0,
+        "logPath": "/tmp/lcc156-tests.ivxaqaj4/branch-name-final.log",
+        "logSha256": "dab593108e17970ede0be261ed67e6bef39e3f7e4d28bbd9d7c002dd37c00631"
+      },
+      "commitlintRange": {
+        "command": "./node_modules/.bin/commitlint --from f79343aaee6643eebc16835cb4780e484a46c046 --to HEAD",
+        "commitsChecked": 2,
+        "result": "passed",
+        "exitCode": 0,
+        "logPath": "/tmp/lcc156-tests.ivxaqaj4/commitlint-range-final.log",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     },
     "coverageTests": {
       "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter FullyQualifiedName~Coverage",
@@ -212,7 +221,7 @@
       "secretScan": {
         "command": "npm run security:check",
         "result": "passed",
-        "commitsScanned": 552,
+        "commitsScanned": 555,
         "workingTreeAndIgnoredFilesScanned": true,
         "leaksFound": 0
       },
