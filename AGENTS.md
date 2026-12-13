@@ -37,7 +37,6 @@ Before a GitHub write, run `node scripts/check-repository-target.mjs <owner/repo
 - Use `arcshape-architecture` for ArcShape evidence sessions, selective arc42 reference guidance, CLI validation, and reader builds.
 - Use `arcshape-adr` as the repository's standalone ADR workflow. The shared `adr` skill is not installed here.
 - Keep these workflows complementary: architecture documentation describes the realized system, while ADRs preserve the rationale for durable choices. A proposed ADR is not current architecture until accepted.
-- Do not install, load, follow, or restore agent-toolkit content or copies. The existing `architecture-docs` tree is an inert unresolved remnant: its `skills-lock.json` hash does not match the current folder. Do not read or use it; retain it pending the separately approved, exact removal.
 
 ## Autonomous continuation
 

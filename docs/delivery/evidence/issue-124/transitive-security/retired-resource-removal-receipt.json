@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "repository": {
+    "fullName": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121,
+    "issue": 124
+  },
+  "authorization": {
+    "source": "owner approval recorded on tracker issue 116",
+    "commentId": 7682410403,
+    "approvedResource": "project architecture-docs skill, exact 23-file directory, Claude project symlink, and its skills-lock entry"
+  },
+  "plan": "retired-resource-removal-plan.json",
+  "preflight": {
+    "baselineCommit": "26ba59eb169312b70a34217062aea91178517288",
+    "recordedExpectedHash": "2aeee0c07f37f9fe29485fd07c96f3466cab7d5295ea413c0d9849d72d99fbc8",
+    "recordedCurrentOpaqueHash": "bba80a86c5611e25ef450e0fe45d4e7bc07568171c1ddf5de289ef41ef17a999",
+    "currentOpaqueHashMatchedPlan": true,
+    "fileCount": 23,
+    "allPerFileOpaqueHashesAndGitBlobIdsMatched": true,
+    "canonicalPathContainedInRepository": true,
+    "lockSourceAndExpectedHashMatched": true,
+    "claudeSymlinkTargetAndHashMatchedBeforeRemoval": true,
+    "rawSkillBytesReadOnlyForHashing": true,
+    "skillContentsDisplayedOrInterpreted": false
+  },
+  "api": {
+    "package": "skills@1.9.0",
+    "publicApi": "removeSkills",
+    "name": "architecture-docs",
+    "scope": "project",
+    "telemetry": false,
+    "lockfile": true,
+    "calls": [
+      {
+        "agents": ["codex", "claude-code"],
+        "result": "unknown",
+        "knownEffect": "Claude project symlink removed; canonical directory and lock entry remained. The result was not serialized before a local postcondition check failed."
+      },
+      {
+        "agents": ["claude-code", "codex", "github-copilot", "opencode"],
+        "reason": "detectAgents found all three universal consumers use the same approved .agents/skills directory; Claude uses the approved alias path.",
+        "result": {
+          "removed": ["architecture-docs"],
+          "notFound": [],
+          "failed": []
+        }
+      }
+    ]
+  },
+  "postconditions": {
+    "canonicalDirectoryAbsent": true,
+    "claudeProjectSymlinkAbsent": true,
+    "skillsLockEntryAbsent": true,
+    "unrelatedLockEntriesUnchanged": true,
+    "unrelatedCodexAndClaudeSkillDirectoriesUnchanged": true,
+    "installationOrRestorationPerformed": false
+  },
+  "externalAlertStatus": {
+    "lastLiveObservation": "Four open Dependabot alerts were associated with the retired snapshot manifest.",
+    "afterRemoval": "GitHub rescanning is pending after merge; no alert resolution is claimed."
+  }
+}

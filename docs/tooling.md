@@ -46,7 +46,7 @@ OpenSpec 2.3.0 is pinned as a local development dependency. The existing adopter
 
 ## Dependency audit
 
-The 2026-10-19 audit reported 16 development-tool advisories (5 low, 5 moderate, 6 high). The 2026-12-13 baseline after #269 reported 9 (5 low, 2 moderate, 2 high); lock-only updates to `ws@8.23.2`, scoped DOMPurify `3.5.1`, and KaTeX `0.18.2` removed all root npm audit findings without changing the exact Lighthouse or ArcShape CLI pins. KaTeX `0.18.10` under Mermaid remains unchanged. The audited root dependency graph reports zero advisories. Four GitHub Dependabot alerts remain in the retained prohibited architecture-docs snapshot; its recorded ownership hash does not match, so that tree remains untouched pending a verified removal path. These are development-tool dependencies, not Lighthouse Control Center runtime dependencies.
+The 2026-10-19 audit reported 16 development-tool advisories (5 low, 5 moderate, 6 high). The 2026-12-13 baseline after #269 reported 9 (5 low, 2 moderate, 2 high); lock-only updates to `ws@8.23.2`, scoped DOMPurify `3.5.1`, and KaTeX `0.18.2` removed all root npm audit findings without changing the exact Lighthouse or ArcShape CLI pins. KaTeX `0.18.10` under Mermaid remains unchanged. The audited root dependency graph reports zero advisories. The last live Dependabot observation showed four open alerts associated with the retired architecture-docs snapshot manifest. This candidate removes that manifest with its exact skill tree; GitHub rescanning remains pending after merge, so no alert resolution is claimed. These are development-tool dependencies, not Lighthouse Control Center runtime dependencies.
 
 ## Engineering practice evidence
 
