@@ -253,3 +253,6 @@
 }
 
 .health-project>#engineering { grid-column: 1 / -1; }
+.health-coverage { border-block: 1px solid var(--lh-border); margin-block: 20px; padding-block: 14px; min-width: 0; }
+.health-coverage h3 { margin-top: 0; }
+.health-coverage .health-empty-signal { max-width: 90ch; }

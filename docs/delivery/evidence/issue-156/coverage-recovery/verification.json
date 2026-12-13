@@ -1,0 +1,266 @@
+{
+  "schema": "lcc.issue156.coverage-recovery.v1",
+  "target": {
+    "repository": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121
+  },
+  "candidate": {
+    "branch": "fix/156-coverage-final",
+    "baseCommit": "f79343aaee6643eebc16835cb4780e484a46c046",
+    "sourceWorktree": {
+      "path": "/home/juan/worktrees/lcc-156-coverage",
+      "head": "92de7c81f47a722b98748662b4a596300e249ba4",
+      "preservedDirtyPathCount": 9,
+      "backupDirectory": "/tmp/lcc156-tests.ivxaqaj4/branch-migration-backup",
+      "backupPatchSha256": "257e1d47fcb98b927db9148c90092ca2e0c3205ed39c710cd1f7ae8dd4f872fb"
+    },
+    "netFeaturePathCount": 27,
+    "netFeatureFiles": [
+      {
+        "path": ".github/workflows/verify.yml",
+        "sha256": "647dbcd8c4b5ba16d5a043eea8aa60d4e77b377ca2c7c2e6f7bacdedc95ef0b5"
+      },
+      {
+        "path": "docs/architecture/05-building-block-view/README.md",
+        "sha256": "2a50887b270afa70c837184ad50b994864d1e1340ff47020693972176c5840d5"
+      },
+      {
+        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-dark.png",
+        "sha256": "4873d6622b2ad96216291e758035018fac25396a3ece964abc60d9dbef42f6c0"
+      },
+      {
+        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-light.png",
+        "sha256": "0747a4466af3a57e5488d74e60053be007829ba8986ec9c49b85e3033962a86a"
+      },
+      {
+        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-390-dark.png",
+        "sha256": "48706d52b12378beef585c088d699957765db6a856c781186f4e42638af7c6bd"
+      },
+      {
+        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-390-light.png",
+        "sha256": "494113fe6ad15dfa43a2c2e0f526fb0b41faac48b3c03901bafacb88a9fc9015"
+      },
+      {
+        "path": "openspec/changes/issue-156-proposal/.openspec.yaml",
+        "sha256": "3ea192d12c1ad3d96d8e6cfd6fddb23c8be77d85611385996b685b4736c117c0"
+      },
+      {
+        "path": "openspec/changes/issue-156-proposal/design.md",
+        "sha256": "806f170e833b7a21a26f8c4da721625a86ee57c945fb8d795b68b2b801f1f377"
+      },
+      {
+        "path": "openspec/changes/issue-156-proposal/proposal.md",
+        "sha256": "4ed7d1bd7432869b9da657aeaa1b2a098979d1fa737b7c230a0c2ca5eeec6c7d"
+      },
+      {
+        "path": "openspec/changes/issue-156-proposal/specs/coverage-evidence/spec.md",
+        "sha256": "2779e9684cd3d5fce1a4758885c6ce26afc98b01bb24614d2b3f8139b70d226d"
+      },
+      {
+        "path": "openspec/changes/issue-156-proposal/tasks.md",
+        "sha256": "dd6496e4cf550a026f02e3cc517032c8727dd0c6539cefc1dcde3f1a6b4e7074"
+      },
+      {
+        "path": "scripts/produce-coverage-report.mjs",
+        "sha256": "2be0deeefb0b5ba929d8f64b4b4708304f444defdb83ccf8d5d1ce723581037b"
+      },
+      {
+        "path": "src/SoFa.Modules.Workspace/Source/GetCoverageEvidenceHandler.cs",
+        "sha256": "1c0dd27e2aa14c1c6ef3cae64d4057bbe29ff778fe8e644c460dfc2216e4f115"
+      },
+      {
+        "path": "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs",
+        "sha256": "a89ca95c7de790d3b78f49298efaf99535765556f0527564afee22b7e63953ca"
+      },
+      {
+        "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+        "sha256": "7eea0dda27a12a318de97dcaf45a6dbdd70257bd36fe7dec34c123e03435e0a9"
+      },
+      {
+        "path": "src/web/public/health.css",
+        "sha256": "3d946e8ffbb7ff44442f50aba4e84ac390f94da9ca6c8dc954fbf0a06727e0c6"
+      },
+      {
+        "path": "src/web/public/health.js",
+        "sha256": "f187aa308682af042076539d0473938e8b42c129c4808a8a9fc46e8402ec6666"
+      },
+      {
+        "path": "tests/SoFa.Web.Tests/CoverageEvidenceTests.cs",
+        "sha256": "849ec9432f2a6d976751647dddb09fced2de3f09fc8b0a6325f863d38e6e7437"
+      },
+      {
+        "path": "tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs",
+        "sha256": "f3f9e2c1c645e78a3d70034efc67e9e4400feccd83c5afa33b4ed346689530c8"
+      },
+      {
+        "path": "tests/SoFa.Web.Tests/OwnerBoundaryTests.cs",
+        "sha256": "a1ab5cea2f93ee10e761f0cc1fd6f3c3574c17f77327b340edbb20326985f46c"
+      },
+      {
+        "path": "tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj",
+        "sha256": "2ce72dcf80db7f29b9540e6dd5b41d7d68e86b683c20838a53af6d101463d102"
+      },
+      {
+        "path": "tests/SoFa.Web.Tests/packages.lock.json",
+        "sha256": "682755152073cbf169806f3af185aa7ac7b487b8d4a0f32c4fecf902b161bb45"
+      },
+      {
+        "path": "tests/browser/health.spec.mjs",
+        "sha256": "f9f0acc1a6b2734efeb65b761f5375b4ea9106c1c46602bf83e539e90251c5aa"
+      },
+      {
+        "path": "tests/coverage-report.test.mjs",
+        "sha256": "a99ad7055303e8772fdb86f8fb65690552fdd24c8267d47c70dd8d01bc0ccd7d"
+      },
+      {
+        "path": "tests/coverage-workflow.test.mjs",
+        "sha256": "fb0dfbcfb803dbc2d8a6f4844e8cfc0f32606ad6170db8ae619711373e5780ca"
+      },
+      {
+        "path": "tests/coverage.runsettings",
+        "sha256": "70ead3ae9c22a4b1d5348653536a23bfb010b522be8e5e02c79737d7de5418dc"
+      },
+      {
+        "path": "tests/health-routes.test.mjs",
+        "sha256": "d15040b92b213fdc7548bcbb5b0b320e7f7a2bfec2b31713fcbcb2988b327001"
+      }
+    ],
+    "excludedInheritedPaths": [
+      "commitlint.config.mjs",
+      "lighthouse.json",
+      "scripts/check-branch-name.mjs",
+      "scripts/lighthouse-guard.mjs",
+      "tests/branch-name.test.mjs",
+      "tests/commit-conventions.test.mjs"
+    ],
+    "excludedPathRationale": "These six paths existed only in the prior branch history, are unrelated to issue 156, and were excluded from the net feature snapshot. Five matched main byte-for-byte; tests/commit-conventions.test.mjs was absent on main. The generated lighthouse guard and branch/commit policy were not carried over."
+  },
+  "verification": {
+    "dependencyInstall": {
+      "command": "npm ci",
+      "node": "24.22.3",
+      "npm": "11.19.1",
+      "result": "passed",
+      "auditFindings": 0
+    },
+    "nodeTests": {
+      "command": "npm test",
+      "firstAttemptWithoutPrivateTMPDIR": {
+        "passed": 161,
+        "failed": 3,
+        "reason": "Two development identity temp-parent checks and practice-history rejected the unsafe shared ancestor."
+      },
+      "rerunWithTMPDIR": "/tmp/lcc156-tests.ivxaqaj4",
+      "passed": 164,
+      "failed": 0
+    },
+    "branchAndConventions": {
+      "commands": [
+        "npm run check:branch",
+        "node --test tests/branch-name.test.mjs tests/commit-conventions.test.mjs"
+      ],
+      "passed": 6,
+      "failed": 0
+    },
+    "coverageTests": {
+      "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter FullyQualifiedName~Coverage",
+      "passed": 30,
+      "failed": 0,
+      "targetFramework": "net10.0"
+    },
+    "openSpec": {
+      "command": "npm run spec:validate",
+      "itemsPassed": 28,
+      "failed": 0,
+      "strict": true
+    },
+    "healthBrowser": {
+      "command": "npm run test:browser -- tests/browser/health.spec.mjs",
+      "passed": 17,
+      "failed": 0,
+      "visualCases": [
+        "1440 light",
+        "1440 dark",
+        "390 light",
+        "390 dark"
+      ]
+    },
+    "impeccable": {
+      "command": "impeccable detect --json --changed",
+      "result": [],
+      "scope": "changed files",
+      "limitations": "The detector result does not assess inherited warnings or token definitions in tokens.css; visual conformance is limited to the four captured fixture views and their assertions."
+    },
+    "priorFullVerify": {
+      "status": "failed",
+      "nodePassed": 165,
+      "runtimeTestsPassed": 38,
+      "webTestsPassed": 406,
+      "browserPassed": 201,
+      "browserFailed": 5,
+      "cause": "The five browser assertions expected the prior informational copy. The copy was restored while retaining the source identity and CI qualification details; the complete affected Health browser file then passed 17/17.",
+      "logPath": "/tmp/lcc156-tests.ivxaqaj4/verify-final.log",
+      "logSha256": "cdf04e036a9db04486477975e9d6fd7be2472e89333daf87c7ae3ea28211549a",
+      "fullVerifyRepeatedOnFinalSnapshot": false
+    },
+    "priorPostCopyHealthRun": {
+      "passed": 17,
+      "failed": 0,
+      "logPath": "/tmp/lcc156-tests.ivxaqaj4/health-final.log",
+      "logSha256": "9cdab81bd50acb4e089a94a9ef91b12ad4d97094dbac6b1ab67ff444c97380f6"
+    },
+    "limitations": [
+      "No full npm run verify on this final clean-base snapshot.",
+      "No PR/hosted CI was run or changed.",
+      "No provider or shared runtime operations were performed.",
+      "Connected App user acceptance remains pending.",
+      "Push and workflow_dispatch coverage can be available only after exact run/artifact/source/ref checks. Pull request coverage remains explicitly unknown while no authoritative tested-merge/run correlation is available."
+    ],
+    "finalSnapshotChecks": {
+      "documentationLint": {
+        "command": "npm run lint:docs",
+        "result": "passed",
+        "files": 546,
+        "issues": 0
+      },
+      "secretScan": {
+        "command": "npm run security:check",
+        "result": "passed",
+        "commitsScanned": 551,
+        "workingTreeAndIgnoredFilesScanned": true,
+        "leaksFound": 0
+      },
+      "patchWhitespace": {
+        "command": "git diff --check",
+        "result": "passed"
+      },
+      "receiptJson": {
+        "command": "python3 -m json.tool docs/delivery/evidence/issue-156/coverage-recovery/verification.json",
+        "result": "passed"
+      }
+    }
+  },
+  "visualEvidence": [
+    {
+      "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-dark.png",
+      "sha256": "4873d6622b2ad96216291e758035018fac25396a3ece964abc60d9dbef42f6c0"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-light.png",
+      "sha256": "0747a4466af3a57e5488d74e60053be007829ba8986ec9c49b85e3033962a86a"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-390-dark.png",
+      "sha256": "48706d52b12378beef585c088d699957765db6a856c781186f4e42638af7c6bd"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-390-light.png",
+      "sha256": "494113fe6ad15dfa43a2c2e0f526fb0b41faac48b3c03901bafacb88a9fc9015"
+    }
+  ],
+  "reviewNotes": [
+    "The four sanitized screenshots use browser fixtures only, not a live connected account.",
+    "Long repository titles wrap without clipping or horizontal overflow in both recorded widths; copy is legible in light and dark themes.",
+    "No source identity, protected-ref policy, trusted toggle, or owner authorization was inferred from self-reported artifact content."
+  ]
+}
