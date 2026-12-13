@@ -150,11 +150,12 @@
       },
       "commitlintRange": {
         "command": "./node_modules/.bin/commitlint --from f79343aaee6643eebc16835cb4780e484a46c046 --to HEAD",
-        "commitsChecked": 2,
+        "commitsChecked": 3,
         "result": "passed",
         "exitCode": 0,
         "logPath": "/tmp/lcc156-tests.ivxaqaj4/commitlint-range-final.log",
-        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "checkedAtHead": "e430c1f71dd4106298010f5946d2bb65d6f75374"
       }
     },
     "coverageTests": {
@@ -221,7 +222,7 @@
       "secretScan": {
         "command": "npm run security:check",
         "result": "passed",
-        "commitsScanned": 555,
+        "commitsScanned": 556,
         "workingTreeAndIgnoredFilesScanned": true,
         "leaksFound": 0
       },
