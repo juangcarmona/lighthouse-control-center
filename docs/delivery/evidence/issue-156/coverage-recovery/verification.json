@@ -14,7 +14,7 @@
       "backupDirectory": "/tmp/lcc156-tests.ivxaqaj4/branch-migration-backup",
       "backupPatchSha256": "257e1d47fcb98b927db9148c90092ca2e0c3205ed39c710cd1f7ae8dd4f872fb"
     },
-    "netFeaturePathCount": 27,
+    "netFeaturePathCount": 23,
     "netFeatureFiles": [
       {
         "path": ".github/workflows/verify.yml",
@@ -23,22 +23,6 @@
       {
         "path": "docs/architecture/05-building-block-view/README.md",
         "sha256": "2a50887b270afa70c837184ad50b994864d1e1340ff47020693972176c5840d5"
-      },
-      {
-        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-dark.png",
-        "sha256": "4873d6622b2ad96216291e758035018fac25396a3ece964abc60d9dbef42f6c0"
-      },
-      {
-        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-light.png",
-        "sha256": "0747a4466af3a57e5488d74e60053be007829ba8986ec9c49b85e3033962a86a"
-      },
-      {
-        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-390-dark.png",
-        "sha256": "48706d52b12378beef585c088d699957765db6a856c781186f4e42638af7c6bd"
-      },
-      {
-        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-390-light.png",
-        "sha256": "494113fe6ad15dfa43a2c2e0f526fb0b41faac48b3c03901bafacb88a9fc9015"
       },
       {
         "path": "openspec/changes/issue-156-proposal/.openspec.yaml",
@@ -133,7 +117,9 @@
       "tests/branch-name.test.mjs",
       "tests/commit-conventions.test.mjs"
     ],
-    "excludedPathRationale": "These six paths existed only in the prior branch history, are unrelated to issue 156, and were excluded from the net feature snapshot. Five matched main byte-for-byte; tests/commit-conventions.test.mjs was absent on main. The generated lighthouse guard and branch/commit policy were not carried over."
+    "excludedPathRationale": "These six paths existed only in the prior branch history, are unrelated to issue 156, and were excluded from the net feature snapshot. Five matched main byte-for-byte; tests/commit-conventions.test.mjs was absent on main. The generated lighthouse guard and branch/commit policy were not carried over.",
+    "evidenceArtifactPathCount": 6,
+    "featureManifestScope": "Only the 23 net feature files transferred from the preserved source worktree are listed here. The four screenshot files and two receipt documents are recorded separately under visualEvidence and the receipt path."
   },
   "verification": {
     "dependencyInstall": {
@@ -226,7 +212,7 @@
       "secretScan": {
         "command": "npm run security:check",
         "result": "passed",
-        "commitsScanned": 551,
+        "commitsScanned": 552,
         "workingTreeAndIgnoredFilesScanned": true,
         "leaksFound": 0
       },
