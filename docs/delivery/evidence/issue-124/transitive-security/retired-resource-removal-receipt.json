@@ -33,15 +33,25 @@
     "lockfile": true,
     "calls": [
       {
-        "agents": ["codex", "claude-code"],
+        "agents": [
+          "codex",
+          "claude-code"
+        ],
         "result": "unknown",
         "knownEffect": "Claude project symlink removed; canonical directory and lock entry remained. The result was not serialized before a local postcondition check failed."
       },
       {
-        "agents": ["claude-code", "codex", "github-copilot", "opencode"],
+        "agents": [
+          "claude-code",
+          "codex",
+          "github-copilot",
+          "opencode"
+        ],
         "reason": "detectAgents found all three universal consumers use the same approved .agents/skills directory; Claude uses the approved alias path.",
         "result": {
-          "removed": ["architecture-docs"],
+          "removed": [
+            "architecture-docs"
+          ],
           "notFound": [],
           "failed": []
         }
@@ -59,5 +69,11 @@
   "externalAlertStatus": {
     "lastLiveObservation": "Four open Dependabot alerts were associated with the retired snapshot manifest.",
     "afterRemoval": "GitHub rescanning is pending after merge; no alert resolution is claimed."
+  },
+  "executionParent": "ff9564b054d8e2cdf60ddfb61f8790bbac7c0217",
+  "skillsLockMigration": {
+    "fromSchemaVersion": 1,
+    "toSchemaVersion": 2,
+    "reason": "The skills@1.9.0 owning removeSkills API migrated the project skills lock while removing the approved exact resource."
   }
 }

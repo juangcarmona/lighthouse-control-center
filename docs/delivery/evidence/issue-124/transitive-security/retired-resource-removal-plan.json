@@ -209,5 +209,5 @@
     ],
     "effectWhenSeparatelyAuthorized": "Remove only the exact project Codex/Claude-code architecture-docs installation through the owning public API; leave unrelated or unmanaged paths untouched."
   },
-  "actionTaken": "This file remains a metadata-only plan. The separately approved removal execution and API results are recorded in retired-resource-removal-receipt.json; no installation, restoration, or skill-content interpretation occurred."
+  "actionTaken": "No resource removal, installation, restoration, or skill-content edit was performed; repository guidance and this metadata-only receipt were updated."
 }
