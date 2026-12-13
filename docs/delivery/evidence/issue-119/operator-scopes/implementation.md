@@ -2,9 +2,11 @@
 
 ## Candidate and scope
 
-This work recovers PR #196, “Add explicit project read scopes for multiple operators,” against issue #119. The verified source candidate was `4890d91197e22f8fc866dfa96a5e050621728270`; the selected main base was `f79343aaee6643eebc16835cb4780e484a46c046`. Its ordinary merge commit is `a40bf8cc0eacda13d0b64ef85c8b3931785aed41`, with both refs as parents. No GitHub writes, push, PR update, issue update, or real identity/provider calls were performed.
+This work recovers PR #196, “Add explicit project read scopes for multiple operators,” against issue #119. The original PR head was `4890d91197e22f8fc866dfa96a5e050621728270`; its selected main base was `f79343aaee6643eebc16835cb4780e484a46c046`. No GitHub writes, push, PR update, issue update, or real identity/provider calls were performed.
 
-The original PR history contains an earlier commit whose message fails the current conventional-commit `type-enum` rule (`merge: reconcile project and host inventory scopes`). The merged candidate is therefore a local review input, not publishable. The old PR/worktree/history remains untouched. A clean candidate must be reconstructed from `main` by transferring the reviewed net delta into conventional commits with normal hooks; hosted full CI is still required on that new head.
+The original PR head itself has the message `merge: reconcile project and host inventory scopes`, which fails the current conventional-commit `type-enum` rule. The old PR/worktree/history remains untouched and is not the publishable candidate. Its reviewed net delta was saved as `/tmp/lcc119-verify.BXMxBf/issue119-reviewed-delta-795b4f4.patch` (SHA-256 `34b45a3162c12086fbd0f5e7eb50f47c39e489fe1c8126d3736242c8843512ba`); the source candidate tree archive is `/tmp/lcc119-verify.BXMxBf/candidate-tree-795b4f4.tar.gz` (SHA-256 `7d3f1249aac1e35564fd447d17dcd07d0dc7d5f364128f295c6be38c977f2492`).
+
+A clean candidate was reconstructed in branch `fix/119-operator-scopes-reviewed` from main `f79343aaee6643eebc16835cb4780e484a46c046`. Conventional feature commit `48528b4f686250c17938f98f5a674a61f72c50e9` contains the exact reviewed net patch; its binary diff from the selected base hashes to the same patch digest above. After main advanced with docs-only PR #284, the candidate merged current main `2ad27b48706c8a9ffa1fc685390fb495be073efd` through ordinary merge commit `eb162d403831a128369423da94469c2fec099421`. The merge had no file conflicts. Its generated merge message was rejected by the normal commit hook, then the merge was completed with `chore(119): merge latest main`; no hook bypass was used. Current source tree is the merge commit above plus this receipt update. The original reviewed implementation and UI files match the archived candidate by content hash. Hosted full CI is still required on this final head.
 
 The implementation keeps the exact main version of `.lighthouse/implement.json` and `tests/lighthouse-adoption.test.mjs`; neither self-admits issue #119. Main's exact `RejectCredential` revocation callback and generation/session/cancellation guards remain. `SourceControlAccess.OpenRepository` now blocks explicit project-read grants centrally, covering handlers that call it directly as well as `Open` callers. A focused regression verifies both issue controls and practice assessment make no source requests when a read grant is insufficient. Explicit operator sessions remain volatile and are not shared across identities or restored after restart; the legacy single-owner path remains unchanged.
 
@@ -20,7 +22,9 @@ The original proposal had 18 references to `BR-LAN-PRIVILEGE-BOUNDARY` and 5 to 
 
 ## Verification
 
-Environment: Node `v24.22.3`, npm `11.19.1`; private `TMPDIR=/tmp/lcc119-verify.BXMxBf` (mode 0700, directly under `/tmp`). No shared services, providers, live credentials, or source writes were used.
+Environment for the recorded test runs: Node `v24.22.3`, npm `11.19.1`; private `TMPDIR=/tmp/lcc119-verify.BXMxBf` (mode 0700, directly under `/tmp`). The full and focused verification results below were recorded on source candidate `795b4f4baa8e7cd2e30bb0fe4040741d375b5f42`, before reconstruction. Its implementation, specification, runbook, tests, and screenshot contents were transferred with the exact archived patch; the later changes are the receipt reconstruction record and three documentation files plus `tests/README.md` from main PR #284. The relevant implementation and test hashes below were checked against the final tree. No shared services, providers, live credentials, or source writes were used.
+
+For reconstruction, the exact lockfile installation ran `npm ci` under Node `v24.22.3` and npm `11.19.1`; the repository `prepare` script installed the configured Husky hook runtime. This setup changed no tracked dependency files. Both conventional commits and the merge commit were accepted with the hooks active.
 
 - Focused .NET regressions for `ExplicitProjectReadBlocksIssueControlsAndDirectRepositoryControlReaders` and `ExplicitOperatorSessionsDoNotShareOrRevokeEachOthersGitHubConnection`: 2 passed.
 - Browser tests for account and factory: 34 passed. The separate visual run covered account and factory at desktop and 390px, light and dark: 8 passed. Factory fixture axe checks reported no violations; this is fixture-scoped evidence, not connected-user acceptance or overall visual-conformance proof.
@@ -34,8 +38,10 @@ The complete local logs remain under `/tmp/lcc119-verify.BXMxBf`; their SHA-256 
 
 ## Log hashes
 
-| Log | SHA-256 |
+| Log or reconstruction input | SHA-256 |
 | --- | --- |
+| Reviewed binary net delta from main to source candidate | `34b45a3162c12086fbd0f5e7eb50f47c39e489fe1c8126d3736242c8843512ba` |
+| Archived source candidate tree | `7d3f1249aac1e35564fd447d17dcd07d0dc7d5f364128f295c6be38c977f2492` |
 | Full verify, first attempt | `73e90392cd16377551cfd2bf81e4654c1495143970bd01fd0575e960b10d70f7` |
 | Full verify, single normal retry | `1bddd335057bdff5b6016caca6c4fd14fcffeedbe54ff98f106f7a204b27a69c` |
 | VSTest list-only diagnostic | `80ecd645714f4a97a3a1e286f1f1d5e1773fe28a7f0df5bcf8f9b8e83f165521` |
