@@ -58,7 +58,7 @@
         "license": "Apache-2.0"
       }
     ],
-    "integrityEvidence": "package-lock.json SRI values match live registry metadata; npm ci verified package tarballs. The repository owner independently recomputed SHA-512 for the three official tarballs and confirmed the pinned gitHeads.",
+    "integrityEvidence": "package-lock.json SRI values match live registry metadata; npm ci verified package tarballs. The coordinating agent independently recomputed SHA-512 for the three official tarballs and confirmed the pinned gitHeads.",
     "skillsSource": {
       "repository": "https://github.com/juangcarmona/skills",
       "repositoryId": 1480468681,
@@ -109,6 +109,7 @@
     "fullVerify": {
       "command": "npm run verify",
       "result": "passed",
+      "testedRevision": "40293aefb68880f5a676b84f4038bdacbfc9af09",
       "log": "/tmp/lcc-124-catalog-ci/npm-verify.log",
       "logSha256": "300f6424642664f747234475e95a4e8e3d5a5acfdca986fed50471acc065f1e0",
       "markdown": "545 files; 0 issues",
