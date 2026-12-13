@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "repository": {
+    "fullName": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121,
+    "verifiedBaseCommit": "26ba59eb169312b70a34217062aea91178517288",
+    "issue": 124
+  },
+  "scope": "Development dependency remediation; no Lighthouse or ArcShape CLI pins changed.",
+  "baseline": {
+    "auditFile": "/tmp/lcc124-security-audit-before.json",
+    "sha256": "5ce2da452f1719de3bb6f2157f77a884e82f05268840efd0e3a4c9cea20fc56a",
+    "advisoryCounts": {
+      "total": 9,
+      "low": 5,
+      "moderate": 2,
+      "high": 2,
+      "critical": 0
+    }
+  },
+  "remediatedPackages": [
+    {
+      "name": "ws",
+      "version": "8.23.2",
+      "integrity": "sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==",
+      "gitHead": "b83b6fd762fb4069b1bc24f8aadf77224c6fef6a",
+      "license": "MIT",
+      "engines": ">=10.0.0",
+      "selection": "npm-owned targeted lock-only update"
+    },
+    {
+      "name": "dompurify",
+      "version": "3.5.1",
+      "integrity": "sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==",
+      "gitHead": "64db587148c15e3c7be227f360e0c6d2f139e536",
+      "license": "(MPL-2.0 OR Apache-2.0)",
+      "engines": "not declared",
+      "selection": "Exact scoped overrides for ArcShape CLI 0.1.6 and 0.4.0"
+    },
+    {
+      "name": "katex",
+      "version": "0.18.2",
+      "integrity": "sha512-3snve4y0SXTMequLim1FMiPvLGElySam0blN5xQZBqEY3lOJz1TnuaaiugnBZBqHzlSAGmFTYL7MCQkORuLKCA==",
+      "gitHead": "93c362b0a57e1e87684f08eb628ef4288938af2f",
+      "license": "MIT",
+      "engines": "not declared",
+      "selection": "Exact scoped overrides for vulnerable KaTeX 0.16.x consumers; Mermaid's 0.18.10 retained"
+    }
+  ],
+  "verification": {
+    "npmCi": "passed; 462 packages audited; zero vulnerabilities",
+    "npmLs": "passed; no invalid, extraneous, or unresolved entries for ws, dompurify, katex, Mermaid, ZenUML, ArcShape CLI, or markdown lint packages",
+    "npmAudit": {
+      "file": "/tmp/lcc124-security-audit-final.json",
+      "sha256": "dec6d50a8d5fe1e5dd7b9084124129af3506b353c231b6b1999eabad024e6cc8",
+      "advisoryCounts": {
+        "total": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      }
+    },
+    "consumerSmoke": [
+      "Micromark inline and display math rendering through resolved KaTeX",
+      "KaTeX invalid-command throw/fallback behavior and trust=false active-link rejection",
+      "DOMPurify removes event handlers and script elements in JSDOM",
+      "Mermaid CLI creates a local SVG while rendering an attempted active HTML label as safe text"
+    ],
+    "fullVerify": {
+      "command": "TMPDIR=/tmp/lcc124-security-tmp-20261213 npm run verify",
+      "tmpdirMode": "0700",
+      "result": "passed",
+      "browserTests": "204 passed",
+      "log": "/tmp/lcc124-npm-verify.log",
+      "logSha256": "80be922de2bcded8cbf1e71c2a21997fcddc87ed3638671008db8a5d753f1bef"
+    },
+    "documentationLintAfterGuidanceAndReceiptEdits": "passed; 541 files, zero issues"
+  },
+  "remainingFindings": {
+    "rootNpmAudit": 0,
+    "githubDependabotAlertsInRetainedProhibitedSnapshot": 4,
+    "disposition": "The architecture-docs tree's current opaque ownership hash does not match skills-lock.json. No removal or snapshot inspection was performed; see retired-resource-removal-plan.json for metadata-only review evidence."
+  },
+  "compatibilityFollowUp": {
+    "ciFailure": {
+      "run": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/49130412481",
+      "head": "a9d72e322eed0ebea3339b80f7992c9e54d01a3e",
+      "runnerNode": "24.22.3",
+      "runnerNpm": "11.19.1",
+      "step": "npm ci",
+      "result": "failed before verification: npm EUSAGE; package.json and package-lock.json were out of sync; npm reported missing dompurify@3.4.17 from lock file",
+      "comparison": "The prior local npm ci and npm-owned lock generation used Node 22.22.1 / npm 9.2.0 and passed; that did not reproduce the CI npm 11 behavior."
+    },
+    "compatibilityCorrection": {
+      "packageJson": "Replace the two version-qualified @arcshape/cli overrides with one parent override: @arcshape/cli -> dompurify 3.5.1. The child override is inherited by installed ArcShape CLI 0.1.6 and 0.4.0; no root/global DOMPurify override or CLI pin change.",
+      "lockGeneration": "npm 11.19.1 install --package-lock-only completed with no package-lock.json record changes."
+    },
+    "compatibilityVerification": {
+      "npm11Ci": "passed: Node 24.22.3 / npm 11.19.1; 462 packages audited; zero vulnerabilities",
+      "npm9Ci": "passed: Node 22.22.1 / npm 9.2.0; 462 packages audited; zero vulnerabilities",
+      "npmAudit": "passed: zero vulnerabilities",
+      "npmLs": "passed: @arcshape/cli 0.1.6 and 0.4.0 both resolve dompurify 3.5.1; no invalid, extraneous or unresolved selected packages",
+      "fullVerify": "The recorded full verify above predates this metadata/compatibility follow-up. It was not rerun because the corrected override leaves the package graph and lock records unchanged; the npm 11 and npm 9 clean installs and targeted security checks are separately recorded here."
+    }
+  }
+}
