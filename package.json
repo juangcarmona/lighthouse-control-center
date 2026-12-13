@@ -66,11 +66,23 @@
     "@juangcarmona/lighthouse-ui": "0.2.1"
   },
   "overrides": {
+    "@mermaid-js/mermaid-cli@12.0.0": {
+      "katex": "0.18.2",
+      "mermaid@12.2.0": {
+        "katex": "0.18.10"
+      }
+    },
+    "micromark-extension-math@3.1.0": {
+      "katex": "0.18.2"
+    },
     "skills@1.9.0": {
       "tar": "8.0.2"
     },
     "markdownlint@0.42.0": {
       "re2js": "2.8.7"
+    },
+    "@arcshape/cli": {
+      "dompurify": "3.5.1"
     }
   }
 }
