@@ -6,24 +6,63 @@
   "repositoryId": 1425429121,
   "base": "26ba59eb169312b70a34217062aea91178517288",
   "reviewStart": "1bc04e660bcfe4ee15914af7e890807254ea3b77",
-  "candidateSourceCommit": "2777de1",
-  "inputHashesAtReviewStart": {
-    "src/SoFa.Modules.Workspace/Source/GetRunOutputTokensHandler.cs": "fb587c1eac72126c0aeb53df5ae985f90bf3246df16dc18df9fb6dda521996d1",
-    "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs": "ccd7a432fce7fb925cd2164f172b030e43f078e42f4244705c8109e0c34925bb",
-    "tests/SoFa.Web.Tests/RunOutputTokensTests.cs": "4749c2d65c12b5c2d73e7b885504f0c562da3a7698424ad6fc3e6e3665bd8337",
-    "src/web/public/health.js": "19f307d637eb682d4c562b5d89ffe9954e611640b46683eba671f1deb80a4223",
-    "tests/browser/health.spec.mjs": "d53ad4261acd53a954049baec8c0334531340f22658dbddbba97b3512fb7c538",
-    "package-lock.json": "90e304b8b0f0d89df70b7cf6d137f9e155797f4dad40dc36e59c070bf7b7115f"
-  },
-  "inputHashesAfterChangesBeforeCommit": {
-    "src/SoFa.Modules.Workspace/Source/GetRunOutputTokensHandler.cs": "960581e0d58cd3946f29499bdde8c98cb417b655499b23321a1bd37f0c73df48",
-    "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs": "1544e20f06a06396778c61db98656448bc3c45d98f7d9855d74d217e9f0c6ef4",
-    "src/web/public/health.js": "fac444e5b439feded92a6f3dc6daead4421c6330eace9f8574089db2d50242ea",
-    "tests/SoFa.Web.Tests/IssueContextTests.cs": "8f22653cc0577670fab5e35726df1f031b001bed4cf694f11cef55fe6ebda1ad",
-    "tests/SoFa.Web.Tests/RunOutputTokensTests.cs": "e0577d20e48e83f64a71bc8ffeb8a119ff9ae2834537ebc15d50836b2cd8c03e",
-    "tests/browser/health.spec.mjs": "2c26eef7858e4e904b285d747d7539328f2a0a2d0bdd2c38ea592926704f5fcd",
-    "package-lock.json": "90e304b8b0f0d89df70b7cf6d137f9e155797f4dad40dc36e59c070bf7b7115f"
-  },
+  "candidateSourceCommit": "2777de16b83632d77079eca8416aed313ebcb569",
+  "inputHashesAtReviewStart": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GetRunOutputTokensHandler.cs",
+      "sha256": "fb587c1eac72126c0aeb53df5ae985f90bf3246df16dc18df9fb6dda521996d1"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs",
+      "sha256": "ccd7a432fce7fb925cd2164f172b030e43f078e42f4244705c8109e0c34925bb"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/RunOutputTokensTests.cs",
+      "sha256": "4749c2d65c12b5c2d73e7b885504f0c562da3a7698424ad6fc3e6e3665bd8337"
+    },
+    {
+      "path": "src/web/public/health.js",
+      "sha256": "19f307d637eb682d4c562b5d89ffe9954e611640b46683eba671f1deb80a4223"
+    },
+    {
+      "path": "tests/browser/health.spec.mjs",
+      "sha256": "d53ad4261acd53a954049baec8c0334531340f22658dbddbba97b3512fb7c538"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "90e304b8b0f0d89df70b7cf6d137f9e155797f4dad40dc36e59c070bf7b7115f"
+    }
+  ],
+  "inputHashesAfterChangesBeforeCommit": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GetRunOutputTokensHandler.cs",
+      "sha256": "960581e0d58cd3946f29499bdde8c98cb417b655499b23321a1bd37f0c73df48"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs",
+      "sha256": "1544e20f06a06396778c61db98656448bc3c45d98f7d9855d74d217e9f0c6ef4"
+    },
+    {
+      "path": "src/web/public/health.js",
+      "sha256": "fac444e5b439feded92a6f3dc6daead4421c6330eace9f8574089db2d50242ea"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/IssueContextTests.cs",
+      "sha256": "8f22653cc0577670fab5e35726df1f031b001bed4cf694f11cef55fe6ebda1ad"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/RunOutputTokensTests.cs",
+      "sha256": "e0577d20e48e83f64a71bc8ffeb8a119ff9ae2834537ebc15d50836b2cd8c03e"
+    },
+    {
+      "path": "tests/browser/health.spec.mjs",
+      "sha256": "2c26eef7858e4e904b285d747d7539328f2a0a2d0bdd2c38ea592926704f5fcd"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "90e304b8b0f0d89df70b7cf6d137f9e155797f4dad40dc36e59c070bf7b7115f"
+    }
+  ],
   "changes": [
     "Run, inventory, and ZIP reads retain the access-token snapshot used for the request; a delayed 401 is rejected against that exact credential and cannot revoke a replacement token.",
     "Non-object successful run JSON returns unavailable before artifact inventory or download.",
