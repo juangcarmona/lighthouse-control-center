@@ -24,7 +24,7 @@ The twelve-section architecture structure contains the reviewed target and devel
 
 ## Architecture guidance
 
-The standalone `architecture-docs` skill is installed under `.agents/skills/` and recorded in `skills-lock.json`. ArcShape owns ADR authoring under `docs/architecture/09-architecture-decisions/`. Update provider-owned skills through their installer.
+Use the installed `arcshape-architecture` workflow and ArcShape CLI for the common arc42 views; ArcShape owns ADR authoring under `docs/architecture/09-architecture-decisions/`. The `architecture-docs` entry in `skills-lock.json` still identifies the prohibited `juangcarmona/agent-toolkit` source. Its recorded hash (`2aeee0c07f37f9fe29485fd07c96f3466cab7d5295ea413c0d9849d72d99fbc8`) does not match the opaque hash of the current folder (`bba80a86c5611e25ef450e0fe45d4e7bc07568171c1ddf5de289ef41ef17a999`), so the retained tree is not loaded or used and remains pending verified ownership and cleanup. Codex consumes the canonical `.agents/skills/` directory directly; the Claude project alias points to the canonical folder. Historical references to the former workflow remain historical evidence only.
 
 ## Runtime baseline
 
@@ -44,7 +44,7 @@ OpenSpec 2.3.0 is pinned as a local development dependency. The existing adopter
 
 ## Dependency audit
 
-The initial audit on 2026-10-19 reported 16 advisory entries in the development toolchain (5 low, 5 moderate, 6 high). `npm audit fix` made no lockfile changes; npm's forced recommendation would downgrade the current Markdown linter across a major version. High findings include the ProductShape `fast-glob` → `micromatch` → `braces` chain ([GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm)) and the Markdown lint dependency tree; ArcShape's Mermaid CLI tree also includes the reported KaTeX advisory. These are development-tool dependencies, not Lighthouse Control Center runtime dependencies. Recheck after upstream releases; CI does not claim a clean dependency audit.
+The 2026-10-19 audit reported 16 development-tool advisories (5 low, 5 moderate, 6 high). The 2026-12-13 baseline after #269 reported 9 (5 low, 2 moderate, 2 high); lock-only updates to `ws@8.23.2`, scoped DOMPurify `3.5.1`, and KaTeX `0.18.2` removed all root npm audit findings without changing the exact Lighthouse or ArcShape CLI pins. KaTeX `0.18.10` under Mermaid remains unchanged. The audited root dependency graph reports zero advisories. Four GitHub Dependabot alerts remain in the retained prohibited architecture-docs snapshot; its recorded ownership hash does not match, so that tree remains untouched pending a verified removal path. These are development-tool dependencies, not Lighthouse Control Center runtime dependencies.
 
 ## Engineering practice evidence
 
