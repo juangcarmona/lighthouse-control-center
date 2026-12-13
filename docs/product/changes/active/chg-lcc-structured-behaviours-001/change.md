@@ -1,39 +1,39 @@
 ---
 id: CHG-LCC-STRUCTURED-BEHAVIOURS-001
 type: product-change
-title: 'Make existing Control Center journeys independently verifiable'
+title: 'Model explicit work-command outcomes and bind product behaviours'
 status: draft
-base-revision: 'de005dea654edd445481e210c24f22641cf6c3c5'
+base-revision: '70b708e825b49614a8649a89529a3d9e1e536552'
 operations:
-  add: [SB-FIND-REPOSITORY-ISSUE, SB-PARTIAL-REPOSITORY-COLLECTION, SB-READ-ISSUE-CONTEXT, SB-UNAVAILABLE-ISSUE-ACTION, SB-ORDINARY-ISSUE-COMMENT, SB-UNCERTAIN-ISSUE-COMMENT, SB-EXPLICIT-QUESTION-CONTINUATION, SB-UNRESOLVED-INTERVENTION, SB-ANONYMOUS-WORKSPACE-DENIAL]
-  modify: []
+  add: [LC-WORK-COMMAND, SB-FIND-REPOSITORY-ISSUE, SB-PARTIAL-REPOSITORY-COLLECTION, SB-READ-ISSUE-CONTEXT, SB-UNAVAILABLE-ISSUE-ACTION, SB-ORDINARY-ISSUE-COMMENT, SB-UNCERTAIN-ISSUE-COMMENT, SB-EXPLICIT-QUESTION-CONTINUATION, SB-UNRESOLVED-INTERVENTION, SB-ANONYMOUS-WORKSPACE-DENIAL, SB-WORK-COMMAND-PREPARED, SB-WORK-COMMAND-SUBMITTED, SB-WORK-COMMAND-SOURCE-ACCEPTED, SB-WORK-COMMAND-SOURCE-REJECTED, SB-WORK-COMMAND-UNCERTAIN, SB-WORK-COMMAND-RECONCILED-ACCEPTED, SB-WORK-COMMAND-RECONCILED-REJECTED]
+  modify: [FR-AUTHORIZED-ENTRY, FR-FACTORY-DISCOVERY, FR-INTERVENTION-INBOX, FR-ISSUE-CONTEXT, FR-ISSUE-CONVERSATION]
   remove: []
 ---
 
 ## Problem
 
-The current model has prose verification scenarios but no structured-behaviour artifacts. Browser results therefore lack explicit Given/When/Then example identities and can be mistaken for complete source acceptance.
+The product model describes explicit issue commands, source admission and uncertainty, but does not yet give a domain lifecycle for one work-command request. Its verification scenarios also remain prose rather than links to the draft structured behaviours.
 
 ## Intended Product Outcome
 
-Existing repository discovery, issue reading, comments, question continuation and access boundaries have named structured examples. Every given condition and expected outcome is explicit and conjunctive.
+The existing nine structured-behaviour identities remain intact and linked to their applicable requirement scenarios. A proposed work-command lifecycle and seven additional examples make preparation, explicit submission, source outcomes and reconciliation reviewable while preserving the authority boundary in the accepted model.
 
 ## Rationale
 
-On 2026-11-09 the maintainer required executed Playwright E2E evidence based on the structured behaviours of the product model. This draft formalizes already declared examples; it does not mark them accepted or implemented.
+Issue #207 asks for lifecycle modelling and traceability from product outcomes through E2E tests and evidence. This draft formalizes only the command lifecycle already described by TERM-WORK-COMMAND, UC-OPERATE-ISSUE, BR-EXPLICIT-WORK-COMMANDS and FR-AUTHORIZED-ENTRY. It does not create another delivery lifecycle, authorize a source write, or imply that an unexecuted or fixture-only case has live acceptance.
 
 ## Affected Product Areas
 
-UC-EXPLORE-FACTORY, UC-OPERATE-ISSUE, UC-RESOLVE-INTERVENTION and BR-LAN-PRIVILEGE-BOUNDARY. FR-FACTORY-DISCOVERY, FR-ISSUE-CONTEXT, FR-ISSUE-CONVERSATION and FR-INTERVENTION-INBOX supply the existing outcomes. Other runtime, metric, delivery and deployment semantics stay unchanged.
+TERM-WORK-COMMAND, UC-OPERATE-ISSUE and BR-EXPLICIT-WORK-COMMANDS supply the lifecycle subject and transition boundaries. FR-AUTHORIZED-ENTRY, FR-ISSUE-CONTEXT, FR-ISSUE-CONVERSATION, FR-FACTORY-DISCOVERY, FR-INTERVENTION-INBOX and QR-EXECUTION-SECURITY receive structured-behaviour citations. Mission, intervention and runtime-operation lifecycles are assessed in proposal.md and are outside this bounded delta.
 
 ## Open Questions
 
-None about the requested evidence structure. Product acceptance of these exact examples remains separate from test execution.
+Whether a prepared intent expires, whether cancellation is a local discard or a source-supported transition, and whether source confirmation terminates the work-command lifecycle remain unresolved. The draft records concrete alternatives in proposal.md and does not choose them. Test coverage also remains incomplete for the seven new examples.
 
 ## Product Acceptance
 
-Review that each example preserves its existing source requirement, uses Lighthouse Control Center terminology and grants no new authority. Validate the overlay before any approved apply; a green browser case does not approve this change.
+Review the lifecycle boundaries and open questions, confirm that all nine existing SB IDs are preserved, and verify that draft examples grant no new authority. Product approval/application, implementation, E2E execution, merge and live acceptance remain separate.
 
 ## Out of Scope
 
-New workflow semantics, changed source permissions, consent, provider commands, production deployment, architecture changes, automatic approval and direct editing of the accepted model.
+Lighthouse delivery-stage lifecycles; mission/execution, intervention and runtime-operation lifecycles; changed source permissions, consent, provider commands, production deployment, architecture changes, automatic approval, implementation of the proposed cases and direct editing of the accepted model.
