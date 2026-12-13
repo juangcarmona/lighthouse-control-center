@@ -16,7 +16,9 @@ for (const width of [1280, 390]) test(`dashboard visual contract ${width}: decis
   if (width < 1000) await page.keyboard.press('Escape');
   await expect(page.locator(width >= 1000 ? '.sidebar-identity strong' : '.header-identity strong')).toHaveText('verified-operator');
   await expect(page.locator('.topbar #refresh')).toBeVisible();
-  expect(await page.locator('link[rel="icon"]').getAttribute('href')).toBe('/lighthouse.svg');
+  await expect(page.locator('link[rel="icon"][type="image/x-icon"]')).toHaveAttribute('href', '/favicon.ico');
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/lighthouse.svg');
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
   await expect(page.getByText('Source observation time:', { exact: false })).toBeHidden();
   await expect(page.getByText('Latest 20 workflow runs', { exact: false })).toBeHidden();
   for (const appearance of ['Light', 'Dark']) {
