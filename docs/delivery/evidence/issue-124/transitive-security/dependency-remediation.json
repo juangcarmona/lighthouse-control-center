@@ -81,5 +81,27 @@
     "rootNpmAudit": 0,
     "githubDependabotAlertsInRetainedProhibitedSnapshot": 4,
     "disposition": "The architecture-docs tree's current opaque ownership hash does not match skills-lock.json. No removal or snapshot inspection was performed; see retired-resource-removal-plan.json for metadata-only review evidence."
+  },
+  "compatibilityFollowUp": {
+    "ciFailure": {
+      "run": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/49130412481",
+      "head": "a9d72e322eed0ebea3339b80f7992c9e54d01a3e",
+      "runnerNode": "24.22.3",
+      "runnerNpm": "11.19.1",
+      "step": "npm ci",
+      "result": "failed before verification: npm EUSAGE; package.json and package-lock.json were out of sync; npm reported missing dompurify@3.4.17 from lock file",
+      "comparison": "The prior local npm ci and npm-owned lock generation used Node 22.22.1 / npm 9.2.0 and passed; that did not reproduce the CI npm 11 behavior."
+    },
+    "compatibilityCorrection": {
+      "packageJson": "Replace the two version-qualified @arcshape/cli overrides with one parent override: @arcshape/cli -> dompurify 3.5.1. The child override is inherited by installed ArcShape CLI 0.1.6 and 0.4.0; no root/global DOMPurify override or CLI pin change.",
+      "lockGeneration": "npm 11.19.1 install --package-lock-only completed with no package-lock.json record changes."
+    },
+    "compatibilityVerification": {
+      "npm11Ci": "passed: Node 24.22.3 / npm 11.19.1; 462 packages audited; zero vulnerabilities",
+      "npm9Ci": "passed: Node 22.22.1 / npm 9.2.0; 462 packages audited; zero vulnerabilities",
+      "npmAudit": "passed: zero vulnerabilities",
+      "npmLs": "passed: @arcshape/cli 0.1.6 and 0.4.0 both resolve dompurify 3.5.1; no invalid, extraneous or unresolved selected packages",
+      "fullVerify": "The recorded full verify above predates this metadata/compatibility follow-up. It was not rerun because the corrected override leaves the package graph and lock records unchanged; the npm 11 and npm 9 clean installs and targeted security checks are separately recorded here."
+    }
   }
 }
