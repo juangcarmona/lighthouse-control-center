@@ -98,6 +98,25 @@ public sealed class IdeaCommandsTests
     Assert.Single(f.Handler.Writes);
   }
 
+  [Theory]
+  [InlineData("null")]
+  [InlineData("[]")]
+  [InlineData("\"unexpected scalar\"")]
+  [InlineData("17")]
+  public async Task MalformedIssueRowsFailClosedAndRetainTheDraft(string row)
+  {
+    using var f = new Fixture(); var session = await f.Session(); var draft = await f.Save(session);
+    f.Handler.MalformedIssueRowJson = row;
+
+    var review = await f.Commands.Handle(session, new("review", draft.Id, draft.Revision), CancellationToken.None);
+
+    Assert.Equal("unavailable", review.Availability);
+    Assert.Contains("coverage is incomplete", review.Reason);
+    Assert.Equal("Useful idea", Assert.Single(review.Ideas).Title);
+    Assert.Equal("draft", Assert.Single(review.Ideas).State);
+    Assert.Empty(f.Handler.Writes);
+  }
+
   private sealed class Fixture : IDisposable
   {
     private readonly TestClock clock = new();
@@ -138,6 +157,7 @@ public sealed class IdeaCommandsTests
     internal bool LoseResponse { get; set; }
     internal bool Equivalent { get; set; }
     internal bool HideCreated { get; set; }
+    internal string? MalformedIssueRowJson { get; set; }
     internal int IssueReads { get; private set; }
     internal List<string> Writes { get; } = [];
     private string body = "Existing issue";
@@ -171,9 +191,18 @@ public sealed class IdeaCommandsTests
         "/user/installations" => new { total_count = 1, installations = new[] { new { id = 9, app_id = 9001, account = new { login = "example" }, permissions = new { metadata = "read", issues = "write" } } } },
         "/user/installations/9/repositories" => new { total_count = 1, repositories = new[] { new { id = 22, full_name = "example/repository" } } },
         "/repos/example/repository/issues/7" => Issue(),
-        "/repos/example/repository/issues" => Equivalent || Writes.Count == 0 || !HideCreated ? new[] { Issue() } : Array.Empty<object>(),
+        "/repos/example/repository/issues" => IssuePage(Issue()),
         _ => throw new InvalidOperationException("Unexpected source read: " + path)
       });
+    }
+    private JsonElement[] IssuePage(object issue)
+    {
+      if (MalformedIssueRowJson is { } malformed)
+      {
+        using var document = JsonDocument.Parse(malformed);
+        return new[] { document.RootElement.Clone() };
+      }
+      return Equivalent || Writes.Count == 0 || !HideCreated ? [JsonSerializer.SerializeToElement(issue)] : [];
     }
     private static HttpResponseMessage Reply(object data, HttpStatusCode status = HttpStatusCode.OK) => new(status) { Content = new StringContent(JsonSerializer.Serialize(data), Encoding.UTF8, "application/json") };
   }

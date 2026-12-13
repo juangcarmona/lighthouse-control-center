@@ -134,6 +134,7 @@ internal sealed class IdeaCommands(WorkspaceOptions settings, SourceControlAcces
       if (!response.Successful || !lease.Live() || response.Value.ValueKind != JsonValueKind.Array || response.Value.GetArrayLength() > 100) return null;
       foreach (var value in response.Value.EnumerateArray())
       {
+        if (value.ValueKind != JsonValueKind.Object) return null;
         if (value.TryGetProperty("pull_request", out _)) continue;
         if (Identity(value, draft.Repository, lease.Controls.RepositoryId) is null) return null;
         rows.Add(value.Clone());

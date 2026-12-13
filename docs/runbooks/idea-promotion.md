@@ -12,4 +12,4 @@ Creation records a one-shot intent before sending. If the response is lost, refr
 
 Confirmed source identity stays attached to the idea. Open that issue to use the existing shared Lighthouse controls; promotion does not authorize a stage or execution. No new agent-assisted exploration capability is offered.
 
-Checks cover create, link, denied permission, retained and abandoned drafts, and recovery after a lost response. The connected-user acceptance in #52 already covers this journey, so it does not need to be repeated. Publication and integration remain separate.
+Fixture checks cover create, link, denied permission, retained and abandoned drafts, recovery after a lost response, and owner-session loss. Connected-user acceptance for create/link is still pending under #52; fixture results do not replace that acceptance. Publication and integration remain separate.
