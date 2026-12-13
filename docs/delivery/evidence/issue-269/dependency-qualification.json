@@ -4,8 +4,14 @@
   "observedAt": "2026-12-13T15:06:47Z",
   "repository": "juangcarmona/lighthouse-control-center",
   "repositoryId": 1425429121,
-  "base": "70b708e825b49614a8649a89529a3d9e1e536552",
-  "candidate": "56bf53d7efc252255bb6cdfaa4fc16a550322d59",
+  "reviewedBase": "70b708e825b49614a8649a89529a3d9e1e536552",
+  "mergePrecursor": "56bf53d7efc252255bb6cdfaa4fc16a550322d59",
+  "verifiedInputFiles": {
+    "package.json": "sha256:74ebf2d0ff7582bb26236a0892acec8f6c013a8a41f347f0dc091f32b66984ef",
+    "package-lock.json": "sha256:90e304b8b0f0d89df70b7cf6d137f9e155797f4dad40dc36e59c070bf7b7115f",
+    "README.md": "sha256:b4644cb9423079c22e38109d88481101d1ecdf4cfa480cc1ce6e760a7a0c34d6",
+    "docs/tooling.md": "sha256:f9be572947060ce49360cdff35c9c9e86e669fd408410f1576fe97310d2fdbb3"
+  },
   "runtime": {
     "node": "22.22.1",
     "npm": "9.2.0",
@@ -73,7 +79,12 @@
       "environment": "Task-owned TMPDIR mode 0700; full unfiltered command. No provider/live acceptance tests were run."
     }
   ],
-  "recovery": "One earlier full verify attempt exited on transient CLR error 0x80131506 during restore. The same locked restore then passed directly, and the complete unmodified verify command passed on the single authorized retry.",
+  "recovery": [
+    "An initial full verify using shared /tmp mode 1777 stopped after 158/161 Node tests because three environment-sensitive tests failed (two development identity setup tests and one practice-history test reported an unsafe reporting parent).",
+    "A subsequent verify attempt was cancelled during markdown lint before Node tests began; it is not counted as a verification result.",
+    "The next full verify with task-owned TMPDIR mode 0700 stopped at child dotnet restore with transient CLR error 0x80131506. A direct `dotnet restore SoFa.slnx --locked-mode` then passed.",
+    "The final complete, unmodified `npm run verify` with task-owned TMPDIR mode 0700 passed."
+  ],
   "limitations": [
     "Local checks do not establish hosted PR CI, review approval, merge, or release.",
     "Nine npm audit advisories remain; all were present in the base audit and are not suppressed."
