@@ -27,7 +27,10 @@ internal sealed partial class GitHubTransport
       var pendingSource = BeginRequest(guard, () => client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, readToken));
       if (pendingSource is null) return Failed("The acting account changed.", "disconnected");
       using var source = await pendingSource.ConfigureAwait(false);
-      if (source.StatusCode == HttpStatusCode.Unauthorized) return Failed("GitHub rejected the connected-user credential.", "disconnected");
+      if (source.StatusCode == HttpStatusCode.Unauthorized)
+        return guard.RejectCredential?.Invoke(token) == false
+            ? Failed("The acting credential changed during the artifact read.", "unavailable")
+            : Failed("GitHub rejected the connected-user credential.", "disconnected");
       if (source.StatusCode != HttpStatusCode.Found || source.Headers.Location is not { IsAbsoluteUri: true } location
           || location.Scheme != "https" || location.UserInfo.Length != 0
           || !(location.Host.EndsWith(".blob.core.windows.net", StringComparison.OrdinalIgnoreCase)

@@ -41,22 +41,23 @@ internal sealed class GetRunOutputTokensHandler(WorkspaceOptions settings, Owner
       var connection = await authorization.CurrentAsync(query.Session, budget.Token).ConfigureAwait(false);
       if (connection is null || connection.DataScope != authority.DataScope)
         return Failure("disconnected", "The connected GitHub identity changed during the read.");
+      var accessToken = connection.Tokens.Access;
       bool Live()
       {
         lock (query.Session.Sync) return ReferenceEquals(sessions.Get(query.Session.Id), query.Session)
             && ReferenceEquals(query.Session.GitHub.Current, connection)
             && query.Session.GitHub.Generation == authority.Generation && connection.DataScope == authority.DataScope;
       }
-      var guard = new SourceRequestGuard(query.Session.Sync, Live, connection.Stopped.Token);
+      var guard = new SourceRequestGuard(query.Session.Sync, Live, connection.Stopped.Token)
+      { RejectCredential = rejectedCredential => sessions.RevokeGitHubGrant(connection, rejectedCredential) };
       var runPath = "/repos/" + query.Repository + "/actions/runs/" + query.RunId.ToString(CultureInfo.InvariantCulture)
           + "/attempts/" + query.Attempt.ToString(CultureInfo.InvariantCulture);
-      using var run = await transport.GetAsync(runPath, connection.Tokens.Access, guard, budget.Token).ConfigureAwait(false);
+      using var run = await transport.GetAsync(runPath, accessToken, guard, budget.Token).ConfigureAwait(false);
       if (run.Status == HttpStatusCode.Unauthorized)
-      {
-        GitHubAuthorization.Invalidate(query.Session, connection);
         return Failure("disconnected", "GitHub rejected the connected-user credential.");
-      }
       if (!run.Successful) return Failure("unavailable", "GitHub did not return this exact workflow run attempt.");
+      if (run.Value.ValueKind != JsonValueKind.Object)
+        return Failure("unavailable", "GitHub did not return a workflow run object.");
       var revision = SourceJson.Text(run.Value, "head_sha");
       var runRepository = run.Value.TryGetProperty("repository", out var repositoryValue) ? SourceJson.Text(repositoryValue, "full_name") : null;
       if (!Live()) return Failure("disconnected", "The connected account or source scope changed.");
@@ -65,12 +66,9 @@ internal sealed class GetRunOutputTokensHandler(WorkspaceOptions settings, Owner
           || !ValidRevision(revision)) return Failure("unavailable", "Workflow run identity, attempt or revision did not match the request.");
 
       using var inventory = await transport.GetAsync("/repos/" + query.Repository + "/actions/runs/"
-          + query.RunId.ToString(CultureInfo.InvariantCulture) + "/artifacts?per_page=100", connection.Tokens.Access, guard, budget.Token).ConfigureAwait(false);
+          + query.RunId.ToString(CultureInfo.InvariantCulture) + "/artifacts?per_page=100", accessToken, guard, budget.Token).ConfigureAwait(false);
       if (inventory.Status == HttpStatusCode.Unauthorized)
-      {
-        GitHubAuthorization.Invalidate(query.Session, connection);
         return Failure("disconnected", "GitHub rejected the connected-user credential.");
-      }
       if (!inventory.Successful || inventory.Value.ValueKind != JsonValueKind.Object
           || !inventory.Value.TryGetProperty("artifacts", out var artifacts) || artifacts.ValueKind != JsonValueKind.Array
           || artifacts.GetArrayLength() > 100 || SourceJson.Number(inventory.Value, "total_count") is not { } total
@@ -93,12 +91,9 @@ internal sealed class GetRunOutputTokensHandler(WorkspaceOptions settings, Owner
         return Failure("unavailable", "The exact telemetry artifact is expired, outside its 14-day retention or not bound to this workflow run.");
 
       var evidence = await transport.ReadTelemetryArtifactAsync(query.Repository, query.RunId, query.Attempt, SourceJson.Number(artifact, "id")!.Value,
-          connection.Tokens.Access, guard, budget.Token).ConfigureAwait(false);
+          accessToken, guard, budget.Token).ConfigureAwait(false);
       if (evidence.Usage.Availability == "disconnected" || evidence.Records.Availability == "disconnected")
-      {
-        GitHubAuthorization.Invalidate(query.Session, connection);
         return Failure("disconnected", "GitHub rejected the connected-user credential.");
-      }
       if (!Live()) return Failure("disconnected", "The connected account or source scope changed.");
       if (evidence.Usage.Content is not { } usage || evidence.Records.Content is not { } records
           || !ValidUsage(usage, out var outputTokens, out var expectedSteps)

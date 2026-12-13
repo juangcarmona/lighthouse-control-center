@@ -9,7 +9,7 @@ const repository = 'example/a-very-long-repository-name-for-engineering-health-e
 const observedAt = '2026-11-11T00:00:00Z';
 const screenshotDir = process.env.LIGHTHOUSE_EVIDENCE_DIR || 'test-results/evidence/screenshots';
 async function fixture(page) {
-  const state = { denied: false, unavailable: false, accountUnavailable: false, tokenUnavailable: false, scope: 'health-demo', sourceScope: 'health-demo', practiceScope: 'health-demo', practiceDenied: false, practiceUnavailable: false,
+  const state = { denied: false, unavailable: false, accountUnavailable: false, tokenUnavailable: false, holdOutputResponse: false, outputRequests: 0, outputStarted: undefined, releaseOutputResponse: undefined, scope: 'health-demo', sourceScope: 'health-demo', practiceScope: 'health-demo', practiceDenied: false, practiceUnavailable: false,
     practiceDelay: 0, runName: 'Verify workspace', dashboardUrl: null, methods: [], paths: [] };
   state.practiceFacts = await readPracticeAssessment({ ...input, repository }, practiceSource({ repository }));
   await page.route('**/health.js', route => readFile(new URL('../../src/web/public/health.js', import.meta.url), 'utf8').then(body => route.fulfill({ body, contentType: 'text/javascript' })));
@@ -26,11 +26,15 @@ async function fixture(page) {
     if (path === '/api/connections/github') return route.fulfill({ json: state.accountUnavailable ? { state: 'unavailable' } : { state: 'linked', login: 'demo', dataScope: state.scope, userId: 1, repositories: [
       { repository, availability: state.denied ? 'denied' : 'available', actionsRead: true, issuesRead: true },
       { repository: 'example/denied', availability: 'denied' }, { repository: 'example/unavailable', availability: 'unavailable' }] } });
-    if (path.includes('/output-tokens/')) return route.fulfill(state.accountUnavailable || state.tokenUnavailable
+    if (path.includes('/output-tokens/')) {
+      state.outputRequests++;
+      if (state.holdOutputResponse) await new Promise(resolve => { state.releaseOutputResponse = resolve; state.outputStarted?.(); });
+      return route.fulfill(state.accountUnavailable || state.tokenUnavailable
       ? { status: 503, json: { availability: 'unavailable', reason: 'Matching telemetry evidence is unavailable.' } }
       : { json: { availability: 'available', repository, runId: 42, attempt: 2, outputTokens: 11760,
         sourceUrl: 'https://github.com/' + repository + '/actions/runs/42/attempts/2', revision: 'a'.repeat(40),
         sessionId: 'ses_fixture', observedAt, sourceUpdatedAt: observedAt } });
+    }
     if (state.unavailable) return route.fulfill({ status: 503, json: {} });
     if (path.endsWith('/practices')) {
       if (state.practiceDelay) await new Promise(resolve => setTimeout(resolve, state.practiceDelay));
@@ -77,6 +81,34 @@ test('missing output-token evidence stays unknown and never appears as zero', as
   await expect(page.locator('.health-output-tokens')).toContainText('Unknown');
   await expect(page.locator('.health-output-tokens')).toContainText('Matching telemetry evidence is unavailable.');
   await expect(page.locator('.health-output-tokens')).not.toContainText('0 tokens');
+});
+test('permission loss discards a pending token response and restored same-scope permission rereads it', async ({ page }) => {
+  const state = await fixture(page);
+  state.holdOutputResponse = true;
+  const started = new Promise(resolve => { state.outputStarted = resolve; });
+  await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
+  await started;
+  state.denied = true;
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.locator('#health-results')).toContainText('Access denied');
+  state.releaseOutputResponse();
+  state.holdOutputResponse = false;
+  await page.waitForTimeout(20);
+  await expect(page.locator('.health-output-tokens')).toHaveCount(0);
+  state.denied = false;
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.locator('.health-output-tokens')).toContainText('11,760');
+  expect(state.outputRequests).toBeGreaterThanOrEqual(2);
+});
+test('explicit refresh retries an unavailable output-token observation', async ({ page }) => {
+  const state = await fixture(page); state.tokenUnavailable = true;
+  await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
+  await expect(page.locator('.health-output-tokens')).toContainText('Matching telemetry evidence is unavailable.');
+  const firstCount = state.outputRequests;
+  state.tokenUnavailable = false;
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.locator('.health-output-tokens')).toContainText('11,760');
+  expect(state.outputRequests).toBe(firstCount + 1);
 });
 test('health exposes only a configured secure Grafana dashboard link', async ({ page }) => {
   const state = await fixture(page); state.dashboardUrl = 'https://grafana.example/grafana/';

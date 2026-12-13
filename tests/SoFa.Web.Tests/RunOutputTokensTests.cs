@@ -61,6 +61,58 @@ public sealed class RunOutputTokensTests
     Assert.Empty(fixture.Handler.AssetReads);
   }
 
+  [Theory]
+  [InlineData("/repos/example/repository/actions/runs/500/attempts/2")]
+  [InlineData("/repos/example/repository/actions/runs/500/artifacts")]
+  [InlineData("/repos/example/repository/actions/artifacts/13/zip")]
+  public async Task DelayedUnauthorizedReadCannotRevokeANewerCredential(string path)
+  {
+    using var fixture = Ready();
+    var session = await fixture.Session();
+    var connection = session.GitHub.Current!;
+    var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    fixture.Handler.DelayedUnauthorizedPath = path;
+    fixture.Handler.UnauthorizedStarted = started;
+    fixture.Handler.UnauthorizedRelease = release.Task;
+
+    var pending = fixture.OutputTokens.Handle(new(session, "example/repository", 500, 2), CancellationToken.None);
+    await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+    await connection.RefreshLock.WaitAsync();
+    try
+    {
+      connection.Tokens = new("replacement-access", "replacement-refresh", fixture.Clock.GetUtcNow().AddHours(1), fixture.Clock.GetUtcNow().AddHours(4));
+      release.TrySetResult();
+      var result = await pending;
+      Assert.Equal("unavailable", result.Availability);
+      Assert.Same(connection, session.GitHub.Current);
+      Assert.Equal("replacement-access", connection.Tokens.Access);
+    }
+    finally
+    {
+      release.TrySetResult();
+      connection.RefreshLock.Release();
+    }
+  }
+
+  [Theory]
+  [InlineData("null")]
+  [InlineData("[]")]
+  [InlineData("17")]
+  [InlineData("\"run\"")]
+  [InlineData("true")]
+  public async Task NonObjectSuccessfulRunResponseIsUnavailableWithoutArtifactReads(string body)
+  {
+    using var fixture = Ready();
+    fixture.Handler.Responses["/repos/example/repository/actions/runs/500/attempts/2"] = _ => new(HttpStatusCode.OK)
+    { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+    var result = await fixture.OutputTokens.Handle(new(await fixture.Session(), "example/repository", 500, 2), CancellationToken.None);
+    Assert.Equal("unavailable", result.Availability);
+    Assert.Null(result.OutputTokens);
+    Assert.DoesNotContain(fixture.Handler.Paths, path => path.EndsWith("/artifacts", StringComparison.Ordinal));
+    Assert.Empty(fixture.Handler.AssetReads);
+  }
+
   [Fact]
   public async Task ExpiredArtifactIsUnknownAndNeverDownloaded()
   {

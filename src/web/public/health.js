@@ -261,8 +261,9 @@ function outputTokenKey(repository, run) {
 function outputTokenSignal(repository, run) {
   const section = node('section', undefined, 'health-output-tokens');
   section.append(node('h3', 'OpenCode output tokens'), node('p', 'Tokens reported by the native telemetry source for this exact run and attempt. This is not a cost or billing measure.'));
-  const key = outputTokenKey(repository, run), result = key && tokenReadKey === key ? tokenReadResult : null;
+  const key = outputTokenKey(repository, run), result = sourceVerified && key && tokenReadKey === key ? tokenReadResult : null;
   if (!key) section.append(facts([['Output tokens', 'Unknown'], ['Reason', 'This run does not report an exact attempt number.']]));
+  else if (!sourceVerified) section.append(facts([['Output tokens', 'Unknown'], ['Reason', 'Current source authority is not confirmed.']]));
   else if (!result || result.availability === 'loading') section.append(node('p', 'Checking the exact attempt artifact…', 'health-empty-signal'));
   else if (result.availability === 'available' && Number.isSafeInteger(result.outputTokens) && result.outputTokens >= 0) {
     section.append(facts([['Output tokens', result.outputTokens.toLocaleString()], ['Source run / attempt', `${result.runId} / ${result.attempt}`],
@@ -368,7 +369,7 @@ function render() {
     }
   }
   root.replaceChildren(fragment);
-  if (selected && runId) {
+  if (sourceVerified && selected && runId) {
     const row = repositories.get(selected), run = row?.runs?.find(value => String(value.id) === runId);
     if (run) loadOutputTokens(selected, run);
   }
@@ -377,7 +378,7 @@ function render() {
   if (key && !active.isConnected) ([...root.querySelectorAll('[data-health-key]')].find(value => value.dataset.healthKey === key) || byId('health-title')).focus();
 }
 function clear(message, expired = false) {
-  sourceVerified = false; deliveryRepositories = []; resetDeliveryComparison();
+  sourceVerified = false; deliveryRepositories = []; resetOutputTokens(); resetDeliveryComparison();
   resetDeliveryHistory(); resetPracticeHistory();
   clearProjectionCache(scope);
   epoch++; scope = undefined; repositories.clear(); resetOutputTokens(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
@@ -385,7 +386,7 @@ function clear(message, expired = false) {
 }
 async function refresh() {
   if (busy) return; busy = true; const requestEpoch = ++epoch;
-  sourceVerified = false; resetDeliveryComparison();
+  sourceVerified = false; resetOutputTokens(); resetDeliveryComparison();
   resetDeliveryHistory(); resetPracticeHistory();
   byId('refresh').disabled = true; byId('health-status').textContent = repositories.size ? 'Showing saved observations while verifying current source authority…' : 'Verifying current source authority…';
   try {

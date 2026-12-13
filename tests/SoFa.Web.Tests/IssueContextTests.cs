@@ -227,6 +227,9 @@ public sealed class IssueContextTests
     internal bool PullRequest { get; set; }
     internal bool ConversationUnavailable { get; set; }
     internal Task? Wait { get; set; }
+    internal string? DelayedUnauthorizedPath { get; set; }
+    internal TaskCompletionSource? UnauthorizedStarted { get; set; }
+    internal Task? UnauthorizedRelease { get; set; }
     internal string? ReportBody { get; set; }
     internal Dictionary<string, Func<HttpRequestMessage, HttpResponseMessage>> Responses { get; } = [];
     internal Dictionary<string, byte[]> Assets { get; } = [];
@@ -240,8 +243,14 @@ public sealed class IssueContextTests
         return new(HttpStatusCode.OK) { Content = new ByteArrayContent(Assets[request.RequestUri.AbsolutePath]) };
       }
       Assert.Equal("api.github.com", request.RequestUri.Host);
-      Assert.Equal("isolated-source-access", request.Headers.Authorization?.Parameter);
       var path = request.RequestUri.AbsolutePath; Paths.Add(path);
+      Assert.Equal("isolated-source-access", request.Headers.Authorization?.Parameter);
+      if (path == DelayedUnauthorizedPath)
+      {
+        UnauthorizedStarted?.TrySetResult();
+        if (UnauthorizedRelease is not null) await UnauthorizedRelease.WaitAsync(cancellationToken);
+        return Response(new { message = "Unauthorized" }, HttpStatusCode.Unauthorized);
+      }
       if (Responses.TryGetValue(path, out var overridden)) return overridden(request);
       object value;
       switch (path)
