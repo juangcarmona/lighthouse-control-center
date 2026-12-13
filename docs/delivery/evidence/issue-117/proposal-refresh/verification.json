@@ -1,0 +1,343 @@
+{
+  "schema": "lcc.issue117.proposal-refresh.v1",
+  "target": {
+    "repository": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121
+  },
+  "candidate": {
+    "branch": "docs/117-runtime-provider-discovery-refresh",
+    "baseMain": "f79343aaee6643eebc16835cb4780e484a46c046",
+    "mergePrecursor": "aa9c54e423886c960ee7b651134d4f3f7c5ace52",
+    "pullRequest": 144,
+    "originalPullRequestHead": "4387cb210dce684ad5275ccd8a04d6c1db671f40",
+    "status": "OPEN DRAFT; no remote writes"
+  },
+  "issue117": {
+    "state": "OPEN",
+    "labels": [
+      "enhancement",
+      "propose"
+    ],
+    "futureLabelPresent": false
+  },
+  "issue57": {
+    "state": "OPEN",
+    "realSourceAcceptance": "pending"
+  },
+  "pr100": {
+    "state": "MERGED",
+    "head": "8c5cc49bd1ef9a5087caa0553d89a497833dd845",
+    "merge": "877bb1fd6219becdbd07e342d0bbc6eeedec517b"
+  },
+  "history": {
+    "proposalSnapshotMain": "d24953debaab37dfedf7745add1b47dae538a6d7",
+    "pr100Candidate": "eb9d51a7bb7bd883b97b139d57c9553d8f51d8e4",
+    "nativeProposalRun": {
+      "id": 42587007894,
+      "result": "failure",
+      "failedStep": "Recheck authority and publish the validated result"
+    },
+    "originalPrChecks": {
+      "runId": 43623511830,
+      "result": "success",
+      "testedHead": "4387cb210dce684ad5275ccd8a04d6c1db671f40"
+    }
+  },
+  "adr0010": {
+    "status": "Proposed",
+    "changed": false
+  },
+  "proposalFilesAtOriginalHead": [
+    {
+      "path": "openspec/changes/issue-117-proposal/.openspec.yaml",
+      "sha256": "309e6764c826c3fc6250bcce33b56b7e44adebafc76c7df25f058663d6de4299"
+    },
+    {
+      "path": "openspec/changes/issue-117-proposal/proposal.md",
+      "sha256": "fae7747c63d72984ca64f49e3fd08211e3b58c60bd23c6acadcb42feb683b747"
+    },
+    {
+      "path": "openspec/changes/issue-117-proposal/design.md",
+      "sha256": "ea84c559d01d4d979adfdcee2173948f508d7773ce17054f7d9e1005f93989d8"
+    },
+    {
+      "path": "openspec/changes/issue-117-proposal/specs/runtime-provider-discovery/spec.md",
+      "sha256": "b487e4cc8a908e99f8b2559b2cf5ceed2a1f53468fd9347047ba532c7f01357a"
+    },
+    {
+      "path": "openspec/changes/issue-117-proposal/tasks.md",
+      "sha256": "e20f831872a6f724e4d4845612fe42622b82a3c464bfa1f1d11cdd49b083eb32"
+    }
+  ],
+  "currentSourceInputs": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Runtime/GetHostInventoryHandler.cs",
+      "sha256": "53f573bd2084b24191dec353946f96b0807fee8b4be06a1fb6c235c1e28236d7"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Runtime/GetRepositoryRunnersHandler.cs",
+      "sha256": "77eaa46a05dd38cfd2744e5ee1a9d519466874b05d4c9ea549997463538445d6"
+    },
+    {
+      "path": "src/workspace-tools/runtime-inventory.mjs",
+      "sha256": "f00025fa0b194c7ba9f618dff3d7e22e63a517f215b95bff66fb9f4c1748e2f2"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "sha256": "0ca428f9a194ab8aeb90759f010c54dbae71d1d6c72ab48bc4a6136d4bd7d0da"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/RuntimeInventoryTests.cs",
+      "sha256": "54b454950124d54fb5ff66aac79f9b648d3270a59bce0108561223a1d41d3d6f"
+    },
+    {
+      "path": "tests/runtime-inventory.test.mjs",
+      "sha256": "4d9dd7ee0dfd2ea6d0ac6c7564a80fb931237bc83a72dc663752c67ee85e104c"
+    },
+    {
+      "path": "tests/browser/runtime.spec.mjs",
+      "sha256": "075bf54483f9f3dd908f56f07300e5eb18eb1c92a4714ed1dccd2665777124b4"
+    },
+    {
+      "path": "docs/architecture/09-architecture-decisions/0010-administer-independent-runtime-providers.md",
+      "sha256": "8373e3a8759224c3070420eaa4c76a406762de8dcd85c07533bf25ec1e53ff83"
+    },
+    {
+      "path": "docs/architecture/05-building-block-view/README.md",
+      "sha256": "bd3756bb2e1095864859189f7f4e92ebe5665e6c4d665999d05b351ee5f80062"
+    },
+    {
+      "path": "docs/architecture/06-runtime-view/README.md",
+      "sha256": "a0f391370b4f2b049af86f59954071e200f3deb6b9ae6681ceba34b627f5b505"
+    },
+    {
+      "path": "docs/product/model/requirements/functional/fr-evidence-correlation.md",
+      "sha256": "99c64fb08f86f57409dbdf736e0922e68b036071f8df6faefc24a7ea8ba91829"
+    },
+    {
+      "path": "docs/product/model/business-rules/br-lan-privilege-boundary.md",
+      "sha256": "9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c"
+    },
+    {
+      "path": "docs/product/model/requirements/functional/fr-runtime-provider-operations.md",
+      "sha256": "59e7f1eb588e54c5d52773b7a30e5384e0d6b0eb8bb6ff5c1c625382a3a3ad05"
+    },
+    {
+      "path": "docs/product/model/requirements/quality/qr-provider-extensibility.md",
+      "sha256": "060c4af7c05abe49f1c348cc68e1e54715a8174acf42928f9ba5d43b477164bf"
+    },
+    {
+      "path": "docs/product/model/domain/bounded-contexts/bc-runtime-operations.md",
+      "sha256": "07a2f3d2b6f5a25d22deda174fe9c35169d65a8a02ddfb15ef8658c2fe1c9144"
+    },
+    {
+      "path": "docs/product/model/business-rules/br-explainable-signals.md",
+      "sha256": "f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f"
+    },
+    {
+      "path": "docs/product/model/business-rules/br-capacity-defaults.md",
+      "sha256": "24fdf64ce66a09fa35b21d0cbf75b7e38235f289cefdb30c1849981cc14f55fa"
+    },
+    {
+      "path": "docs/product/model/requirements/constraints/con-factory-runtime.md",
+      "sha256": "31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704"
+    }
+  ],
+  "currentImplementationFacts": {
+    "hostReader": {
+      "handler": "src/SoFa.Modules.Workspace/Runtime/GetHostInventoryHandler.cs",
+      "helper": "src/workspace-tools/runtime-inventory.mjs",
+      "claims": [
+        "configured local registrations/checkouts",
+        "Linux-only",
+        "owner-session recheck",
+        "input <= 128 KiB",
+        "Node heap 128 MiB",
+        "10 second deadline",
+        "stdout <= 1 MiB",
+        "stderr <= 8 KiB",
+        "projected response <= 2 MiB",
+        "scratch cleanup"
+      ]
+    },
+    "runnerReader": {
+      "handler": "src/SoFa.Modules.Workspace/Runtime/GetRepositoryRunnersHandler.cs",
+      "endpoint": "GET /repos/{owner}/{repository}/actions/runners?per_page=100&page=1",
+      "claims": [
+        "current connected-account/repository authority",
+        "session/generation/scope checks",
+        "30 second budget",
+        "<=100 rows",
+        "<=100 labels",
+        "projected response <=2 MiB"
+      ]
+    },
+    "routes": [
+      "/api/runtime/host",
+      "/api/runtime/{owner}/{repository}",
+      "/api/repositories/{owner}/{repository}/adoption"
+    ],
+    "limitations": [
+      "source mapping is not real-source acceptance",
+      "availability describes source read only",
+      "no provider/workload health or free capacity inference",
+      "no provider/pool/host/runner/agent-runtime/model-provider joins from names or labels"
+    ]
+  },
+  "citationReview": {
+    "baselineBeforeRefresh": {
+      "documents": 87,
+      "bound": 77,
+      "exempt": 10,
+      "unclassified": 0,
+      "citations": 427,
+      "current": 315,
+      "stale": 112,
+      "tampered": 0,
+      "unresolved": 0
+    },
+    "refreshedSemanticCitations": [
+      {
+        "id": "FR-EVIDENCE-CORRELATION",
+        "sha256": "99c64fb08f86f57409dbdf736e0922e68b036071f8df6faefc24a7ea8ba91829",
+        "review": "current canonical source re-read"
+      },
+      {
+        "id": "BR-LAN-PRIVILEGE-BOUNDARY",
+        "sha256": "9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c",
+        "review": "current canonical source re-read"
+      },
+      {
+        "id": "BR-EXPLAINABLE-SIGNALS",
+        "sha256": "f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f",
+        "review": "current canonical source re-read; evidence/completeness/freshness semantics match cited proposal"
+      }
+    ],
+    "note": "Three stale source IDs used by the refreshed proposal were semantically re-read and re-bound to current canonical digests. The 96 stale citations elsewhere remain baseline debt and are outside this task.",
+    "final": {
+      "documents": 87,
+      "currentDocuments": 87,
+      "bound": 77,
+      "exempt": 10,
+      "unclassified": 0,
+      "citations": 427,
+      "current": 331,
+      "stale": 96,
+      "tampered": 0,
+      "unresolved": 0,
+      "touchedProposalStaleCitations": 0
+    }
+  },
+  "checks": {
+    "npmCi": {
+      "result": "pass",
+      "node": "24.22.3",
+      "npm": "11.19.1",
+      "packages": 461,
+      "auditVulnerabilities": 0,
+      "puppeteerInstallScript": "not approved; no provider/runtime/browser tests run"
+    },
+    "specValidate": {
+      "initial": "failed: 27 passed, 1 failed; warning then error because a >500-character new requirement lacked a scenario",
+      "final": "pass: 28 passed, 0 failed",
+      "command": "npm run spec:validate",
+      "note": "First strict pass identified the requirement-size/scenario issue; requirement was split by behavior without dropping constraints. Final strict run passed."
+    },
+    "productValidate": {
+      "result": "pass",
+      "errors": 0,
+      "warnings": "PRODUCT029 pre-existing impact-accounting warnings in docs/product/changes/active/chg-access-continuity-001/change.md"
+    },
+    "productCitations": {
+      "result": "pass",
+      "documents": 87,
+      "currentDocuments": 87,
+      "bound": 77,
+      "exempt": 10,
+      "unclassified": 0,
+      "citations": 427,
+      "current": 331,
+      "stale": 96,
+      "tampered": 0,
+      "unresolved": 0
+    },
+    "productDoctor": {
+      "result": "pass"
+    },
+    "architectureCheck": {
+      "result": "pass",
+      "sections": 12,
+      "links": "valid"
+    },
+    "docsLint": {
+      "result": "pass",
+      "files": 546,
+      "issues": 0,
+      "command": "npm run lint:docs",
+      "note": "An initial run caught one duplicate blank line in the edited spec; corrected, then final run passed."
+    },
+    "securityCheck": {
+      "result": "pass",
+      "command": "npm run security:check",
+      "details": "563 commits scanned; index and working-tree/environment scans found no leaks"
+    },
+    "jsonParse": {
+      "result": "pass",
+      "command": "python3 -m json.tool docs/delivery/evidence/issue-117/proposal-refresh/verification.json"
+    },
+    "diffCheck": {
+      "result": "pass",
+      "command": "git diff --check"
+    },
+    "limits": "No provider, runtime, browser, deployment or connected-service tests run for this documentation-only proposal.",
+    "documentationLinks": {
+      "result": "pass",
+      "command": "Python relative-link check for changed Markdown files",
+      "details": "all relative local targets resolved"
+    },
+    "commands": [
+      "npm run spec:validate",
+      "npm run product:validate",
+      "npm run product:citations",
+      "npm run product:doctor",
+      "npm run architecture:check",
+      "npm run lint:docs",
+      "npm run security:check",
+      "python3 -m json.tool docs/delivery/evidence/issue-117/proposal-refresh/verification.json",
+      "git diff --check"
+    ]
+  },
+  "limitations": [
+    "No provider, runtime, browser, deployment or connected-service tests run for this documentation-only proposal.",
+    "Real-source acceptance for issue #57 remains pending.",
+    "OpenSpec proposal remains proposed; no ADR/product decision or implementation approval is implied.",
+    "Exact-head hosted CI remains required before root publication; PR #144 remains DRAFT and OPEN."
+  ],
+  "noRemoteWrites": true,
+  "proposalOutputHashes": [
+    {
+      "path": "openspec/changes/issue-117-proposal/.openspec.yaml",
+      "sha256": "309e6764c826c3fc6250bcce33b56b7e44adebafc76c7df25f058663d6de4299"
+    },
+    {
+      "path": "openspec/changes/issue-117-proposal/proposal.md",
+      "sha256": "b5369606ae3ce0109f731d93d10c9640487e7e266d90183b2367a8fb5275a7d2"
+    },
+    {
+      "path": "openspec/changes/issue-117-proposal/design.md",
+      "sha256": "9d7084170450daffbca7d9bcf80640b27a48cfa2afdac41fe857d44c14088385"
+    },
+    {
+      "path": "openspec/changes/issue-117-proposal/specs/runtime-provider-discovery/spec.md",
+      "sha256": "de72ab016deb9f9e1ec05b94d26c1fd22f46e979a2e8c34e705ad20d356d3267"
+    },
+    {
+      "path": "openspec/changes/issue-117-proposal/tasks.md",
+      "sha256": "25a521c4cd6deb178990b04af972b562aef7b2e3cdad03907a6ae31491c499b4"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-117/proposal-refresh/README.md",
+      "sha256": "f042081b818295bba601a040f8b520e2a52e7741150d0fbe9c8eabca60971d27"
+    }
+  ]
+}

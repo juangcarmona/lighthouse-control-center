@@ -4,28 +4,28 @@ pdac-scope: cited
 
 # Tasks
 
-All boxes are future work. This candidate neither accepts ADR-0010 nor releases the issue's `future` hold. Groups 2-5 depend on group 1; each subsequent group depends on the contracts it uses.
+All boxes are future work. This candidate neither accepts Proposed ADR-0010, changes the issue's current labels (`enhancement`, `propose`; no `future` label), nor releases any separate Lighthouse implementation hold. Groups 2-5 depend on group 1; each subsequent group depends on the contracts it uses.
 
 ## 1. Establish implementation entry evidence
 
 - [ ] 1.1 The maintainer records the proposal decision, ADR-0010 disposition and explicit implementation-hold release through Lighthouse; verify linked owner decisions before implementation starts. If the accepted architecture changes this design, revise the proposal first.
-- [ ] 1.2 Verify PR #100 integrates the already-assembled #57/#105 inventory into `main`, then obtain the existing #57 source acceptance and deliver a preservation map of handlers, configured roots, permission checks, session/source isolation, file/process/page/item/byte/time budgets, cursors and regression tests; verify every adapter dependency against the accepted source and preserve correction/review history. Material mismatch requires re-refinement, not a replacement collector. (AC1, AC4)
+- [ ] 1.2 Verify the #57 host and GitHub runner readers already in `main` have an explicit real-source acceptance; the open #57 issue and merged PR #100 do not establish that acceptance. Deliver a preservation map of the current handlers, configured roots, permission checks, session/source isolation, file/process/page/item/byte/time budgets, cursors and regression tests; verify every adapter dependency against the accepted source and preserve correction/review history. Material mismatch requires re-refinement, not a replacement collector. (AC1, AC4)
 
 ## 2. Define the read contract and conformance fixtures
 
 - [ ] 2.1 Add internal provider/resource identity records within the existing Workspace module; verify cross-instance, namespace and entity-kind collisions and display renames with unit tests, and document identity encoding and absent-ID behavior. (AC2)
 - [ ] 2.2 Add typed source-provenance relationship projections; verify positive joins and absent/contradictory runner-host, job-runner, execution-runtime, runtime-model-provider and pool-member evidence, with identical-label negative fixtures and documented unknowns. (AC2)
-<!-- pdac:cite id="FR-EVIDENCE-CORRELATION" digest="sha256:cb4235a9d512635a47acaaf73e155e478b04f887a0b22c60c36b1acc5e949e85" -->
+<!-- pdac:cite id="FR-EVIDENCE-CORRELATION" digest="sha256:99c64fb08f86f57409dbdf736e0922e68b036071f8df6faefc24a7ea8ba91829" -->
 - [ ] 2.3 Add independently versioned inventory, telemetry and operation discovery descriptors; verify supported/absent/unsupported versions, scoped targets, limitations and non-permissive missing metadata, and document that discovery grants no operation authority. (AC3)
 <!-- pdac:cite id="FR-RUNTIME-PROVIDER-OPERATIONS" digest="sha256:59e7f1eb588e54c5d52773b7a30e5384e0d6b0eb8bb6ff5c1c625382a3a3ad05" -->
 - [ ] 2.4 Add page/provenance/result records and reusable fixtures; verify preserved IDs, source/observed times, optional revision/ETag, invalid/scope-confused continuations, budget exhaustion and independent availability/completeness/freshness, and document inherited bounds and unknown measurements. (AC4)
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
-## 3. Wrap the integrated local inventory
+## 3. Map the already-integrated source readers
 
-- [ ] 3.1 Implement the observation-only adapter by delegating to mapped #57 local/GitHub reads; compare old/new fixtures for lossless IDs, relationships, timestamps, coverage and error states and document the adapter-to-source mapping. Preserve existing consumer projections rather than adding a parallel reader. (AC1, AC2)
+- [ ] 3.1 After #57 real-source acceptance, implement the observation-only mapping by delegating to existing host and GitHub runner readers; compare source/contract fixtures for lossless IDs, relationships, timestamps, coverage and error states and document the adapter-to-source mapping. Preserve existing consumer projections rather than adding a parallel reader. (AC1, AC2)
 - [ ] 3.2 Retain baseline path/read/process bounds and live permission/session checks before reuse; run inherited negative fixtures plus denial, disconnect/reconnect, mid-read authority loss, truncated enumeration and unsafe-path regression tests, and document each preserved boundary. No privileged probe is needed. (AC1, AC4, AC6)
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:097bc0b8e03247590799169e30b51a946c463f327c240a9ba9d1e41d98ea63ac" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 - [ ] 3.3 Advertise only actual supported local reads, with explicit unsupported telemetry where absent and no executable start/drain/restart/scaling; verify no added operation route, sender, shell fallback, helper, privilege or source mutation and document these exclusions. (AC3, AC6)
 
 ## 4. Prove platform variation without platform effects

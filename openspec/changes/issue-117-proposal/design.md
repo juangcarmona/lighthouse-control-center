@@ -6,13 +6,13 @@ pdac-scope: cited
 
 ## Context
 
-See proposal.md for motivation and specs/runtime-provider-discovery/spec.md for behavior. `main` at `d24953debaab37dfedf7745add1b47dae538a6d7` contains Identity and Source code. RepositoryAccess.cs demonstrates configured-repository admission, current connection/generation checks, effective user/app permission intersection and bounded enumeration. Its installation/repository page limits are permission-discovery limits, not evidence of #57 inventory budgets. The local inventory handlers are absent from that main revision but already assembled in PR #100's feature candidate at `eb9d51a7bb7bd883b97b139d57c9553d8f51d8e4`; their exact bounds and source acceptance must be revalidated before the new adapter uses them.
+See proposal.md for motivation and specs/runtime-provider-discovery/spec.md for behavior. At current base `main` `f79343aaee6643eebc16835cb4780e484a46c046`, source implementation is already present: PR #100 merged at `877bb1fd6219becdbd07e342d0bbc6eeedec517b` from head `8c5cc49bd1ef9a5087caa0553d89a497833dd845`. `GetHostInventoryHandler` reads configured local registrations/checkouts through `runtime-inventory.mjs`; it bounds input, process time/output and projected response, and rechecks the owner session. `GetRepositoryRunnersHandler` reads one bounded GitHub Actions runners page for the configured repository under the connected account's current source authority. These are existing read paths, not a generic provider contract or proof of #57 real-source acceptance; #57 remains open and its acceptance is pending. The old references to `d24953debaab37dfedf7745add1b47dae538a6d7` and candidate `eb9d51a7bb7bd883b97b139d57c9553d8f51d8e4` describe earlier snapshots only. The current handler paths, hashes and limits are indexed in the receipt; the implementation task must verify its full preservation map before reuse.
 
 Accepted ADR-0006 preserves independent repository delivery. Proposed ADR-0010 and building-block view section 05 describe the candidate provider boundary; neither is treated as accepted implementation authority. Product CHG-LCC-EVOLUTION-001 is applied; its #126 integration is supplied host provenance.
 
 ## Goals / Non-Goals
 
-**Goals:** a small internal read boundary, lossless evidence projection, scoped identities and shared conformance tests for one real adapter plus two deterministic platform doubles.
+**Goals:** a small internal read boundary over the accepted existing readers, lossless evidence projection, scoped identities and shared conformance tests for the local source mapping plus two deterministic platform doubles. Real-source acceptance remains distinct from source code being present.
 
 **Non-Goals:** operation preparation/submission, a durable operation journal, administrative grants, new collectors, host probes, telemetry ingestion, production Kubernetes/VMSS adapters or a UI redesign. No new deployment unit, dependency or database is needed.
 
@@ -20,9 +20,9 @@ Accepted ADR-0006 preserves independent repository delivery. Proposed ADR-0010 a
 
 ### 1. Wrap the accepted reader inside Workspace
 
-Propose internal immutable records and cancellable asynchronous discovery/inventory reads under a Runtime provider area of the existing Workspace module. Keep handlers internal/sealed and retain compiler-enforced module boundaries. After #57 is integrated and accepted, the local implementation delegates to its existing readers and maps their results; GitHub remains a read source, not owner of a host. The provider registry contains only explicitly configured instances and exposes no arbitrary endpoint/discovery input.
+Propose internal immutable records and cancellable asynchronous discovery/inventory reads under a Runtime provider area of the existing Workspace module. Keep handlers internal/sealed and retain compiler-enforced module boundaries. The host and GitHub runner readers are already integrated. After #57 real-source acceptance, the proposed mapping delegates to those readers without broadening their sources, permissions, bounds or incomplete/error states; GitHub runner registration remains a source fact, not ownership of a host. The provider registry contains only explicitly configured instances and exposes no arbitrary endpoint/discovery input.
 
-Alternative: a separate service/plugin host would add deployment and credential boundaries without helping this slice. Rebuilding the #57 collector from scratch would duplicate work already assembled in PR #100 and invalidate the reuse estimate. Do neither. Revalidate the feature-candidate handlers, budgets and acceptance after PR #100 is integrated to `main`; material incompatibility returns this proposal for revision.
+Alternative: a separate service/plugin host would add deployment and credential boundaries without helping this slice. Rebuilding the #57 collectors from scratch would duplicate code already in `main` and invalidate the reuse estimate. Do neither. Verify #57's pending real-source acceptance and revalidate the current handlers, budgets and preservation evidence before adapter work; a material mismatch returns this proposal for revision.
 <!-- pdac:cite id="BC-RUNTIME-OPERATIONS" digest="sha256:07a2f3d2b6f5a25d22deda174fe9c35169d65a8a02ddfb15ef8658c2fe1c9144" -->
 
 ### 2. Separate resource identity from presentation and correlation
@@ -32,7 +32,7 @@ Use a configured stable provider-instance key and a structured resource key comp
 Typed edges carry both scoped endpoints and source provenance. Existing job/execution IDs are references, not replacement identities. Contradictory IDs produce a limitation, not a preferred guessed join. Configuration may declare a stable host/pool identity but does not establish a runner-host or runtime-model relationship without evidence.
 
 Alternative: names, labels or hostnames are simpler but collide and imply relationships that the sources have not established. Global provider-local IDs likewise fail across instances.
-<!-- pdac:cite id="FR-EVIDENCE-CORRELATION" digest="sha256:cb4235a9d512635a47acaaf73e155e478b04f887a0b22c60c36b1acc5e949e85" -->
+<!-- pdac:cite id="FR-EVIDENCE-CORRELATION" digest="sha256:99c64fb08f86f57409dbdf736e0922e68b036071f8df6faefc24a7ea8ba91829" -->
 
 ### 3. Version discovery independently and expose no command surface
 
@@ -50,8 +50,8 @@ A page carries entities, typed relationships, provider/scope, source metadata, o
 Delegate pagination to the accepted reader. Wrap continuation in a scope-bound token or existing validated handle; never accept a source-supplied URL as an authenticated destination. Bind it to provider, query/resource scope and current source connection. No aggregation loop may exceed the existing reader's budgets. Capture exact page/item/byte/time/process limits from integrated #57 in the preservation map, rather than inventing larger defaults here. Permission checks still precede any baseline cache reuse; do not add a global provider cache.
 
 Alternative: a single status/health flag or eagerly flattened complete list loses partial and stale evidence and encourages unbounded reads.
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:097bc0b8e03247590799169e30b51a946c463f327c240a9ba9d1e41d98ea63ac" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
 ### 5. Validate state semantics with shared test doubles
 
@@ -65,11 +65,11 @@ Tests read accepted/pending/uncertain/failed/completed sequences without any sub
 
 Logical requests are Discover(provider, requested versions, authorized scope) and ReadInventory(provider, scope, bounded continuation, cancellation). Results carry explicit evidence state, never exception text or credentials as public data. These are design-level signatures, not a promised public SDK or new HTTP route. Existing inventory consumers receive compatibility projections through their accepted query path. No persisted schema or source-side data changes; session invalidation and restart semantics remain unchanged.
 
-The adapter adds no process command. Any bounded process observation included in #57, if accepted and integrated, remains owned by that reader, not reimplemented as shell execution. No arbitrary path, source URL or privilege input is accepted by the new boundary.
+The adapter adds no process command. The existing bounded local process observation remains owned by `GetHostInventoryHandler` and its helper; the proposed mapping does not reimplement or widen that read as shell execution. No arbitrary path, source URL or privilege input is accepted by the new boundary.
 
 ## Risks / Trade-offs
 
-- Prerequisite API or source acceptance differs → developer maps the #57/#105 implementation already assembled in PR #100 and its negative tests after main integration; maintainer reviews any material plan change. The five-point estimate assumes this reuse.
+- #57 source acceptance or a current handler boundary differs → developer maps the already-integrated host/runner readers and their negative tests; maintainer reviews any material plan change before implementation. The five-point estimate assumes this reuse.
 - Identity confusion → structured scoped keys, rename/collision tests and source-established edges.
 - Authority leakage through cached pages → preserve live session/connection checks and test disconnect/reconnect during reads.
 - Unknown measurements presented as capacity → explicit unknowns and divergent-count doubles.
@@ -78,10 +78,10 @@ The adapter adds no process command. Any bounded process observation included in
 
 ## Migration Plan
 
-1. Before implementation, obtain the maintainer's proposal decision and ADR-0010 decision, integrate/reconcile #57/#105 and freeze the source-preservation map. Keep `future` until explicit implementation release. These are entry gates, not approvals supplied by this document.
-2. Land contract and conformance tests, then adapt existing readers without changing their externally consumed results. Bind exact source files after prerequisite integration.
+1. Before implementation, obtain the maintainer's proposal decision and ADR-0010 decision, obtain #57 real-source acceptance and freeze the preservation map for the already-integrated readers. Issue #117 has no current `future` label; any separate Lighthouse implementation hold remains distinct from labels. These are entry gates, not approvals supplied by this document.
+2. Land contract and conformance tests, then map existing readers without changing their externally consumed results. Bind exact source files after source acceptance.
 3. Add platform doubles and run preservation/integration checks on the actual candidate. No cloud deployment is involved.
-4. If a regression occurs, revert only this increment through normal review to the existing #57 projection after its own integration and acceptance; no database rollback, provider command or resource migration is needed. Repository workflows remain independent throughout.
+4. If a regression occurs, revert only this increment through normal review to the existing #57 projection already present in `main`; no database rollback, provider command or resource migration is needed. Repository workflows remain independent throughout.
 <!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
 
 ## Validation and Evidence Plan
