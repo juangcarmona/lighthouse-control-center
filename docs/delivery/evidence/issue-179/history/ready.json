@@ -1,0 +1,37 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "issue": 179,
+  "sourceRevision": "6745103d1a25b46b1b908e4377fee4fde52a4e7d",
+  "stage": "refine",
+  "gate": "ready",
+  "entry": "Direct owner FF request in this session; next retained-practice-history increment",
+  "estimate": {
+    "points": 3,
+    "status": "confirmed",
+    "confidence": "medium",
+    "rationale": {
+      "scope": "One existing source reader/evaluator, one bounded private monthly projection/read boundary and one existing Health component extension.",
+      "dependencies": "Installed SDLC0.29.0 practice-history and current-source assessment contracts; existing private reporting store, source leases and accepted Lighthouse UI. No dependency on unresolved coverage trust or new producers.",
+      "verification": "Private-store and SDK regressions, source-lease HTTP boundaries, browser functional/visual/keyboard/touch, full repository verify and exact-head CI plus independent planning/candidate review."
+    },
+    "uncertainty": [
+      "Real source logs can expire or be inaccessible; report unavailable rather than infer quality.",
+      "History starts with actual retained receipts; no expected cadence or reconstructed missing days."
+    ]
+  },
+  "missingEvidence": [],
+  "unavailableChecks": [
+    "Native unattended route is outside its admitted write paths; no native request, policy mutation or qualification claim."
+  ],
+  "pendingReview": [],
+  "lifecycle": "No domain lifecycle transition; FR-PROJECT-HEALTH governs read-only retained evidence.",
+  "runtime": "No /harness managed-command wrapper; direct host logs/exit statuses retained instead. No operator pause removed or runtime/model provider invoked.",
+  "planningReview": {
+    "reviewer": "separate gpt-6-luna high configured plan profile",
+    "verdict": "accept",
+    "findings": [],
+    "scopePoints": 3,
+    "reviewedBeforeProductionChanges": true
+  }
+}

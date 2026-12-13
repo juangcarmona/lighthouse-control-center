@@ -97,8 +97,112 @@ public sealed class ActionsUsageTests
     Assert.Null(result.DataScope);
   }
 
+  [Theory]
+  [InlineData("/repos/example/repository", "repository")]
+  [InlineData("/repos/example/repository/actions/runs/42/attempts/2/jobs", "duration")]
+  [InlineData("/repos/example/repository/actions/cache/usage", "cache")]
+  [InlineData("/repos/example/repository/actions/artifacts", "artifacts")]
+  public async Task DelayedUnauthorizedReadCannotRevokeARefreshedCredential(string path, string measure)
+  {
+    using var fixture = new Fixture();
+    var session = await fixture.Session();
+    var connection = session.GitHub.Current!;
+    var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    fixture.Source.DelayedUnauthorizedPath = path;
+    fixture.Source.DelayedUnauthorizedOccurrence = path == "/repos/example/repository" ? 2 : null;
+    fixture.Source.UnauthorizedStarted = started;
+    fixture.Source.UnauthorizedRelease = release.Task;
+
+    var pending = fixture.Query.Handle(new(session, "example/repository", measure == "duration" ? 42 : null,
+      measure == "duration" ? 2 : null), CancellationToken.None);
+    await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+    await connection.RefreshLock.WaitAsync();
+    try
+    {
+      connection.Tokens = new("replacement-access", "replacement-refresh", fixture.Clock.GetUtcNow().AddHours(1), fixture.Clock.GetUtcNow().AddHours(4));
+      fixture.Source.ExpectedAccessToken = "replacement-access";
+      release.TrySetResult();
+      var result = await pending.WaitAsync(TimeSpan.FromSeconds(5));
+      Assert.Same(connection, session.GitHub.Current);
+      Assert.Equal("replacement-access", connection.Tokens.Access);
+      if (measure == "repository") Assert.Equal("unavailable", result.Availability);
+      else
+      {
+        Assert.Equal("available", result.Availability);
+        Assert.Equal("unavailable", measure switch
+        {
+          "duration" => result.Duration.Availability,
+          "cache" => result.Cache.Availability,
+          "artifacts" => result.Artifacts.Availability,
+          _ => throw new InvalidOperationException("Unknown measure")
+        });
+      }
+    }
+    finally
+    {
+      release.TrySetResult();
+      connection.RefreshLock.Release();
+    }
+  }
+
+  [Fact]
+  public async Task CurrentCredentialUnauthorizedRevokesTheGrantAndStopsUsageReads()
+  {
+    using var fixture = new Fixture();
+    var session = await fixture.Session();
+    var repositoryReads = 0;
+    fixture.Source.Responses["/repos/example/repository"] = _ => ++repositoryReads == 1
+      ? Response(new { visibility = "private", permissions = new { pull = true } })
+      : Response(new { message = "Unauthorized" }, HttpStatusCode.Unauthorized);
+
+    var result = await fixture.Query.Handle(new(session, "example/repository"), CancellationToken.None);
+
+    Assert.Equal("disconnected", result.Availability);
+    Assert.Null(session.GitHub.Current);
+    Assert.DoesNotContain(fixture.Source.Paths, path => path.Contains("/actions/", StringComparison.Ordinal));
+  }
+
+  [Theory]
+  [InlineData("null")]
+  [InlineData("[]")]
+  [InlineData("17")]
+  [InlineData("\"page\"")]
+  [InlineData("true")]
+  public async Task NonObjectArtifactPageIsUnavailableWithoutThrowing(string body)
+  {
+    using var fixture = new Fixture();
+    var session = await fixture.Session();
+    fixture.Source.Responses["/repos/example/repository/actions/artifacts"] = _ => Raw(body);
+
+    var result = await fixture.Query.Handle(new(session, "example/repository"), CancellationToken.None);
+
+    Assert.Equal("available", result.Availability);
+    Assert.Equal("unavailable", result.Artifacts.Availability);
+    Assert.Null(result.Artifacts.Value);
+    Assert.Null(result.SourceArtifacts);
+  }
+
+  [Fact]
+  public async Task MalformedJobsJsonRemainsUnknownWithoutInferringDurationOrBilling()
+  {
+    using var fixture = new Fixture();
+    var session = await fixture.Session();
+    fixture.Source.Responses["/repos/example/repository/actions/runs/42/attempts/2/jobs"] = _ => Raw("{");
+
+    var result = await fixture.Query.Handle(new(session, "example/repository", 42, 2), CancellationToken.None);
+
+    Assert.Equal("available", result.Availability);
+    Assert.Equal("unavailable", result.Duration.Availability);
+    Assert.Null(result.Duration.Value);
+    Assert.Empty(result.Jobs);
+    Assert.Null(result.Billing.Value);
+  }
+
   private static HttpResponseMessage Response(object value, HttpStatusCode status = HttpStatusCode.OK) => new(status)
   { Content = new StringContent(JsonSerializer.Serialize(value), Encoding.UTF8, "application/json") };
+  private static HttpResponseMessage Raw(string body) => new(HttpStatusCode.OK)
+  { Content = new StringContent(body, Encoding.UTF8, "application/json") };
 
   private sealed class Fixture : IDisposable
   {

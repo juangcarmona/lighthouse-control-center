@@ -8,6 +8,7 @@ using JuanGCarmona.SoFa.Modules.Workspace;
 using JuanGCarmona.SoFa.Modules.Workspace.Identity;
 using JuanGCarmona.SoFa.Modules.Workspace.Source;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.Data.Sqlite;
 
 namespace SoFa.Web.Tests;
 
@@ -25,6 +26,7 @@ public sealed class IssueControlCommandsTests
     var prepared = await fixture.Commands.Handle(query, new("prepare", "comment", "Private ordinary reply"), CancellationToken.None);
     Assert.Equal("available", prepared.Availability);
     Assert.Equal("prepared", prepared.JournalState);
+    Assert.Equal(SourceControlBridge.InstalledSdkVersion(), fixture.JournalSdkVersion());
     Assert.Empty(fixture.Handler.Writes);
     fixture.Handler.LoseResponse = loseResponse;
     var sent = await fixture.Commands.Handle(query, new("submit", Id: prepared.Id), CancellationToken.None);
@@ -43,6 +45,25 @@ public sealed class IssueControlCommandsTests
     Assert.Equal("Private ordinary reply", SourceJson.Text(recovered.Intent!.Value, "body"));
     var reconciled = await fixture.Commands.Handle(query, new("reconcile", Id: recovered.Id), CancellationToken.None);
     Assert.Equal("comment-published", SourceJson.Text(reconciled.Receipt!.Value, "state"));
+    Assert.Single(fixture.Handler.Writes);
+  }
+
+  [Theory]
+  [InlineData("prepare")]
+  [InlineData("reconcile")]
+  public async Task SourceControlReadsCanFinishBeyondTwentySecondsWithoutAnotherEffect(string operation)
+  {
+    using var fixture = new Fixture();
+    var session = await fixture.Session();
+    var query = new GetIssueControls(session, "example/repository", 7);
+    var prepared = await fixture.Commands.Handle(query, new("prepare", "comment", "One effect"), CancellationToken.None);
+    await fixture.Commands.Handle(query, new("submit", Id: prepared.Id), CancellationToken.None);
+    fixture.Handler.SlowSourceRead = true;
+    var command = operation == "prepare" ? new ControlCommand("prepare", "comment", "Next comment") : new ControlCommand("reconcile", Id: prepared.Id);
+    var result = await fixture.Commands.Handle(query, command, CancellationToken.None);
+    Assert.Equal("available", result.Availability);
+    if (operation == "prepare") Assert.Equal("prepared", result.JournalState);
+    else Assert.Equal("comment-published", SourceJson.Text(result.Receipt!.Value, "state"));
     Assert.Single(fixture.Handler.Writes);
   }
 
@@ -138,6 +159,13 @@ public sealed class IssueControlCommandsTests
       journal = new(root + "/state", root + "/keys"); Commands = new(settings, source, bridge, journal, transport, clock);
     }
     internal void Restart() { journal.Dispose(); journal = new(root + "/state", root + "/keys"); Commands = new(settings, source, bridge, journal, transport, clock); }
+    internal string JournalSdkVersion()
+    {
+      using var connection = new SqliteConnection("Data Source=" + root + "/state/intents.sqlite;Mode=ReadOnly");
+      connection.Open();
+      using var command = connection.CreateCommand(); command.CommandText = "SELECT sdk FROM intents LIMIT 1";
+      return (string)command.ExecuteScalar()!;
+    }
     internal async Task<OwnerSession> Session()
     {
       var principal = OwnerAdmissionTests.Principal(authenticationTime: clock.GetUtcNow().ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture));
@@ -151,6 +179,9 @@ public sealed class IssueControlCommandsTests
   {
     internal bool CanWrite { get; set; } = true;
     internal bool LoseResponse { get; set; }
+    internal bool SlowSourceRead { get; set; }
+    private bool slowReadStarted;
+    private readonly HashSet<string> delayedReads = [];
     internal List<string> Writes { get; } = [];
     private JsonElement? comment;
     private readonly object sync = new();
@@ -181,6 +212,12 @@ public sealed class IssueControlCommandsTests
         return Reply(comment, HttpStatusCode.Created);
       }
       Assert.Equal(HttpMethod.Get, request.Method);
+      if (SlowSourceRead && (path == "/user" || slowReadStarted))
+      {
+        slowReadStarted = true;
+        if ((path is "/user" or "/repos/example/repository" or "/repos/example/repository/issues/7" or "/repos/example/repository/issues/7/comments") && delayedReads.Add(path))
+          await Task.Delay(TimeSpan.FromSeconds(6), cancellationToken);
+      }
       if (path.Contains("/contents/", StringComparison.Ordinal))
       {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
@@ -192,7 +229,7 @@ public sealed class IssueControlCommandsTests
       {
         "/user" => Owner,
         "/repos/example/repository" => new { id = 22, full_name = "example/repository", owner = Owner, default_branch = "main", permissions = new { pull = true, push = CanWrite, maintain = false, admin = false } },
-        "/user/installations" => new { total_count = 1, installations = new[] { new { id = 9, app_id = 9001, account = new { login = "example" }, permissions = new { metadata = "read", issues = "write", contents = "read", actions = "write", pull_requests = "read", variables = "read" } } } },
+        "/user/installations" => new { total_count = 1, installations = new[] { new { id = 9, app_id = 9001, account = new { login = "example" }, permissions = new { metadata = "read", issues = "write", contents = "read", actions = "write", pull_requests = "read", actions_variables = "read" } } } },
         "/user/installations/9/repositories" => new { total_count = 1, repositories = new[] { new { id = 22, full_name = "example/repository" } } },
         "/repos/example/repository/issues/7" => new { id = 70, number = 7, title = "Ordinary fixture", body = "Requested work", state = "open", labels = Array.Empty<string>(), user = Owner, updated_at = "2026-11-08T07:00:00Z" },
         "/repos/example/repository/commits/main" => new { sha = new string('a', 40) },

@@ -1,0 +1,31 @@
+{
+  "documents": [
+    {
+      "file": "docs/delivery/evidence/delivery-comparison/verification-evidence.json",
+      "modelRevision": "3ef8fa5f65acaa43aa1371a8a2a9257b8bb5b2fc",
+      "evidenceResults": [
+        {
+          "testId": "tests/browser/delivery-comparison.spec.mjs:12-fixture-calculation-navigation-authority-and-visual-tests",
+          "level": "end-to-end",
+          "outcome": "passed",
+          "citationStatuses": [
+            "current"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "FR-PROJECT-HEALTH",
+          "digest": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+          "source": "docs/delivery/evidence/delivery-comparison/verification-evidence.json",
+          "line": 1,
+          "form": "verification-evidence",
+          "evidenceField": "results[1].citations[1].id"
+        }
+      ],
+      "diagnostics": [],
+      "runRevision": "eb9c482e05a05ca7b440cb1ba87d3f193fa7ae768d3ee87a4ba23252b0b1f2d0"
+    }
+  ],
+  "diagnostics": []
+}

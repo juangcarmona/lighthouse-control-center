@@ -4,7 +4,10 @@ using System.Text.Json;
 
 namespace JuanGCarmona.SoFa.Modules.Workspace.Source;
 
-internal sealed record SourceRequestGuard(object Sync, Func<bool> IsLive, CancellationToken Stopped = default);
+internal sealed record SourceRequestGuard(object Sync, Func<bool> IsLive, CancellationToken Stopped = default)
+{
+  internal Func<string, bool>? RejectCredential { get; init; }
+}
 
 internal sealed partial class GitHubTransport : IDisposable
 {
@@ -16,13 +19,14 @@ internal sealed partial class GitHubTransport : IDisposable
       SendAsync(new HttpRequestMessage(HttpMethod.Post, "https://github.com/login/oauth/access_token")
       { Content = new FormUrlEncodedContent(fields) }, guard, cancellationToken);
 
-  internal Task<GitHubResponse> GetAsync(string path, string token, SourceRequestGuard guard, CancellationToken cancellationToken)
+  internal Task<GitHubResponse> GetAsync(string path, string token, SourceRequestGuard guard, CancellationToken cancellationToken,
+      string apiVersion = "2026-03-10")
   {
     if (!path.StartsWith('/') || path.StartsWith("//", StringComparison.Ordinal) || path.Contains('\\') || path.Contains('#'))
       throw new ArgumentException("Expected a fixed GitHub API path.", nameof(path));
     var request = new HttpRequestMessage(HttpMethod.Get, "https://api.github.com" + path);
     request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
-    request.Headers.Add("X-GitHub-Api-Version", "2026-03-10");
+    request.Headers.Add("X-GitHub-Api-Version", apiVersion);
     return SendAsync(request, guard, cancellationToken);
   }
 
@@ -50,6 +54,9 @@ internal sealed partial class GitHubTransport : IDisposable
         var pending = BeginRequest(guard, () => client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token));
         if (pending is null) return new GitHubResponse(0, null);
         using var response = await pending.ConfigureAwait(false);
+        if (response.StatusCode == HttpStatusCode.Unauthorized && request.Headers.Authorization?.Parameter is { } credential
+            && guard.RejectCredential?.Invoke(credential) == false)
+          return new GitHubResponse(HttpStatusCode.ServiceUnavailable, null);
         await response.Content.LoadIntoBufferAsync(2 * 1024 * 1024, token).ConfigureAwait(false);
         var payload = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token).ConfigureAwait(false));
         return new GitHubResponse(response.StatusCode, payload);

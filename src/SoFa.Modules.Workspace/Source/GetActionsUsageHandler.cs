@@ -56,15 +56,16 @@ internal sealed class GetActionsUsageHandler(OwnerSessions sessions, GitHubAutho
           lock (record.Sync) return ReferenceEquals(sessions.Get(record.Id), record) && ReferenceEquals(record.GitHub.Current, connection)
               && record.GitHub.Generation == authority.Generation && connection.DataScope == authority.DataScope;
         }
-        var guard = new SourceRequestGuard(record.Sync, Live, connection.Stopped.Token);
+        var guard = new SourceRequestGuard(record.Sync, Live, connection.Stopped.Token)
+        { RejectCredential = rejectedCredential => sessions.RevokeGitHubGrant(connection, rejectedCredential) };
         async Task<GitHubResponse> Read(string path)
         {
-          var response = await transport.GetAsync(path, connection.Tokens.Access, guard, budget.Token).ConfigureAwait(false);
-          if (response.Status == HttpStatusCode.Unauthorized) GitHubAuthorization.Invalidate(record, connection);
-          return response;
+          var accessToken = connection.Tokens.Access;
+          return await transport.GetAsync(path, accessToken, guard, budget.Token).ConfigureAwait(false);
         }
         if (!Live()) return Failure("disconnected", "Source scope changed.");
         using var repository = await Read("/repos/" + query.Repository).ConfigureAwait(false);
+        if (repository.Status == HttpStatusCode.Unauthorized) return Failure("disconnected", "GitHub rejected the connected-user credential.");
         if (!repository.Successful) return Failure(State(repository), "Repository metadata unavailable; no usage inferred.");
         var visibility = SourceJson.Text(repository.Value, "visibility") is "public" ? "public"
             : SourceJson.Text(repository.Value, "visibility") is "private" ? "private" : "unknown";
@@ -73,6 +74,7 @@ internal sealed class GetActionsUsageHandler(OwnerSessions sessions, GitHubAutho
         {
           var path = prefix + "/runs/" + run.ToString(CultureInfo.InvariantCulture) + "/attempts/" + attempt.ToString(CultureInfo.InvariantCulture) + "/jobs?per_page=100&page=1";
           using var source = await Read(path).ConfigureAwait(false);
+          if (source.Status == HttpStatusCode.Unauthorized) return Failure("disconnected", "GitHub rejected the connected-user credential.");
           duration = Measure(State(source), "seconds", path, duration.Definition, "First 100 jobs of exact run " + run + " attempt " + attempt);
           if (source.Successful && Rows(source.Value, "jobs", out var rows, out totalJobs))
           {
@@ -107,6 +109,7 @@ internal sealed class GetActionsUsageHandler(OwnerSessions sessions, GitHubAutho
         else
         {
           using var sourceCache = await Read(prefix + "/cache/usage").ConfigureAwait(false);
+          if (sourceCache.Status == HttpStatusCode.Unauthorized) return Failure("disconnected", "GitHub rejected the connected-user credential.");
           cache = cache with { Availability = State(sourceCache) };
           if (sourceCache.Successful)
           {
@@ -114,6 +117,7 @@ internal sealed class GetActionsUsageHandler(OwnerSessions sessions, GitHubAutho
             cache = cache with { Availability = bytes is null ? "unavailable" : "available", Value = bytes, Complete = bytes is not null };
           }
           using var sourceArtifacts = await Read(prefix + "/artifacts?per_page=100&page=1").ConfigureAwait(false);
+          if (sourceArtifacts.Status == HttpStatusCode.Unauthorized) return Failure("disconnected", "GitHub rejected the connected-user credential.");
           artifacts = artifacts with { Availability = State(sourceArtifacts) };
           if (sourceArtifacts.Successful && Rows(sourceArtifacts.Value, "artifacts", out var rows, out totalArtifacts))
           {
