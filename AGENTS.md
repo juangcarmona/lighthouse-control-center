@@ -13,7 +13,7 @@ Before a GitHub write, run `node scripts/check-repository-target.mjs <owner/repo
 ## Sources of truth
 
 - Product intent belongs to ProductShape under `docs/product/`. Change it through a Product Change; do not edit an accepted model directly. The applied LCC product definition governs fleet observation, missions and independently authorized runtime operations. GitHub workflows and an independent runtime own execution; Control Center remains optional to repository delivery.
-- Architecture belongs to `docs/architecture/` and explains how the implementation realizes accepted product intent. Use ArcShape's generated structure and installed `arcshape-architecture` guidance, composing the packaged `design-architecture` method when architecture decisions or trade-offs need review. Do not invent product requirements or architectural facts.
+- Architecture belongs to `docs/architecture/` and explains how the implementation realizes accepted product intent. Use ArcShape's generated structure and the installed `arcshape-architecture` skill. Use the packaged `design-architecture` method for alternatives and durable trade-offs. Do not invent product requirements or architectural facts.
 - Significant architecture decisions belong in `docs/architecture/09-architecture-decisions/` through the ArcShape ADR workflow.
 - Implementation and tests belong under `src/` and `tests/`.
 
@@ -34,9 +34,10 @@ Before a GitHub write, run `node scripts/check-repository-target.mjs <owner/repo
 ## Architecture skill ownership
 
 - Use `arcshape-adr` to create and maintain decision records under `docs/architecture/09-architecture-decisions/`. It owns the ADR shape, status, history, numbering, index, and maintainer review boundary for this repository.
+- Use `arcshape-architecture` for ArcShape evidence sessions, selective arc42 reference guidance, CLI validation, and reader builds.
 - Use `arcshape-adr` as the repository's standalone ADR workflow. The shared `adr` skill is not installed here.
-- Use `arcshape-architecture` for ArcShape evidence sessions, selective arc42 reference guidance, CLI validation, and reader builds. Use the packaged `design-architecture` method for architecture alternatives and durable trade-offs.
-- Keep architecture documentation and ADRs complementary: architecture describes the realized system, while ADRs preserve the rationale for durable choices. A proposed ADR is not current architecture until accepted.
+- Keep these workflows complementary: architecture documentation describes the realized system, while ADRs preserve the rationale for durable choices. A proposed ADR is not current architecture until accepted.
+- Do not install, load, follow, or restore agent-toolkit content or copies. The existing `architecture-docs` tree is an inert unresolved remnant: its `skills-lock.json` hash does not match the current folder. Do not read or use it; retain it pending the separately approved, exact removal.
 
 ## Autonomous continuation
 
