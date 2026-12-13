@@ -2,7 +2,7 @@
 
 ## Sitting scope and source baseline
 
-This refinement uses the existing `CHG-LCC-STRUCTURED-BEHAVIOURS-001`, based on `70b708e825b49614a8649a89529a3d9e1e536552`. The complete canonical model under `docs/product/model/` was read. The installed ProductShape CLI is 0.26.1; the repository config selects v1alpha2. Baseline validation reports zero errors and four existing warnings in `chg-access-continuity-001`. The structured-behaviour change overlay validated before refinement with zero errors and zero warnings.
+This refinement uses the existing `CHG-LCC-STRUCTURED-BEHAVIOURS-001`, based on `26ba59eb169312b70a34217062aea91178517288`. The complete canonical model under `docs/product/model/` was read. The installed ProductShape CLI is 0.26.1; the repository config selects v1alpha2. Baseline validation reports zero errors and four existing warnings in `chg-access-continuity-001`. The structured-behaviour change overlay validated before refinement with zero errors and zero warnings. After PR #269 merged at `26ba59eb169312b70a34217062aea91178517288`, the proposal base was refreshed; the canonical product model was unchanged.
 
 The requested first semantic slice is `TERM-WORK-COMMAND`: its lifecycle tracks the preparation and source outcome of one explicit request. This does not create a second Lighthouse delivery-stage lifecycle, local scheduler, source authority, or runtime provider contract. Existing nine SB identifiers are preserved. Seven draft examples describe the new lifecycle transitions; no implementation or run evidence is claimed for them.
 
