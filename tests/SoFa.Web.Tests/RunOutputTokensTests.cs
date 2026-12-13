@@ -23,12 +23,24 @@ public sealed class RunOutputTokensTests
     Assert.Equal(["/13.zip"], fixture.Handler.AssetReads);
   }
 
+  [Fact]
+  public async Task ObservedZeroIsAvailableAndRemainsDistinctFromMissingEvidence()
+  {
+    using var fixture = Ready("zero");
+    var result = await fixture.OutputTokens.Handle(new(await fixture.Session(), "example/repository", 500, 2), CancellationToken.None);
+    Assert.Equal("available", result.Availability);
+    Assert.Equal(0, result.OutputTokens);
+  }
+
   [Theory]
   [InlineData("revision")]
   [InlineData("attempt")]
   [InlineData("issue")]
   [InlineData("session")]
   [InlineData("coverage")]
+  [InlineData("duplicate")]
+  [InlineData("unpaired")]
+  [InlineData("summary")]
   public async Task MismatchedOrIncompleteTelemetryRemainsUnknown(string changed)
   {
     using var fixture = Ready(changed);
@@ -90,6 +102,33 @@ public sealed class RunOutputTokensTests
     Assert.Empty(fixture.Handler.AssetReads);
   }
 
+  [Fact]
+  public async Task TelemetryFromAnotherRunFolderIsNotAcceptedEvenWhenArtifactNameMatches()
+  {
+    using var fixture = Ready("path");
+    var result = await fixture.OutputTokens.Handle(new(await fixture.Session(), "example/repository", 500, 2), CancellationToken.None);
+    Assert.Equal("unavailable", result.Availability);
+    Assert.Null(result.OutputTokens);
+  }
+
+  [Fact]
+  public async Task ParentAndChildSessionsCanContributeWhenTheirStepsPairAndSummaryMatches()
+  {
+    using var fixture = Ready("parent-child");
+    var result = await fixture.OutputTokens.Handle(new(await fixture.Session(), "example/repository", 500, 2), CancellationToken.None);
+    Assert.Equal("available", result.Availability);
+    Assert.Equal(11760, result.OutputTokens);
+  }
+
+  [Fact]
+  public async Task ProducerDuplicateOfOneNativeEventIsCountedOnceLikeTheUsageSummary()
+  {
+    using var fixture = Ready("duplicate-source");
+    var result = await fixture.OutputTokens.Handle(new(await fixture.Session(), "example/repository", 500, 2), CancellationToken.None);
+    Assert.Equal("available", result.Availability);
+    Assert.Equal(11760, result.OutputTokens);
+  }
+
   [Theory]
   [InlineData("malformed")]
   [InlineData("oversized")]
@@ -146,7 +185,8 @@ public sealed class RunOutputTokensTests
       changed == "attempt" ? "1" : "2",
       changed == "session" ? "ses_other" : "ses_test",
       changed == "session" ? "ses_test" : "ses_test",
-      changed == "issue" ? "8" : "7");
+      changed == "issue" ? "8" : "7", changed == "path" ? "lighthouse-501-2" : "lighthouse-500-2",
+      changed == "zero" ? 0 : 11760, changed);
     return fixture;
 
   }
@@ -162,34 +202,59 @@ public sealed class RunOutputTokensTests
     workflow_run = new { id = 500 }
   };
 
-  private static byte[] Archive(string coverage, string revision, string attempt, string sessionId, string secondSessionId, string secondIssue)
+  private static byte[] Archive(string coverage, string revision, string attempt, string sessionId, string secondSessionId, string secondIssue, string runFolder, long outputTokens, string? variant = null)
   {
     using var bytes = new MemoryStream();
     using (var archive = new ZipArchive(bytes, ZipArchiveMode.Create, leaveOpen: true))
     {
-      using (var writer = new StreamWriter(archive.CreateEntry("evidence/host/telemetry-usage.json").Open(), new UTF8Encoding(false)))
+      using (var writer = new StreamWriter(archive.CreateEntry(runFolder + "/evidence/host/telemetry-usage.json").Open(), new UTF8Encoding(false)))
         writer.Write(JsonSerializer.Serialize(new
         {
           schemaVersion = 1,
           source = "opencode-native",
           coverage,
-          tokens = new { inputTokens = 20, outputTokens = 11760 }
+        stepStarts = variant == "parent-child" ? 2 : 1,
+        stepFinishes = variant == "parent-child" ? 2 : 1,
+        tokens = new { inputTokens = 20, outputTokens = variant == "summary" ? outputTokens + 1 : outputTokens }
         }));
-      using (var writer = new StreamWriter(archive.CreateEntry("evidence/host/telemetry.jsonl").Open(), new UTF8Encoding(false)))
-        for (var index = 0; index < 2; index++)
-          writer.WriteLine(JsonSerializer.Serialize(new
-          {
-            schemaVersion = 1,
-            correlation = new
-            {
-              repository = "example/repository",
-              issue = index == 0 ? "7" : secondIssue,
-              revision,
-              workflowRunId = "500",
-              workflowAttempt = attempt,
-              sessionId = index == 0 ? sessionId : secondSessionId
-            }
-          }));
+      using (var writer = new StreamWriter(archive.CreateEntry(runFolder + "/evidence/host/telemetry.jsonl").Open(), new UTF8Encoding(false)))
+      {
+        var records = variant == "parent-child"
+            ? new[] { Step(1, "session.step.started", sessionId, "message-1", null, "7", null),
+              Step(2, "session.step.ended", sessionId, "message-1", 6000, "7", null),
+              Step(3, "session.step.started", secondSessionId, "message-2", null, "7", sessionId),
+              Step(4, "session.step.ended", secondSessionId, "message-2", 5760, "7", sessionId) }
+            : variant == "duplicate-source"
+                ? new[] { Step(1, "session.step.started", sessionId, "message-1", null, "7", null),
+                  Step(2, "session.step.ended", sessionId, "message-1", outputTokens, "7", null),
+                  Step(2, "session.step.ended", sessionId, "message-1", outputTokens, "7", null) }
+            : variant == "duplicate"
+                ? new[] { Step(1, "session.step.started", sessionId, "message-1", null, "7", null),
+                  Step(2, "session.step.ended", sessionId, "message-1", outputTokens, "7", null),
+                  Step(3, "session.step.ended", sessionId, "message-1", outputTokens, "7", null) }
+                : new[] { Step(1, "session.step.started", sessionId, "message-1", null, "7", null),
+                  Step(2, "session.step.ended", secondSessionId, variant == "unpaired" ? "message-other" : "message-1", outputTokens, secondIssue, null) };
+        foreach (var record in records) writer.WriteLine(JsonSerializer.Serialize(record));
+      }
+
+      object Step(int id, string type, string currentSession, string messageId, long? tokens, string issue, string? parent) => new
+      {
+        schemaVersion = 1,
+        id = "event-" + id,
+        type,
+        source = new { kind = "opencode", id = "native-" + id },
+        attributes = new Dictionary<string, object?> { ["messageId"] = messageId, ["outputTokens"] = tokens },
+        correlation = new
+        {
+          repository = "example/repository",
+          issue,
+          revision,
+          workflowRunId = "500",
+          workflowAttempt = attempt,
+          sessionId = currentSession,
+          parentSessionId = parent
+        }
+      };
     }
     return bytes.ToArray();
   }
@@ -199,9 +264,9 @@ public sealed class RunOutputTokensTests
     using var bytes = new MemoryStream();
     using (var archive = new ZipArchive(bytes, ZipArchiveMode.Create, leaveOpen: true))
     {
-      using (var writer = new StreamWriter(archive.CreateEntry("evidence/host/telemetry-usage.json").Open(), new UTF8Encoding(false)))
+      using (var writer = new StreamWriter(archive.CreateEntry("lighthouse-500-2/evidence/host/telemetry-usage.json").Open(), new UTF8Encoding(false)))
         writer.Write("{}");
-      using (var writer = new StreamWriter(archive.CreateEntry("evidence/host/telemetry.jsonl").Open(), new UTF8Encoding(false)))
+      using (var writer = new StreamWriter(archive.CreateEntry("lighthouse-500-2/evidence/host/telemetry.jsonl").Open(), new UTF8Encoding(false)))
         writer.Write(new string('x', 1024 * 1024 + 1));
     }
     return bytes.ToArray();

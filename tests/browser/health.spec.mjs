@@ -68,14 +68,6 @@ test('health fleet to project to exact contributing source is read-only and hone
   await expect(page.locator('.health-detail img')).toHaveCount(0);
   await expect(page.locator('#health-results')).toContainText('Engineering and delivery history use separate private collections');
   expect(state.methods.every(method => method === 'GET')).toBe(true);
-});
-test('health exposes only a configured secure Grafana dashboard link', async ({ page }) => {
-  const state = await fixture(page); state.dashboardUrl = 'https://grafana.example/grafana/';
-  await page.goto(origin + '/workspace/health/' + repository);
-  const dashboard = page.getByRole('link', { name: 'Open agent usage and runner telemetry in Grafana' });
-  await expect(dashboard).toHaveAttribute('href', 'https://grafana.example/grafana/d/lighthouse-agent-usage/lighthouse-agent-usage');
-  await expect(dashboard).toHaveAttribute('rel', 'noreferrer noopener');
-  expect(state.methods.every(method => method === 'GET')).toBe(true);
   expect(state.paths).toContain('/api/health/' + repository + '/runs/42/output-tokens/2');
 });
 test('missing output-token evidence stays unknown and never appears as zero', async ({ page }) => {
@@ -85,6 +77,14 @@ test('missing output-token evidence stays unknown and never appears as zero', as
   await expect(page.locator('.health-output-tokens')).toContainText('Unknown');
   await expect(page.locator('.health-output-tokens')).toContainText('Matching telemetry evidence is unavailable.');
   await expect(page.locator('.health-output-tokens')).not.toContainText('0 tokens');
+});
+test('health exposes only a configured secure Grafana dashboard link', async ({ page }) => {
+  const state = await fixture(page); state.dashboardUrl = 'https://grafana.example/grafana/';
+  await page.goto(origin + '/workspace/health/' + repository);
+  const dashboard = page.getByRole('link', { name: 'Open agent usage and runner telemetry in Grafana' });
+  await expect(dashboard).toHaveAttribute('href', 'https://grafana.example/grafana/d/lighthouse-agent-usage/lighthouse-agent-usage');
+  await expect(dashboard).toHaveAttribute('rel', 'noreferrer noopener');
+  expect(state.methods.every(method => method === 'GET')).toBe(true);
 });
 test('temporary account and source failure retain stale visible evidence but denied authority removes records', async ({ page }) => {
   const state = await fixture(page); await page.goto(origin + '/workspace/health/' + repository + '/runs/42');

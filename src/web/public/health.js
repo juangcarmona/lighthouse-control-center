@@ -13,7 +13,7 @@ const runId = path?.[3];
 let repositories = new Map(), scope, busy = false, practiceBusy = false, actingUserId, epoch = 0, deadline, sourceVerified = false;
 let deliveryRepositories = [];
 let fleetFilter = new URL(location.href).searchParams.get('filter') || 'all', fleetQuery = new URL(location.href).searchParams.get('q') || '';
-function rememberFilter() { const url = new URL(location.href); fleetFilter === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', fleetFilter); fleetQuery ? url.searchParams.set('q', fleetQuery) : url.searchParams.delete('q', fleetQuery); history.replaceState(history.state, '', url); }
+function rememberFilter() { const url = new URL(location.href); fleetFilter === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', fleetFilter); fleetQuery ? url.searchParams.set('q', fleetQuery) : url.searchParams.delete('q'); history.replaceState(history.state, '', url); }
 let tokenReadKey, tokenReadController, tokenReadResult;
 function link(text, href) { const value = node('a', text); value.href = href; value.dataset.healthKey = href; return value; }
 function healthHref(repository) { return '/workspace/health/' + repository.split('/').map(encodeURIComponent).join('/'); }
@@ -377,18 +377,10 @@ function render() {
   if (key && !active.isConnected) ([...root.querySelectorAll('[data-health-key]')].find(value => value.dataset.healthKey === key) || byId('health-title')).focus();
 }
 function clear(message, expired = false) {
-  const dashboardUrl = displayContext()?.telemetryDashboardUrl;
-  if (typeof dashboardUrl === 'string') {
-    try {
-      const dashboard = new URL(dashboardUrl);
-      if (dashboard.protocol === 'https:' || dashboard.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(dashboard.hostname)) {
-        dashboard.pathname = dashboard.pathname.replace(/\/$/, '') + '/d/lighthouse-agent-usage/lighthouse-agent-usage';
-        const report = link('Open agent usage and runner telemetry in Grafana', dashboard.href);
-        report.target = '_blank'; report.rel = 'noreferrer noopener'; adoption.append(report);
-      }
-    } catch { /* invalid configured URLs are omitted */ }
-  }
-  const resources = family('Resources', 'An exact run detail may show matching OpenCode output tokens. Provider cost, billing, CPU, memory and storage measurements are unavailable. Runner registration does not establish free capacity.');
+  sourceVerified = false; deliveryRepositories = []; resetDeliveryComparison();
+  resetDeliveryHistory(); resetPracticeHistory();
+  clearProjectionCache(scope);
+  epoch++; scope = undefined; repositories.clear(); resetOutputTokens(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
   render(); byId('health-status').textContent = message;
 }
 async function refresh() {
@@ -412,10 +404,8 @@ async function refresh() {
     const account = await accountResponse.json(); if (requestEpoch !== epoch) return;
     updateWorkspaceAccount(account);
     if (account.state === 'unavailable') {
-  sourceVerified = false; deliveryRepositories = []; resetDeliveryComparison();
-  resetDeliveryHistory(); resetPracticeHistory();
-  clearProjectionCache(scope);
-  epoch++; scope = undefined; repositories.clear(); resetOutputTokens(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
+      resetOutputTokens();
+      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; }
       render();
       byId('health-status').textContent = repositories.size
         ? 'Account verification unavailable. Previously shown observations may be stale; current authority is unknown.'
@@ -423,8 +413,8 @@ async function refresh() {
       return;
     }
     if (account.state !== 'linked' || typeof account.dataScope !== 'string' || !Array.isArray(account.repositories)) { clear('Connect and verify GitHub in Account to read Health.'); return; }
-      resetOutputTokens();
-      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; }
+    if (scope !== account.dataScope) { repositories.clear(); resetOutputTokens(); }
+    scope = account.dataScope; actingUserId = account.userId;
     const catalog = account.repositories.filter(row => validRepository(row.repository));
     deliveryRepositories = catalog.filter(row => row.availability === 'available' && row.actionsRead === true && row.issuesRead === true).map(row => row.repository);
     const previous = repositories; repositories = new Map();

@@ -11,7 +11,7 @@ internal sealed record TelemetryArtifact(ArtifactJson Usage, ArtifactJson Record
 
 internal sealed partial class GitHubTransport
 {
-  internal async Task<TelemetryArtifact> ReadTelemetryArtifactAsync(string repository, long artifactId, string token,
+  internal async Task<TelemetryArtifact> ReadTelemetryArtifactAsync(string repository, long runId, long attempt, long artifactId, string token,
       SourceRequestGuard guard, CancellationToken cancellationToken)
   {
     if (artifactId <= 0) return Failed("Invalid artifact identity.");
@@ -50,7 +50,7 @@ internal sealed partial class GitHubTransport
         compressed.Write(buffer, 0, read);
       }
       compressed.Position = 0;
-      return !guard.IsLive() ? Failed("The acting account changed.", "disconnected") : ParseTelemetryArtifact(compressed);
+      return !guard.IsLive() ? Failed("The acting account changed.", "disconnected") : ParseTelemetryArtifact(compressed, runId, attempt);
     }
     catch (Exception error) when (error is HttpRequestException or InvalidDataException or JsonException or IOException)
     { return Failed("Artifact is malformed, inaccessible or outside the supported JSON/ZIP bounds."); }
@@ -58,7 +58,7 @@ internal sealed partial class GitHubTransport
     { return Failed("Artifact read timed out."); }
   }
 
-  internal static TelemetryArtifact ParseTelemetryArtifact(Stream compressed)
+  internal static TelemetryArtifact ParseTelemetryArtifact(Stream compressed, long runId, long attempt)
   {
     try
     {
@@ -75,8 +75,10 @@ internal sealed partial class GitHubTransport
             || ((entry.ExternalAttributes >> 16) & 0xF000) == 0xA000)
           return Failed("Artifact member paths, uniqueness or 4 MiB expanded bound are invalid.");
       }
-      var usageEntry = archive.GetEntry("evidence/host/telemetry-usage.json");
-      var recordsEntry = archive.GetEntry("evidence/host/telemetry.jsonl");
+      var runEvidence = "lighthouse-" + runId.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-"
+          + attempt.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/evidence/host/";
+      var usageEntry = archive.GetEntry(runEvidence + "telemetry-usage.json");
+      var recordsEntry = archive.GetEntry(runEvidence + "telemetry.jsonl");
       if (usageEntry is null || recordsEntry is null || usageEntry.Length > 1024 * 1024 || recordsEntry.Length > 1024 * 1024)
         return Failed("The exact usage summary and correlation records are missing or exceed 1 MiB.");
       var usageBytes = ReadMember(usageEntry);
