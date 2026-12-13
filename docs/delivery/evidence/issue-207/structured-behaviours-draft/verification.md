@@ -20,11 +20,11 @@
 
 These SHA-256 values hash the exact proposed Markdown files whose hashes are recorded in the draft bindings:
 
-- `SB-WORK-COMMAND-RECONCILED-ACCEPTED`: `sha256:8b0f010d1332a5aa6e01cd55e23e8357a9a58ad15caee1060e4abd98f33bbe89`
-- `SB-WORK-COMMAND-RECONCILED-REJECTED`: `sha256:507187b2b02a7c52a4b874f032998d08775e48fece83e0053b3ffdebdeee3e56`
+- `SB-WORK-COMMAND-RECONCILED-ACCEPTED`: `sha256:sha256:26da69ada9d96079dba7264775de70f34982db9682ac54b6af694c75f4dc7bb6`
+- `SB-WORK-COMMAND-RECONCILED-REJECTED`: `sha256:sha256:d976c9dd77b32dcc4691eb5b325681907ac39f8f49b69acfa3812202d1796f8c`
 
-Both scenarios now require authoritative evidence correlated to the original request and intended effect. Missing or uncorrelated evidence leaves the outcome uncertain; neither scenario asserts a provider-specific receipt or approval.
+Each positive scenario now starts with authoritative source evidence correlated to the original request and intended effect, with the respective accepted or rejected result. The general missing-or-uncorrelated-evidence rule is recorded in both boundaries; it leaves the outcome uncertain without retry. Neither scenario asserts a provider-specific receipt or approval.
 
 ## Limits
 
-The seven new work-command examples remain unimplemented, unmapped to executable cases and without run evidence. No product approval, apply, archive, baseline edit, push or issue write occurred. Historical green verification and standalone profile checks do not replace a green full verify on the final tree.
+The seven new work-command examples remain unimplemented, unmapped to executable cases and without run evidence. At receipt creation, no product approval, apply, archive, baseline edit, push or issue write had occurred. This corrective commit remains unpublished; no approval, application or issue write has since been performed. Historical green verification and standalone profile checks do not replace a green full verify on the final tree.

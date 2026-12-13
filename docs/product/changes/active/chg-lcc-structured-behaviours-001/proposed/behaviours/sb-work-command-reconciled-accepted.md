@@ -8,11 +8,11 @@ given:
   - A submitted work command has an uncertain outcome.
   - The original request identity and intended effect are retained for reconciliation.
   - The operator can read the authoritative repository source.
-when: The operator refreshes source evidence and checks whether it is explicitly correlated to that original request and effect.
+  - The authoritative repository source has evidence explicitly correlated to the original request and intended effect that confirms source acceptance.
+when: The operator refreshes and reads that correlated source evidence.
 then:
-  - Only authoritative evidence explicitly correlated to the original request and confirming source acceptance resolves it as accepted.
-  - The command outcome is updated without submitting the request again.
-  - If evidence is absent or cannot be correlated to the original request, the outcome remains uncertain and no replacement is submitted.
+  - The command outcome is shown as source-accepted without resubmitting the request.
+  - Source acceptance does not establish execution completion or delivery acceptance.
 uses-terms: [TERM-WORK-COMMAND, TERM-EXECUTION-RUN]
 covers-transition:
   lifecycle: LC-WORK-COMMAND
@@ -25,4 +25,4 @@ Specify recovery from an uncertain submission using source evidence for the orig
 
 ## Boundaries
 
-Refreshing does not create, confirm, resume or retry repository work. No executable case is currently bound to this draft example.
+Without authoritative evidence correlated to the original request and intended effect, refresh leaves the command uncertain. It does not create, confirm, resume, retry or replace the request. No executable case is currently bound to this draft example.
