@@ -1,6 +1,6 @@
 # Issue 54 output-token recovery evidence
 
-This receipt records the protected-source recovery fixes reviewed against `main` at `26ba59eb169312b70a34217062aea91178517288`. The branch started at `1bc04e660bcfe4ee15914af7e890807254ea3b77`; the final candidate commit is recorded in `verification.json` after commit.
+This receipt records the protected-source recovery fixes reviewed against `main` at `26ba59eb169312b70a34217062aea91178517288`. The branch started at `1bc04e660bcfe4ee15914af7e890807254ea3b77`; the source candidate commit is recorded in `verification.json`. The final receipt-only commit follows it.
 
 The run, artifact inventory, and artifact ZIP requests now bind rejected-credential handling to the access-token snapshot actually sent. If an old request returns 401 after refresh installed a replacement credential, the callback refuses to revoke the new grant and the result remains unavailable. Successful run responses whose JSON root is `null`, an array, a string, a number, or a boolean are unavailable before artifact reads. Health clears and aborts output-token reads while source authority is being rechecked, suppresses values until authority is verified, and retries unavailable evidence on explicit Refresh. Existing exact run/attempt correlation, event pairing, and bounded ZIP handling remain in place.
 

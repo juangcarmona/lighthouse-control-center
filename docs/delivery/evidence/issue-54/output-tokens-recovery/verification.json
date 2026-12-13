@@ -6,7 +6,7 @@
   "repositoryId": 1425429121,
   "base": "26ba59eb169312b70a34217062aea91178517288",
   "reviewStart": "1bc04e660bcfe4ee15914af7e890807254ea3b77",
-  "candidateHead": "pending-commit",
+  "candidateSourceCommit": "2777de1",
   "inputHashesAtReviewStart": {
     "src/SoFa.Modules.Workspace/Source/GetRunOutputTokensHandler.cs": "fb587c1eac72126c0aeb53df5ae985f90bf3246df16dc18df9fb6dda521996d1",
     "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs": "ccd7a432fce7fb925cd2164f172b030e43f078e42f4244705c8109e0c34925bb",
