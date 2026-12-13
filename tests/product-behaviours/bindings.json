@@ -446,17 +446,18 @@
       "id": "SB-WORK-COMMAND-RECONCILED-ACCEPTED",
       "example": {
         "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-reconciled-accepted.md",
-        "hash": "sha256:1bc5c51f2960787c34a7b4a94e41d5983b7ff36a08138758b0dedf00348d143f",
+        "hash": "sha256:8b0f010d1332a5aa6e01cd55e23e8357a9a58ad15caee1060e4abd98f33bbe89",
         "acceptance": "draft-overlay",
         "given": [
           "A submitted work command has an uncertain outcome.",
+          "The original request identity and intended effect are retained for reconciliation.",
           "The operator can read the authoritative repository source."
         ],
-        "when": "The operator refreshes evidence for the original command.",
+        "when": "The operator refreshes source evidence and checks whether it is explicitly correlated to that original request and effect.",
         "then": [
-          "Source evidence identifies that original command as accepted.",
-          "The command outcome is updated without submitting it again.",
-          "Any subsequent execution or delivery evidence remains a separate fact."
+          "Only authoritative evidence explicitly correlated to the original request and confirming source acceptance resolves it as accepted.",
+          "The command outcome is updated without submitting the request again.",
+          "If evidence is absent or cannot be correlated to the original request, the outcome remains uncertain and no replacement is submitted."
         ]
       },
       "requirement": {
@@ -475,17 +476,18 @@
       "id": "SB-WORK-COMMAND-RECONCILED-REJECTED",
       "example": {
         "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-reconciled-rejected.md",
-        "hash": "sha256:3d084e187409c50fa4229fb634d502e213e8da915548069f364e3aa5f11eb412",
+        "hash": "sha256:507187b2b02a7c52a4b874f032998d08775e48fece83e0053b3ffdebdeee3e56",
         "acceptance": "draft-overlay",
         "given": [
           "A submitted work command has an uncertain outcome.",
+          "The original request identity and intended effect are retained for reconciliation.",
           "The operator can read the authoritative repository source."
         ],
-        "when": "The operator refreshes evidence for the original command.",
+        "when": "The operator refreshes source evidence and checks whether it is explicitly correlated to that original request and effect.",
         "then": [
-          "Source evidence identifies that original command as rejected.",
-          "The command outcome is updated without submitting it again.",
-          "The request is not shown as admitted work."
+          "Only authoritative evidence explicitly correlated to the original request and confirming source rejection resolves it as rejected.",
+          "The request is not shown as accepted or admitted work.",
+          "If evidence is absent or cannot be correlated to the original request, the outcome remains uncertain and no replacement is submitted."
         ]
       },
       "requirement": {

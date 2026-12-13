@@ -24,7 +24,7 @@ Issue #207 asks for lifecycle modelling and traceability from product outcomes t
 
 ## Affected Product Areas
 
-TERM-WORK-COMMAND, UC-OPERATE-ISSUE and BR-EXPLICIT-WORK-COMMANDS supply the lifecycle subject and transition boundaries. FR-AUTHORIZED-ENTRY, FR-ISSUE-CONTEXT, FR-ISSUE-CONVERSATION, FR-FACTORY-DISCOVERY, FR-INTERVENTION-INBOX and QR-EXECUTION-SECURITY receive structured-behaviour citations. Mission, intervention and runtime-operation lifecycles are assessed in proposal.md and are outside this bounded delta.
+TERM-WORK-COMMAND, UC-OPERATE-ISSUE and BR-EXPLICIT-WORK-COMMANDS supply the lifecycle subject and transition boundaries. FR-AUTHORIZED-ENTRY, FR-ISSUE-CONTEXT, FR-ISSUE-CONVERSATION, FR-FACTORY-DISCOVERY and FR-INTERVENTION-INBOX receive structured-behaviour citations. QR-EXECUTION-SECURITY retains its existing canonical citation and digest. Mission, intervention and runtime-operation lifecycles are assessed in proposal.md and are outside this bounded delta.
 
 ## Open Questions
 
