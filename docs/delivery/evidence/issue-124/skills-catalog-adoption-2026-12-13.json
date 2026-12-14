@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "repository": {
+    "fullName": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121,
+    "issue": 124,
+    "pullRequest": 278
+  },
+  "candidate": {
+    "branch": "chore/124-skills-catalog-adoption",
+    "mainBase": "19978f181023c1759d6c16712c6bb09876ba3db6",
+    "mainMergeCommit": "ff9564b054d8e2cdf60ddfb61f8790bbac7c0217",
+    "cleanupCommit": "76912d95cbc28ac55d3764ce1c8f23530c564b04",
+    "evidenceCorrectionCommit": "81bf1490f4178424888a6100c671032984df381f",
+    "documentationCommit": "40293aefb68880f5a676b84f4038bdacbfc9af09",
+    "state": "local candidate; not pushed or merged"
+  },
+  "approvedPolicyChanges": {
+    "maintenanceArtifactRetention": {
+      "days": 90,
+      "previousDays": 14,
+      "artifacts": [
+        "completion wake",
+        "scan observations",
+        "dispatch request",
+        "recovery effects",
+        "maintenance observations"
+      ],
+      "otherRetentionSettings": "unchanged"
+    },
+    "refinementEvidencePublisher": {
+      "permission": "contents: write",
+      "purpose": "publish refinement evidence",
+      "otherPermissionScopes": "unchanged"
+    }
+  },
+  "catalog": {
+    "packages": [
+      {
+        "name": "@juangcarmona/lighthouse",
+        "version": "0.15.2",
+        "gitHead": "2154ba8f72ef8fbe9352c9d0a11353471829114c",
+        "integrity": "sha512-55OjnK6wAdIFChdOpKeRhq29KBMjRH2BwmhJ0fafnR2FygsHZiTO4JZVwZLaK56XoHhijs8CxTobKSc7UOOBmA==",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "@juangcarmona/lighthouse-sdlc",
+        "version": "0.34.0",
+        "gitHead": "2154ba8f72ef8fbe9352c9d0a11353471829114c",
+        "integrity": "sha512-E8a1CtFiAlQOlu/UqRMZtNzNNNraqnBeomEWjicoYuyfvGhyEPFSlNKu/YgRrzHDQnXbE83ObPfNkWBcqwWtzA==",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "@juangcarmona/lighthouse-ui",
+        "version": "0.2.2",
+        "gitHead": "e13d3f5434ae63a99724a9c54e4e63e1e3e68d09",
+        "integrity": "sha512-vu+3epMbouhxsCnAfC4mlvL9WqSeNiWYJ7bVNDJGliZqQjP9kBfzqi4M04J7PrldXAHAJiTNB733E0VfILmgLQ==",
+        "license": "Apache-2.0"
+      }
+    ],
+    "integrityEvidence": "package-lock.json SRI values match live registry metadata; npm ci verified package tarballs. The coordinating agent independently recomputed SHA-512 for the three official tarballs and confirmed the pinned gitHeads.",
+    "skillsSource": {
+      "repository": "https://github.com/juangcarmona/skills",
+      "repositoryId": 1480468681,
+      "revision": "9e712556cf157527961038f8962f81e909df1c44",
+      "methods": 18,
+      "resources": 70,
+      "resourceHashesMatched": 70,
+      "mitLicenseFilesMatched": 18,
+      "projectedFilesMatched": 74
+    }
+  },
+  "ownedCommands": {
+    "upgradeDryRun": {
+      "command": "npx --no-install lighthouse upgrade --scope all --dry-run",
+      "result": "Reviewed output named no prohibited source or restoration target and reported all managed projections unchanged; no unexpected apply writes were indicated.",
+      "sha256": "79891106eac12d638e10f2e4ada442348d56b6502d619067600f54e9dea371df"
+    },
+    "upgradeApply": {
+      "command": "npx --no-install lighthouse upgrade --scope all --apply",
+      "result": "Completed; the CLI reported Lighthouse 0.15.2 applied. The reviewed projection was unchanged and no tracked files changed.",
+      "sha256": "bbb7d608781e49a468b898a31b50f48d46a3f14d45554d5588c2c850c27f1dd9"
+    },
+    "verify": "lighthouse verify passed before and after apply.",
+    "finalDryRun": {
+      "result": "Byte-identical to the reviewed pre-apply dry run.",
+      "sha256": "79891106eac12d638e10f2e4ada442348d56b6502d619067600f54e9dea371df"
+    },
+    "workflowCompile": {
+      "command": "gh aw compile",
+      "version": "0.93.2",
+      "result": "7 workflows compiled successfully; no tracked generated-file changes."
+    }
+  },
+  "retiredResourceRemoval": {
+    "receipt": "transitive-security/retired-resource-removal-receipt.json",
+    "historicalPlanRestoredByteForByteFrom": "ff9564b054d8e2cdf60ddfb61f8790bbac7c0217",
+    "postApplyChecks": {
+      "canonicalDirectoryAbsent": true,
+      "claudeProjectAliasAbsent": true,
+      "skillsLockEntryAbsent": true,
+      "otherInstalledSkillsUnchanged": true
+    }
+  },
+  "validation": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "npmCi": "passed; 461 packages installed. npm reported puppeteer@25.16.0 postinstall is not covered by allowScripts; the repository browser suite nevertheless passed.",
+    "fullVerify": {
+      "command": "npm run verify",
+      "result": "passed",
+      "testedRevision": "40293aefb68880f5a676b84f4038bdacbfc9af09",
+      "log": "/tmp/lcc-124-catalog-ci/npm-verify.log",
+      "logSha256": "300f6424642664f747234475e95a4e8e3d5a5acfdca986fed50471acc065f1e0",
+      "markdown": "545 files; 0 issues",
+      "nodeTests": "161 passed; 0 failed",
+      "security": "572 commits scanned; no leaks",
+      "productValidation": "0 errors; 4 existing warnings",
+      "productIntegrityAndDoctor": "passed",
+      "openspec": "27 passed; 0 failed",
+      "productCitations": "83 documents classified; 96 stale citations remain visible",
+      "arcshape": "12 sections validated",
+      "dotnetBuild": "passed; 0 warnings; 0 errors",
+      "dotnetTests": {
+        "runtime": "38 passed",
+        "web": "382 passed"
+      },
+      "browserTests": "204 passed; 0 failed; 0 skipped; 12.2 minutes"
+    }
+  },
+  "remoteState": {
+    "push": "not performed",
+    "pullRequestCi": "pending",
+    "dependabotRescan": "pending after merge; no alert resolution is claimed",
+    "deploymentOrActivation": "not performed"
+  }
+}
