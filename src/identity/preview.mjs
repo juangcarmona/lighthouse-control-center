@@ -11,9 +11,7 @@ const publicRoot = new URL('../web/public/', import.meta.url);
 export async function shellPreview() {
   const original = await readFile(new URL('index.html', publicRoot), 'utf8');
   return original
-    .replace('<title>Lighthouse Control Center · Fleet overview</title>', '<title>Lighthouse Control Center · Preview</title>')
-    .replace('<link rel="stylesheet" href="/app.css">', '<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/identity.css">')
-    .replace(/<a class="brand"[^>]*>[\s\S]*?<\/a>/, '<a class="brand" href="/shell"><img class="identity-mark" src="/assets/lighthouse-icon.svg" alt="" width="40" height="40"><span class="identity-name">Lighthouse<span>Control Center</span></span></a>')
+    .replace('<title>Lighthouse Control Center · Overview</title>', '<title>Lighthouse Control Center · Preview</title>')
     .replace('FLEET OVERVIEW', 'REPOSITORY OVERVIEW')
     .replace('Fleet operations', 'Repository operations');
 }
@@ -22,6 +20,8 @@ const fixture = { repositories: [{ repository: 'example/coastal-project', availa
 const files = new Map([
   ['/app.css', [new URL('app.css', publicRoot), 'text/css']],
   ['/app.js', [new URL('app.js', publicRoot), 'text/javascript']],
+  ['/workspace-ui.js', [new URL('workspace-ui.js', publicRoot), 'text/javascript']],
+  ['/read-projection-cache.js', [new URL('read-projection-cache.js', publicRoot), 'text/javascript']],
   ['/tokens.css', [require.resolve('@juangcarmona/lighthouse-ui/tokens.css'), 'text/css']],
   ['/identity.css', [new URL('./preview.css', import.meta.url), 'text/css']],
 ]);
@@ -34,6 +34,7 @@ export async function startPreview() {
       let body, type;
       if (path === '/') { body = await readFile(new URL('./review.html', import.meta.url)); type = 'text/html'; }
       else if (path === '/shell') { body = await shellPreview(); type = 'text/html'; }
+      else if (path === '/api/session') { body = JSON.stringify({ authenticated: true, displayName: 'Local review fixture' }); type = 'application/json'; }
       else if (path === '/api/observations') { body = JSON.stringify(fixture); type = 'application/json'; }
       else if (files.has(path)) { const [file, mime] = files.get(path); body = await readFile(file); type = mime; }
       else if (/^\/assets\/[a-z0-9-]+\.(svg|png|ico|webmanifest)$/.test(path)) {

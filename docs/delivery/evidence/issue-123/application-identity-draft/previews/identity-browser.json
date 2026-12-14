@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "galleryAxeViolations": 0,
+  "transparentCornerAlpha": 0,
+  "results": [
+    {
+      "theme": "dark",
+      "width": 1440,
+      "axeViolations": 0,
+      "overflow": false,
+      "keyboardFocus": {
+        "matches": true,
+        "style": "solid",
+        "width": "3px"
+      },
+      "textStatuses": true
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "axeViolations": 0,
+      "overflow": false,
+      "keyboardFocus": {
+        "matches": true,
+        "style": "solid",
+        "width": "3px"
+      },
+      "textStatuses": true
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "axeViolations": 0,
+      "overflow": false,
+      "keyboardFocus": {
+        "matches": true,
+        "style": "solid",
+        "width": "3px"
+      },
+      "textStatuses": true
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "axeViolations": 0,
+      "overflow": false,
+      "keyboardFocus": {
+        "matches": true,
+        "style": "solid",
+        "width": "3px"
+      },
+      "textStatuses": true
+    },
+    {
+      "theme": "system",
+      "width": 1440,
+      "axeViolations": 0,
+      "overflow": false,
+      "keyboardFocus": {
+        "matches": true,
+        "style": "solid",
+        "width": "3px"
+      },
+      "textStatuses": true
+    },
+    {
+      "theme": "system",
+      "width": 390,
+      "axeViolations": 0,
+      "overflow": false,
+      "keyboardFocus": {
+        "matches": true,
+        "style": "solid",
+        "width": "3px"
+      },
+      "textStatuses": true
+    }
+  ],
+  "visualAcceptance": "pending maintainer",
+  "photoReference": "supplied Loira bench photograph",
+  "artwork": "bench-banner-edited-v2.png"
+}
