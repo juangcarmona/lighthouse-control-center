@@ -12,8 +12,6 @@ export async function shellPreview() {
   const original = await readFile(new URL('index.html', publicRoot), 'utf8');
   return original
     .replace('<title>Lighthouse Control Center · Overview</title>', '<title>Lighthouse Control Center · Preview</title>')
-    .replace('<link rel="stylesheet" href="/app.css">', '<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/identity.css">')
-    .replace(/<a class="brand"[^>]*>[\s\S]*?<\/a>/, '<a class="brand" href="/shell"><img class="identity-mark" src="/assets/lighthouse-icon.svg" alt="" width="40" height="40"><span class="identity-name">Lighthouse<span>Control Center</span></span></a>')
     .replace('FLEET OVERVIEW', 'REPOSITORY OVERVIEW')
     .replace('Fleet operations', 'Repository operations');
 }
