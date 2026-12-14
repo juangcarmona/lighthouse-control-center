@@ -57,7 +57,8 @@
       "passed": 29,
       "failed": 0,
       "exitCode": 0,
-      "sourceCommit": "de57c8479b4d5e79cebea3c816fbeb2b0563ae10"
+      "sourceCommit": "de57c8479b4d5e79cebea3c816fbeb2b0563ae10",
+      "sourceNote": "The focused command ran before de57c8479b4d5e79cebea3c816fbeb2b0563ae10 was created; its tracked OwnerBoundaryTests.cs bytes match the committed source exactly (SHA-256 18b69b08bc5915f05695fda1868bf61458c672df82f369e48dfc0a45231b6683)."
     },
     "npmRunVerify": {
       "result": "passed",
@@ -80,7 +81,7 @@
       "markdownIssues": 0,
       "productModelErrors": 0,
       "product029DistinctWarnings": 4,
-      "product029Note": "Four existing relationship warnings in docs/product/changes/active/chg-access-continuity-001/change.md; printed by both product validation and doctor.",
+      "product029Note": "Four existing relationship warnings in docs/product/changes/active/chg-access-continuity-001/change.md; printed by both product validation and citation verification. ProductShape doctor reported zero errors and zero warnings.",
       "openspecDocuments": 83,
       "openspecStaleCitations": 96,
       "openspecNote": "Existing stale citations, including two in openspec/changes/issue-116-product-behaviour-e2e; no ProductShape or citation files changed.",
