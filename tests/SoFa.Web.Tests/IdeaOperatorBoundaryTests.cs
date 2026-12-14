@@ -30,16 +30,16 @@ public sealed class IdeaOperatorBoundaryTests
       "/api/ideas", "/api/ideas/", "/api/ideas/123", "/API/IDEAS",
       "/workspace/ideas", "/workspace/ideas/", "/workspace/ideas/123", "/WORKSPACE/IDEAS",
     })
-    foreach (var method in new[] { "GET", "POST", "PUT", "PATCH", "DELETE" })
-    {
-      using var scope = fixture.Services.CreateScope();
-      var context = Fixture.Context(scope.ServiceProvider, session, path, method);
-      await OwnerIdentity.Gate(context, fixture.Sentinel);
-      Assert.Equal(404, context.Response.StatusCode);
-      Assert.Empty(Fixture.Body(context));
-      Assert.Equal(0, fixture.ProviderResolutions);
-      Assert.Equal(0, fixture.HandlerCalls);
-    }
+      foreach (var method in new[] { "GET", "POST", "PUT", "PATCH", "DELETE" })
+      {
+        using var scope = fixture.Services.CreateScope();
+        var context = Fixture.Context(scope.ServiceProvider, session, path, method);
+        await OwnerIdentity.Gate(context, fixture.Sentinel);
+        Assert.Equal(404, context.Response.StatusCode);
+        Assert.Empty(Fixture.Body(context));
+        Assert.Equal(0, fixture.ProviderResolutions);
+        Assert.Equal(0, fixture.HandlerCalls);
+      }
   }
 
   [Theory]
