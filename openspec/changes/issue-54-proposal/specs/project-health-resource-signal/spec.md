@@ -13,7 +13,7 @@ Show one exact Actions attempt's OpenCode output-token measure with its source a
 
 The system SHALL display `tokens.outputTokens` only from the supported OpenCode-native usage summary for the exact GitHub Actions run and attempt selected by the operator.
 
-<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:00496ba5f763ca6f4062a45e000bda8fb429cfd674b0e638cd59fb3858449130" -->
+<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
 <!-- pdac:cite id="TERM-HEALTH-MEASUREMENT" digest="sha256:b830117f98118d9b596ec1f2947dc1b2b292eafea90bed9645db61fed664c0b0" -->
 
 #### Scenario: Matching observed telemetry
@@ -36,7 +36,7 @@ The system SHALL display `tokens.outputTokens` only from the supported OpenCode-
 
 The system SHALL keep unimplemented producer families, billing/cost and cross-run trends unknown.
 
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: No producer or comparable history
 

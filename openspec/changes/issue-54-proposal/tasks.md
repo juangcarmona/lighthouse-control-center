@@ -21,7 +21,7 @@ pdac-scope: cited
 - [x] 3.1 Show the output-token value only for matching observed evidence, with exact run/attempt, source link, revision, source time and observation time.
 - [x] 3.2 Keep unknown evidence explicit and do not infer cost, billing, health, delivery or other metric families.
 <!-- pdac:cite id="TERM-HEALTH-MEASUREMENT" digest="sha256:b830117f98118d9b596ec1f2947dc1b2b292eafea90bed9645db61fed664c0b0" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ## 4. Verification and review
 

@@ -15,8 +15,8 @@ An operator needs to understand a project's evidence before deciding what to inv
 - Read the existing `lighthouse-telemetry-agent-<attempt>` artifact on demand from the exact workflow run; validate its usage summary and adjacent telemetry correlation records before displaying a value.
 - Keep other resource families, delivery/adoption/quality signals and historical comparisons pending under #54; this slice does not close the parent issue.
 - Keep missing or incompatible evidence unknown; do not infer cost, billing, provider usage, health or success.
-<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:00496ba5f763ca6f4062a45e000bda8fb429cfd674b0e638cd59fb3858449130" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 The owner authorized this exact read-only slice in the [existing PR #214 decision](https://github.com/juangcarmona/lighthouse-control-center/pull/214#issuecomment-6874864694). The existing telemetry producer and artifact retention are reused. This change does not install a producer, add a credential path, expose a general artifact browser or claim #54 complete.
 
