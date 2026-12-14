@@ -42,7 +42,7 @@ This retains the documentation increment of [#120](https://github.com/juangcarmo
 
 The [owner's 2026-11-14 decision](https://github.com/juangcarmona/lighthouse-control-center/pull/195#issuecomment-6871544869) makes their first installation, authenticated source connection, restart and recovery in their own environment sufficient for the #120 rehearsal once performed and recorded. A second clean machine is not required. That rehearsal remains pending and does not establish production approval, #58 security/custody acceptance, a released artifact or deployment.
 
-Relative source links below refer to host-supplied inspected revision `d3a166bc2de76a0aa4b25c970baba30c29eb00f2`. Values are checked-in declarations, not installed-version or acceptance receipts. Reconcile every row against the exact executable selected for the later rehearsal.
+The version inventory below is reconciled to the reviewed default-branch baseline `f177b5f95142aaa618b0664ef62203d01366a2cf`. Values are checked-in declarations at that revision, not installed-version, artifact or acceptance receipts. Reconcile every row against the exact executable selected for the later rehearsal.
 
 | Input | Observed value / source | Classification and responsible action |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Relative source links below refer to host-supplied inspected revision `d3a166bc2
 | Aspire CLI / SDK / Hosting | **13.6.5**, [npm manifest](../../package.json) and [AppHost project](../../src/SoFa.AppHost/SoFa.AppHost.csproj) | Pinned inputs; earlier proposal's 13.6.1 is historical |
 | Development provider | Keycloak **26.8.1**, SHA256 `a78d6b79572168cb25886b80a8b5b8d4ed4390743e3eecb810538683e209dd6b`, [composition](../../src/SoFa.AppHost/WorkspaceComposition.cs) | Pinned development dependency; not external-provider acceptance |
 | Dependency graphs | [npm lockfile](../../package-lock.json) v3 and .NET `packages.lock.json` files; [launcher](../../scripts/start-workspace.mjs) uses locked restore | Pinned inputs. Developer records lockfile hashes with the selected revision |
-| Shared tooling | Lighthouse CLI **0.12.68**, UI **0.2.1**, OpenSpec **1.15.0**, ProductShape **0.23.0**, direct ArcShape **0.1.6**, Playwright **1.64.1** | Pinned direct declarations in manifest/lock, not observed installed tools or a release tuple |
+| Shared tooling | Lighthouse CLI **0.15.2**, SDLC **0.34.0**, UI **0.2.2**, OpenSpec **2.3.0**, ProductShape CLI **0.26.1**, direct ArcShape **0.1.6**, Playwright **1.64.1** | Pinned declarations in manifest/lock, not observed installed tools or a release tuple |
 | Linux/toolchain | Linux x64, Node >=22, .NET 10 target; exact distribution and patch versions not nominated here | Unresolved support baseline. Juan/release owner and operator select and record exact OS, Node/npm, SDK/runtime and Git versions |
 | Profile-specific tools | Docker host for development provider; OpenSSL/certificate tools and Chromium for documented verification | Operator-supplied; record exact versions and profile. External mode provisions no provider. Docker-in-Docker is unsupported in the worker |
 | Protected storage | Current source contains session data/keys and optional command journal/keys | Implemented candidate surfaces, not approved production custody. Reconcile formats/bindings with accepted executable and #58 |
