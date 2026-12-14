@@ -1,11 +1,4 @@
 {
-  "version": 1,
-  "skills": {
-    "architecture-docs": {
-      "source": "juangcarmona/agent-toolkit",
-      "sourceType": "github",
-      "skillPath": "skills/architecture-docs/SKILL.md",
-      "computedHash": "2aeee0c07f37f9fe29485fd07c96f3466cab7d5295ea413c0d9849d72d99fbc8"
-    }
-  }
+  "version": 2,
+  "skills": {}
 }
