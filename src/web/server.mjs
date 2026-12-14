@@ -12,6 +12,8 @@ const assets = new Map([
   ['/read-projection-cache.js', [new URL('./public/read-projection-cache.js', import.meta.url), 'text/javascript']],
   ['/evidence-projections.js', [new URL('./public/evidence-projections.js', import.meta.url), 'text/javascript']],
   ['/lighthouse.svg', [new URL('./public/lighthouse.svg', import.meta.url), 'image/svg+xml']],
+  ['/favicon.ico', [new URL('../../assets/lighthouse-control-center/favicon.ico', import.meta.url), 'image/x-icon']],
+  ['/apple-touch-icon.png', [new URL('../../assets/lighthouse-control-center/apple-touch-icon.png', import.meta.url), 'image/png']],
   ['/app.js', [new URL('./public/app.js', import.meta.url), 'text/javascript']],
   ['/app.css', [new URL('./public/app.css', import.meta.url), 'text/css']],
   ['/tokens.css', [require.resolve('@juangcarmona/lighthouse-ui/tokens.css'), 'text/css']],
@@ -48,7 +50,8 @@ export function createObservationServer({ repositories, hosts = ['127.0.0.1', 'l
       const asset = assets.get(req.url);
       if (!asset) return reply(404, 'Not found');
       const body = await readFile(asset[0]);
-      res.writeHead(200, { 'Content-Type': `${asset[1]}; charset=utf-8` });
+      const contentType = asset[1].startsWith('text/') || asset[1] === 'image/svg+xml' ? `${asset[1]}; charset=utf-8` : asset[1];
+      res.writeHead(200, { 'Content-Type': contentType });
       res.end(req.method === 'HEAD' ? undefined : body);
     } catch { reply(503, 'Observation unavailable. Try again later.'); }
   });

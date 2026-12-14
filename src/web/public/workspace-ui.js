@@ -149,8 +149,10 @@ function enhance() {
     }
   });
 }
-const favicon = document.createElement('link'); favicon.rel = 'icon'; favicon.type = 'image/svg+xml'; favicon.href = '/lighthouse.svg';
-document.head.querySelectorAll('link[rel="icon"]').forEach(link => link.remove()); document.head.append(favicon);
+document.head.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(link => link.remove());
+const favicon = document.createElement('link'); favicon.rel = 'icon'; favicon.type = 'image/x-icon'; favicon.href = '/favicon.ico'; document.head.append(favicon);
+const svgFavicon = document.createElement('link'); svgFavicon.rel = 'icon'; svgFavicon.type = 'image/svg+xml'; svgFavicon.href = '/lighthouse.svg'; document.head.append(svgFavicon);
+const touchIcon = document.createElement('link'); touchIcon.rel = 'apple-touch-icon'; touchIcon.href = '/apple-touch-icon.png'; touchIcon.sizes = '180x180'; document.head.append(touchIcon);
 enhance();
 new MutationObserver(enhance).observe(document.body, { childList: true, subtree: true });
 window.addEventListener('storage', event => { if (event.key === preferenceKey) applyTheme(['light', 'dark', 'system'].includes(event.newValue) ? event.newValue : 'system'); });

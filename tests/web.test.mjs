@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { createObservationServer } from '../src/web/server.mjs';
 
@@ -35,10 +36,25 @@ test('web cannot dispatch, select arbitrary repos, traverse files or serve cross
   assert.equal((await fetch(`${root}/tokens.css`)).status, 200);
 });
 
+test('public browser and touch icons use the exact exported bytes and narrow MIME routes', async t => {
+  const root = await start(t);
+  for (const [path, file, mediaType] of [
+    ['/favicon.ico', 'favicon.ico', 'image/x-icon'],
+    ['/apple-touch-icon.png', 'apple-touch-icon.png', 'image/png'],
+  ]) {
+    const response = await fetch(root + path);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), mediaType);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(new URL(`../assets/lighthouse-control-center/${file}`, import.meta.url)));
+  }
+  assert.equal((await fetch(root + '/favicon.ico/extra')).status, 404);
+  assert.equal((await fetch(root + '/site.webmanifest')).status, 404);
+});
+
 test('collection failure is generic, retriable and does not expose credentials', async t => {
   let fail = true;
   const root = await start(t, { observe: async () => { if (fail) throw Error('private credential'); return []; } });
-  const response = await fetch(`${root}/api/observations`); assert.equal(response.status, 503); assert.doesNotMatch(await response.text(), /credential/);
+  const response = await fetch(`${root}/api/observations`); assert.equal(response.status, 503); assert.equal(response.headers.get('content-type'), 'text/plain; charset=utf-8'); assert.doesNotMatch(await response.text(), /credential/);
   fail = false; assert.equal((await fetch(`${root}/api/observations`)).status, 200);
   assert.throws(() => createObservationServer({ repositories: ['../secrets'] }), /owner\/repository/);
   assert.throws(() => createObservationServer({ repositories: [] }), /owner\/repository/);
