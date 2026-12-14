@@ -69,7 +69,7 @@
   },
   "screenshots": [
     { "file": "screens/preview-shell-light-1440.png", "sha256": "a63d015a1b01fc4e9708b2d01afc1dbe726c0568865c4fb3492ee5b08bbf0acd" },
-    { "file": "screens/preview-shell-dark-1440.png", "sha256": "9e348e7eb32205fe7a419ef89c368050bb88ec0ac7a55cfa1e52e3e46c5d11c56" },
+    { "file": "screens/preview-shell-dark-1440.png", "sha256": "9e348e7eb32205fe7a419ef89c368050bb88ec0ac7a55cfa934e3e46c5d11c56" },
     { "file": "screens/preview-shell-light-390.png", "sha256": "11af2e4a267568fe81e7ff5b830dfd23bbfd24e76f2c7fbdaf49ed3f5da75274" },
     { "file": "screens/preview-shell-dark-390.png", "sha256": "02407b32e4ae59f3e405548a5f75beaf22184b3a2256c8c6a42808bd997c10fc" },
     { "file": "screens/header-320-light.png", "sha256": "8f95f8276c6d346396cd805b2276c906cbbb368ec751e5e21c0d4457c9b6463f" },
