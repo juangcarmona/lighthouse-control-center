@@ -20,6 +20,7 @@ try {
   await page.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
   assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations, []);
   await page.screenshot({ path: `${evidence}/identity-board.png`, fullPage: true });
+  await page.locator('section[aria-labelledby="icon-heading"]').screenshot({ path: `${evidence}/native-icon-gallery.png` });
   for (const name of ['readme-banner', 'social-preview']) {
     await page.goto(`${server.origin}/assets/${name}.png`);
     await page.locator('img').screenshot({ path: `${evidence}/${name}.png` });
@@ -29,7 +30,7 @@ try {
       await page.setViewportSize({ width, height: 1000 });
       await page.emulateMedia({ colorScheme: theme === 'dark' ? 'dark' : 'light', reducedMotion: 'reduce' });
       await page.goto(`${server.origin}/shell`);
-      await page.selectOption('#appearance', theme);
+      await page.locator(`[data-theme-choice="${theme}"]`).click();
       await page.waitForFunction(() => document.querySelector('#active-count').textContent === '1');
       assert.equal(await page.title(), 'Lighthouse Control Center · Preview');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

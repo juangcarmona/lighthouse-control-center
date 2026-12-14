@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { shellPreview } from '../../src/identity/preview.mjs';
 
 const data = { repositories: [{ repository: 'owner/project', availability: 'available', observedAt: '2026-11-09T10:00:00Z', runs: [], attention: [{ number: 7, title: 'Review the delivery proposal', labels: ['waiting-review'], updatedAt: '2026-11-09T09:00:00Z', url: 'https://github.com/owner/project/issues/7' }] }] };
 for (const width of [1280, 390]) test(`dashboard visual contract ${width}: decisions first and shared appearance persists`, async ({ page }) => {
@@ -16,7 +17,9 @@ for (const width of [1280, 390]) test(`dashboard visual contract ${width}: decis
   if (width < 1000) await page.keyboard.press('Escape');
   await expect(page.locator(width >= 1000 ? '.sidebar-identity strong' : '.header-identity strong')).toHaveText('verified-operator');
   await expect(page.locator('.topbar #refresh')).toBeVisible();
-  expect(await page.locator('link[rel="icon"]').getAttribute('href')).toBe('/lighthouse.svg');
+  await expect(page.locator('link[rel="icon"][type="image/x-icon"]')).toHaveAttribute('href', '/favicon.ico');
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/lighthouse.svg');
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
   await expect(page.getByText('Source observation time:', { exact: false })).toBeHidden();
   await expect(page.getByText('Latest 20 workflow runs', { exact: false })).toBeHidden();
   for (const appearance of ['Light', 'Dark']) {
@@ -30,6 +33,53 @@ for (const width of [1280, 390]) test(`dashboard visual contract ${width}: decis
   await expect(page.getByRole('button', { name: 'Dark appearance' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'System appearance' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-lh-theme', 'system');
+});
+
+const longIdentity = 'verified-operator-with-a-deliberately-long-display-name';
+for (const width of [320, 390]) for (const theme of ['light', 'dark']) test(`long account identity ${width} ${theme}: text stays contained and clears Refresh`, async ({ page }, info) => {
+  await page.setViewportSize({ width, height: 900 });
+  await page.route('**/api/session', route => route.fulfill({ json: { authenticated: true, displayName: longIdentity } }));
+  await page.route('**/api/observations', route => route.fulfill({ json: data }));
+  await page.goto('/');
+  await expect(page.locator('.header-identity strong')).toHaveText(longIdentity);
+  await page.evaluate(value => { document.documentElement.dataset.lhTheme = value; }, theme);
+
+  const brandMark = await page.locator('.site-sidebar .brand-mark').boundingBox();
+  expect(brandMark).not.toBeNull();
+  expect(brandMark.x).toBeGreaterThanOrEqual(0);
+  expect(brandMark.x + brandMark.width).toBeLessThanOrEqual(width);
+
+  const identityLink = page.locator('.header-identity');
+  await expect(identityLink).toHaveAttribute('aria-label', new RegExp(longIdentity));
+  const identityCopy = await page.locator('.header-identity .identity-copy').boundingBox();
+  const identityText = await page.locator('.header-identity strong').boundingBox();
+  const refresh = await page.locator('.header-refresh').boundingBox();
+  expect(identityCopy).not.toBeNull();
+  expect(identityText).not.toBeNull();
+  expect(refresh).not.toBeNull();
+  expect(identityText.x).toBeGreaterThanOrEqual(identityCopy.x);
+  expect(identityText.x + identityText.width).toBeLessThanOrEqual(identityCopy.x + identityCopy.width + 0.5);
+  const intersectsRefresh = identityText.x < refresh.x + refresh.width
+    && identityText.x + identityText.width > refresh.x
+    && identityText.y < refresh.y + refresh.height
+    && identityText.y + identityText.height > refresh.y;
+  expect(intersectsRefresh).toBe(false);
+  await page.screenshot({ path: info.outputPath(`long-identity-${width}-${theme}.png`), fullPage: true });
+});
+
+test('identity preview keeps the production brand and shell styles', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/');
+  const productionBrand = await page.locator('.site-sidebar .brand').evaluate(element => element.outerHTML);
+  const preview = await shellPreview();
+  await page.route('**/identity-preview-shell', route => route.fulfill({ contentType: 'text/html', body: preview }));
+  await page.goto('/identity-preview-shell');
+  expect(await page.locator('.site-sidebar .brand').evaluate(element => element.outerHTML)).toBe(productionBrand);
+  await expect(page.locator('link[href="/identity.css"]')).toHaveCount(0);
+  const previewMark = await page.locator('.site-sidebar .brand-mark').boundingBox();
+  expect(previewMark).not.toBeNull();
+  expect(previewMark.x).toBeGreaterThanOrEqual(0);
+  expect(previewMark.x + previewMark.width).toBeLessThanOrEqual(390);
 });
 
 test('navigation can collapse without losing accessible route names or persistence', async ({ page }) => {
