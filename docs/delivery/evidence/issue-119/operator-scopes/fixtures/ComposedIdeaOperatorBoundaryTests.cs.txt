@@ -1,0 +1,351 @@
+using System.Collections.Concurrent;
+using System.Net;
+using System.Net.Http.Json;
+using System.Security.Claims;
+using System.Text;
+using System.Text.Json;
+using System.Text.Encodings.Web;
+using JuanGCarmona.SoFa.Modules.Workspace;
+using JuanGCarmona.SoFa.Modules.Workspace.Identity;
+using JuanGCarmona.SoFa.Modules.Workspace.Source;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.AspNetCore.DataProtection.Repositories;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+
+namespace SoFa.Web.Tests;
+
+public sealed class ComposedIdeaOperatorBoundaryTests
+{
+  private static readonly Uri Issuer = new("https://identity.invalid/realms/dev");
+
+  [Fact]
+  public async Task ExplicitOperatorsCannotReadOrMutateOwnerIdeasWhenIssue55RoutesAreComposed()
+  {
+    using var root = new PrivateRoot();
+    var explicitConfig = Configuration("operator-root", root, explicitAccess: true);
+    var ownerKey = Issuer.AbsoluteUri + "#operator-root";
+    var seedId = Guid.NewGuid().ToString("N");
+    using (var seed = new ControlJournal(root.Journal, root.JournalKeys))
+    {
+      Assert.Equal("available", seed.Ideas(ownerKey,
+          new IdeaDraft(seedId, 1, "example/alpha", "Protected owner draft", "Outcome", "Scope"), 0).State);
+    }
+
+    var before = ReadOwnerRow(root, ownerKey);
+    await using (var app = await WorkspaceApp.Start(explicitConfig, root))
+    {
+      var sessions = app.Services.GetRequiredService<OwnerSessions>();
+      await app.Admit("operator-a", sessions);
+      await app.Admit("operator-b", sessions);
+      using var client = app.Client();
+
+      if (Environment.GetEnvironmentVariable("LCC_COMPOSED_IDEA_MODE") == "baseline")
+      {
+        client.DefaultRequestHeaders.Add("X-Test-Subject", "operator-a");
+        using var list = await client.GetAsync("/api/ideas");
+        Assert.Equal(HttpStatusCode.OK, list.StatusCode);
+        Assert.Contains("Protected owner draft", await list.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+
+        var csrfResponse = await client.GetAsync("/api/controls/csrf");
+        using var csrfJson = JsonDocument.Parse(await csrfResponse.Content.ReadAsStringAsync());
+        var token = csrfJson.RootElement.GetProperty("token").GetString()!;
+        var cookie = csrfResponse.Headers.GetValues("Set-Cookie")
+            .Single(value => value.StartsWith("__Host-SoFa.Csrf=", StringComparison.Ordinal)).Split(';', 2)[0];
+        using var save = new HttpRequestMessage(HttpMethod.Post, "/api/ideas")
+        {
+          Content = JsonContent(new { operation = "save", repository = "example/alpha", title = "Operator mutation", outcome = "Outcome", scope = "Scope" }),
+        };
+        save.Headers.Add("X-SoFa-Csrf", token);
+        save.Headers.Add("Cookie", cookie);
+        using var saved = await client.SendAsync(save);
+        Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
+        Assert.Contains("Operator mutation", await saved.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.True(app.Counts.IdeaCommandsResolutions > 0);
+        Assert.True(app.Counts.JournalResolutions > 0);
+        Assert.Equal(0, app.Counts.UpstreamCalls);
+      }
+      else
+      {
+
+        foreach (var subject in new[] { "operator-a", "operator-b" })
+        {
+          client.DefaultRequestHeaders.Remove("X-Test-Subject");
+          client.DefaultRequestHeaders.Add("X-Test-Subject", subject);
+          foreach (var path in new[] { "/api/ideas", "/api/ideas/", "/api/ideas/child", "/workspace/ideas", "/workspace/ideas/child" })
+          foreach (var method in new[] { HttpMethod.Get, HttpMethod.Post, HttpMethod.Put, HttpMethod.Patch, HttpMethod.Delete })
+          {
+            using var request = new HttpRequestMessage(method, path);
+            if (method == HttpMethod.Post)
+              request.Content = JsonContent(new { operation = "save", repository = "example/alpha", title = "Unauthorized", outcome = "No", scope = "No" });
+            using var response = await client.SendAsync(request);
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.Empty(await response.Content.ReadAsByteArrayAsync());
+          }
+
+          foreach (var operation in new[] { "save", "abandon", "review", "create", "link", "reconcile" })
+          {
+            using var request = new HttpRequestMessage(HttpMethod.Post, "/api/ideas")
+            { Content = JsonContent(new { operation, repository = "example/alpha", title = "Unauthorized", outcome = "No", scope = "No" }) };
+            using var response = await client.SendAsync(request);
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.Empty(await response.Content.ReadAsByteArrayAsync());
+          }
+        }
+
+        client.DefaultRequestHeaders.Remove("X-Test-Subject");
+        using var unlisted = await client.GetAsync("/api/ideas");
+        Assert.Equal(HttpStatusCode.Unauthorized, unlisted.StatusCode);
+        Assert.Empty(await unlisted.Content.ReadAsByteArrayAsync());
+        Assert.Equal(0, app.Counts.ProviderResolutions);
+        Assert.Equal(0, app.Counts.IdeaCommandsResolutions);
+        Assert.Equal(0, app.Counts.JournalResolutions);
+        Assert.Equal(0, app.Counts.UpstreamCalls);
+      }
+    }
+
+    var after = ReadOwnerRow(root, ownerKey);
+    if (Environment.GetEnvironmentVariable("LCC_COMPOSED_IDEA_MODE") == "baseline")
+      Assert.Contains("Operator mutation", after.Rows, StringComparison.Ordinal);
+    else
+      Assert.Equal(before, after);
+  }
+
+  [Fact]
+  public async Task LegacyOwnerModeCanStillListAndSaveIdeasWithoutAnyUpstreamCall()
+  {
+    using var root = new PrivateRoot();
+    await using var app = await WorkspaceApp.Start(Configuration("owner-subject", root, explicitAccess: false), root);
+    var sessions = app.Services.GetRequiredService<OwnerSessions>();
+    await app.Admit("owner-subject", sessions);
+    using var client = app.Client();
+    client.DefaultRequestHeaders.Add("X-Test-Subject", "owner-subject");
+
+    using var initial = await client.GetAsync("/api/ideas");
+    Assert.Equal(HttpStatusCode.OK, initial.StatusCode);
+    Assert.Empty((await initial.Content.ReadFromJsonAsync<IdeaResult>())!.Ideas);
+
+    var csrfResponse = await client.GetAsync("/api/controls/csrf");
+    Assert.Equal(HttpStatusCode.OK, csrfResponse.StatusCode);
+    using var csrfJson = JsonDocument.Parse(await csrfResponse.Content.ReadAsStringAsync());
+    var token = csrfJson.RootElement.GetProperty("token").GetString()!;
+    var antiforgeryCookie = csrfResponse.Headers.GetValues("Set-Cookie")
+        .Single(value => value.StartsWith("__Host-SoFa.Csrf=", StringComparison.Ordinal)).Split(';', 2)[0];
+
+    using var save = new HttpRequestMessage(HttpMethod.Post, "/api/ideas")
+    {
+      Content = JsonContent(new { operation = "save", repository = "example/alpha", title = "Owner draft", outcome = "Outcome", scope = "Scope" }),
+    };
+    save.Headers.Add("X-SoFa-Csrf", token);
+    save.Headers.Add("Cookie", antiforgeryCookie);
+    using var saved = await client.SendAsync(save);
+    Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
+    Assert.Contains("Owner draft", await saved.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+
+    Assert.True(app.Counts.IdeaCommandsResolutions > 0);
+    Assert.True(app.Counts.JournalResolutions > 0);
+    Assert.Equal(0, app.Counts.UpstreamCalls);
+  }
+
+  private static (string State, string Rows) ReadOwnerRow(PrivateRoot root, string owner)
+  {
+    using var journal = new ControlJournal(root.Journal, root.JournalKeys);
+    var result = journal.Ideas(owner);
+    return (result.State, result.Prepared!.Value.GetRawText());
+  }
+
+  private static StringContent JsonContent(object value) => new(JsonSerializer.Serialize(value), Encoding.UTF8, "application/json");
+
+  private static Dictionary<string, string?> Configuration(string ownerSubject, PrivateRoot root, bool explicitAccess)
+  {
+    var values = new Dictionary<string, string?>
+    {
+      ["SoFa:Origin"] = "https://workspace.invalid",
+      ["SoFa:Identity:Mode"] = "Development",
+      ["SoFa:Identity:SessionDirectory"] = root.Sessions,
+      ["SoFa:Identity:SessionKeyDirectory"] = root.SessionKeys,
+      ["SoFa:Identity:Development:Issuer"] = Issuer.AbsoluteUri,
+      ["SoFa:Identity:Development:ClientId"] = "sofa-development",
+      ["SoFa:Identity:Development:ClientSecret"] = "isolated-test-client-value",
+      ["SoFa:Identity:Development:OwnerSubject"] = ownerSubject,
+      ["SoFa:Repositories:0"] = "example/alpha",
+      ["SoFa:Controls:JournalDirectory"] = root.Journal,
+      ["SoFa:Controls:KeyDirectory"] = root.JournalKeys,
+    };
+    if (explicitAccess)
+    {
+      values["SoFa:Access:Projects:0:Id"] = "alpha";
+      values["SoFa:Access:Projects:0:Repository"] = "example/alpha";
+      foreach (var (index, subject) in new[] { (0, "operator-a"), (1, "operator-b") })
+      {
+        values[$"SoFa:Access:Operators:{index}:Issuer"] = Issuer.AbsoluteUri;
+        values[$"SoFa:Access:Operators:{index}:Subject"] = subject;
+        values[$"SoFa:Access:Operators:{index}:Grants:0:Project"] = "alpha";
+        values[$"SoFa:Access:Operators:{index}:Grants:0:Permission"] = "read";
+      }
+    }
+    return values;
+  }
+
+  private sealed class WorkspaceApp : IAsyncDisposable
+  {
+    private readonly WebApplication app;
+    internal Counts Counts { get; }
+    private WorkspaceApp(WebApplication app, Counts counts) { this.app = app; Counts = counts; }
+    internal IServiceProvider Services => app.Services;
+
+    internal static async Task<WorkspaceApp> Start(Dictionary<string, string?> values, PrivateRoot root)
+    {
+      var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Development" });
+      builder.WebHost.UseTestServer();
+      builder.Configuration.AddInMemoryCollection(values);
+      var counts = new Counts();
+      builder.Services.AddSingleton(counts);
+      builder.Services.AddSingleton<SessionMap>();
+      builder.Services.AddWorkspace();
+      builder.Services.AddAuthentication(options =>
+      {
+        options.DefaultScheme = "test-session";
+        options.DefaultAuthenticateScheme = "test-session";
+        options.DefaultChallengeScheme = "test-session";
+      }).AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>("test-session", _ => { });
+      var frameworkKeys = Path.GetFullPath(root.FrameworkKeys);
+      if (!frameworkKeys.StartsWith(Path.GetFullPath(root.RootPath) + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+        throw new InvalidOperationException("Framework data-protection keys must remain inside the private test root.");
+      builder.Services.RemoveAll<IDataProtectionProvider>();
+      builder.Services.AddDataProtection()
+          .PersistKeysToFileSystem(new DirectoryInfo(frameworkKeys))
+          .SetApplicationName("LccComposedIdeaFixture");
+
+      builder.Services.RemoveAll<ProviderSessions>();
+      builder.Services.AddScoped(provider =>
+      {
+        Interlocked.Increment(ref counts.ProviderResolutions);
+        return new ProviderSessions(provider.GetRequiredService<OwnerSessions>(), provider.GetRequiredService<IdentityProfile>(),
+            provider.GetRequiredService<IOptionsMonitor<Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConnectOptions>>(),
+            provider.GetRequiredService<TimeProvider>());
+      });
+      builder.Services.RemoveAll<IdeaCommands>();
+      builder.Services.AddSingleton(provider =>
+      {
+        Interlocked.Increment(ref counts.IdeaCommandsResolutions);
+        return ActivatorUtilities.CreateInstance<IdeaCommands>(provider);
+      });
+      builder.Services.RemoveAll<ControlJournal>();
+      builder.Services.AddSingleton(provider =>
+      {
+        Interlocked.Increment(ref counts.JournalResolutions);
+        var options = provider.GetRequiredService<WorkspaceOptions>();
+        return new ControlJournal(options.ControlJournalDirectory, options.ControlJournalKeyDirectory);
+      });
+      builder.Services.RemoveAll<GitHubTransport>();
+      builder.Services.AddSingleton(_ => new GitHubTransport(new CountingHandler(counts)));
+
+      var app = builder.Build();
+      var repository = app.Services.GetRequiredService<IOptions<KeyManagementOptions>>().Value.XmlRepository;
+      var fileRepository = Assert.IsType<FileSystemXmlRepository>(repository);
+      Assert.Equal(frameworkKeys, Path.GetFullPath(fileRepository.Directory.FullName));
+      app.UseWorkspace();
+      await app.StartAsync();
+      return new WorkspaceApp(app, counts);
+    }
+
+    internal HttpClient Client()
+    {
+      var client = app.GetTestClient();
+      client.BaseAddress = new Uri("https://workspace.invalid");
+      return client;
+    }
+
+    internal async Task Admit(string subject, OwnerSessions sessions)
+    {
+      var principal = OwnerAdmissionTests.Principal(subject: subject, assurance: "1",
+          authenticationTime: DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(System.Globalization.CultureInfo.InvariantCulture));
+      var ticket = new AuthenticationTicket(principal, "test-session");
+      var sessionId = await sessions.StoreAsync(ticket);
+      var issued = sessions.Get(sessionId)!;
+      app.Services.GetRequiredService<SessionMap>().Principals[subject] = issued.Ticket.Principal;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+      await app.StopAsync();
+      await app.DisposeAsync();
+    }
+  }
+
+  private sealed class SessionMap
+  {
+    internal ConcurrentDictionary<string, ClaimsPrincipal> Principals { get; } = new(StringComparer.Ordinal);
+  }
+
+  private sealed class SessionAuthenticationHandler(IOptionsMonitor<AuthenticationSchemeOptions> options, ILoggerFactory logger,
+      UrlEncoder encoder, SessionMap sessions) : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
+  {
+    protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+    {
+      if (!Request.Headers.TryGetValue("X-Test-Subject", out var header)
+          || !sessions.Principals.TryGetValue(header.ToString(), out var principal))
+        return Task.FromResult(AuthenticateResult.NoResult());
+      return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal, Scheme.Name)));
+    }
+  }
+
+  private sealed class CountingHandler(Counts counts) : HttpMessageHandler
+  {
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+      Interlocked.Increment(ref counts.UpstreamCalls);
+      throw new InvalidOperationException("Unexpected synthetic provider/source request.");
+    }
+  }
+
+  private sealed class Counts
+  {
+    internal int ProviderResolutions;
+    internal int IdeaCommandsResolutions;
+    internal int JournalResolutions;
+    internal int UpstreamCalls;
+  }
+
+  private sealed class PrivateRoot : IDisposable
+  {
+    private const UnixFileMode Mode = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
+    private readonly string root = Path.Combine(Path.GetTempPath(), "lcc-ideas-composition-" + Guid.NewGuid().ToString("N"));
+    internal string Sessions { get; }
+    internal string SessionKeys { get; }
+    internal string Journal { get; }
+    internal string JournalKeys { get; }
+    internal string FrameworkKeys { get; }
+    internal string RootPath => root;
+
+    internal PrivateRoot()
+    {
+      if (!OperatingSystem.IsLinux()) throw new PlatformNotSupportedException("Private journal composition tests require Linux permissions.");
+      Directory.CreateDirectory(root, Mode);
+      Sessions = Create("sessions");
+      SessionKeys = Create("session-keys");
+      Journal = Create("journal");
+      JournalKeys = Create("journal-keys");
+      FrameworkKeys = Create("framework-keys");
+    }
+
+    private string Create(string name)
+    {
+      if (!OperatingSystem.IsLinux()) throw new PlatformNotSupportedException("Private journal composition tests require Linux permissions.");
+      var path = Path.Combine(root, name);
+      Directory.CreateDirectory(path, Mode);
+      return path;
+    }
+
+    public void Dispose() => Directory.Delete(root, recursive: true);
+  }
+}
