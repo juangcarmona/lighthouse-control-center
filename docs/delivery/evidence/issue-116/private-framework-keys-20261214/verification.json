@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-12-14",
+  "repository": {
+    "canonicalName": "juangcarmona/lighthouse-control-center",
+    "numericId": 1425429121
+  },
+  "issue": 116,
+  "change": "test-only ASP.NET Data Protection key repository isolation for OwnerBoundaryTests",
+  "source": {
+    "baseRevision": "f177b5f95142aaa618b0664ef62203d01366a2cf",
+    "sourceCommit": "de57c8479b4d5e79cebea3c816fbeb2b0563ae10",
+    "branch": "fix/116-private-test-keys",
+    "file": "tests/SoFa.Web.Tests/OwnerBoundaryTests.cs",
+    "gitBlob": "e8855c38b9390e2bc8d396d05f82e7ea6591082e",
+    "sha256": "18b69b08bc5915f05695fda1868bf61458c672df82f369e48dfc0a45231b6683",
+    "scope": "Fixture-only. Adds a private framework-keys directory, AddDataProtection().PersistKeysToFileSystem(...).SetApplicationName(...), and PostConfigure assertion for the normalized FileSystemXmlRepository path. Production registrations and existing assertions are unchanged.",
+    "fullVerifyStart": "The command started from base revision f177b5f95142aaa618b0664ef62203d01366a2cf with the modified tracked fixture (blob e8855c38b9390e2bc8d396d05f82e7ea6591082e; file SHA-256 18b69b08bc5915f05695fda1868bf61458c672df82f369e48dfc0a45231b6683). Source commit de57c8479b4d5e79cebea3c816fbeb2b0563ae10 was created while verification was running. No source bytes changed during the run."
+  },
+  "toolchain": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "dotnetSdk": "10.0.116",
+    "npmCiExit": 0,
+    "npmCiPackagesAdded": 461,
+    "npmCiVulnerabilities": 0,
+    "npmCiNote": "Puppeteer 25.16.0 postinstall was not approved by npm install-script policy; this warning was not changed."
+  },
+  "environment": {
+    "privateTempRoot": "/tmp/lcc116-test.TuBBaC",
+    "privateTempRootMode": "0700",
+    "dotnetCliHome": "/tmp/lcc116-test.TuBBaC/dotnet-home",
+    "unsetAtTestInvocation": [
+      "SOFA_TEST_DATABASE",
+      "SOFA_RUNTIME_TEST_SCOPE",
+      "ASPNETCORE_URLS",
+      "ASPNETCORE_HTTP_PORTS",
+      "ASPNETCORE_HTTPS_PORTS",
+      "DOTNET_HTTP_PORTS"
+    ],
+    "dataProtectionWrites": {
+      "count": 26,
+      "allWithinPrivateFixtureTemp": true,
+      "fixtureDirectoriesRemainingAfterTest": 0
+    },
+    "aspireTelemetryOptOutSet": false
+  },
+  "checks": {
+    "firstSignInCallbackDiagnostic": {
+      "result": "passed",
+      "passed": 1,
+      "failed": 0,
+      "exitCode": 0,
+      "sourceNote": "Ran before textual alignment of the fixture hunk with the reviewed #119 ordering. This diagnostic source hash was not captured at invocation; final-source evidence is provided by the focused suite and full verification."
+    },
+    "focusedOwnerBoundaryTests": {
+      "result": "passed",
+      "passed": 29,
+      "failed": 0,
+      "exitCode": 0,
+      "sourceCommit": "de57c8479b4d5e79cebea3c816fbeb2b0563ae10"
+    },
+    "npmRunVerify": {
+      "result": "passed",
+      "exitCode": 0,
+      "nodeTests": {
+        "passed": 162,
+        "failed": 0
+      },
+      "dotnetTests": {
+        "passed": 425,
+        "failed": 0,
+        "skipped": 0
+      },
+      "browserTests": {
+        "passed": 209,
+        "failed": 0,
+        "skipped": 0
+      },
+      "markdownFiles": 545,
+      "markdownIssues": 0,
+      "productModelErrors": 0,
+      "product029DistinctWarnings": 4,
+      "product029Note": "Four existing relationship warnings in docs/product/changes/active/chg-access-continuity-001/change.md; printed by both product validation and doctor.",
+      "openspecDocuments": 83,
+      "openspecStaleCitations": 96,
+      "openspecNote": "Existing stale citations, including two in openspec/changes/issue-116-product-behaviour-e2e; no ProductShape or citation files changed.",
+      "arcShapeSectionsValidated": 12
+    }
+  },
+  "logs": {
+    "directory": "/tmp/lcc116-test.TuBBaC",
+    "fullVerifyExitCodeFile": "full-verify.exit-code (0)",
+    "fullVerifyStdout": {
+      "file": "full-verify.stdout.log",
+      "sha256": "7b6424d2b4aeb00a9d49fce7033b0f793770ab982da3331bbd7acf7fe4eec384"
+    },
+    "fullVerifyStderr": {
+      "file": "full-verify.stderr.log",
+      "sha256": "f469462c94b4dd8d6f7a188a74674ad15b077f8483c272ba3b8a11babe0dc712"
+    },
+    "focusedStdout": {
+      "file": "focused-owner-boundary.stdout.log",
+      "sha256": "4099ad863827a70ab81c42043743856d5024d2ef25f4406f0f4350c0837462fe"
+    },
+    "focusedStderr": {
+      "file": "focused-owner-boundary.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "firstDiagnosticStdout": {
+      "file": "first-begin.stdout.log",
+      "sha256": "720114e3c237e9bd5b69042afea65ced94b6345e83182a200ee6f9e5a414e9eb"
+    },
+    "firstDiagnosticStderr": {
+      "file": "first-begin.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "npmCiStdout": {
+      "file": "npm-ci.stdout.log",
+      "sha256": "e296faf95cde62d4b381672b44dce92de673ad5a76fb98ad36f611788f89f64c"
+    },
+    "npmCiStderr": {
+      "file": "npm-ci.stderr.log",
+      "sha256": "98db27b2c5b0c0a92df8dce3ea1ea69d98db27e5283e54d372136788f2bfa0bc"
+    }
+  },
+  "acceptance": {
+    "sourceReview": "preliminary source acceptance recorded; final review pending",
+    "hostedCi": "pending",
+    "broaderIssue116ApplicationAndRuntimeAcceptance": "pending"
+  }
+}
