@@ -50,7 +50,7 @@ Toolchain: Node `v24.22.3`, npm `11.19.1`, .NET SDK `10.0.116`, VSTest `18.0.2`.
 - Node tests: 162/162 passed.
 - Product validation: 0 errors and 4 existing `PRODUCT029` warnings in `chg-access-continuity-001`; ProductShape doctor reported 0 model warnings across 87 artifacts.
 - OpenSpec strict validation and documentation/architecture checks passed. Product citations: 437 total, 341 current, 96 stale, 0 tampered, 0 unresolved; the stale set is the recorded baseline. Product integration inventory: 90 documents, all current (80 bound, 10 exempt, 0 unclassified).
-- Runtime: 38/38 passed under scope `all`, including Docker-backed `EngineTests`; web tests: 405/405 passed. Both builds completed with zero warnings and zero errors.
+- Runtime: 38/38 passed under scope `all`, including Docker-backed `EngineTests`; web tests: 405/405 passed. The Release build completed with zero warnings and zero errors.
 - Browser: 209/209 Playwright tests passed in 6.8 minutes.
 
 The verification summary binds to `940ed89`, before this receipt and fixture-copy commit. The prior 38-test focused owner/ideas security run passed at `ba60c2424f9a13fe991729acdc854413ad737fe4` (log SHA-256 `050fd5f6b26c27e1fc792809c37184d93d73336aab6de770449a0c47ca40a781`); the final formatting change did not alter test logic. The final full verifier restored packages before running suites; any earlier no-restore invocation without a test summary is not treated as verification.
