@@ -16,7 +16,7 @@
     "postIntegrationTreeComparison": "Only the #282 dated receipt and eight screenshots were added; src, tests, package manifests, .lighthouse, docs/product, docs/architecture, and .agents trees match testedRevision.",
     "localCitationRefresh": "Exactly seven citation marker digests in four existing issue-54 OpenSpec documents; no product-model content changed.",
     "remoteHistory": {
-      "pullRequest214HeadAtPreflight": "c4b212aebda993cb5d14e0e9f9dd89de1416902e6",
+      "pullRequest214HeadAtPreflight": "c4b212aebda993cb5d14e0f9fdd89de1416902e6",
       "remoteWrites": false
     },
     "citationRefresh": "2aa6581872cd4ae944e9a2a8648b11cd51965b91"
@@ -64,8 +64,41 @@
       "result": "46/46 passed"
     },
     "impeccableDetector": {
-      "command": "impeccable detect --json --changed",
-      "result": "[]"
+      "engine": {
+        "cliVersion": "4.10.0",
+        "engineVersion": "0.1.27",
+        "sha256": "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd"
+      },
+      "changedScan": {
+        "command": "impeccable detect --json --changed",
+        "result": "[]",
+        "scope": "No UI files were included by the clean-worktree --changed scan; this is not evidence that the changed UI was clean."
+      },
+      "explicitHealthScan": {
+        "command": "impeccable detect --json src/web/public/health.html src/web/public/health.js src/web/public/health.css",
+        "exitCode": 2,
+        "report": {
+          "path": "/tmp/lcc-214-verify.WG6rSF/impeccable-explicit.json",
+          "sha256": "a320f7c8f8f732f8de5bca82f681df120b1f7f62cbf82a36a4b4563bd12658f7"
+        },
+        "stderr": {
+          "path": "/tmp/lcc-214-verify.WG6rSF/impeccable-explicit.stderr",
+          "sha256": "361674bb2a2156e4276e667915ae15afab4cfea821e32c2c7d33d3f5a76acdf6"
+        },
+        "findings": [
+          {
+            "rule": "undersized-ui-text",
+            "severity": "warning",
+            "detail": "10px functional text \"Control Center\" below the 11px floor."
+          },
+          {
+            "rule": "repeating-stripes-gradient",
+            "severity": "advisory",
+            "detail": "Decorative repeating-gradient stripes."
+          }
+        ],
+        "limitation": "The scanner could not read linked /tokens.css because src/web/public/tokens.css is absent; color and custom-property analysis is incomplete. Route-served tokens were exercised separately by browser checks."
+      }
     },
     "productShapeCitationRefresh": {
       "commands": [
@@ -120,12 +153,13 @@
       "package": "lighthouse-sdlc@0.34.0",
       "review": "Static compatibility review found the schema-1 opencode-native observed summary, step starts/finishes and outputTokens fields, paired host summary/events, exact repository/issue/revision/run/attempt/session correlation, deduplication, and artifact ZIP prefix/name conventions compatible with this source.",
       "acceptanceLimit": "Static format compatibility only; no connected App artifact acceptance."
-    }
+    },
+    "impeccableDetectorResult": "Explicit UI scan returned the findings above; the earlier --changed scan was scope-limited."
   },
   "acceptanceLimits": [
     "Browser screenshots show demonstration fixture data, not connected application-user data.",
     "Connected App artifact acceptance and any live provider read remain pending.",
     "No issue closure, deployment, permission change, new grant, or remote write is asserted.",
-    "Local exact-head CI remains pending the coordinating agent."
+    "Hosted final-head CI remains pending the authorized coordinating agent."
   ]
 }
