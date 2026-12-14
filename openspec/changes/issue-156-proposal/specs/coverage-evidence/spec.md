@@ -11,8 +11,8 @@ Explain repository-produced coverage for a declared scope using exact source ide
 ### Requirement: Coverage binds a report to the repository Actions execution
 
 Reports MUST match the configured repository and completed Actions run/attempt. Missing or mismatched identity SHALL remain unknown, never zero or passing. Coverage MUST NOT gate CI.
-<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:00496ba5f763ca6f4062a45e000bda8fb429cfd674b0e638cd59fb3858449130" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Repository run and artifact metadata match
 
