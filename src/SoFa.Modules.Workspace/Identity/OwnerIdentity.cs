@@ -163,6 +163,15 @@ internal static class OwnerIdentity
       // Removing local authority must remain possible during an identity-provider outage.
       if (localRemoval)
       { await next(context).ConfigureAwait(false); return; }
+      var settings = context.RequestServices.GetRequiredService<WorkspaceOptions>();
+      if (settings.Identity.Access is not null
+          && (context.Request.Path.StartsWithSegments("/api/ideas", StringComparison.OrdinalIgnoreCase)
+              || context.Request.Path.StartsWithSegments("/workspace/ideas", StringComparison.OrdinalIgnoreCase)))
+      {
+        // Explicit project readers do not receive the owner-scoped ideas journal or commands.
+        context.Response.StatusCode = 404;
+        return;
+      }
       var authority = await context.RequestServices.GetRequiredService<ProviderSessions>()
           .EnsureCurrentAsync(record, context.RequestAborted).ConfigureAwait(false);
       if (authority != ProviderAuthority.Current)
@@ -170,7 +179,6 @@ internal static class OwnerIdentity
         await AccessFailure(context, authority == ProviderAuthority.Revoked ? 401 : 503).ConfigureAwait(false);
         return;
       }
-      var settings = context.RequestServices.GetRequiredService<WorkspaceOptions>();
       if (settings.Identity.Access is not null
           && context.Request.Path.StartsWithSegments("/api/runtime"))
       {
