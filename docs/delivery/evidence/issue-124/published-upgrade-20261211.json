@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "repository": {
+    "fullName": "juangcarmona/lighthouse-control-center",
+    "id": 1425429121
+  },
+  "base": "2c0c1e89023de42bdf6576848f2dcbcce4498791",
+  "packages": [
+    {
+      "name": "@juangcarmona/lighthouse",
+      "version": "0.15.2",
+      "gitHead": "2154ba8f72ef8fbe9352c9d0a11353471829114c",
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/@juangcarmona/lighthouse/-/lighthouse-0.15.2.tgz",
+      "integrity": "sha512-55OjnK6wAdIFChdOpKeRhq29KBMjRH2BwmhJ0fafnR2FygsHZiTO4JZVwZLaK56XoHhijs8CxTobKSc7UOOBmA==",
+      "recomputedIntegrityMatches": true
+    },
+    {
+      "name": "@juangcarmona/lighthouse-sdlc",
+      "version": "0.34.0",
+      "gitHead": "2154ba8f72ef8fbe9352c9d0a11353471829114c",
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/@juangcarmona/lighthouse-sdlc/-/lighthouse-sdlc-0.34.0.tgz",
+      "integrity": "sha512-E8a1CtFiAlQOlu/UqRMZtNzNNNraqnBeomEWjicoYuyfvGhyEPFSlNKu/YgRrzHDQnXbE83ObPfNkWBcqwWtzA==",
+      "recomputedIntegrityMatches": true
+    },
+    {
+      "name": "@juangcarmona/lighthouse-ui",
+      "version": "0.2.2",
+      "gitHead": "e13d3f5434ae63a99724a9c54e4e63e1e3e68d09",
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/@juangcarmona/lighthouse-ui/-/lighthouse-ui-0.2.2.tgz",
+      "integrity": "sha512-vu+3epMbouhxsCnAfC4mlvL9WqSeNiWYJ7bVNDJGliZqQjP9kBfzqi4M04J7PrldXAHAJiTNB733E0VfILmgLQ==",
+      "recomputedIntegrityMatches": true
+    }
+  ],
+  "catalog": {
+    "source": {
+      "repository": "https://github.com/juangcarmona/skills",
+      "repositoryId": 1480468681,
+      "revision": "9e712556cf157527961038f8962f81e909df1c44"
+    },
+    "methods": 18,
+    "verifiedResources": 70,
+    "MITLicenses": 18
+  },
+  "workflowCompiler": "gh-aw 0.93.2",
+  "workflowSource": "2154ba8f72ef8fbe9352c9d0a11353471829114c",
+  "preservedControls": {
+    "changes": [
+      {
+        "file": ".github/workflows/lighthouse-sdlc-router.yml",
+        "artifact": "[\"jobs\",\"dispatch\",\"steps\"]:${{ steps.request.outputs.artifact }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-router.yml",
+        "schedule": "*/5 * * * *"
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-unattended.yml",
+        "artifact": "[\"jobs\",\"deliver\",\"steps\"]:lighthouse-unattended-${{ github.run_id }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-unattended.yml",
+        "artifact": "[\"jobs\",\"deliver\",\"steps\"]:lighthouse-unattended-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-triage.md",
+        "artifact": "[\"post-steps\"]:lighthouse-result-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-triage.md",
+        "artifact": "[\"jobs\",\"prepare\",\"steps\"]:lighthouse-input-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-refine.md",
+        "artifact": "[\"post-steps\"]:lighthouse-result-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-refine.md",
+        "artifact": "[\"jobs\",\"prepare\",\"steps\"]:lighthouse-input-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-propose.md",
+        "artifact": "[\"post-steps\"]:lighthouse-result-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-propose.md",
+        "artifact": "[\"jobs\",\"prepare\",\"steps\"]:lighthouse-input-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-implement.md",
+        "artifact": "[\"post-steps\"]:lighthouse-implement-result-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-implement.md",
+        "artifact": "[\"post-steps\"]:implementation-evidence-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 30
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-implement.md",
+        "artifact": "[\"jobs\",\"prepare\",\"steps\"]:lighthouse-implement-input-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-implement.md",
+        "artifact": "[\"jobs\",\"publish\",\"steps\"]:lighthouse-implement-publication-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-integrate.md",
+        "artifact": "[\"post-steps\"]:lighthouse-result-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-integrate.md",
+        "artifact": "[\"jobs\",\"prepare\",\"steps\"]:lighthouse-input-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-integrate.md",
+        "artifact": "[\"jobs\",\"publish\",\"steps\"]:lighthouse-completion-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 30
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-review.md",
+        "artifact": "[\"post-steps\"]:lighthouse-result-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-review.md",
+        "artifact": "[\"jobs\",\"prepare\",\"steps\"]:lighthouse-input-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-review.md",
+        "artifact": "[\"jobs\",\"prepare\",\"steps\"]:lighthouse-admission-signal-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-review.md",
+        "artifact": "[\"jobs\",\"publish\",\"steps\"]:lighthouse-completion-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 30
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-apply-review.md",
+        "artifact": "[\"post-steps\"]:lighthouse-${{ needs.prepare.outputs.artifact_prefix }}result-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-apply-review.md",
+        "artifact": "[\"post-steps\"]:implementation-evidence-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 30
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-apply-review.md",
+        "artifact": "[\"jobs\",\"prepare\",\"steps\"]:lighthouse-${{ steps.prepare.outputs.artifact_prefix }}input-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      },
+      {
+        "file": ".github/workflows/lighthouse-sdlc-apply-review.md",
+        "artifact": "[\"jobs\",\"publish\",\"steps\"]:lighthouse-implement-publication-${{ inputs.issue }}-${{ github.run_attempt }}",
+        "upstream": 90,
+        "preserved": 14
+      }
+    ],
+    "issueControl": {
+      "schemaVersion": 1,
+      "contractVersion": 1,
+      "routerDigest": "8446885edf9114d90ff7472dde335cca0da4ae7b3905b63b7f5c2f9283e63764",
+      "stages": [
+        "triage",
+        "refine",
+        "propose",
+        "implement",
+        "integrate",
+        "review"
+      ],
+      "autoImplement": true,
+      "completionEnabled": true,
+      "productChangeEnabled": false,
+      "backgroundWorkflows": [
+        "lighthouse-sdlc-unattended.yml"
+      ]
+    }
+  },
+  "labelsCapability": {
+    "version": 5,
+    "created": [
+      "lighthouse:budget-exceeded"
+    ],
+    "modified": [],
+    "deleted": []
+  },
+  "localRuntime": {
+    "dotnetSdk": "10.0.116",
+    "dotnetRuntime": "10.0.16",
+    "aspnetRuntime": "10.0.16"
+  },
+  "sourceComparison": {
+    "packages": [
+      {
+        "package": "@juangcarmona/lighthouse",
+        "matchingSourceFiles": 101,
+        "different": [],
+        "missing": []
+      },
+      {
+        "package": "@juangcarmona/lighthouse-sdlc",
+        "matchingSourceFiles": 352,
+        "different": [],
+        "missing": []
+      },
+      {
+        "package": "@juangcarmona/lighthouse-ui",
+        "matchingSourceFiles": 9,
+        "different": [],
+        "missing": []
+      }
+    ],
+    "canonicalSkillResources": 70
+  },
+  "npmAudit": {
+    "identicalToPriorCandidate": true,
+    "vulnerabilities": {
+      "info": 0,
+      "low": 5,
+      "moderate": 2,
+      "high": 2,
+      "critical": 2,
+      "total": 11
+    }
+  },
+  "automationVariables": {
+    "LIGHTHOUSE_AUTOMATION_ENABLED": "false",
+    "LIGHTHOUSE_MAINTENANCE_ENABLED": "false",
+    "LIGHTHOUSE_RECOVERY_ENABLED": "true"
+  },
+  "githubProfileObservation": {
+    "status": "passed",
+    "checkedAt": "2026-12-11T19:38:24.912Z",
+    "controls": [
+      {
+        "id": "repository.has_issues",
+        "status": "passed"
+      },
+      {
+        "id": "repository.has_discussions",
+        "status": "passed"
+      },
+      {
+        "id": "repository.is_template",
+        "status": "passed"
+      },
+      {
+        "id": "repository.allow_squash_merge",
+        "status": "passed"
+      },
+      {
+        "id": "repository.allow_merge_commit",
+        "status": "passed",
+        "reason": "Preserve the existing merge strategy while open work is in progress; squash remains available."
+      },
+      {
+        "id": "repository.allow_rebase_merge",
+        "status": "passed",
+        "reason": "Preserve the existing integration options while open work is in progress."
+      },
+      {
+        "id": "repository.squash_merge_commit_title",
+        "status": "passed"
+      },
+      {
+        "id": "repository.squash_merge_commit_message",
+        "status": "passed"
+      },
+      {
+        "id": "repository.allow_auto_merge",
+        "status": "passed"
+      },
+      {
+        "id": "repository.allow_update_branch",
+        "status": "passed"
+      },
+      {
+        "id": "repository.delete_branch_on_merge",
+        "status": "passed"
+      },
+      {
+        "id": "repository.web_commit_signoff_required",
+        "status": "passed"
+      },
+      {
+        "id": "actions.workflow",
+        "status": "excepted",
+        "reason": "Actions publishes bot PRs. The owner reviews them; Lighthouse verifies the approved commit and required checks before merge."
+      },
+      {
+        "id": "actions.forkApproval",
+        "status": "passed"
+      },
+      {
+        "id": "security.alerts",
+        "status": "passed"
+      },
+      {
+        "id": "security.updates",
+        "status": "passed"
+      },
+      {
+        "id": "security.secret_scanning",
+        "status": "passed"
+      },
+      {
+        "id": "security.secret_scanning_push_protection",
+        "status": "passed"
+      },
+      {
+        "id": "releases.immutable",
+        "status": "excepted",
+        "reason": "No validated draft-and-attach release publisher is configured for this repository."
+      },
+      {
+        "id": "intake",
+        "status": "passed"
+      },
+      {
+        "id": "rules.main",
+        "status": "passed"
+      },
+      {
+        "id": "rules.evidence",
+        "status": "passed"
+      }
+    ]
+  },
+  "runnerObservation": {
+    "runners": [
+      {
+        "id": 21,
+        "name": "bastion-01",
+        "status": "online",
+        "busy": false,
+        "labels": [
+          {
+            "id": 0,
+            "name": "self-hosted",
+            "type": "read-only"
+          },
+          {
+            "id": 0,
+            "name": "Linux",
+            "type": "read-only"
+          },
+          {
+            "id": 0,
+            "name": "X64",
+            "type": "read-only"
+          },
+          {
+            "id": 0,
+            "name": "lighthouse-sdlc",
+            "type": "custom"
+          },
+          {
+            "id": 0,
+            "name": "bastion",
+            "type": "custom"
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "name": "bastion-sofa-gh-aw",
+        "status": "offline",
+        "busy": false,
+        "labels": [
+          {
+            "id": 0,
+            "name": "self-hosted",
+            "type": "read-only"
+          },
+          {
+            "id": 0,
+            "name": "Linux",
+            "type": "read-only"
+          },
+          {
+            "id": 0,
+            "name": "X64",
+            "type": "read-only"
+          },
+          {
+            "id": 0,
+            "name": "lighthouse-workflow",
+            "type": "custom"
+          }
+        ]
+      }
+    ]
+  },
+  "queuedSourceRuns": 0
+}
