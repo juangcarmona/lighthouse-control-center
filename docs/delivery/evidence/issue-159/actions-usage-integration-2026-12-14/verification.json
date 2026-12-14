@@ -1,0 +1,221 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "issue": 159,
+  "pullRequest": 200,
+  "testedSourceHead": "2a310907cd23258a5eb2b106ad4bc68ca86567aa",
+  "mergeCommit": "380c14b466ab91cd52c3f9caf9c97e819d2c29f4",
+  "citationRefreshCommit": "2a310907cd23258a5eb2b106ad4bc68ca86567aa",
+  "mergedReviewedBaseline": "f177b5f95142aaa618b0664ef62203d01366a2cf",
+  "previousPR200EvidenceHead": "df794151f49b496fa2f97b188a284dcca88701b9",
+  "fixtureOnly": true,
+  "connectedAppAcceptance": "pending",
+  "exactHeadRemoteCi": "pending",
+  "deployment": "not performed",
+  "productShape": {
+    "ownerCliRefreshedReferences": 9,
+    "proposalReferenceCount": 13,
+    "proposalCurrentReferences": 13,
+    "modelChanged": false,
+    "repositoryWideCitationCount": 399,
+    "repositoryWideStaleCitationCount": 96,
+    "previousHistoricalStaleReceiptPreserved": true,
+    "baselineStaleCountPreserved": 96
+  },
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "pathPrefix": "/home/juan/.npm/_npx/010ee680b2e968d8/node_modules/.bin",
+    "privateTempRoot": "/tmp/lcc-159-verify.s7rTdd",
+    "privateTempRootMode": "0700"
+  },
+  "checks": {
+    "focusedDotnet": {
+      "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --filter 'FullyQualifiedName~IssueContextTests|FullyQualifiedName~ActionsUsageTests' --verbosity minimal",
+      "exitCode": 0,
+      "passed": 26,
+      "failed": 0,
+      "log": "not retained; command output reported 26/26"
+    },
+    "initialFullVerify": {
+      "exitCode": 1,
+      "reason": "pre-existing installed @juangcarmona/lighthouse-ui 0.2.1 did not match package/lock 0.2.2; design-contract Node test failed before later verify stages"
+    },
+    "npmCi": {
+      "exitCode": 0,
+      "packagesAdded": 461,
+      "auditVulnerabilities": 0,
+      "sourceOrLockChanged": false
+    },
+    "fullVerifyAfterNpmCi": {
+      "exitCode": 0,
+      "documentationLint": "passed",
+      "nodeTests": "162/162",
+      "dotnetRuntimeTests": "38/38",
+      "dotnetWebTests": "402/402",
+      "playwrightTests": "223/223",
+      "productShapeWarnings": 4,
+      "productCitations": "303 current, 96 stale of 399",
+      "dotnetSkipped": 0,
+      "playwrightSkipped": 0
+    },
+    "explicitVisual": {
+      "command": "npm run test:visual",
+      "exitCode": 0,
+      "passed": 50,
+      "failed": 0,
+      "runCount": 1
+    },
+    "impeccable": {
+      "packageVersion": "4.10.0",
+      "engineVersion": "0.1.27",
+      "engineSha256": "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd",
+      "changedFilesScan": "exit 0, no findings",
+      "healthPagesScan": "exit 2; 1 primary existing undersized-ui-text finding (10px Control Center text) and 1 repeating-gradient advisory; /tokens.css unresolved, color/custom-property checks incomplete; findings not changed"
+    }
+  },
+  "captureMethod": {
+    "fixture": "repository-owned Actions usage browser fixture with intercepted example/repository demo API responses",
+    "providerCalls": false,
+    "originalFullPageScrollY": {
+      "1440": 939,
+      "390": 1823
+    },
+    "correction": "supplemental full-page capture scrolled to (0,0) and waited one animation frame; supplemental viewport capture placed Actions panel in view",
+    "sourceOrTestChangesForCorrection": false,
+    "review": "coordinating-agent inspection: all 8 supplementals showed header and panel visible/readable/contained in desktop/narrow and light/dark; not maintainer product-visual acceptance"
+  },
+  "logs": [
+    {
+      "name": "initial-full-verify",
+      "path": "/tmp/lcc-159-verify.s7rTdd/npm-verify.log",
+      "command": "npm run verify",
+      "exitCode": 1,
+      "result": "failed",
+      "sha256": "71d2e6a55c7cd8a629bfe76e8a2a8ef78f2f70a8310a6342cb001aaceeec6027"
+    },
+    {
+      "name": "npm-ci",
+      "path": "/tmp/lcc-159-verify.s7rTdd/npm-ci.log",
+      "command": "npm ci",
+      "exitCode": 0,
+      "result": "passed",
+      "sha256": "859a8bc0f4ffb5a4cf46c59a62d3e22c4a0dea93d44ef7b2446e03ba9b223fee"
+    },
+    {
+      "name": "full-verify-after-npm-ci",
+      "path": "/tmp/lcc-159-verify.s7rTdd/npm-verify-post-ci.log",
+      "command": "npm run verify",
+      "exitCode": 0,
+      "result": "passed",
+      "sha256": "2f1fae57c09fb5e1b360dcb1d0182dfb906adb745c7a6c70b17e85ae89aec560"
+    },
+    {
+      "name": "explicit-visual",
+      "path": "/tmp/lcc-159-verify.s7rTdd/npm-test-visual.log",
+      "command": "npm run test:visual",
+      "exitCode": 0,
+      "result": "passed",
+      "sha256": "38fd2fcc7593de91061de255d2b6fa15d4901849ad75b13e1b11438c51f52075"
+    },
+    {
+      "name": "impeccable-changed-files",
+      "path": "/tmp/lcc-159-verify.s7rTdd/impeccable-detect.json",
+      "command": "impeccable detect --json --changed",
+      "exitCode": 0,
+      "result": "no-findings",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "impeccable-health-pages",
+      "path": "/tmp/lcc-159-verify.s7rTdd/impeccable-health.json",
+      "command": "impeccable detect --json --changed src/web/public/health.html src/web/public/health.css src/web/public/health.js",
+      "exitCode": 2,
+      "result": "advisory-findings",
+      "sha256": "71d3d3abca79130ac33e4e7396a95e08f9221f202f8c701417b90d9bd66b9975"
+    },
+    {
+      "name": "impeccable-changed-files-stderr",
+      "path": "/tmp/lcc-159-verify.s7rTdd/impeccable-detect.stderr",
+      "command": "stderr for impeccable changed-files scan",
+      "exitCode": 0,
+      "result": "empty",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "impeccable-health-pages-stderr",
+      "path": "/tmp/lcc-159-verify.s7rTdd/impeccable-health.stderr",
+      "command": "stderr for impeccable health-pages scan",
+      "exitCode": 0,
+      "result": "warning-present",
+      "sha256": "ba698e4c18ea443fef8b8b1be411019c60890b4c729ddbce2dd4703793620f46"
+    }
+  ],
+  "images": [
+    {
+      "group": "original",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/original-fullpage/actions-usage-1440-light.png",
+      "sha256": "abe44b75a64aabfd836d23d6cc22d8d6ad9e89772c21500bc118bbb5e834736c"
+    },
+    {
+      "group": "original",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/original-fullpage/actions-usage-1440-dark.png",
+      "sha256": "a2f9e0c727f9c9d73801221118d09e5ec2cc8d105be741c2a6df3f0fc3db3e2d"
+    },
+    {
+      "group": "original",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/original-fullpage/actions-usage-390-light.png",
+      "sha256": "f6c4edc52ff0867ac7e47926855cab19f3bd83802c854272c807ac3203630d07"
+    },
+    {
+      "group": "original",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/original-fullpage/actions-usage-390-dark.png",
+      "sha256": "1b3aece48c6008470d7446abbf15d539734afd61bd87fd9570858951a9b1fddd"
+    },
+    {
+      "group": "supplemental-fullpage-top",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/supplemental-fullpage-top/actions-usage-1440-light-top-full.png",
+      "sha256": "70189c099ebf298b33c956be36fb4b16fea840795afc4ad0890326fdd28eccb2"
+    },
+    {
+      "group": "supplemental-fullpage-top",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/supplemental-fullpage-top/actions-usage-1440-dark-top-full.png",
+      "sha256": "c2787fd9c868497c1ffbc4532cc7f9e45cdfe712dc7f7743515f5e94283840d1"
+    },
+    {
+      "group": "supplemental-fullpage-top",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/supplemental-fullpage-top/actions-usage-390-light-top-full.png",
+      "sha256": "30dcee00c77195b80aff7088f1de2f3131d87df2eff4caf4d4ac34ff4a767878"
+    },
+    {
+      "group": "supplemental-fullpage-top",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/supplemental-fullpage-top/actions-usage-390-dark-top-full.png",
+      "sha256": "48ab929bb5a44190a81883b9aef274477b546908399abb99ba46fe2e45e65940"
+    },
+    {
+      "group": "supplemental-panel-viewport",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/supplemental-panel-viewport/actions-usage-1440-light-panel-viewport.png",
+      "sha256": "9a580205fb443dddffd58c3f074af57be136d26b25c42251e089edb198dfaed5"
+    },
+    {
+      "group": "supplemental-panel-viewport",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/supplemental-panel-viewport/actions-usage-1440-dark-panel-viewport.png",
+      "sha256": "52c607808314932094042337aeaaa15d86c0eef1149e45f0eac979e57d44e82c"
+    },
+    {
+      "group": "supplemental-panel-viewport",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/supplemental-panel-viewport/actions-usage-390-light-panel-viewport.png",
+      "sha256": "7bec014876cd057f9f8f80a14f2c468bbbd3ff9c0f3e06331e1a7008299a0b84"
+    },
+    {
+      "group": "supplemental-panel-viewport",
+      "path": "docs/delivery/evidence/issue-159/actions-usage-integration-2026-12-14/screens/supplemental-panel-viewport/actions-usage-390-dark-panel-viewport.png",
+      "sha256": "5ed329b9b824a34f4036c9fbf8f351798f0741674627571b98b8b74b43ea2448"
+    }
+  ],
+  "limitations": [
+    "No connected GitHub App or billing reads were performed.",
+    "Fixture screenshots demonstrate local presentation only; they do not prove source acceptance, complete account usage, cost, deployment, or owner acceptance.",
+    "Exact-head remote CI remains pending."
+  ]
+}
