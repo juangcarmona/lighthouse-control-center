@@ -41,7 +41,7 @@
     },
     {
       "name": "Sol isolated public-GET boundary diagnostic",
-      "result": "IssueEffectsRequireOwnerSessionAndCsrfBeforeAnySourceRequest passed 1/1 without a fix. Diagnostic receipt: /tmp/lcc-156-sol-begin.22i5nbly/receipt.json; stdout SHA-256 5db58cc084404573fc61726fa19c25a331e36fe919491a8eb77eefaba437b062. Separate public GET diagnostic: /tmp/lcc-156-sol-diag.9wmi8_9v/receipt.json; no fix or cause is claimed."
+      "result": "IssueEffectsRequireOwnerSessionAndCsrfBeforeAnySourceRequest (an owner Begin case) passed 1/1 without a fix. Diagnostic receipt: /tmp/lcc-156-sol-begin.22i5nbly/receipt.json; stdout SHA-256 5db58cc084404573fc61726fa19c25a331e36fe919491a8eb77eefaba437b062. The separate public GET diagnostic showed that the public GET path does not call Begin: /tmp/lcc-156-sol-diag.9wmi8_9v/receipt.json. No cause or fix is claimed."
     },
     {
       "name": "focused .NET group rerun",
@@ -56,7 +56,7 @@
       "name": "Impeccable explicit health-surface detection",
       "command": "detect --json src/web/public/health.html src/web/public/health.js src/web/public/health.css",
       "binary": "/home/juan/.npm/_npx/2660fc27213f0d00/node_modules/@impeccable/cli-linux-x64/bin/impeccable",
-      "binarySha256": "41d66e945bcdfc560005b61ad0b6b2312b124039262f2e63322ef2709ccfd",
+      "binarySha256": "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd",
       "result": "exit 2; not a pass. Found a primary undersized-ui-text advisory for 10px text and a repeating-gradient-stripes advisory. The detector could not resolve linked /tokens.css from src/web/public, so color/custom-property checks are incomplete. No source change was made.",
       "logDirectory": "/tmp/lcc-156-impeccable.Fw7X7O",
       "stdoutSha256": "6331eef9aaa0290210d3dacc4a3e38795b0925f49892dd50bebf92ab70b3056a",
@@ -78,11 +78,11 @@
       "stdoutSha256": "848e36e609a1c79603ced9572bc4dad5216bb2c1a04825e8a6403dd95397a5c0",
       "stderrSha256": "6bf7f94f5980098e7de4ed02b4b963a1178022169fbdaf7a4b81c852904e3d04",
       "exitCodeFileSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
-      "runtimeEnvironmentProvenance": "SOFA_TEST_DATABASE and SOFA_RUNTIME_TEST_SCOPE were not explicitly unset and were not inspected. No shared-database qualification is claimed."
+      "runtimeEnvironmentProvenance": "SOFA_TEST_DATABASE and SOFA_RUNTIME_TEST_SCOPE were not explicitly unset; a post-run environment probe found both absent but cannot establish their state when the test command started. No shared-database qualification is claimed."
     }
   ],
   "visualEvidence": {
-    "classification": "Fixture-only partial-coverage history. These captures show the changed coverage surface; they do not prove actual App or connected-account artifact acceptance.",
+    "classification": "Synthetic exact-attempt coverage panel captures. They show the current coverage facet, not historical trend or actual App/connected-account artifact acceptance.",
     "captures": [
       {
         "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-dark.png",
@@ -101,7 +101,7 @@
         "sha256": "494113fe6ad15dfa43a2c2e0f526fb0b41faac48b3c03901bafacb88a9fc9015"
       }
     ],
-    "reviewedObservation": "The four light/dark desktop/narrow captures show 82.5% (165/200), source/tested revisions, and the 42/2 scope/informational indicators legibly."
+    "reviewedObservation": "The four light/dark desktop/narrow captures show 82.5% (165/200), source/tested revisions, and the 42/2 scope/informational indicators legibly. Fresh visual-run captures reproduce these existing evidence blobs byte-for-byte; the historical tracked screenshots were preserved without duplication."
   },
   "remainingGates": [
     "Keep PR #283 Draft. Actual App acceptance and authoritative artifact-to-tested-revision/run mapping remain pending.",
