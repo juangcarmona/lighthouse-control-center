@@ -40,6 +40,10 @@
     "secretScan": { "result": "passed", "leaks": 0 },
     "impeccableDetector": {
       "result": "warnings",
+      "exitCode": 2,
+      "cliVersion": "4.10.0",
+      "engineVersion": "0.1.27",
+      "engineSha256": "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd",
       "findings": [
         { "file": "src/web/public/app.css", "line": 271, "rule": "border-accent-on-rounded" },
         { "file": "src/web/public/app.css", "line": 305, "rule": "side-tab" },
@@ -52,7 +56,16 @@
       "result": "passed before this UI correction",
       "summary": "The complete npm verify suite passed on the pre-fix stacked source. This result is not claimed for testedSource."
     },
-    "remoteCi": "pending exact-head publication by repository owner"
+    "remoteCi": "pending exact-head publication by the authorized coordinating agent"
+  },
+  "visualApproval": {
+    "approvedSource": "516a8d21a5eeb5eec0671490365a4c4cf78f644a",
+    "trackerId": 7682410403,
+    "scope": "the approved identity assets and presented visual surfaces",
+    "approvedAssetsAndDraftEvidenceRemainByteIdentical": true,
+    "responsiveCorrectionSource": "71ecb790020158f3a22e0a91dfc29817e1176a79",
+    "responsiveCorrectionReview": "accepted by root and Sol",
+    "finalExactHeadCi": "pending"
   },
   "screenshots": [
     { "file": "screens/preview-shell-light-1440.png", "sha256": "a63d015a1b01fc4e9708b2d01afc1dbe726c0568865c4fb3492ee5b08bbf0acd" },
@@ -67,6 +80,6 @@
   "scopeLimits": [
     "The previous approved draft evidence and all approved asset bytes were preserved unchanged.",
     "This is local source and browser evidence only; no push, deployment, provider invocation, or live-host acceptance is asserted.",
-    "Maintainer visual acceptance and exact-head remote CI remain pending."
+    "The existing approval for source 516a identity assets and presented surfaces remains in force. Final exact-head remote CI remains pending."
   ]
 }
