@@ -21,8 +21,8 @@ Expose a bounded snapshot on explicit request, not fleet-wide automatic collecti
 - Return each measure with its own availability, source, unit, definition, scope and observation time. Artifact bytes exclude expired records; malformed values prevent an exact total. Cache freshness is approximate (GitHub refreshes about every five minutes), not a billing period.
 - Billing remains unsupported because this increment has no verified Plan authority or repository attribution. Public/private visibility and self-hosted labels are explanatory facts, not billing rates; neither duration nor zero reported billing proves zero host or model cost.
 - Keep display data in memory only. Retain stale measures with original times only after a successful, scope-validated usage response confirms current Actions-read authority. Distinguish unverified authority from content-read failures; failed authority checks, unconfirmed responses, explicit authority loss or changed account clear the old usage sample. Do not introduce synthetic trends without retained comparable samples.
-<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:00496ba5f763ca6f4062a45e000bda8fb429cfd674b0e638cd59fb3858449130" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ## Risks / Trade-offs
 

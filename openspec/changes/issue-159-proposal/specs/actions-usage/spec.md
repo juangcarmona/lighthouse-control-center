@@ -22,7 +22,7 @@ Actions usage SHALL require current connected-user repository Actions-read autho
 ### Requirement: Execution intervals are not billing
 
 Job duration SHALL use valid completed source intervals in seconds. Attempt elapsed span SHALL require complete known job intervals. Billing minutes and cost SHALL remain unknown unless separately authorized attributable GitHub reports exist. Public, private and self-hosted semantics MUST NOT imply host or model-provider cost.
-<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:00496ba5f763ca6f4062a45e000bda8fb429cfd674b0e638cd59fb3858449130" -->
+<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
 
 #### Scenario: Parallel jobs and self-hosted work
 
@@ -38,7 +38,7 @@ Job duration SHALL use valid completed source intervals in seconds. Attempt elap
 ### Requirement: Bounded storage and coverage
 
 Cache and artifact observations SHALL show bytes and separate coverage. Expired artifacts MUST NOT inflate active listed bytes. Incomplete pagination, malformed records, denied permissions and unsupported sources MUST remain explicit rather than becoming exact repository totals.
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Partial artifacts and expiry
 
@@ -53,7 +53,7 @@ Cache and artifact observations SHALL show bytes and separate coverage. Expired 
 ### Requirement: Safe stale inspection and drill-down
 
 Usage SHALL expose fixed repository/run source links and retain original observation times when failed content refresh leaves stale evidence only with current authority verified. Lost or unverified authority SHALL clear affected evidence. History SHALL remain unavailable without retained comparable samples and definitions.
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Stale storage sample
 

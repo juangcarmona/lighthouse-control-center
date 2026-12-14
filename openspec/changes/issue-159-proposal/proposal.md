@@ -31,8 +31,8 @@ None. The existing `factory-overview` describes the latest-run overview, not sto
 Reuse the authenticated Workspace source transport, repository permission checks and Health presentation. Add a query adapter and focused source/browser tests; no dependencies, permission expansion, persistence or source mutations.
 
 This implements the existing applied `chg-authenticated-operations-001` and `chg-lcc-evolution-001` intent, not a Product Change. Product dependencies are FR-PROJECT-HEALTH, FR-RUNTIME-HEALTH and BR-EXPLAINABLE-SIGNALS.
-<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:00496ba5f763ca6f4062a45e000bda8fb429cfd674b0e638cd59fb3858449130" -->
+<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
 <!-- pdac:cite id="FR-RUNTIME-HEALTH" digest="sha256:f13856de8700ab35a6cca5fd6297e25a07719aa44f55f783d4079988eb535d7e" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 Impact traversal checked UC-INSPECT-PROJECT-SIGNAL, runtime observations and source authority. Configuration drift, interventions, capacity defaults and provider administration are neighbours left unchanged: no baseline, threshold, action or resource allocation is introduced. #54 supplies the existing Health detail; #57 inventory remains separate. Connected-user acceptance, independent host checks, forge CI and owner visual publication acceptance follow this candidate and are not claimed here.
