@@ -1,0 +1,157 @@
+{
+  "scope": {
+    "repository": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121,
+    "issue": 123,
+    "issueStateAtPreflight": "OPEN",
+    "issueTitleAtPreflight": "Adopt Lighthouse identity and a Loira-inspired bench banner",
+    "duplicateOpenPullRequestAtPreflight": false,
+    "baseRevision": "f79343aaee6643eebc16835cb4780e484a46c046",
+    "baseTree": "verified origin/main at task start",
+    "status": "local review candidate; no push or publication"
+  },
+  "implementation": {
+    "summary": "Use canonical mark/SVG favicon in host-generated sign-in and access-failure HTML; add exact explicit public .ico and apple-touch-icon routes with packaged existing asset bytes; preserve API error responses and existing 401/403/503 meanings; update asset inventory and tests.",
+    "identityExportsChanged": false,
+    "socialPreviewOrSettingsChanged": false,
+    "manifestOrPwaClaimAdded": false,
+    "productBaselineChanged": false,
+    "liveProviderOrAuthenticationOperation": false
+  },
+  "verification": {
+    "toolchain": {
+      "node": "24.22.3",
+      "npm": "11.19.1",
+      "dotnet": "10.x",
+      "playwright": "1.64.1"
+    },
+    "finalCommand": "npm run verify",
+    "result": "passed",
+    "suites": {
+      "docsLint": "passed; 541 Markdown files",
+      "node": "162 passed",
+      "securityAndRepositoryScans": "passed",
+      "productAndArchitecture": "passed with existing citation warnings",
+      "dotnetRuntime": "38 passed",
+      "dotnetWeb": "387 passed",
+      "playwright": "204 passed"
+    },
+    "earlierRun": {
+      "result": "failed: 202 passed, 2 failed of 204",
+      "reason": "Existing dashboard test selected an ambiguous link[rel=icon] after candidate added separate ICO and retained SVG declarations."
+    },
+    "correction": {
+      "result": "fixed test to assert ICO, SVG, and touch links by exact format; focused dashboard cases 2/2 passed; final full npm run verify passed."
+    },
+    "productDoctor": {
+      "documents": "83 current; 73 bound, 10 exempt, 0 unclassified",
+      "citations": "386 total; 290 current, 96 stale, 0 tampered, 0 unresolved",
+      "action": "Existing unrelated stale citations preserved; no product baseline edits."
+    },
+    "focusedIdentity": {
+      "node": "tests/web.test.mjs 4/4 passed",
+      "dotnet": "OwnerBoundaryTests 29/29 passed"
+    },
+    "localHost": {
+      "origin": "https://127.0.0.1:51371",
+      "route": "/workspace?view=board",
+      "status": 401,
+      "contentType": "text/html; charset=utf-8",
+      "apiSession": "401, empty body, no content type",
+      "publicAssets": "favicon.ico image/x-icon exact existing bytes; apple-touch-icon.png image/png exact existing bytes; anonymous requests only",
+      "externalRequests": "blocked; no real provider or credential read"
+    },
+    "renderedEvidence": {
+      "identityPreview": "six shell combinations: light/dark/system × 1440/390; accessibility, focus and overflow assertions passed; native icon gallery captured",
+      "actualHostAccessFailure": "four previews: light/dark × 1280×900/390×844; correct access-failure content and no horizontal overflow",
+      "visualReview": "root inspected four actual-host previews and native icon gallery; publication acceptance remains pending"
+    },
+    "impeccableDetector": {
+      "result": "warnings; exit code 2",
+      "findings": [
+        "Static preview references /tokens.css, /app.css, /identity.css that detector cannot resolve from that HTML file, so stylesheet analysis is incomplete.",
+        "Flat heading hierarchy in identity review preview.",
+        "Existing small brand text and 11px body text on workspace index."
+      ],
+      "action": "Recorded only; no unrelated layout or design-system expansion."
+    }
+  },
+  "previewFiles": [
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/dark-desktop-access-failure.png",
+      "sha256": "5f813a2e39e88fece4ba5be8ec226fe1cda993679df08435835135313fd84947",
+      "byteLength": 27805
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/dark-narrow-access-failure.png",
+      "sha256": "2c068fa1c6ade680b089efc1dd8bb64be880779d7b4ce1f71b1f08941328fc2c",
+      "byteLength": 23437
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/identity-board.png",
+      "sha256": "dfd4045fe0fe4e87b78768c59a3f55404a547210f6bf25fd8933adbac155c89b",
+      "byteLength": 1172054
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/light-desktop-access-failure.png",
+      "sha256": "7d77dbc70e32e7474e32b20ee9ba99a41e9d0ec86b40c2424a38f1622201de5a",
+      "byteLength": 27220
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/light-narrow-access-failure.png",
+      "sha256": "b86b45ac7848f6f25fc088ca545a83a86ac27efead5bac246eccee2d9ef2a4f0",
+      "byteLength": 23504
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/native-icon-gallery.png",
+      "sha256": "e289e1516cc3d4e6a07513d0fce25b28ffbb939c90371863ffd29fba62cb1ed8",
+      "byteLength": 25689
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/readme-banner.png",
+      "sha256": "f8da361f5f072ae181807fb2b6a38e5bd35b2aee2a1145bc29d5b1bae1b0581f",
+      "byteLength": 586563
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/shell-dark-1440.png",
+      "sha256": "f71b0fa7a27ee0f62793929b897600b1c0898629b4741280a83c199dea61d9cc",
+      "byteLength": 88026
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/shell-dark-390.png",
+      "sha256": "2bb978f08e8428780c793efe03173081300a24de9f6eea089c3daa350e6b47d8",
+      "byteLength": 80889
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/shell-light-1440.png",
+      "sha256": "cbcf65febda3944558ef3cb11ae711f07fb276fb9130253f4b4f6c90d1c722c5",
+      "byteLength": 87130
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/shell-light-390.png",
+      "sha256": "08e6f96153ab67533bf9ef010555d0cbba417498513ec5b7d0dfe7b8038bdf8f",
+      "byteLength": 79804
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/shell-system-1440.png",
+      "sha256": "fffe14fbf81c7400b1f17d5eddfe30b39fda1e1a912de33df3ade71a73a71f12",
+      "byteLength": 87135
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/shell-system-390.png",
+      "sha256": "82641c5e2542bc1df459a04ee99ddff510dc8eebbda2c89b9869cb25ceed6f90",
+      "byteLength": 79770
+    },
+    {
+      "path": "docs/delivery/evidence/issue-123/application-identity-draft/previews/social-preview.png",
+      "sha256": "eeac17fab2db3933d25bd11b1e9e6efb219f1657cc77d1653486db14cb6dd791",
+      "byteLength": 550224
+    }
+  ],
+  "acceptance": {
+    "visualPublication": "pending",
+    "merge": "not performed",
+    "deployment": "not performed",
+    "issueClosure": "not performed"
+  }
+}
