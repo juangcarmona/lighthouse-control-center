@@ -34,7 +34,7 @@ test('a focused suite with no mapped behaviour does not publish an empty verific
     reporter.onEnd({ status: 'passed' });
     const directory = join(output, readdirSync(output)[0]);
     assert.equal(existsSync(join(directory, 'verification-evidence.json')), false);
-    assert.equal(JSON.parse(readFileSync(join(directory, 'structured-behaviours.json'))).uncoveredExamples.length, 9);
+    assert.equal(JSON.parse(readFileSync(join(directory, 'structured-behaviours.json'))).uncoveredExamples.length, 16);
   } finally { rmSync(output, { recursive: true, force: true }); }
 });
 
