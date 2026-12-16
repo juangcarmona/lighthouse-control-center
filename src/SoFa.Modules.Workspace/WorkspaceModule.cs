@@ -497,8 +497,17 @@ public static class WorkspaceModule
       var result = await host.Handle(new(record), context.RequestAborted).ConfigureAwait(false);
       if (!ReferenceEquals(sessions.Get(record.Id), record)) return Results.StatusCode(401);
       result = GetHostInventoryHandler.Bound(result);
-      return Results.Json(new { result.Availability, result.ObservedAt, result.RegistrationCount, result.CheckoutCount,
-          result.Complete, result.Observation, result.Reason, providers = LocalProviderInventory.Project(result) },
+      return Results.Json(new
+      {
+        result.Availability,
+        result.ObservedAt,
+        result.RegistrationCount,
+        result.CheckoutCount,
+        result.Complete,
+        result.Observation,
+        result.Reason,
+        providers = LocalProviderInventory.Project(result)
+      },
           statusCode: result.Availability switch { "disconnected" => 401, "busy" => 429, "unavailable" => 503, _ => 200 });
     });
     app.MapGet("/api/runtime/{owner}/{repository}", async (string owner, string repository,
