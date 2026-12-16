@@ -1,0 +1,261 @@
+{
+  "qualification": "bounded-read-only-preview",
+  "observedAtUtc": "2026-12-16T01:57:20Z",
+  "sourceRevision": "13eb688e77d58f0ed6693caace5119adccffa700",
+  "previewOrigin": "https://192.168.0.3:5443",
+  "accessNote": "Private LAN/VPN address; trusted TLS validation enabled.",
+  "service": {
+    "name": "lcc-development-preview-20261216.service",
+    "active": true,
+    "mainPid": 2877843
+  },
+  "artifact": {
+    "assetCount": 38,
+    "moduleSha256": "8c575db510f0eb748dfa16cb30a8ddde7c8ba3f53124d007c9b3dfb6a2cc507d",
+    "assetScope": "35 workspace public assets plus the manifest and two app icons",
+    "assetManifest": [
+      {
+        "path": "account.css",
+        "sha256": "c15d26fc7dca133f7403ff3e3d3f5d8103bfb86cebcb331a0b4cb7a0e7881ce0"
+      },
+      {
+        "path": "account.js",
+        "sha256": "0020154c54298a21f5849d6877e9166a5943d652fb8972bc6cf73fa96d59fd8b"
+      },
+      {
+        "path": "app.css",
+        "sha256": "edd437b766c956c504b508fd3cbd9d4148374843e9fa20f1637a5ac01d704682"
+      },
+      {
+        "path": "app.js",
+        "sha256": "6b4fd72b66c008a3247e1e98ab223baca65cf92835eb600ee5e1acfb6fe0c649"
+      },
+      {
+        "path": "apple-touch-icon.png",
+        "sha256": "2d36d3cc62e9737e715d96cb958a084b870c07729536c393c8ed64aa42df93e6"
+      },
+      {
+        "path": "attention-controls.js",
+        "sha256": "48cf197f7121d129a2cf88c074ef0fd67058ec88ca20f6a5514db8fe3dcafcb2"
+      },
+      {
+        "path": "attention.html",
+        "sha256": "a82eb5badbf83c7d3d8300763945df7563b68564375dbde21af27745f388090f"
+      },
+      {
+        "path": "attention.js",
+        "sha256": "6651b918babd318b37e76d146bc2c59030f526bd2c1296a1fee0659a30b6977d"
+      },
+      {
+        "path": "delivery-comparison.js",
+        "sha256": "d21e36a3d56852bd8a7d5f988e7d417c6ef3939d6e28499f498c8692d3bfc27f"
+      },
+      {
+        "path": "delivery-history.js",
+        "sha256": "d991056696391bf7b32fc82e58eaaacfa7ab036e824bc54d405174475e0380e8"
+      },
+      {
+        "path": "evidence-projections.js",
+        "sha256": "94fca05a63ca55246f93b516d621e0bfbab244e31f388eb373cfc8bbf820f714"
+      },
+      {
+        "path": "factory.css",
+        "sha256": "4ab89e2d9aad2f04c23f79079d6bd9900c35c9d61cdfb33d70afb86f70e9f230"
+      },
+      {
+        "path": "factory.html",
+        "sha256": "a0e8c62f4576b4a8cec018fc9063882ceb9c27624a0349a82245bfb4714ebd23"
+      },
+      {
+        "path": "factory.js",
+        "sha256": "54415acc201989fcaae9e0ab15345588c631e9d0d9bf8f786259498b8228d677"
+      },
+      {
+        "path": "favicon.ico",
+        "sha256": "effa79063cf2e193ab94ed4f8d344abf80871ed2a2b4fd2a917b4c4430e3f7dd"
+      },
+      {
+        "path": "health.css",
+        "sha256": "bfaece9e9db9caa9ec6fd80d1b6e7fcd07112f199aefc8c13e0ba88883fb7552"
+      },
+      {
+        "path": "health.html",
+        "sha256": "5399930ba4c885a13cfb9a275325a466cf20e8ae25173191cb9b10d85d12bc3b"
+      },
+      {
+        "path": "health.js",
+        "sha256": "1fbf71d4f3928dab72f4394a9cdfb6ce9e060ca664933865daa667d945040471"
+      },
+      {
+        "path": "ideas.css",
+        "sha256": "b5aa3364731ccd7f77b4386c08cedac30883907f26c7006ec1cd5099bd3e39f8"
+      },
+      {
+        "path": "ideas.html",
+        "sha256": "904b9f434c11d5e8b610e489cff60dc79e75f5c4505f0f72d725118ba010a479"
+      },
+      {
+        "path": "ideas.js",
+        "sha256": "b439c3901a9920adf9938c9b3b7ca18b343a13bfc85713c6034f70a6ad1bca3d"
+      },
+      {
+        "path": "index.html",
+        "sha256": "4fbf9dd8a74ce11b18aaaf43141d682133dd8a18efc05d53498ad220dce88e8b"
+      },
+      {
+        "path": "issue-actions.js",
+        "sha256": "1e523ee4c9f76549d77d60fc08e60d714d95a4f027f131075c72d3cfc3e17bb8"
+      },
+      {
+        "path": "issue.css",
+        "sha256": "4a4e7409b13168d75341c46bd8b80f79fb3456627b81f4e8ec34462fef69100f"
+      },
+      {
+        "path": "issue.html",
+        "sha256": "a0cbf4392831079268e219a49ed82dbc34b92cc1398b8285ac56fb1b42dc4320"
+      },
+      {
+        "path": "issue.js",
+        "sha256": "eff4937facd08a64107c05ba121a9f24e58dc878accf2bd407e57bb764ed1e35"
+      },
+      {
+        "path": "lighthouse.svg",
+        "sha256": "775e7674efa07f17ac02d10d321bbd591813bc4ba0ddc0c9f26f2eb4a1d42903"
+      },
+      {
+        "path": "markdown.js",
+        "sha256": "51ab11daf59edb32d4b69e8aa768a26cf53cce754eb726264ea1fb34e6b63c2a"
+      },
+      {
+        "path": "practice-history.js",
+        "sha256": "7a39f383692e185f44427d5bd6fe146e79cd4057578b644b222686ea6d23aef3"
+      },
+      {
+        "path": "read-projection-cache.js",
+        "sha256": "4573e01313494fdd7346e9e8feb7a45c4dad9d18c09f69d8f52316bb229c03cf"
+      },
+      {
+        "path": "runtime.css",
+        "sha256": "3f60854e37e1c39b9baf921eb40eefcd7183d8a5dde84361c844cda3519a172c"
+      },
+      {
+        "path": "runtime.html",
+        "sha256": "1a4a61695d649a8437a3141b7bb5d0641509e96beffc3b105099085fabe588d8"
+      },
+      {
+        "path": "runtime.js",
+        "sha256": "62a283d143e690542eb04afbf45268ac77b895f8f553627c73190825983f3c86"
+      },
+      {
+        "path": "tokens.css",
+        "sha256": "031bd3ff360b2953443cb22ad003d1cfedc1abf410aa676a45694fb400d44804"
+      },
+      {
+        "path": "workspace-ui.js",
+        "sha256": "e12c97fd6aba24f3f32b58c37f999f632bc13394eabd75b73eb449a913217b3e"
+      },
+      {
+        "path": "site.webmanifest",
+        "sha256": "246aa70bd8679746827f329b6c450ecb3544bdfb2621c39a07594bb11655644e"
+      },
+      {
+        "path": "icon-192.png",
+        "sha256": "56f1b12edd646fb56a24e298b9a4920b472503c9fa72fecc2199e4051783feb6"
+      },
+      {
+        "path": "icon-512.png",
+        "sha256": "69796357a89f63ab603f22da9b14bce0865c963e9882972ca919c08d7e1fb375"
+      }
+    ]
+  },
+  "http": {
+    "healthLive": 200,
+    "anonymousSession": 401,
+    "anonymousRuntimeHost": 401,
+    "manifest": {
+      "status": 200,
+      "contentType": "application/manifest+json",
+      "cspManifestSrcSelf": true,
+      "browserCdpGetAppManifest": {
+        "urlPresent": true,
+        "dataPresent": true,
+        "parseErrors": []
+      }
+    },
+    "publicIdentityAssets": [
+      {
+        "path": "/site.webmanifest",
+        "anonymousStatus": 200,
+        "contentType": "application/manifest+json",
+        "sha256": "246aa70bd8679746827f329b6c450ecb3544bdfb2621c39a07594bb11655644e",
+        "sourceAndPublishedBytesMatch": true
+      },
+      {
+        "path": "/icon-192.png",
+        "anonymousStatus": 200,
+        "contentType": "image/png",
+        "sha256": "56f1b12edd646fb56a24e298b9a4920b472503c9fa72fecc2199e4051783feb6",
+        "sourceAndPublishedBytesMatch": true
+      },
+      {
+        "path": "/icon-512.png",
+        "anonymousStatus": 200,
+        "contentType": "image/png",
+        "sha256": "69796357a89f63ab603f22da9b14bce0865c963e9882972ca919c08d7e1fb375",
+        "sourceAndPublishedBytesMatch": true
+      }
+    ],
+    "anonymousDenialRecheckedAtUtc": "2026-12-16T01:59:18.589248+00:00"
+  },
+  "authenticatedRead": {
+    "freshSupportedLogin": true,
+    "sessionStatus": 200,
+    "runtimeHostStatus": 200
+  },
+  "runtimeProjection": {
+    "hostAvailability": "available",
+    "complete": false,
+    "registrations": {
+      "count": 4,
+      "available": 4
+    },
+    "providerProjection": {
+      "providerIdentity": "unknown",
+      "hostIdentity": "unknown",
+      "poolIdentity": "unknown",
+      "telemetry": "unknown",
+      "operations": "unsupported",
+      "sourceScope": "configured-local-registration"
+    },
+    "checkouts": [
+      {
+        "availability": "available",
+        "complete": false,
+        "revisionObserved": true,
+        "workflowRefPresent": false,
+        "declaredCliPresent": true,
+        "lockedCliPresent": true,
+        "sdlcVersionPresent": true
+      },
+      {
+        "availability": "available",
+        "complete": false,
+        "revisionObserved": true,
+        "workflowRefPresent": false,
+        "declaredCliPresent": false,
+        "lockedCliPresent": false,
+        "sdlcVersionPresent": false
+      },
+      {
+        "availability": "available",
+        "complete": false,
+        "revisionObserved": true,
+        "workflowRefPresent": false,
+        "declaredCliPresent": true,
+        "lockedCliPresent": true,
+        "sdlcVersionPresent": true
+      }
+    ],
+    "qualificationBoundary": "Read-only source projection only. No provider mutation, capacity inference, or complete host/adoption claim."
+  }
+}
