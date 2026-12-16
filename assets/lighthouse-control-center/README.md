@@ -14,12 +14,12 @@
 
 | Candidate | Dimensions | Intended use |
 | --- | --- | --- |
-| `lighthouse-icon.svg`, `lighthouse-icon-light.svg` | 128 × 128 viewBox | Canonical application marks, theme variants |
+| `lighthouse-icon.svg`, `lighthouse-icon-light.svg` | 128 × 128 viewBox | Canonical application mark sources, theme variants; the dark mark is already used by the workspace shell and generated account/failure pages |
 | `wordmark-dark.svg`, `wordmark-light.svg` | 600 × 128 | Mark plus Control Center wordmark |
 | `mark-transparent.png`, `mark-light-transparent.png` | 512 × 512 RGBA | Transparent outside canonical rounded tile; tile background retained |
-| `favicon.ico` | 16, 32, 48 px | Multi-resolution browser icon, complete canonical geometry |
+| `favicon.ico` | 16, 32, 48 px | Multi-resolution browser fallback, complete canonical geometry; this candidate registers the exact export through explicit public routes |
 | `favicon-16.png`, `favicon-32.png`, `favicon-48.png` | Named pixel sizes | Native-size review and fallback exports |
-| `apple-touch-icon.png` | 180 × 180 | Touch icon candidate |
+| `apple-touch-icon.png` | 180 × 180 | Touch icon export; this candidate registers the exact export through explicit public routes |
 | `icon-192.png`, `icon-512.png` | Named pixel sizes | App icons, purpose `any`, not maskable |
 | `site.webmanifest` | JSON | Candidate name/icon inventory only, not an installed PWA |
 | `bench-banner-edited-v2.png` | 1774 × 887 | Corrected raster source; original composition edit |
@@ -35,15 +35,15 @@ The 2:1 and 1200:630 crops retain the name, left lighthouse, boats and bench. Th
 | --- | --- | --- |
 | Documentation banners | Root, `docs/architecture/` and `docs/product/` READMEs | Approved `readme-banner.png` is referenced; original retained |
 | GitHub social preview | Repository setting, not controlled by tracked source | Maintainer uploads accepted `social-preview.png`; no setting changed here |
-| Observation shell | `src/web/public/index.html`, `app.css`, `app.js` | Local rehearsal uses these exact sources with identity copy/mark substitutions |
-| Historical Node host | `src/web/server.mjs` explicit route map | Register accepted icon routes only in reviewed activation |
-| Supported authenticated host | `WorkspaceModule.cs` route map and generated account HTML | Register accepted assets and align account/header copy after approval; identity/session logic stays unchanged |
-| Admission/error pages | `Identity/OwnerIdentity.cs` page title | Visible title alignment only after approval; no identity-flow changes |
+| Workspace shell | `src/web/public/workspace-ui.js` and `lighthouse.svg`; the static overview and authenticated account view also show the mark | SVG mark and SVG favicon are already active in source; this increment keeps their bytes and shell layout unchanged |
+| Historical Node host | `src/web/server.mjs` explicit route map | This candidate adds only `/favicon.ico` and `/apple-touch-icon.png` from the existing exports |
+| Supported authenticated host | `WorkspaceModule.cs` explicit asset routes and `SoFa.Web.csproj` publish content | This candidate adds the same two named exports to the public allowlist and publish output; no generic static route |
+| Sign-in and access-failure pages | `WorkspaceModule.Html()` and `Identity/OwnerIdentity.cs` | This candidate reuses `/lighthouse.svg`, links the existing ICO and touch exports, and keeps authentication behavior unchanged |
 | Token delivery | `src/SoFa.Web/SoFa.Web.csproj` and host `/tokens.css` | Existing installed package; no edit required |
-| Web manifest / favicon / touch references | None currently registered by these shells | Candidate files only; no PWA, start URL, scope or installability claim |
+| ICO favicon / touch icon | Not routed by either host on the current baseline | This candidate registers the two exact existing exports; app icons and the web manifest remain unreferenced |
 | Legacy artwork | Other files under `assets/` | All preserved; no local candidate selected by filename |
 
-Repository/package/namespace renaming and generated Lighthouse/ProductShape/ArcShape projections are outside this visual increment. The installed ArcShape reader does not embed Markdown images, and the installed ProductShape CLI has no snapshot command; this change adds banners to the canonical Markdown entrypoints without patching generated readers or installed tools. The rehearsal intentionally does not activate candidate assets in either host, including authenticated pages.
+Repository/package/namespace renaming, generated Lighthouse/ProductShape/ArcShape projections, app-icon installation and the GitHub social-preview setting are outside this visual increment. The candidate uses the existing export files, adds explicit browser/touch asset routes and renders host-generated sign-in/access-failure pages for review. The branch remains unpublished; merge/activation and explicit visual acceptance remain separate decisions. It makes no PWA, start URL, scope or installability claim.
 
 ## Reproduce and review
 

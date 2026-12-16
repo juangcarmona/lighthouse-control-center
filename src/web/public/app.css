@@ -616,7 +616,7 @@ h2 { font-size:1rem; }
   .header-identity { display:flex; align-items:center; gap:.25rem; max-width:6.5rem; color:var(--lh-text); font-size:.75rem; }
   .header-identity>svg { width:16px; height:16px; flex:0 0 16px; }
   .header-identity .identity-copy { display:block; }
-  .header-identity strong { max-width:4.5rem; font-size:.6875rem; }
+  .header-identity strong { display:block; max-width:4.5rem; font-size:.6875rem; }
   .header-identity small { display:none; }
 }
 @media(pointer:coarse) {
