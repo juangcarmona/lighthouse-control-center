@@ -12,9 +12,79 @@ const selected = path ? path.slice(1, 3).map(decodeURIComponent).join('/') : nul
 const runId = path?.[3];
 let repositories = new Map(), scope, busy = false, practiceBusy = false, actingUserId, epoch = 0, deadline, sourceVerified = false;
 let deliveryRepositories = [];
+let usage, usageBusy = false, usageAllowed = false, usageController, usageEpoch = 0;
 let fleetFilter = new URL(location.href).searchParams.get('filter') || 'all', fleetQuery = new URL(location.href).searchParams.get('q') || '';
 function rememberFilter() { const url = new URL(location.href); fleetFilter === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', fleetFilter); fleetQuery ? url.searchParams.set('q', fleetQuery) : url.searchParams.delete('q'); history.replaceState(history.state, '', url); }
 let tokenReadKey, tokenReadController, tokenReadResult;
+function cancelUsageRead() { usageEpoch++; usageController?.abort(); usageController = undefined; usageBusy = false; }
+function resetActionsUsage() { cancelUsageRead(); usage = undefined; usageAllowed = false; }
+function usageView() {
+  const section = family('Actions usage', 'Read-only source observations, not a billing report. Host, CPU and model-provider costs remain unknown.');
+  section.id = 'actions-usage';
+  const run = repositories.get(selected)?.runs?.find(value => String(value.id) === runId);
+  const attempt = Number.isSafeInteger(run?.runAttempt) && run.runAttempt > 0 ? run.runAttempt : null;
+  const button = node('button', usageBusy ? 'Reading Actions usage…' : 'Read Actions usage'); button.type = 'button';
+  button.dataset.healthKey = 'usage'; button.disabled = usageBusy || busy || !sourceVerified || !usageAllowed || !!runId && !attempt;
+  button.addEventListener('click', () => readActionsUsage(attempt)); section.append(button);
+  if (runId && !attempt) section.append(node('p', 'Exact source attempt unknown; job intervals cannot be collected.'));
+  if (!usageAllowed) section.append(node('p', 'Current repository Actions-read authority is required.'));
+  if (!usage) { section.append(node('p', 'Usage unknown. Inspect this repository explicitly; collection is bounded.')); return section; }
+  section.append(node('p', usage.stale ? 'Stale usage sample · original observation times retained; current values unknown.' : 'Source snapshot · ' + time(usage.observedAt), 'notice'));
+  if (usage.reason) section.append(node('p', usage.reason));
+  section.append(node('p', 'Repository visibility: ' + (usage.visibility || 'unknown') + '. Public, private and self-hosted billing rules differ; no rate is inferred.'));
+  for (const [label, measure] of runId ? [['Attempt elapsed span', usage.duration], ['Billed Actions minutes', usage.billing]]
+    : [['Current cache', usage.cache], ['Active listed artifacts', usage.artifacts], ['Billed Actions minutes', usage.billing]]) {
+    if (!measure) continue;
+    const item = node('section'); item.append(node('h3', label));
+    item.append(node('p', (Number.isFinite(measure.value) ? measure.value + ' ' + measure.unit : 'Unknown') + ' · ' + measure.availability + (measure.stale || usage.stale ? ' · stale sample' : '')));
+    const provenance = node('details'); provenance.append(node('summary', label + ' source and coverage'), facts([
+      ['Source', measure.source], ['Observed', time(measure.observedAt)], ['Unit', measure.unit], ['Definition', measure.definition],
+      ['Scope', measure.scope], ['Coverage', measure.complete ? 'Complete selected snapshot' : 'Incomplete / unsupported; omitted values unknown'], ['Limitations', measure.reason]
+    ])); item.append(provenance); section.append(item);
+  }
+  if (!runId) section.append(node('p', `Expired listed artifacts: ${usage.expiredArtifacts ?? 'unknown'} · source artifact count: ${usage.sourceArtifacts ?? 'unknown'}. Listed bytes are not a repository billing total.`));
+  else {
+    section.append(node('p', `Collected ${usage.jobs?.length ?? 0} / ${usage.sourceJobs ?? 'unknown'} jobs for run ${runId}, attempt ${usage.attempt ?? 'unknown'}.`));
+    for (const job of usage.jobs ?? []) {
+      const item = node('details'); item.append(node('summary', (job.name || 'Job ' + job.id) + ' · ' + (Number.isFinite(job.seconds) ? job.seconds + ' seconds' : 'Unknown duration')),
+        facts([['Source job ID', String(job.id)], ['Runner kind', job.runnerKind], ['Source start', time(job.startedAt)], ['Source completion', time(job.completedAt)]])); section.append(item);
+    }
+  }
+  const source = link('Open Actions source', 'https://github.com/' + selected + (runId ? '/actions/runs/' + runId + '/attempts/' + usage.attempt : '/actions'));
+  source.rel = 'noreferrer noopener'; section.append(source);
+  return section;
+}
+async function readActionsUsage(attempt) {
+  if (usageBusy || busy || !sourceVerified || !usageAllowed || !selected) return;
+  cancelUsageRead(); usageBusy = true; const requestEpoch = epoch, requestId = usageEpoch, requestScope = scope;
+  const generation = workspaceSourceIdentityGeneration(), controller = new AbortController(); usageController = controller; render();
+  try {
+    const endpoint = '/api/actions/' + selected.split('/').map(encodeURIComponent).join('/') + (runId ? '?run=' + runId + '&attempt=' + attempt : '');
+    const response = await fetch(endpoint, { cache: 'no-store', signal: controller.signal });
+    if (requestEpoch !== epoch || requestId !== usageEpoch || controller.signal.aborted) return;
+    if ([401, 403, 409].includes(response.status)) { resetActionsUsage(); render(); return; }
+    if (!response.ok) throw new Error('Temporary source read failure');
+    const value = await response.json();
+    if (requestEpoch !== epoch || requestId !== usageEpoch || controller.signal.aborted) return;
+    if (!validateWorkspaceSourceIdentity(value, requestScope, undefined, generation) || value.dataScope !== requestScope || value.repository !== selected
+      || (runId && (String(value.run) !== runId || value.attempt !== attempt))
+      || ['authority-unverified', 'denied', 'disconnected', 'invalid'].includes(value.availability)) { resetActionsUsage(); render(); return; }
+    if (value.availability !== 'available') throw new Error('Usage source read was unavailable');
+    for (const key of ['cache', 'artifacts', 'duration']) {
+      if (value[key]?.availability === 'unavailable' && Number.isFinite(usage?.[key]?.value)) {
+        value[key] = { ...usage[key], stale: true, reason: 'Refresh unavailable; retained original sample. ' + (usage[key].reason || '') };
+        value.stale = true;
+        if (key === 'artifacts') { value.expiredArtifacts = usage.expiredArtifacts; value.sourceArtifacts = usage.sourceArtifacts; }
+        if (key === 'duration') { value.jobs = usage.jobs; value.sourceJobs = usage.sourceJobs; }
+      }
+    }
+    usage = value;
+  } catch {
+    if (requestEpoch === epoch && requestId === usageEpoch && usage) usage = { ...usage, stale: true };
+  } finally {
+    if (requestEpoch === epoch && requestId === usageEpoch) { usageBusy = false; usageController = undefined; render(); }
+  }
+}
 function link(text, href) { const value = node('a', text); value.href = href; value.dataset.healthKey = href; return value; }
 function healthHref(repository) { return '/workspace/health/' + repository.split('/').map(encodeURIComponent).join('/'); }
 const age = relativeDate;
@@ -365,6 +435,7 @@ function render() {
         fragment.append(link('Back to project health', healthHref(selected)));
         fragment.append(run ? detail(selected, row, run) : node('p', 'This run is unavailable in the current bounded collection. No result is inferred.'));
       } else fragment.append(projectView(selected, row));
+      fragment.append(usageView());
       fragment.append(node('p', 'Engineering and delivery history use separate private collections. Historical assessments do not certify the current revision.', 'notice'));
     }
   }
@@ -381,12 +452,13 @@ function clear(message, expired = false) {
   sourceVerified = false; deliveryRepositories = []; resetOutputTokens(); resetDeliveryComparison();
   resetDeliveryHistory(); resetPracticeHistory();
   clearProjectionCache(scope);
-  epoch++; scope = undefined; repositories.clear(); resetOutputTokens(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
+  epoch++; scope = undefined; resetOutputTokens(); resetActionsUsage(); repositories.clear(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
   render(); byId('health-status').textContent = message;
 }
 async function refresh() {
   if (busy) return; busy = true; const requestEpoch = ++epoch;
   sourceVerified = false; resetOutputTokens(); resetDeliveryComparison();
+  cancelUsageRead(); if (usage) usage = { ...usage, stale: true };
   resetDeliveryHistory(); resetPracticeHistory();
   byId('refresh').disabled = true; byId('health-status').textContent = repositories.size ? 'Showing saved observations while verifying current source authority…' : 'Verifying current source authority…';
   try {
@@ -406,6 +478,7 @@ async function refresh() {
     updateWorkspaceAccount(account);
     if (account.state === 'unavailable') {
       resetOutputTokens();
+      resetActionsUsage();
       for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; }
       render();
       byId('health-status').textContent = repositories.size
@@ -414,9 +487,12 @@ async function refresh() {
       return;
     }
     if (account.state !== 'linked' || typeof account.dataScope !== 'string' || !Array.isArray(account.repositories)) { clear('Connect and verify GitHub in Account to read Health.'); return; }
-    if (scope !== account.dataScope) { repositories.clear(); resetOutputTokens(); }
+    if (scope !== account.dataScope) { repositories.clear(); resetOutputTokens(); resetActionsUsage(); }
     scope = account.dataScope; actingUserId = account.userId;
     const catalog = account.repositories.filter(row => validRepository(row.repository));
+    const usagePermission = catalog.find(row => row.repository.toLowerCase() === selected?.toLowerCase());
+    usageAllowed = usagePermission?.availability === 'available' && usagePermission.actionsRead === true;
+    if (!usageAllowed) resetActionsUsage(); else if (usage) usage = { ...usage, stale: true };
     deliveryRepositories = catalog.filter(row => row.availability === 'available' && row.actionsRead === true && row.issuesRead === true).map(row => row.repository);
     const previous = repositories; repositories = new Map();
     for (const row of catalog) {
@@ -445,7 +521,7 @@ async function refresh() {
     if (requestEpoch !== epoch) return;
     for (const row of repositories.values()) if (row.runs) row.availability = 'stale';
     render(); byId('health-status').textContent = 'Source check unavailable. Retained evidence is stale with original timestamps; current health is unknown.';
-  } finally { busy = false; byId('refresh').disabled = false; if (byId('read-practices')) byId('read-practices').disabled = practiceBusy; }
+  } finally { busy = false; byId('refresh').disabled = false; if (byId('read-practices')) byId('read-practices').disabled = practiceBusy; render(); }
 }
 byId('refresh').addEventListener('click', refresh);
 const display = displayContext();

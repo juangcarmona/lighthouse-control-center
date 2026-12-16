@@ -1,0 +1,73 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "issue": 159,
+  "pullRequest": 200,
+  "sourceHead": "f2db77f3b509fbf75b0edc480b7b64c440f704cb",
+  "integrationBase": "f79343aaee6643eebc16835cb4780e484a46c046",
+  "fixtureOnly": true,
+  "ownerAcceptance": "pending",
+  "inputHashes": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GetActionsUsageHandler.cs",
+      "sha256": "41c438d411123222d7287b1a963aff210cdebca1e0b4a6ceb9db57ca0ca5f00e"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "sha256": "04d14333e715b937b20b0bba4f0b82a506731c0872d375333b6dbce3afb6d2fe"
+    },
+    {
+      "path": "src/web/public/health.css",
+      "sha256": "c9a80b8076681fdf89bb2b70f9f561522b32f68110fafb545751fce2a600ab8d"
+    },
+    {
+      "path": "src/web/public/health.js",
+      "sha256": "631fcfd720982d156206cf3f337eb95e0ab4585f612c0c87510b7c45c62e6c2e"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/ActionsUsageTests.cs",
+      "sha256": "f7f89989eefcd9e4b08a306fa162cb61f7337c5c9b34d6b51ea9b402a0550dee"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/IssueContextTests.cs",
+      "sha256": "3fd8677087bf081a5ad4faa15d733c941de3daeec42531ac5237de15a0733763"
+    },
+    {
+      "path": "tests/browser/actions-usage.spec.mjs",
+      "sha256": "f439b18a426eaddeb85e07c7e4bbe2d50fac789b9ca4f2d94ccffaecb64ca63e"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-159/actions-usage-recovery/actions-usage-1440-dark.png",
+      "sha256": "a2f9e0c727f9c9d73801221118d09e5ec2cc8d105be741c2a6df3f0fc3db3e2d"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-159/actions-usage-recovery/actions-usage-1440-light.png",
+      "sha256": "abe44b75a64aabfd836d23d6cc22d8d6ad9e89772c21500bc118bbb5e834736c"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-159/actions-usage-recovery/actions-usage-390-dark.png",
+      "sha256": "1b3aece48c6008470d7446abbf15d539734afd61bd87fd9570858951a9b1fddd"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-159/actions-usage-recovery/actions-usage-390-light.png",
+      "sha256": "f6c4edc52ff0867ac7e47926855cab19f3bd83802c854272c807ac3203630d07"
+    }
+  ],
+  "reviewCandidate": "1e4cffb35dc6ee2bf4bf42a4a18ef83833e868d8",
+  "previousCandidate": "18b48b6ac88af77c7eac65d146fd0be1e19774cb",
+  "verification": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "command": "TMPDIR=/tmp/lcc-159-tests.qQgbkY npm run verify",
+    "result": "passed",
+    "nodeTests": "161/161",
+    "browserTests": "218/218",
+    "dotnetRuntimeTests": "38/38",
+    "dotnetWebTests": "397/397",
+    "openspec": "28/28",
+    "securityHistoryCommits": "543",
+    "npmAuditVulnerabilities": 0,
+    "postMergeMainCi": "passed; verify 49132357053; foundation 49132357108",
+    "ownerAcceptance": "pending; fixture screenshots only"
+  }
+}
