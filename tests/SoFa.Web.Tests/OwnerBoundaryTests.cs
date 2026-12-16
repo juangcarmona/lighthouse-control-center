@@ -12,6 +12,9 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.AspNetCore.DataProtection.Repositories;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Configuration;
@@ -55,6 +58,119 @@ public sealed class OwnerBoundaryTests
     using var wrongHost = app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://other.invalid"), AllowAutoRedirect = false });
     Assert.Equal(HttpStatusCode.BadRequest, (await wrongHost.GetAsync("/")).StatusCode);
     Assert.Equal(0, app.TokenExchanges);
+  }
+
+  [Fact]
+  public async Task HostSignInAndUnauthorizedAccessFailureUseCanonicalIdentityAndPublicIcons()
+  {
+    await using var app = new OwnerApplication();
+    using var client = app.Client();
+
+    var signIn = await client.GetAsync("/");
+    Assert.Equal(HttpStatusCode.OK, signIn.StatusCode);
+    Assert.Contains("Lighthouse Control Center", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    Assert.Contains("/lighthouse.svg", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    Assert.Contains("/favicon.ico", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    Assert.Contains("/apple-touch-icon.png", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+
+    var failure = await client.GetAsync("/workspace?view=board");
+    Assert.Equal(HttpStatusCode.Unauthorized, failure.StatusCode);
+    Assert.Equal("text/html", failure.Content.Headers.ContentType?.MediaType);
+    var html = await failure.Content.ReadAsStringAsync();
+    AssertIdentityFailureHtml(html, "Sign in required");
+    Assert.Contains("/lighthouse.svg", html, StringComparison.Ordinal);
+    Assert.Contains("href=\"/favicon.ico\"", html, StringComparison.Ordinal);
+    Assert.Contains("href=\"/apple-touch-icon.png\" sizes=\"180x180\"", html, StringComparison.Ordinal);
+    Assert.Contains("returnUrl", html, StringComparison.Ordinal);
+    Assert.Contains("view%3Dboard", html, StringComparison.Ordinal);
+
+    await AssertPublicIdentityAsset(client, "/favicon.ico", "image/x-icon", "favicon.ico");
+    await AssertPublicIdentityAsset(client, "/apple-touch-icon.png", "image/png", "apple-touch-icon.png");
+
+    var apiFailure = await client.GetAsync("/api/session");
+    Assert.Equal(HttpStatusCode.Unauthorized, apiFailure.StatusCode);
+    Assert.Empty(await apiFailure.Content.ReadAsByteArrayAsync());
+    Assert.Null(apiFailure.Content.Headers.ContentType);
+  }
+
+  [Fact]
+  public async Task ProviderOutageReturnsHostGeneratedVerificationUnavailablePage()
+  {
+    await using var app = new OwnerApplication();
+    using var client = app.Client();
+    var callback = await app.Begin(client);
+    Assert.Equal(HttpStatusCode.Redirect, (await client.GetAsync(callback)).StatusCode);
+
+    var account = await client.GetAsync("/workspace");
+    Assert.Equal(HttpStatusCode.OK, account.StatusCode);
+    var accountHtml = await account.Content.ReadAsStringAsync();
+    Assert.Contains("src=\"/lighthouse.svg\"", accountHtml, StringComparison.Ordinal);
+    Assert.Contains("href=\"/favicon.ico\"", accountHtml, StringComparison.Ordinal);
+    Assert.Contains("href=\"/apple-touch-icon.png\"", accountHtml, StringComparison.Ordinal);
+
+    app.Clock.Advance(TimeSpan.FromMinutes(6));
+    var response = await client.GetAsync("/workspace");
+    Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+    var html = await response.Content.ReadAsStringAsync();
+    AssertIdentityFailureHtml(html, "Verification unavailable");
+    Assert.Contains("/lighthouse.svg", html, StringComparison.Ordinal);
+    Assert.Contains("href=\"/favicon.ico\"", html, StringComparison.Ordinal);
+    Assert.Contains("href=\"/apple-touch-icon.png\"", html, StringComparison.Ordinal);
+    Assert.Equal(1, app.TokenExchanges);
+  }
+
+  [Theory]
+  [InlineData(401, "Sign in required")]
+  [InlineData(403, "Access denied")]
+  [InlineData(503, "Verification unavailable")]
+  public async Task AccessFailureKeepsDocumentStatusesAndLeavesApiResponsesEmpty(int status, string title)
+  {
+    var document = new DefaultHttpContext();
+    document.Request.Path = "/workspace/operations";
+    await using var documentBody = new MemoryStream();
+    document.Response.Body = documentBody;
+
+    await OwnerIdentity.AccessFailure(document, status);
+
+    Assert.Equal(status, document.Response.StatusCode);
+    Assert.Equal("text/html; charset=utf-8", document.Response.ContentType);
+    AssertIdentityFailureHtml(Encoding.UTF8.GetString(documentBody.ToArray()), title);
+    Assert.Equal("no-store", document.Response.Headers.CacheControl);
+
+    var api = new DefaultHttpContext();
+    api.Request.Path = "/api/session";
+    await using var apiBody = new MemoryStream();
+    api.Response.Body = apiBody;
+    await OwnerIdentity.AccessFailure(api, status);
+    Assert.Equal(status, api.Response.StatusCode);
+    Assert.Empty(apiBody.ToArray());
+    Assert.Null(api.Response.ContentType);
+  }
+
+  private static void AssertIdentityFailureHtml(string html, string title)
+  {
+    Assert.Contains("<html lang=\"en\" data-lh-theme=\"system\">", html, StringComparison.Ordinal);
+    Assert.Contains("Lighthouse Control Center · " + title, html, StringComparison.Ordinal);
+    Assert.Contains("class=\"brand-mark\" src=\"/lighthouse.svg\"", html, StringComparison.Ordinal);
+    Assert.Contains("<h1>" + title + "</h1>", html, StringComparison.Ordinal);
+    Assert.Contains("Protected workspace data requires a current owner session and successful identity verification.", html, StringComparison.Ordinal);
+    Assert.Contains("Open sign-in and local session controls", html, StringComparison.Ordinal);
+  }
+
+  private static async Task AssertPublicIdentityAsset(HttpClient client, string path, string mediaType, string fileName)
+  {
+    using var response = await client.GetAsync(path);
+    Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    Assert.Equal(mediaType, response.Content.Headers.ContentType?.MediaType);
+    Assert.Equal(await File.ReadAllBytesAsync(RepositoryAsset(fileName)), await response.Content.ReadAsByteArrayAsync());
+  }
+
+  private static string RepositoryAsset(string fileName)
+  {
+    var directory = new DirectoryInfo(AppContext.BaseDirectory);
+    while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "package.json"))) directory = directory.Parent;
+    return Path.Combine(directory?.FullName ?? throw new DirectoryNotFoundException("Repository root not found from test output."),
+        "assets", "lighthouse-control-center", fileName);
   }
 
   [Fact]
@@ -461,6 +577,8 @@ public sealed class OwnerBoundaryTests
       Directory.CreateDirectory(privateRoot, privateMode);
       Directory.CreateDirectory(Path.Combine(privateRoot, "sessions"), privateMode);
       Directory.CreateDirectory(Path.Combine(privateRoot, "keys"), privateMode);
+      var frameworkKeys = Path.Combine(privateRoot, "framework-keys");
+      Directory.CreateDirectory(frameworkKeys, privateMode);
       builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(new Dictionary<string, string?>
       {
         ["SoFa:Origin"] = "https://workspace.invalid",
@@ -483,6 +601,14 @@ public sealed class OwnerBoundaryTests
                   options.Events.OnSigningIn = _ => { BeforeIssue?.Invoke(); return Task.CompletedTask; });
         services.PostConfigure<OpenIdConnectOptions>(IdentitySchemes.Oidc, ConfigureProvider);
         services.PostConfigure<CookieAuthenticationOptions>(IdentitySchemes.Cookie, ConfigureOwnerCookie);
+        services.AddDataProtection()
+          .PersistKeysToFileSystem(new DirectoryInfo(frameworkKeys))
+          .SetApplicationName("LccOwnerBoundaryFixture");
+        services.PostConfigure<KeyManagementOptions>(options =>
+        {
+          var repository = Assert.IsType<FileSystemXmlRepository>(options.XmlRepository);
+          Assert.Equal(Path.GetFullPath(frameworkKeys), Path.GetFullPath(repository.Directory.FullName));
+        });
       });
     }
 

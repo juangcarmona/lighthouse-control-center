@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "origin": "https://127.0.0.1:51371",
+  "route": "/workspace?view=board",
+  "responseStatus": 401,
+  "contentType": "text/html; charset=utf-8",
+  "htmlSha256": "1990c470804ca2b207c3aa665e45155cb1d5984046f6f58c54ecbee9fed97ea8",
+  "requestOrigins": [
+    "https://127.0.0.1:51371"
+  ],
+  "assets": [
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "contentType": "image/x-icon",
+      "byteLength": 3552,
+      "sha256": "effa79063cf2e193ab94ed4f8d344abf80871ed2a2b4fd2a917b4c4430e3f7dd"
+    },
+    {
+      "path": "/apple-touch-icon.png",
+      "status": 200,
+      "contentType": "image/png",
+      "byteLength": 6303,
+      "sha256": "2d36d3cc62e9737e715d96cb958a084b870c07729536c393c8ed64aa42df93e6"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "light-desktop-access-failure.png",
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900
+      },
+      "sha256": "7d77dbc70e32e7474e32b20ee9ba99a41e9d0ec86b40c2424a38f1622201de5a"
+    },
+    {
+      "file": "light-narrow-access-failure.png",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      },
+      "sha256": "b86b45ac7848f6f25fc088ca545a83a86ac27efead5bac246eccee2d9ef2a4f0"
+    },
+    {
+      "file": "dark-desktop-access-failure.png",
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900
+      },
+      "sha256": "5f813a2e39e88fece4ba5be8ec226fe1cda993679df08435835135313fd84947"
+    },
+    {
+      "file": "dark-narrow-access-failure.png",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      },
+      "sha256": "2c068fa1c6ade680b089efc1dd8bb64be880779d7b4ce1f71b1f08941328fc2c"
+    }
+  ],
+  "visualAcceptance": "pending maintainer"
+}
