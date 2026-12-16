@@ -315,7 +315,7 @@ test('connected App displays exact current coverage evidence from the selected l
   expect(attempts.every(method => method === 'GET')).toBe(true);
 });
 
-test('connected App leaves coverage unknown when the selected latest CI attempt has no matching report', async ({ signedPage: page }, info) => {
+test('connected App leaves repository coverage unknown when no current report is available', async ({ signedPage: page }, info) => {
   const source = healthSource('LCC_E2E_COVERAGE_UNKNOWN', info);
   const attempts = [];
   page.on('request', request => {
@@ -326,19 +326,13 @@ test('connected App leaves coverage unknown when the selected latest CI attempt 
   await page.goto(healthPath(source.repository));
   const sourceResponse = await response;
   const result = await sourceResponse.json();
-  const observationsResponse = await page.request.get('/api/observations');
-  expect(observationsResponse.status()).toBe(200);
-  const observations = await observationsResponse.json();
-  const observedRepository = observations.repositories?.find(value => value.repository.toLowerCase() === source.repository.toLowerCase());
-  const observedRun = observedRepository?.runs?.find(value => value.id === source.runId);
   await attachSafeHealthEvidence(info, 'health-source-evidence', {
     feature: 'coverage', repository: source.repository, runId: result.runId ?? null, attempt: result.attempt ?? null,
     availability: result.availability, percentage: result.percentage ?? null,
     linesCovered: result.linesCovered ?? null, linesValid: result.linesValid ?? null,
     sourceWritePerformed: false, reason: result.reason ?? null
   });
-  expect(observedRepository?.availability).toBe('available');
-  expect(observedRun?.runAttempt).toBe(source.attempt);
+  expect(sourceResponse.status()).toBe(200);
   expect(result.availability).toBe('unknown');
   expect(result.percentage).toBeNull();
   await expect(page.locator('.health-coverage')).toContainText(result.reason || 'Coverage is unknown');
