@@ -1,0 +1,71 @@
+{
+  "recordType": "local-verification-receipt",
+  "issue": {
+    "number": 120,
+    "status": "open; recovery remains draft",
+    "acceptance": "Actual operator installation, GitHub authentication, restart, and recovery evidence remain pending. Issue #58 is separate."
+  },
+  "repository": "juangcarmona/lighthouse-control-center",
+  "branch": "fix/120-installation-recovery",
+  "baseIntegration": {
+    "upstream": "origin/main",
+    "upstreamCommit": "f79343aaee6643eebc16835cb4780e484a46c046",
+    "mergeCommit": "50df3a32e10011db3745fecf4724126a48ec9dce",
+    "method": "ordinary merge; no rebase or force update"
+  },
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "install": {
+      "command": "npm ci",
+      "result": "passed",
+      "audit": "0 vulnerabilities",
+      "note": "npm blocked the Puppeteer postinstall script; dependency installation completed successfully."
+    }
+  },
+  "temporaryDirectory": {
+    "path": "/tmp/lcc195-verify.a8R26b",
+    "mode": "0700",
+    "parent": "/tmp (root-owned, mode 1777)",
+    "purpose": "Private test scratch directory required by runtime fixture checks."
+  },
+  "verification": {
+    "command": "npm run verify",
+    "commit": "50df3a32e10011db3745fecf4724126a48ec9dce",
+    "exitCode": 0,
+    "results": {
+      "markdown": "544 files; 0 issues",
+      "nodeTests": "161 passed",
+      "securityScan": "passed; no leaks",
+      "productValidation": "0 errors; 4 PRODUCT029 warnings in separate active change chg-access-continuity-001",
+      "productIntegrationIntegrity": "passed",
+      "productDoctor": "passed; generated outputs absent (informational)",
+      "openSpec": "28 passed; 0 failed",
+      "productCitations": "86 documents; 76 bound and 10 exempt; 396 citations: 300 current, 96 stale, 0 tampered or unresolved",
+      "arcShape": "12 sections valid",
+      "dotnet": "restore/build/profile checks passed; 0 warnings and 0 errors",
+      "runtimeTests": "38 passed",
+      "webTests": "383 passed",
+      "browserTests": "204 passed"
+    },
+    "runtimeFixture": "Local ephemeral PostgreSQL Docker fixture; no external database, provider, credential, or authenticated GitHub call. Container cleanup was verified after completion.",
+    "limits": [
+      "This is local source and fixture verification only; it does not establish an operator installation, authentication, restart, recovery, deployment, or activation.",
+      "The known stale product citations and warnings are recorded as results, not claimed fixed by this issue change.",
+      "The receipt is documentation evidence and does not approve, apply, archive, or close the Product Change or issue."
+    ]
+  },
+  "focusedVerificationHistory": [
+    {
+      "attempt": "initial context-directory attempt",
+      "result": "failed",
+      "detail": "The first focused run used an unsuitable temporary-directory context; no failure cause is inferred here."
+    },
+    {
+      "attempt": "corrected focused rerun with private mode-0700 temporary storage",
+      "result": "passed",
+      "tests": "OwnerSessionsTests and WorkspaceOptionsTests; 25 passed"
+    }
+  ],
+  "recordedAt": "2026-12-13"
+}
