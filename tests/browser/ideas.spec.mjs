@@ -185,6 +185,8 @@ test('an owner 403 on the idea command clears private data instead of treating i
 test('a retained reviewed draft cannot link until a fresh review succeeds in this page session', async ({ page }) => {
   const source = await fixture(page); await page.goto(origin + '/workspace/ideas'); await draft(page);
   await page.getByRole('button', { name: 'Review creation', exact: true }).click();
+  await expect(page.locator('#idea-review-panel')).toBeVisible();
+  await expect(page.locator('#idea-list')).toContainText('Useful idea · example/repository · reviewed');
   await page.reload();
   await expect(page.locator('#idea-list')).toContainText('Useful idea · example/repository · reviewed');
   await expect(page.getByRole('button', { name: 'Link existing issue', exact: true })).toBeDisabled();

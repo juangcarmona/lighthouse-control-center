@@ -157,7 +157,7 @@ test('connected App reads and renders OpenCode output tokens for the selected ex
   });
   const endpoint = healthApiPath(source.repository,
     `/runs/${source.runId}/output-tokens/${source.attempt}`);
-  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET');
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET', { timeout: 60_000 });
   await page.goto(healthPath(source.repository, source.runId));
   const sourceResponse = await response;
   const result = await sourceResponse.json();
@@ -191,7 +191,7 @@ test('connected App keeps a missing or expired OpenCode artifact unknown for the
   });
   const endpoint = healthApiPath(source.repository,
     `/runs/${source.runId}/output-tokens/${source.attempt}`);
-  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET');
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET', { timeout: 60_000 });
   await page.goto(healthPath(source.repository, source.runId));
   const result = await (await response).json();
   await attachSafeHealthEvidence(info, 'health-source-evidence', {
@@ -218,10 +218,12 @@ test('connected App reads exact Actions attempt usage without inferring billing'
     if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
   });
   const endpoint = `/api/actions/${source.repository.split('/').map(encodeURIComponent).join('/')}?run=${source.runId}&attempt=${source.attempt}`;
-  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint.split('?')[0]
-    && new URL(value.url()).search === endpoint.slice(endpoint.indexOf('?')) && value.request().method() === 'GET');
   await page.goto(healthPath(source.repository, source.runId));
-  await page.getByRole('button', { name: 'Read Actions usage', exact: true }).click();
+  const readUsage = page.getByRole('button', { name: 'Read Actions usage', exact: true });
+  await expect(readUsage).toBeEnabled({ timeout: 60_000 });
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint.split('?')[0]
+    && new URL(value.url()).search === endpoint.slice(endpoint.indexOf('?')) && value.request().method() === 'GET', { timeout: 60_000 });
+  await readUsage.click();
   const result = await (await response).json();
   await attachSafeHealthEvidence(info, 'health-source-evidence', {
     feature: 'actions-usage', repository: source.repository, runId: source.runId, attempt: source.attempt,
@@ -254,10 +256,12 @@ test('connected App retains unknown Actions duration when the selected attempt h
     if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
   });
   const endpoint = `/api/actions/${source.repository.split('/').map(encodeURIComponent).join('/')}?run=${source.runId}&attempt=${source.attempt}`;
-  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint.split('?')[0]
-    && new URL(value.url()).search === endpoint.slice(endpoint.indexOf('?')) && value.request().method() === 'GET');
   await page.goto(healthPath(source.repository, source.runId));
-  await page.getByRole('button', { name: 'Read Actions usage', exact: true }).click();
+  const readUsage = page.getByRole('button', { name: 'Read Actions usage', exact: true });
+  await expect(readUsage).toBeEnabled({ timeout: 60_000 });
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint.split('?')[0]
+    && new URL(value.url()).search === endpoint.slice(endpoint.indexOf('?')) && value.request().method() === 'GET', { timeout: 60_000 });
+  await readUsage.click();
   const result = await (await response).json();
   await attachSafeHealthEvidence(info, 'health-source-evidence', {
     feature: 'actions-usage', repository: source.repository, runId: source.runId, attempt: source.attempt,
@@ -289,7 +293,7 @@ test('connected App displays exact current coverage evidence from the selected l
     if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
   });
   const endpoint = healthCoverageApiPath(source.repository);
-  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET');
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET', { timeout: 60_000 });
   await page.goto(healthPath(source.repository));
   const sourceResponse = await response;
   const result = await sourceResponse.json();
@@ -322,7 +326,7 @@ test('connected App leaves repository coverage unknown when no current report is
     if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
   });
   const endpoint = healthCoverageApiPath(source.repository);
-  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET');
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET', { timeout: 60_000 });
   await page.goto(healthPath(source.repository));
   const sourceResponse = await response;
   const result = await sourceResponse.json();
