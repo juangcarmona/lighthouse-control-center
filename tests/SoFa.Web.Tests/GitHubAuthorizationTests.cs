@@ -1,4 +1,5 @@
 using System.Net;
+using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
 using JuanGCarmona.SoFa.Modules.Workspace;
@@ -557,6 +558,104 @@ public sealed class GitHubAuthorizationTests
     else Assert.Equal(expected, json.GetProperty("event").GetString());
   }
 
+  [Fact]
+  public async Task CoverageReaderAcceptsTheAttemptNamedReportFromTheExactPushRun()
+  {
+    using var fixture = new SourceFixture();
+    var record = await fixture.Session();
+    await fixture.Connect(record);
+    var result = await fixture.Coverage.Handle(new GetCoverageEvidence(record, "example/repository"), CancellationToken.None);
+    Assert.Equal("available", result.Availability);
+    Assert.Equal(82.5, result.Percentage);
+    Assert.Equal(2, result.Attempt);
+    Assert.Equal(71, result.RunId);
+    Assert.Equal("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", result.SourceCommit);
+    Assert.Equal("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", result.TestedCommit);
+    Assert.Contains("GET /repos/example/repository/actions/runs/71/artifacts", fixture.Handler.Calls);
+    Assert.Contains("GET /repos/example/repository/actions/artifacts/77/zip", fixture.Handler.Calls);
+    Assert.DoesNotContain("isolated-user-access", JsonSerializer.Serialize(result));
+  }
+
+  [Fact]
+  public async Task CoverageReaderKeepsAReportFromAnotherAttemptUnknown()
+  {
+    using var fixture = new SourceFixture();
+    var record = await fixture.Session();
+    await fixture.Connect(record);
+    fixture.Handler.CoverageReportAttempt = 1;
+    var result = await fixture.Coverage.Handle(new GetCoverageEvidence(record, "example/repository"), CancellationToken.None);
+    Assert.Equal("unknown", result.Availability);
+    Assert.Null(result.Percentage);
+  }
+
+  [Fact]
+  public async Task CoverageReaderRequiresTheReportBranchRefToMatchTheRun()
+  {
+    using var fixture = new SourceFixture();
+    var record = await fixture.Session();
+    await fixture.Connect(record);
+    fixture.Handler.CoverageReportRef = "refs/heads/other";
+    var result = await fixture.Coverage.Handle(new GetCoverageEvidence(record, "example/repository"), CancellationToken.None);
+    Assert.Equal("unknown", result.Availability);
+    Assert.Null(result.Percentage);
+  }
+
+  [Fact]
+  public async Task CoverageReaderKeepsReportUnknownWhenTestedCommitDiffersFromTheWorkflowRun()
+  {
+    using var fixture = new SourceFixture();
+    var record = await fixture.Session();
+    await fixture.Connect(record);
+    fixture.Handler.CoverageTestedCommit = new string('c', 40);
+    var result = await fixture.Coverage.Handle(new GetCoverageEvidence(record, "example/repository"), CancellationToken.None);
+    Assert.Equal("unknown", result.Availability);
+    Assert.Null(result.Percentage);
+  }
+
+  [Fact]
+  public async Task CoverageReaderKeepsReportUnknownWhenSourceHeadDiffersFromAssociatedPullRequest()
+  {
+    using var fixture = new SourceFixture();
+    var record = await fixture.Session();
+    await fixture.Connect(record);
+    fixture.Handler.CoverageSourceHeadCommit = new string('c', 40);
+    var result = await fixture.Coverage.Handle(new GetCoverageEvidence(record, "example/repository"), CancellationToken.None);
+    Assert.Equal("unknown", result.Availability);
+    Assert.Null(result.Percentage);
+  }
+
+  [Theory]
+  [InlineData("head_sha")]
+  [InlineData("head_repository_id")]
+  [InlineData("head_branch")]
+  public async Task CoverageReaderRequiresArtifactWorkflowMetadataToMatchRun(string field)
+  {
+    using var fixture = new SourceFixture();
+    var record = await fixture.Session();
+    await fixture.Connect(record);
+    fixture.Handler.ArtifactWorkflowMismatch = field;
+    var result = await fixture.Coverage.Handle(new GetCoverageEvidence(record, "example/repository"), CancellationToken.None);
+    Assert.Equal("unknown", result.Availability);
+    Assert.Null(result.Percentage);
+  }
+
+  [Fact]
+  public async Task CoverageReaderKeepsRealPullRequestMergeCoverageUnknown()
+  {
+    using var fixture = new SourceFixture();
+    var record = await fixture.Session();
+    await fixture.Connect(record);
+    fixture.Handler.CoverageEvent = "pull_request";
+    fixture.Handler.CoverageTestedCommit = "18022b2e0b6b821d48faf773e59750eacc415c9b";
+    fixture.Handler.CoverageSourceHeadCommit = "4571ca866b316d3cc067e2c377eddbf2b0520f97";
+    fixture.Handler.CoverageRunSourceHeadCommit = fixture.Handler.CoverageSourceHeadCommit;
+    fixture.Handler.CoverageRunTestedCommit = fixture.Handler.CoverageSourceHeadCommit;
+    var result = await fixture.Coverage.Handle(new GetCoverageEvidence(record, "example/repository"), CancellationToken.None);
+    Assert.Equal("unknown", result.Availability);
+    Assert.Null(result.Percentage);
+    Assert.Contains("tested merge revision is not independently correlated", result.Reason);
+  }
+
   private sealed class SourceFixture : IDisposable
   {
     private readonly GitHubTransport transport;
@@ -566,6 +665,7 @@ public sealed class GitHubAuthorizationTests
     internal GitHubAuthorization Authorization { get; }
     internal RepositoryAccess Access { get; }
     internal GetObservationsHandler Observations { get; }
+    internal GetCoverageEvidenceHandler Coverage { get; }
 
     internal SourceFixture()
     {
@@ -583,6 +683,7 @@ public sealed class GitHubAuthorizationTests
       Authorization = new GitHubAuthorization(settings, Sessions, transport, Clock);
       Access = new RepositoryAccess(settings, Sessions, Authorization, transport, Clock);
       Observations = new GetObservationsHandler(settings, Sessions, Authorization, Access, transport, Clock);
+      Coverage = new GetCoverageEvidenceHandler(settings, Sessions, Authorization, Access, transport, Clock);
     }
 
     internal async Task<OwnerSession> Session()
@@ -628,12 +729,45 @@ public sealed class GitHubAuthorizationTests
     internal bool DataUnavailable { get; set; }
     internal HttpStatusCode? DataStatus { get; set; }
     internal string? RunMetadata { get; set; }
+    internal long CoverageReportAttempt { get; set; } = 2;
+    internal string CoverageTestedCommit { get; set; } = new('a', 40);
+    internal string CoverageSourceHeadCommit { get; set; } = new('a', 40);
+    internal string CoverageRunSourceHeadCommit { get; set; } = new('a', 40);
+    internal string CoverageRunTestedCommit { get; set; } = new('a', 40);
+    internal string CoverageReportRef { get; set; } = "refs/heads/main";
+    internal string CoverageEvent { get; set; } = "push";
+    internal string? ArtifactWorkflowMismatch { get; set; }
     internal Action<HttpRequestMessage>? OnRequest { get; set; }
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
       Calls.Add(request.Method + " " + request.RequestUri!.AbsolutePath);
       OnRequest?.Invoke(request);
+      if (request.RequestUri.Host == "coverage.blob.core.windows.net")
+      {
+        var report = new
+        {
+          schemaVersion = 1,
+          definitionVersion = "coverage-lines-v1",
+          repository = "example/repository",
+          repositoryId = 99,
+          runId = 71,
+          attempt = CoverageReportAttempt,
+          @ref = CoverageReportRef,
+          sourceHeadCommit = CoverageSourceHeadCommit,
+          testedCommit = CoverageTestedCommit,
+          workflowPath = ".github/workflows/verify.yml",
+          scope = "SoFa.Web.Tests exercising SoFa.Modules.Workspace and SoFa.Web",
+          tool = "coverlet.collector 6.0.4 / Cobertura",
+          generatedAt = DateTimeOffset.UtcNow,
+          linesCovered = 165,
+          linesValid = 200
+        };
+        using var compressed = new MemoryStream();
+        using (var archive = new ZipArchive(compressed, ZipArchiveMode.Create, leaveOpen: true))
+        using (var writer = new StreamWriter(archive.CreateEntry("coverage.json").Open())) writer.Write(JsonSerializer.Serialize(report));
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(compressed.ToArray()) };
+      }
       if (request.RequestUri.Host == "github.com")
       {
         Assert.Equal(HttpMethod.Post, request.Method);
@@ -656,10 +790,39 @@ public sealed class GitHubAuthorizationTests
       {
         if (AuthorityWait is not null) await AuthorityWait;
         if (AuthorityUnauthorized) return Response(HttpStatusCode.Unauthorized, new { message = "Previous credential expired" });
-        return Response(HttpStatusCode.OK, new { permissions = new { pull = CanRead, push = CanWrite } });
+        return Response(HttpStatusCode.OK, new { id = 99, full_name = "example/repository", permissions = new { pull = CanRead, push = CanWrite } });
       }
       QueryHelpers.ParseQuery(request.RequestUri.Query).TryGetValue("page", out var pageValue);
       var page = pageValue.ToString();
+      if (request.RequestUri.AbsolutePath == "/repos/example/repository/actions/workflows/verify.yml/runs")
+        return Response(HttpStatusCode.OK, new
+        {
+          total_count = 1,
+          workflow_runs = new[] { new
+        {
+          id = 71, run_attempt = 2, head_sha = CoverageRunTestedCommit, head_branch = "main", path = ".github/workflows/verify.yml", status = "completed", @event = CoverageEvent,
+          pull_requests = new[] { new { head = new { sha = CoverageRunSourceHeadCommit } } },
+          html_url = "https://github.com/example/repository/actions/runs/71", repository = new { id = 99, full_name = "example/repository" },
+          head_repository = new { id = 99, full_name = "example/repository" }
+        } }
+        });
+      if (request.RequestUri.AbsolutePath == "/repos/example/repository/actions/runs/71/artifacts")
+        return Response(HttpStatusCode.OK, new
+        {
+          total_count = 1,
+          artifacts = new[] { new
+        { id = 77, name = "lighthouse-coverage-71-2", expired = false, size_in_bytes = 256,
+          workflow_run = new { id = 71, repository_id = 99,
+            head_repository_id = ArtifactWorkflowMismatch == "head_repository_id" ? 100 : 99,
+            head_sha = ArtifactWorkflowMismatch == "head_sha" ? new string('c', 40) : CoverageRunTestedCommit,
+            head_branch = ArtifactWorkflowMismatch == "head_branch" ? "other" : "main" } } }
+        });
+      if (request.RequestUri.AbsolutePath == "/repos/example/repository/actions/artifacts/77/zip")
+      {
+        var redirect = new HttpResponseMessage(HttpStatusCode.Found);
+        redirect.Headers.Location = new Uri("https://coverage.blob.core.windows.net/artifact.zip");
+        return redirect;
+      }
       if (request.RequestUri.AbsolutePath == "/repos/example/repository/actions/runs")
       {
         if (DataWait is not null) await DataWait;

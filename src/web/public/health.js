@@ -124,6 +124,36 @@ function practiceSource(label, href, repository) {
     const source = link(label, url.href); source.rel = 'noreferrer noopener'; return source;
   } catch { return null; }
 }
+function coveragePanel(repository, row) {
+  const section = node('div', undefined, 'health-coverage');
+  section.append(node('h3', 'Test coverage'));
+  const evidence = row.coverageEvidence;
+  const expected = evidence && Number.isSafeInteger(evidence.linesCovered) && Number.isSafeInteger(evidence.linesValid)
+    && evidence.linesValid > 0 ? Math.round(evidence.linesCovered / evidence.linesValid * 10000) / 100 : NaN;
+  const matched = evidence?.availability === 'available' && evidence.dataScope === scope
+    && Number.isSafeInteger(evidence.linesCovered) && evidence.linesCovered >= 0
+    && Number.isSafeInteger(evidence.linesValid) && evidence.linesValid > 0 && evidence.linesCovered <= evidence.linesValid
+    && Number.isSafeInteger(evidence.runId) && evidence.runId > 0
+    && Number.isSafeInteger(evidence.attempt) && evidence.attempt > 0
+    && /^[a-f0-9]{40}$/.test(evidence.sourceCommit || '') && /^[a-f0-9]{40}$/.test(evidence.testedCommit || '')
+    && Number.isFinite(evidence.percentage) && evidence.percentage === expected;
+  if (!matched) {
+    section.append(node('p', evidence?.reason || 'Coverage is unknown until the repository, tested commit, CI run and attempt match.', 'health-empty-signal'));
+    return section;
+  }
+  section.append(node('p', `${evidence.percentage}% line coverage · ${evidence.linesCovered} of ${evidence.linesValid} lines`, 'health-sample-label'),
+    facts([['Definition', 'coverage-lines-v1'], ['Tested revision', evidence.testedCommit], ['Source revision', evidence.sourceCommit],
+      ['CI run / attempt', `${evidence.runId} / ${evidence.attempt}`], ['Scope', evidence.scope], ['Observed', time(evidence.observedAt)]]));
+  try {
+    const url = new URL(evidence.runUrl);
+    if (url.origin === 'https://github.com' && !url.username && !url.password && !url.search && !url.hash
+        && url.pathname === '/' + repository + '/actions/runs/' + evidence.runId) {
+      const source = link('Open exact CI run', url.href); source.rel = 'noreferrer noopener'; section.append(source);
+    }
+  } catch { /* Invalid source links are omitted. */ }
+  section.append(node('p', 'The producing repository Actions run and exact artifact identity were verified through the connected account’s Actions:read access. This measurement is informational and does not gate CI; this bounded sample does not certify engineering quality.', 'health-empty-signal'));
+  return section;
+}
 function engineeringPractices(repository, row) {
   const section = family('Engineering quality', 'Inspect source assessments and the controls needed to verify an engineering level.'); section.id = 'engineering';
   const read = node('button', practiceBusy ? 'Reading engineering practices…' : 'Read engineering practices');
@@ -134,6 +164,7 @@ function engineeringPractices(repository, row) {
     : value?.reason || value?.facts?.reason || 'No practice assessment has been read. A workflow conclusion does not establish a passing gate.');
   message.setAttribute('role', 'status'); section.append(message);
   section.append(practiceHistoryPanel(repository, { scope, actor: actingUserId, authorityLost: clear, enabled: sourceVerified && row.availability !== 'denied' }));
+  section.append(coveragePanel(repository, row));
   if (!report || !catalog) return section;
   section.append(node('h3', 'Engineering level · ' + practiceLevel(row)));
   const missing = report.practices.filter(item => !item.certified && item.requiredFrom !== null);
@@ -479,7 +510,7 @@ async function refresh() {
     if (account.state === 'unavailable') {
       resetOutputTokens();
       resetActionsUsage();
-      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; }
+      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; row.coverageEvidence = undefined; }
       render();
       byId('health-status').textContent = repositories.size
         ? 'Account verification unavailable. Previously shown observations may be stale; current authority is unknown.'
@@ -497,7 +528,7 @@ async function refresh() {
     const previous = repositories; repositories = new Map();
     for (const row of catalog) {
       const allowed = row.availability === 'available' && row.actionsRead === true && row.issuesRead === true;
-      repositories.set(row.repository, allowed ? { ...previous.get(row.repository), availability: previous.get(row.repository)?.runs ? 'stale' : 'unavailable' }
+      repositories.set(row.repository, allowed ? { ...previous.get(row.repository), coverageEvidence: undefined, availability: previous.get(row.repository)?.runs ? 'stale' : 'unavailable' }
         : { availability: row.availability === 'denied' || row.availability === 'available' ? 'denied' : 'unavailable', reason: 'Actions and Issues read authority is not confirmed.' });
     }
     render(); const generation = workspaceSourceIdentityGeneration();
@@ -511,8 +542,24 @@ async function refresh() {
     for (const row of data.repositories) {
       const permission = catalog.find(value => value.repository === row.repository);
       if (!permission || permission.availability !== 'available' || !permission.actionsRead || !permission.issuesRead) continue;
-      repositories.set(row.repository, ['available', 'stale'].includes(row.availability) && Array.isArray(row.runs) ? { ...row, practices: repositories.get(row.repository)?.practices, practicesSaved: true }
+      repositories.set(row.repository, ['available', 'stale'].includes(row.availability) && Array.isArray(row.runs) ? { ...row, coverageEvidence: undefined, practices: repositories.get(row.repository)?.practices, practicesSaved: true }
         : { ...row, runs: undefined, availability: 'unavailable' });
+    }
+    const selectedRow = selected && !runId ? repositories.get(selected) : null;
+    if (selectedRow && observed(selectedRow)) {
+      try {
+        const coverageResponse = await fetch('/api/health/coverage/' + selected.split('/').map(encodeURIComponent).join('/'),
+          { cache: 'no-store', signal: AbortSignal.timeout(35000) });
+        if (requestEpoch !== epoch) return;
+        if ([401, 403, 409].includes(coverageResponse.status)) { clear('Coverage source authority changed. Verify Account and refresh.'); return; }
+        const evidence = coverageResponse.ok ? await coverageResponse.json() : null;
+        if (evidence && (!validateWorkspaceSourceIdentity(evidence, scope, account.userId, generation) || evidence.dataScope !== scope)) {
+          clear('Source account changed. Refresh after verification.'); return;
+        }
+        selectedRow.coverageEvidence = evidence ?? { availability: 'unknown', reason: 'Coverage source is unavailable; the current measurement is unknown.' };
+      } catch {
+        selectedRow.coverageEvidence = { availability: 'unknown', reason: 'Coverage source could not be checked; the current measurement is unknown.' };
+      }
     }
     writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
     sourceVerified = true;
@@ -529,7 +576,7 @@ if (display) {
   const saved = readProjectionCache(display.dataScope, 'health');
   if (Array.isArray(saved?.repositories)) {
     const readable = new Set(display.repositories.filter(row => row.issuesRead && row.actionsRead).map(row => row.repository.toLowerCase()));
-    repositories = new Map(saved.repositories.filter(([repository]) => readable.has(repository.toLowerCase())).map(([repository, row]) => [repository, { ...row, practicesSaved: true, availability: row.runs ? 'stale' : row.availability }]));
+    repositories = new Map(saved.repositories.filter(([repository]) => readable.has(repository.toLowerCase())).map(([repository, row]) => [repository, { ...row, coverageEvidence: undefined, practicesSaved: true, availability: row.runs ? 'stale' : row.availability }]));
     scope = display.dataScope; render(); byId('health-status').textContent = 'Saved project evidence · refreshing source authority…';
   }
 }

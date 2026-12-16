@@ -9,8 +9,12 @@ const repository = 'example/a-very-long-repository-name-for-engineering-health-e
 const observedAt = '2026-11-11T00:00:00Z';
 const screenshotDir = process.env.LIGHTHOUSE_EVIDENCE_DIR || 'test-results/evidence/screenshots';
 async function fixture(page) {
-  const state = { denied: false, unavailable: false, accountUnavailable: false, tokenUnavailable: false, holdOutputResponse: false, outputRequests: 0, outputStarted: undefined, releaseOutputResponse: undefined, scope: 'health-demo', sourceScope: 'health-demo', practiceScope: 'health-demo', practiceDenied: false, practiceUnavailable: false,
-    practiceDelay: 0, runName: 'Verify workspace', dashboardUrl: null, methods: [], paths: [] };
+  const state = { denied: false, unavailable: false, accountUnavailable: false, tokenUnavailable: false, holdOutputResponse: false, outputRequests: 0, outputStarted: undefined, releaseOutputResponse: undefined, scope: 'health-demo', sourceScope: 'health-demo', runName: 'Verify workspace', methods: [], paths: [], coverage: {
+    availability: 'available', percentage: 82.5, linesCovered: 165, linesValid: 200,
+    scope: 'SoFa.Web.Tests exercising SoFa.Modules.Workspace and SoFa.Web', sourceCommit: 'a'.repeat(40), testedCommit: 'b'.repeat(40),
+    dataScope: 'health-demo', runId: 42, attempt: 2, observedAt, runUrl: 'https://github.com/' + repository + '/actions/runs/42'
+  }, practiceScope: 'health-demo', practiceDenied: false, practiceUnavailable: false,
+    practiceDelay: 0, dashboardUrl: null };
   state.practiceFacts = await readPracticeAssessment({ ...input, repository }, practiceSource({ repository }));
   await page.route('**/health.js', route => readFile(new URL('../../src/web/public/health.js', import.meta.url), 'utf8').then(body => route.fulfill({ body, contentType: 'text/javascript' })));
   await page.route('**/health.css', route => readFile(new URL('../../src/web/public/health.css', import.meta.url), 'utf8').then(body => route.fulfill({ body, contentType: 'text/css' })));
@@ -35,6 +39,7 @@ async function fixture(page) {
         sourceUrl: 'https://github.com/' + repository + '/actions/runs/42/attempts/2', revision: 'a'.repeat(40),
         sessionId: 'ses_fixture', observedAt, sourceUpdatedAt: observedAt } });
     }
+    if (path === '/api/health/coverage/' + repository) return route.fulfill({ json: state.coverage ?? { availability: 'unknown', dataScope: state.scope, reason: 'No matching exact-attempt coverage report is available.' } });
     if (state.unavailable) return route.fulfill({ status: 503, json: {} });
     if (path.endsWith('/practices')) {
       if (state.practiceDelay) await new Promise(resolve => setTimeout(resolve, state.practiceDelay));
@@ -117,6 +122,20 @@ test('health exposes only a configured secure Grafana dashboard link', async ({ 
   await expect(dashboard).toHaveAttribute('href', 'https://grafana.example/grafana/d/lighthouse-agent-usage/lighthouse-agent-usage');
   await expect(dashboard).toHaveAttribute('rel', 'noreferrer noopener');
   expect(state.methods.every(method => method === 'GET')).toBe(true);
+});
+test('project Health shows coverage only with exact attempt evidence and keeps it informational', async ({ page }) => {
+  const state = await fixture(page);
+  await page.goto(origin + '/workspace/health/' + repository);
+  await expect(page.getByText('82.5% line coverage · 165 of 200 lines')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open exact CI run' })).toHaveAttribute('href', state.coverage.runUrl);
+  await expect(page.getByText('informational and does not gate CI')).toBeVisible();
+  expect(state.paths).toContain('/api/health/coverage/' + repository);
+});
+test('project Health keeps coverage unknown when no exact-attempt report exists', async ({ page }) => {
+  const state = await fixture(page); state.coverage = null;
+  await page.goto(origin + '/workspace/health/' + repository);
+  await expect(page.getByText('No matching exact-attempt coverage report is available.')).toBeVisible();
+  await expect(page.getByText(/% line coverage/)).toHaveCount(0);
 });
 test('temporary account and source failure retain stale visible evidence but denied authority removes records', async ({ page }) => {
   const state = await fixture(page); await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
@@ -232,7 +251,7 @@ test('refresh during a delayed practice read discards old scope facts and restor
   await page.goto(origin + '/workspace/health/' + repository);
   await page.getByRole('button', { name: 'Read engineering practices' }).click();
   await expect(page.getByRole('button', { name: 'Reading engineering practices…' })).toBeDisabled();
-  state.scope = state.sourceScope = 'replacement-scope';
+  state.scope = state.sourceScope = 'replacement-scope'; state.coverage.dataScope = state.scope;
   await page.getByRole('button', { name: 'Refresh health evidence' }).click();
   await expect(page.getByRole('button', { name: 'Read engineering practices', exact: true })).toBeEnabled();
   await expect(page.locator('.health-practice')).toHaveCount(0);
@@ -256,6 +275,8 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`he
   await page.screenshot({ path: `${screenshotDir}/health-fleet-${width}-${theme}.png`, fullPage: true });
   await page.getByRole('link', { name: repository, exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Resources', exact: true })).toBeVisible();
+  await expect(page.locator('#engineering')).toContainText('The producing repository Actions run and exact artifact identity were verified');
+  await expect(page.locator('#engineering')).toContainText('informational and does not gate CI');
   await page.screenshot({ path: `${screenshotDir}/health-project-unread-${width}-${theme}.png`, fullPage: true });
   await page.getByRole('button', { name: 'Read engineering practices' }).click();
   await expect(page.locator('.health-practice')).toHaveCount(14);
