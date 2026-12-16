@@ -1,0 +1,260 @@
+{
+  "schema": "lcc.issue180.proposal-refresh.v1",
+  "target": {
+    "repository": "juangcarmona/lighthouse-control-center",
+    "repositoryId": 1425429121
+  },
+  "sourceState": {
+    "main": "f79343aaee6643eebc16835cb4780e484a46c046",
+    "pr183": {
+      "title": "docs(180): propose deployment source contract",
+      "state": "OPEN",
+      "draft": true,
+      "headRef": "docs/180-deployment-source-contract",
+      "head": "063e82bd51de89fb85c722dbfd3e35afb5cfc3ed",
+      "baseRef": "main",
+      "url": "https://github.com/juangcarmona/lighthouse-control-center/pull/183"
+    },
+    "issue180": {
+      "title": "Show verified deployment environments per project",
+      "state": "OPEN",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/juangcarmona/lighthouse-control-center/issues/180",
+      "futureLabelPresent": false
+    },
+    "originalWorktree": {
+      "path": "/srv/workspaces/juangcarmona/lighthouse-control-center/180-contract",
+      "branch": "docs/180-deployment-source-contract",
+      "head": "063e82bd51de89fb85c722dbfd3e35afb5cfc3ed",
+      "preexistingStatusEntries": 185,
+      "preservedUntouched": true
+    },
+    "mergeBase": "336aa70545775ea4d0162106b1e86df6e2da7a52",
+    "leftRightCommitCount": "88 main-only / 1 PR-only before merge",
+    "mergePrecursor": "3b60a2565d150fad1a83b72c79ec5c846f4237ed",
+    "mergeMethod": "ordinary --no-ff merge of origin/main; no conflict; no rebase/reset/force/bypass",
+    "currentDiffFromMainBeforeRefresh": [
+      "docs/delivery/plans/issue-180-deployment-source-contract.md"
+    ]
+  },
+  "historicalPrChecks": [
+    {
+      "runId": "43063491182",
+      "name": "verify",
+      "conclusion": "FAILURE",
+      "classification": "earlier historical failure; retained"
+    },
+    {
+      "runId": "43063491204",
+      "name": "Verify Lighthouse foundation",
+      "conclusion": "SUCCESS",
+      "classification": "historical run"
+    },
+    {
+      "runId": "43063794573",
+      "name": "verify",
+      "conclusion": "SUCCESS",
+      "classification": "later successful verify on original PR head"
+    },
+    {
+      "runId": "43063794818",
+      "name": "Verify Lighthouse foundation",
+      "conclusion": "SUCCESS",
+      "classification": "later successful foundation check on original PR head"
+    }
+  ],
+  "reviewedInputs": [
+    {
+      "path": "docs/delivery/plans/issue-180-deployment-source-contract.md",
+      "sha256": "2b6b6687b099b14227ddab67a05365ab89142c8fd27ad9851b29229fc6ea97a0"
+    },
+    {
+      "path": "docs/runbooks/project-health.md",
+      "sha256": "43fb2136f2b57c5047bc7108611f2834c2e00a972e7aba7b915f1c1ddcfbcfea"
+    },
+    {
+      "path": "docs/architecture/07-deployment-view/README.md",
+      "sha256": "2e87326e7da4666e60d011a07fa1249a913993a9b1c2ff855f90447efc11f7aa"
+    },
+    {
+      "path": "docs/product/model/use-cases/uc-inspect-project-signal.md",
+      "sha256": "093d5d32237804a971d189d3074ea46fc2bc8d16e9b731307ad48145c955f52c"
+    },
+    {
+      "path": "docs/product/model/business-rules/br-github-source.md",
+      "sha256": "fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a"
+    },
+    {
+      "path": "docs/product/model/business-rules/br-explainable-signals.md",
+      "sha256": "f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/RepositoryAccess.cs",
+      "sha256": "bd5354f64af43365037582999ce409b070f060fe0e996994076fefc48b450ea9"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs",
+      "sha256": "3c6d1365977518ffffa966b7a842907865049c22080c4bd8f6870a0dd5d91a83"
+    },
+    {
+      "path": "package.json",
+      "sha256": "d82a4dadc2b78ec2c68eb6db0baa8912b5af686283d678682f3f0ea1d499d06c"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "4b3f4b8ad7ecaf8c1555d3ecdb262558b6f00b776a19282bc60de3e570dd5ebf"
+    },
+    {
+      "path": ".lighthouse/github.json",
+      "sha256": "1a0ec8e82b4389d03490c151853c39c3e42f3f3b9871426211e10ab01f27f095"
+    }
+  ],
+  "currentAuthorityFacts": {
+    "contentsRead": "ControlAuthority exposes ContentsRead and existing source readers gate content paths with it; this is code support, not proof of an effective grant for any particular connected account/repository.",
+    "deploymentsRead": "Not present in ControlAuthority and deployment endpoints are not enabled in the current source transport.",
+    "projectHealthDeclaration": "absent; .lighthouse/project-health.json has not been created.",
+    "domusmind": "Historical source example only; no live-source query, current liveness claim, permission claim or connected-user acceptance.",
+    "emptyLccDeploymentSample": "unknown, not not-deployed."
+  },
+  "proposalReviewItemsPending": [
+    "declaration path and owner",
+    "meaning of projectIdentity",
+    "PRE/PRO/production mapping",
+    "explicit not-deployed and tooling semantics",
+    "bounded sample limits and incomplete-coverage handling",
+    "receipt-to-project association and run/attempt correlation",
+    "GitHub App Deployments read registration and connected-user consent",
+    "real connected-user source qualification and acceptance cases"
+  ],
+  "checkResults": {
+    "dependencyInstall": {
+      "command": "node /home/juan/.npm/_npx/010ee680b2e968d8/node_modules/npm/bin/npm-cli.js ci",
+      "node": "24.22.3",
+      "npm": "11.19.1",
+      "result": "passed",
+      "auditVulnerabilities": 0,
+      "note": "Puppeteer postinstall was not approved by npm install-scripts; no provider/runtime tests were run."
+    },
+    "repositoryTarget": {
+      "command": "node scripts/check-repository-target.mjs juangcarmona/lighthouse-control-center",
+      "result": "passed",
+      "repository": "juangcarmona/lighthouse-control-center",
+      "repositoryId": 1425429121,
+      "logPath": "/tmp/lcc180-proposal.4qRHmo/target-check.log",
+      "logSha256": "48fd36e7a2ee7e75e7d17a9eea9e35c32e7a178460116f0fe7889e38bf9c9aec"
+    },
+    "markdownLint": {
+      "command": "env TMPDIR=/tmp/lcc180-proposal.4qRHmo PATH=/home/juan/.npm/_npx/010ee680b2e968d8/node_modules/node/bin:$PATH node /home/juan/.npm/_npx/010ee680b2e968d8/node_modules/npm/bin/npm-cli.js run lint:docs",
+      "result": "passed",
+      "files": 543,
+      "issues": 0
+    },
+    "strictOpenSpec": {
+      "command": "npm run spec:validate",
+      "result": "passed",
+      "items": 27,
+      "failed": 0,
+      "logPath": "/tmp/lcc180-proposal.4qRHmo/spec-validate.log",
+      "logSha256": "980a683d4a0be51d0bfa872d73bbf00b67f8948ffb972e873d6289e3ae0ada5d"
+    },
+    "productCitations": {
+      "command": "npm run product:citations",
+      "result": "passed_with_warnings",
+      "documents": 83,
+      "bound": 73,
+      "exempt": 10,
+      "unclassified": 0,
+      "citations": 386,
+      "current": 290,
+      "stale": 96,
+      "tampered": 0,
+      "unresolved": 0,
+      "logPath": "/tmp/lcc180-proposal.4qRHmo/product-citations.log",
+      "logSha256": "a47a8b011ea7c4103c3985151669c5da66dc549d09c386219f2b181e02d59fa6"
+    },
+    "productValidate": {
+      "command": "npm run product:validate",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 4,
+      "warningCode": "PRODUCT029",
+      "logPath": "/tmp/lcc180-proposal.4qRHmo/product-validate.log",
+      "logSha256": "e9da56025d8db687068a2a0fcbed7425475da5fa71e4378309a318cda6ff095d"
+    },
+    "productIntegrity": {
+      "command": "npm run product:integrity",
+      "result": "passed",
+      "logPath": "/tmp/lcc180-proposal.4qRHmo/product-integrity.log",
+      "logSha256": "2381d3e45b16a66682b8ca16292cdb4d91cf2e4f4eaf43b548fd44a05bce06af"
+    },
+    "productDoctor": {
+      "command": "npm run product:doctor",
+      "result": "passed",
+      "logPath": "/tmp/lcc180-proposal.4qRHmo/product-doctor.log",
+      "logSha256": "ab0b0a89a9d5e81b82eaa951ba5b9c03cb8668a4210650eb42733be226f2ed7a"
+    },
+    "architectureLinks": {
+      "command": "npm run architecture:check",
+      "result": "passed",
+      "sections": 12,
+      "logPath": "/tmp/lcc180-proposal.4qRHmo/architecture-check.log",
+      "logSha256": "52aa5a99b3bf09390cc642af10e6de35c1eef5fc6a78b32924ce7840dcf5cdf5"
+    },
+    "proposalRelativeLinks": {
+      "command": "inline Python resolver over Markdown links in the proposed plan",
+      "result": "passed",
+      "internalTargets": [
+        "../../runbooks/project-health.md",
+        "../../product/model/use-cases/uc-inspect-project-signal.md",
+        "../../../src/SoFa.Modules.Workspace/Source/RepositoryAccess.cs",
+        "../../../src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs"
+      ],
+      "logPath": "/tmp/lcc180-proposal.4qRHmo/proposal-link-check.log",
+      "logSha256": "9119f5f6e0a6a252b28d760519bc3c29a707aba182e3cd39f8e87e48c6fd372c"
+    },
+    "secretScan": {
+      "command": "env TMPDIR=/tmp/lcc180-proposal.4qRHmo PATH=/home/juan/.npm/_npx/010ee680b2e968d8/node_modules/node/bin:$PATH node /home/juan/.npm/_npx/010ee680b2e968d8/node_modules/npm/bin/npm-cli.js run security:check",
+      "result": "passed",
+      "commitsScanned": 560,
+      "workingAndIgnoredScans": "no leaks found"
+    },
+    "patchWhitespace": {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  },
+  "scopeAndLimitations": {
+    "changedOnly": [
+      "docs/delivery/plans/issue-180-deployment-source-contract.md",
+      "docs/delivery/evidence/issue-180/proposal-refresh/README.md",
+      "docs/delivery/evidence/issue-180/proposal-refresh/verification.json"
+    ],
+    "notChanged": [
+      "ProductShape accepted model",
+      "ADRs",
+      "workflows",
+      "runtime or provider implementation",
+      "UI",
+      "App registration or permissions",
+      "deployment declaration file"
+    ],
+    "noRuntimeOrProviderTests": true,
+    "fullNpmVerifyRun": false,
+    "hostedExactHeadCiRequiredBeforeIntegration": true,
+    "remoteWrites": false
+  },
+  "primarySourcesReviewed": [
+    {
+      "url": "https://docs.github.com/en/rest/deployments/deployments#list-deployments",
+      "reviewed": "2026-12-13",
+      "finding": "Fine-grained GitHub App user/access tokens require repository Deployments: read for private deployment listing; public resources may be available without authentication/permission."
+    },
+    {
+      "url": "https://docs.github.com/en/rest/deployments/statuses#list-deployment-statuses",
+      "reviewed": "2026-12-13",
+      "finding": "Fine-grained tokens require repository Deployments: read for private status listing; endpoint documentation does not establish a grant for this connected app/user."
+    }
+  ]
+}
