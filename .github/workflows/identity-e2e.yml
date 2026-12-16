@@ -31,12 +31,14 @@ jobs:
       - name: Restore locked application dependencies
         run: dotnet restore SoFa.slnx --locked-mode --disable-build-servers
       - name: Install Chromium and isolated browser trust tooling
+        id: browser-tools
         run: |
           npx --no -- playwright install --with-deps chromium
           sudo apt-get update && sudo apt-get install -y libnss3-tools
       - name: Run disposable browser scenarios and build the scenario portal
         run: npm run test:e2e:portal
       - name: Exercise real provider sessions, revocation and outage
+        if: ${{ !cancelled() && steps.browser-tools.outcome == 'success' }}
         run: npm run verify:identity:host
       - name: Retain E2E portal, reports and safe evidence
         if: always()

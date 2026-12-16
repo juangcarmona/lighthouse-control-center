@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { parse } from 'yaml';
 import { loadBindings, validateBindings, validateCaseCoverage, bindingsFor, root } from './product-behaviours/bindings.mjs';
-import ProductBehaviourReporter from './product-behaviours/reporter.mjs';
+import ProductBehaviourReporter, { scenarioOutcome } from './product-behaviours/reporter.mjs';
 
 test('structured example bindings retain exact product sources and canonical requirement digests', () => {
   const ledger = loadBindings();
@@ -38,28 +39,60 @@ test('every declared fixture case is discoverable by the actual Playwright runne
   for (const suite of listing.suites) collect(suite);
   validateCaseCoverage(loadBindings(), titles, 'fixture');
 });
-test('scenario portal renders mapped outcomes, clauses, source links and evidence boundaries', () => {
+test('scheduled provider suite remains eligible after an independent fixture failure', () => {
+  const workflow = parse(readFileSync(new URL('../.github/workflows/identity-e2e.yml', import.meta.url), 'utf8'));
+  const steps = workflow.jobs['identity-e2e'].steps;
+  const setup = steps.find(step => step.id === 'browser-tools');
+  const provider = steps.find(step => step.name === 'Exercise real provider sessions, revocation and outage');
+  assert.ok(setup);
+  assert.equal(provider.if, "${{ !cancelled() && steps.browser-tools.outcome == 'success' }}");
+});
+test('scenario status requires every mapped selected case to report success', () => {
+  const binding = loadBindings().bindings.find(value => value.id === 'SB-EXPLICIT-QUESTION-CONTINUATION');
+  const selectedTitles = binding.cases.fixture.map((prefix, index) => prefix + 'case ' + index);
+  const first = { title: selectedTitles[0], outcome: 'passed' };
+  const second = { title: selectedTitles[1], outcome: 'passed' };
+  assert.equal(scenarioOutcome(binding, [first], 'fixture', selectedTitles), 'inconclusive');
+  assert.equal(scenarioOutcome(binding, [first, { ...second, outcome: 'skipped' }], 'fixture', selectedTitles), 'inconclusive');
+  assert.equal(scenarioOutcome(binding, [{ ...first, outcome: 'failed' }, second], 'fixture', selectedTitles), 'failed');
+  assert.equal(scenarioOutcome(binding, [first, second], 'fixture', selectedTitles), 'passed');
+  assert.equal(scenarioOutcome(binding, [], 'fixture', selectedTitles), 'not-run');
+});
+test('scenario portal renders clauses, evidence boundaries, accurate counts, complete case index and escaped titles', () => {
   const reporter = new ProductBehaviourReporter({ kind: 'fixture' });
   reporter.ledger = loadBindings();
   reporter.revision = 'abcdef123456';
   reporter.runId = '2026-12-16T03:17:00.000Z';
   const binding = reporter.ledger.bindings.find(value => value.cases.fixture.length > 0);
-  reporter.results = [{ outcome: 'passed', examples: [{ id: binding.id }] }];
+  reporter.selectedTitles = [binding.cases.fixture[0] + 'test instance', binding.cases.fixture[1] + 'other test', 'unmapped browser check <img src=x>'];
+  reporter.selectedTestIds = reporter.selectedTitles.map(title => 'suite / ' + title);
+  reporter.selectedCaseCount = reporter.selectedTitles.length;
+  reporter.results = [];
   reporter.testResults = [
-    { title: binding.cases.fixture[0] + 'test instance', outcome: 'passed', durationMs: 42 },
-    { title: 'unmapped browser check', outcome: 'inconclusive', durationMs: 0 },
+    { title: 'suite / ' + binding.cases.fixture[0] + 'test instance', outcome: 'passed', durationMs: 42 },
+    { title: 'suite / unmapped browser check <img src=x>', outcome: 'skipped', durationMs: 0 },
   ];
   const html = reporter.renderPortal('passed');
   assert.match(html, /Lighthouse Control Center E2E scenario portal/);
   assert.match(html, /Disposable browser fixtures/);
   assert.match(html, /<h3>Given<\/h3>/);
   assert.match(html, /Mapped Playwright test-title prefixes/);
-  assert.match(html, /data-outcome="passed"/);
+  assert.match(html, /data-outcome="inconclusive"/);
   assert.match(html, /data-outcome="not-run"/);
   assert.match(html, /Catalogue for 9 declared draft ProductShape behaviours/);
-  assert.match(html, /Complete Playwright case index \(2\)/);
-  assert.match(html, /Other executed checks without a ProductShape behaviour binding \(1\)/);
-  assert.match(html, /unmapped browser check/);
+  assert.match(html, /Selected Playwright case index \(3\)/);
+  assert.match(html, /Other reported checks without a ProductShape behaviour binding \(1\)/);
+  assert.match(html, /<strong>Completion:<\/strong> incomplete/);
+  assert.match(html, /Reported \/ selected cases:<\/strong> 2 \/ 3/);
+  assert.match(html, /<strong>Passed:<\/strong> 1/);
+  assert.match(html, /<strong>Skipped:<\/strong> 1/);
+  assert.match(html, /Unreported cases:<\/strong> 1/);
+  assert.match(html, /unmapped browser check &lt;img src=x&gt;/);
+  assert.doesNotMatch(html, /<li><span class="badge skipped">Skipped<\/span> unmapped browser check <img/);
   assert.match(html, /draft ProductShape examples/);
   assert.match(html, new RegExp(`blob/abcdef123456/${binding.example.path}`));
+  assert.match(html, /--lh-canvas/);
+  assert.match(html, /--lh-radius-control:2px/);
+  assert.match(html, /var\(--lh-text-base\)/);
+  assert.match(reporter.renderPortal('interrupted'), /<strong>Suite:<\/strong> Cancelled/);
 });
