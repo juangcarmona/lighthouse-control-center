@@ -12,7 +12,10 @@ their PR states and package versions are not a current backlog.
 
 The maintainer now authorizes unattended code delivery and Bastion testing with
 independent review. The [E2E portal #288](https://github.com/juangcarmona/lighthouse-control-center/issues/288)
-adds documented executable scenarios and on-demand/periodic reports. Integrating
+was delivered in [#291](https://github.com/juangcarmona/lighthouse-control-center/pull/291)
+with documented scenarios and on-demand/periodic reports. Its first observed
+scheduled run passed 241 browser cases and 18 isolated identity-provider
+assertions; the current plan links the exact execution and its limits. Integrating
 an implementation does not complete an unexecuted connected-source,
 installation, provider-operation or production criterion.
 
