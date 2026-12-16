@@ -35,6 +35,8 @@ The numeric App ID identifies the intended GitHub App; entering it does not chan
 
 No GitHub permission is automatically escalated. Source recovery links open repository settings or workflow activity. The read API covers page one, up to100 runners, retaining `total_count` and partial coverage. Only a valid empty collection with source total0 establishes no repository runners. Missing busy/status/labels remain unknown. A match requires the same repository and runner ID; differing names are conflicts. Runner labels do not establish physical location or available capacity.
 
+The host response also exposes an additive `providers` projection for configured local registration sources. The alias identifies the configured source only; provider-instance identity remains unknown. A runner identity is scoped to the GitHub repository and source runner ID from `.runner`. The projection leaves host, pool and telemetry identities/values unknown and runtime operations unsupported. It reuses the same bounded host observation and does not make another source request or grant authority. The existing top-level host response fields remain available for current clients.
+
 ## Bounds and failure behavior
 
 | Surface | Bound |

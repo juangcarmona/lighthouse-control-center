@@ -20,6 +20,11 @@ for (const width of [1280, 390]) test(`dashboard visual contract ${width}: decis
   await expect(page.locator('link[rel="icon"][type="image/x-icon"]')).toHaveAttribute('href', '/favicon.ico');
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/lighthouse.svg');
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/site.webmanifest');
+  const manifestResponse = await page.request.get('/site.webmanifest');
+  expect(manifestResponse.ok()).toBe(true);
+  expect(manifestResponse.headers()['content-type']).toBe('application/manifest+json');
+  expect((await manifestResponse.json()).icons.map(icon => icon.src)).toEqual(['icon-192.png', 'icon-512.png']);
   await expect(page.getByText('Source observation time:', { exact: false })).toBeHidden();
   await expect(page.getByText('Latest 20 workflow runs', { exact: false })).toBeHidden();
   for (const appearance of ['Light', 'Dark']) {

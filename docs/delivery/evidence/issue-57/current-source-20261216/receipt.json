@@ -1,0 +1,157 @@
+{
+  "capturedAt": "2026-12-16T01:15:09.428Z",
+  "previewRuntime": "781b8de23b71016bcc73e32838621da30ed7a341",
+  "account": {
+    "state": "linked",
+    "actingLogin": "juangcarmona",
+    "actingGitHubUserId": 2834629,
+    "verifiedAt": "2026-12-16T01:12:49.0620094+00:00",
+    "configuredRepositoryCount": 5,
+    "dataScopeSha256": "ca343e9ccd922fd644d26f0c45aa10e62ea789bda39ab2306a3784161fe298fc"
+  },
+  "host": {
+    "endpoint": "/api/runtime/host",
+    "httpStatus": 200,
+    "availability": "available",
+    "observedAt": "2026-12-16T01:14:51.5305232+00:00",
+    "registrationCount": 4,
+    "checkoutCount": 3,
+    "complete": false,
+    "configured": true,
+    "adoptionRepositories": [
+      "juangcarmona/lighthouse-control-center",
+      "juangcarmona/lighthouse",
+      "juangcarmona/scoremap"
+    ],
+    "registrationRepositories": [
+      "juangcarmona/sofa",
+      "juangcarmona/lighthouse",
+      "juangcarmona/domusmind",
+      "juangcarmona/scoremap"
+    ]
+  },
+  "repositoryRunnerReads": [
+    {
+      "repository": "juangcarmona/lighthouse",
+      "authorityAvailability": "available",
+      "administrationAvailability": "available",
+      "administrationRead": true,
+      "httpStatus": 200,
+      "availability": "available",
+      "observedAt": "2026-12-16T01:15:00.5181449+00:00",
+      "sourceTotal": 1,
+      "complete": true,
+      "runners": [
+        {
+          "id": 21,
+          "name": "bastion-lighthouse-gh-aw",
+          "status": "online",
+          "busy": false,
+          "labelsComplete": true,
+          "labelCount": 4
+        }
+      ]
+    },
+    {
+      "repository": "juangcarmona/lighthouse-control-center",
+      "authorityAvailability": "available",
+      "administrationAvailability": "available",
+      "administrationRead": true,
+      "httpStatus": 200,
+      "availability": "available",
+      "observedAt": "2026-12-16T01:15:02.7235377+00:00",
+      "sourceTotal": 2,
+      "complete": true,
+      "runners": [
+        {
+          "id": 21,
+          "name": "bastion-01",
+          "status": "online",
+          "busy": false,
+          "labelsComplete": true,
+          "labelCount": 5
+        },
+        {
+          "id": 22,
+          "name": "bastion-sofa-gh-aw",
+          "status": "offline",
+          "busy": false,
+          "labelsComplete": true,
+          "labelCount": 4
+        }
+      ]
+    },
+    {
+      "repository": "juangcarmona/domusmind",
+      "authorityAvailability": "available",
+      "administrationAvailability": "available",
+      "administrationRead": true,
+      "httpStatus": 200,
+      "availability": "available",
+      "observedAt": "2026-12-16T01:15:05.075915+00:00",
+      "sourceTotal": 1,
+      "complete": true,
+      "runners": [
+        {
+          "id": 22,
+          "name": "lighthouse-domusmind-ghaw-runner",
+          "status": "online",
+          "busy": false,
+          "labelsComplete": true,
+          "labelCount": 4
+        }
+      ]
+    },
+    {
+      "repository": "juangcarmona/raccord",
+      "authorityAvailability": "available",
+      "administrationAvailability": "available",
+      "administrationRead": true,
+      "httpStatus": 200,
+      "availability": "available",
+      "observedAt": "2026-12-16T01:15:07.1204713+00:00",
+      "sourceTotal": 1,
+      "complete": true,
+      "runners": [
+        {
+          "id": 21,
+          "name": "lighthouse-raccord-ghaw-runner",
+          "status": "offline",
+          "busy": false,
+          "labelsComplete": true,
+          "labelCount": 4
+        }
+      ]
+    },
+    {
+      "repository": "juangcarmona/scoremap",
+      "authorityAvailability": "available",
+      "administrationAvailability": "available",
+      "administrationRead": true,
+      "httpStatus": 200,
+      "availability": "available",
+      "observedAt": "2026-12-16T01:15:09.4119116+00:00",
+      "sourceTotal": 1,
+      "complete": true,
+      "runners": [
+        {
+          "id": 2,
+          "name": "lighthouse-scoremap-ghaw-runner",
+          "status": "offline",
+          "busy": false,
+          "labelsComplete": true,
+          "labelCount": 4
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "viewportColorCaptures": [
+      "1440-light",
+      "1440-dark",
+      "390-light",
+      "390-dark"
+    ],
+    "horizontalOverflow": false
+  }
+}

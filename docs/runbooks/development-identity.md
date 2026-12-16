@@ -23,6 +23,8 @@ For LAN/VPN use, replace the loopback addresses with stable reachable hostnames 
 
 Trust the generated public `ca.crt` only in the designated development browser/device, checking its fingerprint out of band. Keep `ca.key`, TLS keys, `provider.env`, `development.json` and TOTP secrets private. The two shared test passwords are intentionally tracked for the isolated development realm. The automated host test creates its own browser HOME/NSS database and removes its setup afterwards. It never disables HTTPS validation.
 
+For connected-App Playwright acceptance against the HTTPS application, configure trust independently for the browser profile and the Node test-runner process. Browser NSS trust does not configure Node's TLS trust; when needed, pass the trusted public development CA to the runner through `NODE_EXTRA_CA_CERTS` using the private setup's CA file. Keep Playwright's `ignoreHTTPSErrors` disabled and do not add private keys or host-specific certificate paths to the repository.
+
 Sign in to Lighthouse Control Center with `admin` / `Test1234@`. The `test` user has the same password but is denied owner access. Development requests assurance1 and does not require OTP enrollment. External mode retains assurance2/MFA. Existing enrolled factors need not be removed. The configured `(issuer, subject)` admits the owner only. Recreating the disposable provider discards its accounts; preserve the exact owner subject rather than mapping an account by email. A setup without synthetic accounts requires an explicit `--owner-subject` and operator-provisioned account in that development realm.
 
 ## Connect the real GitHub user

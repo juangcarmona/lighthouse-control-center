@@ -62,7 +62,7 @@ public static class WorkspaceModule
       budget.CancelAfter(TimeSpan.FromSeconds(35));
       context.RequestAborted = budget.Token;
       context.Response.Headers.CacheControl = "no-store";
-      context.Response.Headers["Content-Security-Policy"] = "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; form-action 'self' "
+      context.Response.Headers["Content-Security-Policy"] = "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; form-action 'self' "
               + authenticationDestinations + "; base-uri 'none'; frame-ancestors 'none'";
       context.Response.Headers["X-Content-Type-Options"] = "nosniff";
       context.Response.Headers["Referrer-Policy"] = "no-referrer";
@@ -104,7 +104,10 @@ public static class WorkspaceModule
     }).AllowAnonymous();
     app.MapGet("/health/live", () => Results.Text("live")).AllowAnonymous();
     foreach (var asset in new[] { (Path: "/favicon.ico", File: "favicon.ico", Type: "image/x-icon"),
-        (Path: "/apple-touch-icon.png", File: "apple-touch-icon.png", Type: "image/png") })
+        (Path: "/apple-touch-icon.png", File: "apple-touch-icon.png", Type: "image/png"),
+        (Path: "/icon-192.png", File: "icon-192.png", Type: "image/png"),
+        (Path: "/icon-512.png", File: "icon-512.png", Type: "image/png"),
+        (Path: "/site.webmanifest", File: "site.webmanifest", Type: "application/manifest+json") })
       app.MapGet(asset.Path, async (CancellationToken cancellationToken) => Results.File(
           await File.ReadAllBytesAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", asset.File), cancellationToken).ConfigureAwait(false), asset.Type)).AllowAnonymous();
     foreach (var asset in new[] { (Path: "/workspace-ui.js", File: "workspace-ui.js", Type: "text/javascript"),
@@ -494,7 +497,9 @@ public static class WorkspaceModule
       var result = await host.Handle(new(record), context.RequestAborted).ConfigureAwait(false);
       if (!ReferenceEquals(sessions.Get(record.Id), record)) return Results.StatusCode(401);
       result = GetHostInventoryHandler.Bound(result);
-      return Results.Json(result, statusCode: result.Availability switch { "disconnected" => 401, "busy" => 429, "unavailable" => 503, _ => 200 });
+      return Results.Json(new { result.Availability, result.ObservedAt, result.RegistrationCount, result.CheckoutCount,
+          result.Complete, result.Observation, result.Reason, providers = LocalProviderInventory.Project(result) },
+          statusCode: result.Availability switch { "disconnected" => 401, "busy" => 429, "unavailable" => 503, _ => 200 });
     });
     app.MapGet("/api/runtime/{owner}/{repository}", async (string owner, string repository,
         HttpContext context, OwnerSessions sessions, GetRepositoryRunnersHandler runners) =>
@@ -547,7 +552,7 @@ public static class WorkspaceModule
 
   private static IResult Html(string title, string body, bool account = false) => Results.Content(
       "<!doctype html><html lang=\"en\" data-lh-theme=\"system\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Lighthouse Control Center · "
-      + title + "</title><link rel=\"icon\" href=\"/favicon.ico\" type=\"image/x-icon\"><link rel=\"icon\" href=\"/lighthouse.svg\" type=\"image/svg+xml\"><link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" sizes=\"180x180\"><link rel=\"stylesheet\" href=\"/tokens.css\"><link rel=\"stylesheet\" href=\"/app.css\"><link rel=\"stylesheet\" href=\"/account.css\">"
+      + title + "</title><link rel=\"icon\" href=\"/favicon.ico\" type=\"image/x-icon\"><link rel=\"icon\" href=\"/lighthouse.svg\" type=\"image/svg+xml\"><link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" sizes=\"180x180\"><link rel=\"manifest\" href=\"/site.webmanifest\"><link rel=\"stylesheet\" href=\"/tokens.css\"><link rel=\"stylesheet\" href=\"/app.css\"><link rel=\"stylesheet\" href=\"/account.css\">"
       + "<script type=\"module\" src=\"/workspace-ui.js\"></script>" + (account ? "<script type=\"module\" src=\"/account.js\"></script>" : "")
       + "</head><body class=\"lh-root\"><a class=\"skip\" href=\"#account\">Skip to account</a><header class=\"topbar\"><a class=\"brand\" href=\"/\" aria-label=\"Lighthouse Control Center\"><img class=\"brand-mark\" src=\"/lighthouse.svg\" alt=\"\" width=\"40\" height=\"40\"><span class=\"brand-copy\"><strong>Lighthouse</strong><small>Control Center</small></span></a><nav aria-label=\"Workspace navigation\"><a href=\"/workspace/attention\">Attention</a> <a href=\"/workspace\">Account</a> <a href=\"/workspace/operations\">Operations</a> <a href=\"/workspace/repositories\">Repositories</a> <a href=\"/workspace/issues\">Issues</a> <a href=\"/workspace/runtime\">Runtime</a></nav></header><main id=\"account\" class=\"account-panel\" tabindex=\"-1\"><h1>" + title + "</h1>" + body + "</main></body></html>", "text/html");
 

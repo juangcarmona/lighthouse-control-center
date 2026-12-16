@@ -46,6 +46,7 @@ async function captureHealthThemes(page, info, stem) {
       await page.getByRole('button', { name: theme + ' appearance', exact: true }).click();
       await expect(page.locator('#health-results')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: info.outputPath(`${stem}-${width}-${theme.toLowerCase()}.png`), fullPage: true });
     }
   }

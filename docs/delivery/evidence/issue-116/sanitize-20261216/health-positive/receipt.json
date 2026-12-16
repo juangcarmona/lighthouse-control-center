@@ -1,0 +1,51 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "runtimeRevision": "781b8de23b71016bcc73e32838621da30ed7a341",
+  "sourceRun": 49690181420,
+  "attempt": 1,
+  "sourceRevision": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+  "testedRevision": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+  "browserReports": [
+    {
+      "runId": "2026-12-16T01:22:59.648Z",
+      "revision": "c0ecb183280093be73fec261b137dc2ec8f64d06",
+      "suiteStatus": "passed"
+    },
+    {
+      "runId": "2026-12-16T01:24:02.133Z",
+      "revision": "499cc2c3009ef4cf26a4cacbcecf4a581627f709",
+      "suiteStatus": "passed"
+    }
+  ],
+  "cases": [
+    {
+      "feature": "coverage",
+      "status": "passed",
+      "selectedCases": 1,
+      "sourceMutationPerformed": false,
+      "logSha256": "7019ca7ad852042b25f2f30c5b14412f7257217a4809dc67b4f8ce204b33e5cb"
+    },
+    {
+      "feature": "actions-usage",
+      "status": "passed",
+      "selectedCases": 1,
+      "sourceMutationPerformed": false,
+      "logSha256": "fdca014a600316cc0a317613ba91913628c91196315a0a13eb4436048fdc429d"
+    }
+  ],
+  "coverage": {
+    "percentage": 89.26,
+    "linesCovered": 4747,
+    "linesValid": 5318,
+    "definitionVersion": "coverage-lines-v1"
+  },
+  "producerArtifact": "lighthouse-coverage-49690181420-1",
+  "producerArtifactRetrieval": "Independent GitHub Actions artifact read after the connected-App browser pass; the browser used its retained App grant.",
+  "limits": [
+    "Coverage is the defined .NET line-coverage scope, not whole-product quality.",
+    "The live cases are unbound checks in the draft behaviour ledger; no Product Change acceptance is inferred.",
+    "Runtime and harness revisions are recorded separately.",
+    "These captures return to the top before full-page capture; older captures retain their separately documented sticky-header limitation."
+  ]
+}

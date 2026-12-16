@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "definitionVersion": "coverage-lines-v1",
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "ref": "refs/heads/main",
+  "testedCommit": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+  "sourceHeadCommit": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+  "runId": 49690181420,
+  "attempt": 1,
+  "workflowPath": ".github/workflows/verify.yml",
+  "scope": "SoFa.Web.Tests exercising SoFa.Modules.Workspace and SoFa.Web",
+  "tool": "coverlet.collector 6.0.4 / Cobertura",
+  "generatedAt": "2026-12-16T01:21:16.316Z",
+  "linesCovered": 4747,
+  "linesValid": 5318,
+  "percentage": 89.26
+}

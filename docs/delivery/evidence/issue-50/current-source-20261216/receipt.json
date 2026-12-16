@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-12-16T01:15:09.428Z",
+  "previewRuntime": "781b8de23b71016bcc73e32838621da30ed7a341",
+  "source": {
+    "endpoint": "/api/issues/juangcarmona/lighthouse-control-center/53?page=1",
+    "url": "https://github.com/juangcarmona/lighthouse-control-center/issues/53",
+    "actingGitHubUserId": 2834629,
+    "observedAt": "2026-12-16T01:14:58.1557301+00:00",
+    "issueId": 6042250368,
+    "httpStatus": 200,
+    "availability": "available",
+    "conversation": {
+      "page": 1,
+      "itemsReturned": 82,
+      "sourceCount": 82,
+      "complete": true,
+      "nextPage": null
+    },
+    "snapshotSha256": "94a0fe0ce583da979a7d3a3ca984df0bc65975f1057002e5381cf9d79a15e091"
+  },
+  "browser": {
+    "viewportColorCaptures": [
+      "1440-light",
+      "1440-dark",
+      "390-light",
+      "390-dark"
+    ],
+    "horizontalOverflow": false,
+    "conversationDisclosure": "closed in all captures",
+    "keyboard": "Tab focus and Enter opened source details and issue metadata; conversation disclosure remained closed"
+  }
+}

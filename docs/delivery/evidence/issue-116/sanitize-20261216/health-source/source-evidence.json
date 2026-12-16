@@ -1,0 +1,45 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "runId": 49685174058,
+  "attempt": 1,
+  "sourceWritePerformed": false,
+  "methods": {
+    "actions": "GET",
+    "outputTokens": "GET",
+    "coverage": "GET"
+  },
+  "actions": {
+    "httpStatus": 200,
+    "availability": "available",
+    "run": 49685174058,
+    "attempt": 1,
+    "duration": {
+      "value": 514,
+      "unit": "seconds",
+      "availability": "available",
+      "complete": true
+    },
+    "jobCount": 1,
+    "sourceJobs": 1,
+    "billing": {
+      "value": null,
+      "availability": "unsupported"
+    }
+  },
+  "outputTokens": {
+    "httpStatus": 503,
+    "availability": "unavailable",
+    "outputTokens": null,
+    "revision": null,
+    "sourceUrl": null,
+    "reason": "The exact telemetry artifact is missing or ambiguous."
+  },
+  "coverage": {
+    "httpStatus": 200,
+    "availability": "unknown",
+    "percentage": null,
+    "runId": null,
+    "attempt": null,
+    "reason": "The latest verification run does not provide a complete repository, commit, run and attempt identity."
+  }
+}

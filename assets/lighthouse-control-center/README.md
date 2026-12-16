@@ -1,6 +1,8 @@
-# Lighthouse Control Center identity candidate
+# Lighthouse Control Center identity assets
 
-**Banner approved; application identity remains a draft for issue #123.** On 2026-11-08, the maintainer accepted the corrected banner at `084436060f9ac820ad6c278fefc1b1c3fe79e77b` and requested it in the root README and the ArcShape/ProductShape documentation entrypoints. Those three Markdown pages now reference the same `readme-banner.png`; the original artwork remains intact. Application references are unchanged. The maintainer rejected the first reconstructed banner because it lost the original illustration style. The corrected `bench-banner-edited-v2.png` edits the preserved original using the supplied Loira photograph as a bench-shape reference.
+The maintainer accepted the corrected banner at `084436060f9ac820ad6c278fefc1b1c3fe79e77b` and requested it in the root README and the ArcShape/ProductShape documentation entrypoints. Those three Markdown pages reference the same `readme-banner.png`; the original artwork remains intact. The approved canonical Lighthouse marks and identity surfaces are integrated in the authenticated workspace, sign-in and access-failure pages. Source and responsive review evidence is retained in `docs/delivery/evidence/issue-123/application-identity-integration-2026-12-14/receipt.json`. The repository's GitHub social-preview setting remains an external owner-controlled upload.
+
+The maintainer rejected the first reconstructed banner because it lost the original illustration style. The corrected `bench-banner-edited-v2.png` edits the preserved original using the supplied Loira photograph as a bench-shape reference.
 
 ## Provenance and editable sources
 
@@ -8,20 +10,20 @@
 - Canonical marks: [dark-surface source](https://github.com/juangcarmona/lighthouse/blob/e6ea62ab0184f517ab2653d3a91c3a90a1d8b567/assets/lighthouse-icon.svg) and [light-surface source](https://github.com/juangcarmona/lighthouse/blob/e6ea62ab0184f517ab2653d3a91c3a90a1d8b567/assets/lighthouse-icon-light.svg), Juan García Carmona / Lighthouse, revision `e6ea62ab0184f517ab2653d3a91c3a90a1d8b567`. Local files retain upstream bytes; their hashes are asserted in `src/identity/identity.test.mjs`. Reuse follows the maintainer's issue brief; this document grants no new trademark or asset license.
 - `bench-banner-edited-v2.png` is the corrected raster edit source. Its image-generation prompt and provenance are in `banner-edit-v2.md`. The original raster remains intact. `bench-banner.svg` is retained only as the rejected first reconstruction; it is no longer an export or preview input. The illustrated coastal lighthouse is scenery, not a substitute application mark.
 - `wordmark-dark.svg` / `wordmark-light.svg` embed the complete canonical source as a data URI, preserving geometry and proportions. Export code owns the text composition. System fonts are retained as editable text; font rasterization can differ by platform.
-- UI styling consumes installed `@juangcarmona/lighthouse-ui` 0.2.1 and its DESIGN.md/tokens.css unchanged. No package/profile update or alternate color system. Artwork colors use the upstream night/navy/blue palette, with the bench rendered in the same blue illustrated style as the original scene.
+- UI styling consumes installed `@juangcarmona/lighthouse-ui` 0.2.2 and its DESIGN.md/tokens.css unchanged. No package/profile update or alternate color system. Artwork colors use the upstream night/navy/blue palette, with the bench rendered in the same blue illustrated style as the original scene.
 
 ## Asset inventory
 
-| Candidate | Dimensions | Intended use |
+| Asset | Dimensions | Use |
 | --- | --- | --- |
 | `lighthouse-icon.svg`, `lighthouse-icon-light.svg` | 128 × 128 viewBox | Canonical application mark sources, theme variants; the dark mark is already used by the workspace shell and generated account/failure pages |
 | `wordmark-dark.svg`, `wordmark-light.svg` | 600 × 128 | Mark plus Control Center wordmark |
 | `mark-transparent.png`, `mark-light-transparent.png` | 512 × 512 RGBA | Transparent outside canonical rounded tile; tile background retained |
-| `favicon.ico` | 16, 32, 48 px | Multi-resolution browser fallback, complete canonical geometry; this candidate registers the exact export through explicit public routes |
+| `favicon.ico` | 16, 32, 48 px | Multi-resolution browser fallback, served through an explicit public route |
 | `favicon-16.png`, `favicon-32.png`, `favicon-48.png` | Named pixel sizes | Native-size review and fallback exports |
-| `apple-touch-icon.png` | 180 × 180 | Touch icon export; this candidate registers the exact export through explicit public routes |
-| `icon-192.png`, `icon-512.png` | Named pixel sizes | App icons, purpose `any`, not maskable |
-| `site.webmanifest` | JSON | Candidate name/icon inventory only, not an installed PWA |
+| `apple-touch-icon.png` | 180 × 180 | Touch icon served through an explicit public route |
+| `icon-192.png`, `icon-512.png` | Named pixel sizes | App icon exports, purpose `any`, served by explicit public routes |
+| `site.webmanifest` | JSON | Name and icon inventory linked by the app surfaces; no service worker, start URL, scope or standalone display mode is declared |
 | `bench-banner-edited-v2.png` | 1774 × 887 | Corrected raster source; original composition edit |
 | `readme-banner.png` | 1280 × 640 | README export of the corrected source |
 | `bench-banner.svg` | 1280 × 640 | Rejected first reconstruction, retained for history only |
@@ -31,19 +33,19 @@ The 2:1 and 1200:630 crops retain the name, left lighthouse, boats and bench. Th
 
 ## Existing surfaces and activation boundary
 
-| Existing surface | Current location | Candidate / activation after acceptance |
+| Existing surface | Source location | Current integration |
 | --- | --- | --- |
 | Documentation banners | Root, `docs/architecture/` and `docs/product/` READMEs | Approved `readme-banner.png` is referenced; original retained |
 | GitHub social preview | Repository setting, not controlled by tracked source | Maintainer uploads accepted `social-preview.png`; no setting changed here |
-| Workspace shell | `src/web/public/workspace-ui.js` and `lighthouse.svg`; the static overview and authenticated account view also show the mark | SVG mark and SVG favicon are already active in source; this increment keeps their bytes and shell layout unchanged |
-| Historical Node host | `src/web/server.mjs` explicit route map | This candidate adds only `/favicon.ico` and `/apple-touch-icon.png` from the existing exports |
-| Supported authenticated host | `WorkspaceModule.cs` explicit asset routes and `SoFa.Web.csproj` publish content | This candidate adds the same two named exports to the public allowlist and publish output; no generic static route |
-| Sign-in and access-failure pages | `WorkspaceModule.Html()` and `Identity/OwnerIdentity.cs` | This candidate reuses `/lighthouse.svg`, links the existing ICO and touch exports, and keeps authentication behavior unchanged |
+| Workspace shell | `src/web/public/workspace-ui.js` and `lighthouse.svg`; static overview and authenticated account view | Canonical mark, ICO/touch exports and manifest are linked; shell layout is unchanged |
+| Historical Node host | `src/web/server.mjs` explicit route map | Exact routes serve ICO, touch icon, app icons and manifest from the existing exports |
+| Supported authenticated host | `WorkspaceModule.cs` explicit asset routes and `SoFa.Web.csproj` publish content | Exact routes include ICO, touch icon, app icons and manifest; no generic static route |
+| Sign-in and access-failure pages | `WorkspaceModule.Html()` and `Identity/OwnerIdentity.cs` | Reuse canonical SVG/ICO marks, touch export and manifest without changing authentication behavior |
 | Token delivery | `src/SoFa.Web/SoFa.Web.csproj` and host `/tokens.css` | Existing installed package; no edit required |
-| ICO favicon / touch icon | Not routed by either host on the current baseline | This candidate registers the two exact existing exports; app icons and the web manifest remain unreferenced |
+| App icons and manifest | `site.webmanifest`, `icon-192.png`, `icon-512.png` | Linked from the workspace and served as explicit public identity assets; this does not establish app installation or deployment |
 | Legacy artwork | Other files under `assets/` | All preserved; no local candidate selected by filename |
 
-Repository/package/namespace renaming, generated Lighthouse/ProductShape/ArcShape projections, app-icon installation and the GitHub social-preview setting are outside this visual increment. The candidate uses the existing export files, adds explicit browser/touch asset routes and renders host-generated sign-in/access-failure pages for review. The branch remains unpublished; merge/activation and explicit visual acceptance remain separate decisions. It makes no PWA, start URL, scope or installability claim.
+Repository/package/namespace renaming, generated Lighthouse/ProductShape/ArcShape projections and the GitHub social-preview setting are outside this asset integration. The app links the existing manifest and serves its declared icons, without service-worker or standalone-app behavior. Original artwork and exported identity bytes remain unchanged. Review the dated receipt for the exact accepted visual scope and its limits.
 
 ## Reproduce and review
 
@@ -63,4 +65,4 @@ The earlier `docs/delivery/evidence/issue-123/candidate-v2/identity-browser.json
 
 ## Remaining application identity acceptance
 
-The bench banner is accepted for documentation. Wordmarks, native-size favicon, application icon activation and the GitHub social-preview setting remain separate work under #123. Banner acceptance does not establish acceptance of those surfaces.
+The accepted banner and canonical identity exports are integrated; browser/touch/app icon routing and manifest linking use those existing exports. The GitHub social-preview setting still requires an owner upload and verification. This source change makes no external publication claim.

@@ -1,0 +1,65 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "recordedAt": "2026-12-16T01:21:38.124427+00:00",
+  "identity": {
+    "command": "npm run verify:identity:host",
+    "harnessRevision": "dcfe86acdb305496a506ce6198acc1404267a275",
+    "receiptSha256": "4da0eb936a3f3a89471cc126d28a0808403b55d43e0d513094e9a22376c90839",
+    "receipt": {
+      "status": "passed",
+      "startedAt": "2026-12-16T00:34:51.010Z",
+      "completedAt": "2026-12-16T00:45:09.997Z",
+      "proofs": {
+        "externalDocumentNavigation": true,
+        "wrongPasswordDenied": true,
+        "developmentPasswordWithoutOtp": true,
+        "csrfRejected": true,
+        "localLogout": true,
+        "freshPasswordDespiteProviderSso": true,
+        "keyboardNavigation": true,
+        "accountAccessibility": true,
+        "sourceUiFixtures": true,
+        "trustedHttps": true,
+        "browserStorageEmpty": true,
+        "opaqueSecureCookie": true,
+        "wrongOwnerDenied": true,
+        "pollingDoesNotRenew": true,
+        "onlineRefresh": true,
+        "providerRevocationDenied": true,
+        "localLogoutDuringOutage": true,
+        "outageDenied": true
+      },
+      "provider": "Keycloak 26.8.1",
+      "syntheticAccounts": true,
+      "physicalPhone": false,
+      "githubUserConsentVerified": false
+    },
+    "limit": "Real isolated Keycloak provider with synthetic development accounts; not production custody, physical phone acceptance or GitHub consent."
+  },
+  "identitySetup": "An earlier invocation stopped on an unsafe temporary-directory ancestor; a dedicated private directory and isolated browser trust store corrected the environment. The failed setup receipt remains private.",
+  "telemetry": {
+    "command": "npm run test:e2e:telemetry",
+    "harnessRevision": "db2304546009a50c8a6de34325c458411ba27823",
+    "exitCode": 0,
+    "result": {
+      "status": "passed",
+      "replayedPayloads": 6,
+      "storedRawRecords": 1,
+      "deduplicatedInputTokens": 120,
+      "claudeContractModel": "claude-contract-model",
+      "claudeContractSkill": "contract-skill",
+      "claudeContractEstimatedCostUsd": 0.0125,
+      "claudeMetricModel": "claude-test-model",
+      "dashboardPanels": 8
+    },
+    "logSha256": "e4cacfc068e325d215fbeaea19018ae1015d4bfdec5cf0389066c817042a96cb",
+    "ownedContainersVolumesAndNetworkRemaining": 0,
+    "limit": "Synthetic contract replay only. No model provider call, runner exporter deployment, actual usage attribution or billed cost is established."
+  },
+  "telemetryCorrections": [
+    "Stream Docker process output so a cold pull does not exceed the child-process output buffer.",
+    "Create fixture timestamps after service readiness so cold image pulls do not age samples out of query windows."
+  ],
+  "priorFailures": "Original output-buffer and stale-fixture-window failures remain retained privately; neither is represented as a passing execution."
+}
