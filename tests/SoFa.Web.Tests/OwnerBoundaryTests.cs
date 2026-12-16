@@ -12,6 +12,9 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.AspNetCore.DataProtection.Repositories;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Configuration;
@@ -574,6 +577,8 @@ public sealed class OwnerBoundaryTests
       Directory.CreateDirectory(privateRoot, privateMode);
       Directory.CreateDirectory(Path.Combine(privateRoot, "sessions"), privateMode);
       Directory.CreateDirectory(Path.Combine(privateRoot, "keys"), privateMode);
+      var frameworkKeys = Path.Combine(privateRoot, "framework-keys");
+      Directory.CreateDirectory(frameworkKeys, privateMode);
       builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(new Dictionary<string, string?>
       {
         ["SoFa:Origin"] = "https://workspace.invalid",
@@ -596,6 +601,14 @@ public sealed class OwnerBoundaryTests
                   options.Events.OnSigningIn = _ => { BeforeIssue?.Invoke(); return Task.CompletedTask; });
         services.PostConfigure<OpenIdConnectOptions>(IdentitySchemes.Oidc, ConfigureProvider);
         services.PostConfigure<CookieAuthenticationOptions>(IdentitySchemes.Cookie, ConfigureOwnerCookie);
+        services.AddDataProtection()
+          .PersistKeysToFileSystem(new DirectoryInfo(frameworkKeys))
+          .SetApplicationName("LccOwnerBoundaryFixture");
+        services.PostConfigure<KeyManagementOptions>(options =>
+        {
+          var repository = Assert.IsType<FileSystemXmlRepository>(options.XmlRepository);
+          Assert.Equal(Path.GetFullPath(frameworkKeys), Path.GetFullPath(repository.Directory.FullName));
+        });
       });
     }
 
