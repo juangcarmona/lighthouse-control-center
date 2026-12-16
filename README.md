@@ -20,6 +20,8 @@ Observation data is coalesced within the owner/session connection scope for fift
 
 Development Keycloak protocol, revocation and outage behavior have a separate nightly/manual E2E suite, outside PR/push CI. The owner confirmed actual GitHub connection and operational data on a computer. Physical-phone rehearsal was deferred by the owner; narrow browser tests do not establish physical-device acceptance. Production custody, persistence and deployment remain #58 work.
 
+Browse the [E2E scenario portal and execution guide](docs/runbooks/e2e-scenarios.md). Run its disposable browser lane on demand with `npm run test:e2e:portal`; the generated scenario portal and structured evidence are written under `test-results/product-behaviours/`, with the Playwright HTML report under `test-reports/browser/`. The manual/nightly E2E workflow retains the same portal, reports and safe screenshots as a downloadable artifact. Connected-App source acceptance is documented separately and is not part of the scheduled workflow.
+
 Install browser prerequisites with `npx playwright install --with-deps chromium` before verification. CI retains safe post-callback screenshots and reports. Its identity-provider test requires `libnss3-tools` for an isolated browser trust database.
 
 ## Inspect observed interventions
