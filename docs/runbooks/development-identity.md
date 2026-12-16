@@ -16,7 +16,7 @@ node scripts/setup-development-identity.mjs \
   --origin https://127.0.0.1:5443 \
   --issuer https://127.0.0.1:8443/realms/sofa-dev \
   --test-accounts
-SOFA_CONFIG_FILE="$HOME/.config/sofa-dev/development.json" npm start
+SOFA_CONFIG_FILE="$HOME/.lighthouse-control-center-private/development.json" npm start
 ```
 
 For LAN/VPN use, replace the loopback addresses with stable reachable hostnames or the selected host address before generating configuration. [The versioned development Keycloak realm](../../.config/keycloak/sofa-dev-realm.json) defines `admin` and `test`, both with password `Test1234@`. The generator imports them and writes the same values to `test-accounts.json`. It refuses an existing destination and any destination inside the checkout. It creates a private directory, separate application/provider certificates and the non-production realm import. The client secret, owner subject and TLS keys remain in private files; output contains only setup locations and addresses. No global certificate trust is changed by this setup command.

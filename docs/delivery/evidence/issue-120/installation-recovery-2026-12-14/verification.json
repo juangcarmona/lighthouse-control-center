@@ -1,0 +1,170 @@
+{
+  "recordType": "local-verification-receipt",
+  "recordedAt": "2026-12-14",
+  "issue": {
+    "number": 120,
+    "status": "open; PR remains draft",
+    "acceptance": "Actual operator installation, GitHub authentication, restart, and recovery evidence remain pending. Issue #58 is separate."
+  },
+  "repository": {
+    "name": "juangcarmona/lighthouse-control-center",
+    "id": 1425429121,
+    "branch": "fix/120-installation-recovery"
+  },
+  "source": {
+    "testedCommit": "8e15049c6a77d2007d7e6438a5abb1fcbd7ad262",
+    "commits": [
+      {
+        "commit": "3b03c2419944a4533d29e36fdfb7a59279f27ff3",
+        "purpose": "ordinary merge of reviewed main identity baseline",
+        "mainCommit": "f177b5f95142aaa618b0664ef62203d01366a2cf"
+      },
+      {
+        "commit": "8e15049c6a77d2007d7e6438a5abb1fcbd7ad262",
+        "purpose": "reconcile current tooling inventory with reviewed main"
+      }
+    ],
+    "historicalReceipt": {
+      "path": "docs/delivery/evidence/issue-120/installation-recovery/verification.json",
+      "sha256": "8f390285ea4546d0f0f8d4a046a38ed730af7aee71b6b498084137243390d0bd",
+      "status": "preserved byte-for-byte; historical source pin and results remain unchanged"
+    }
+  },
+  "toolchain": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "reviewedPackageVersions": {
+      "lighthouseCli": "0.15.2",
+      "lighthouseSdlc": "0.34.0",
+      "lighthouseUi": "0.2.2",
+      "openSpec": "2.3.0",
+      "productShapeCli": "0.26.1",
+      "arcShapeCli": "0.1.6",
+      "playwright": "1.64.1",
+      "aspire": "13.6.5"
+    },
+    "reviewedVersionInventoryBoundTo": "f177b5f95142aaa618b0664ef62203d01366a2cf",
+    "meaning": "Pinned inputs observed in the reviewed repository baseline; not evidence of installed state or a supported release."
+  },
+  "temporaryDirectory": {
+    "path": "/tmp/lcc195-verify.9jqO6x",
+    "mode": "0700",
+    "parent": "/tmp",
+    "purpose": "private npm, .NET and runtime-fixture scratch space"
+  },
+  "install": {
+    "command": "npm ci",
+    "exitCode": 0,
+    "result": "passed",
+    "audit": "0 vulnerabilities",
+    "note": "Puppeteer postinstall was blocked by npm policy; dependency installation completed. No allowlist or install-policy change was made.",
+    "logs": {
+      "npmCiStdout": {
+        "path": "/tmp/lcc195-verify.9jqO6x/npm-ci.stdout.log",
+        "sha256": "e296faf95cde62d4b381672b44dce92de673ad5a76fb98ad36f611788f89f64c"
+      },
+      "npmCiStderr": {
+        "path": "/tmp/lcc195-verify.9jqO6x/npm-ci.stderr.log",
+        "sha256": "98db27b2c5b0c0a92df8dce3ea1ea69d98db27e5283e54d372136788f2bfa0bc"
+      },
+      "npmCiExit": {
+        "path": "/tmp/lcc195-verify.9jqO6x/npm-ci.exit-code",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "preflightHistory": [
+    {
+      "result": "failed before npm ci",
+      "detail": "The preinstalled Lighthouse UI was 0.2.1 while the lockfile pins 0.2.2; npm ci reconciled the installed graph, whose audit reported 0 issues. This was an environment/install mismatch, not a tracked source change. The initial transient output was not retained."
+    },
+    {
+      "result": "passed after npm ci",
+      "detail": "The full verification passed on the same tracked source commit recorded below."
+    }
+  ],
+  "focusedVerification": {
+    "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --filter 'FullyQualifiedName~OwnerSessionsTests|FullyQualifiedName~WorkspaceOptionsTests' --verbosity minimal",
+    "testedCommit": "8e15049c6a77d2007d7e6438a5abb1fcbd7ad262",
+    "exitCode": 0,
+    "result": "25 passed; 0 skipped",
+    "logs": {
+      "focusedTestsStdout": {
+        "path": "/tmp/lcc195-verify.9jqO6x/focused-dotnet.stdout.log",
+        "sha256": "32142ffbe5c6cbbea48f92ac4c644c56e002cc89734dfeab7c664adafb9a3785"
+      },
+      "focusedTestsStderr": {
+        "path": "/tmp/lcc195-verify.9jqO6x/focused-dotnet.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "focusedTestsExit": {
+        "path": "/tmp/lcc195-verify.9jqO6x/focused-dotnet.exit-code",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "fullVerification": {
+    "command": "npm run verify",
+    "testedCommit": "8e15049c6a77d2007d7e6438a5abb1fcbd7ad262",
+    "exitCode": 0,
+    "results": {
+      "markdown": "548 files; 0 issues",
+      "nodeTests": "162 passed",
+      "securityScan": "passed; 587 commits inspected and no leaks",
+      "productValidation": "0 errors across 87 artifacts; four unique PRODUCT029 diagnostics on active change chg-access-continuity-001, each printed in both validation phases (8 warning lines total)",
+      "productIntegrationIntegrity": "passed",
+      "productDoctor": "0 errors and 0 warnings; 87 artifacts",
+      "openSpec": "28 passed; 0 failed",
+      "issue120OwnedCitations": "10 of 10 current (proposal 4, design 2, tasks 4)",
+      "openSpecProviderCitationScope": "70 citations: 54 current and 16 stale; 0 tampered or unresolved. Its 20 diagnostics are 16 PRODUCT061 stale-citation warnings plus 4 PRODUCT029 model-impact warnings outside issue 120.",
+      "repositoryWideCitationCheck": "396 citations: 300 current, 96 stale, 0 tampered or unresolved",
+      "arcShape": "12 sections valid",
+      "dotnet": "restore/build/profile checks passed; 0 warnings and 0 errors",
+      "runtimeTests": "38 passed",
+      "webTests": "388 passed",
+      "browserTests": "209 passed"
+    },
+    "runtimeFixture": {
+      "description": "Local ephemeral PostgreSQL Docker fixture, dynamically bound to loopback and removed by the verifier.",
+      "externalServices": "No external database, provider, credential, or authenticated GitHub call.",
+      "cleanup": "Verified after completion; no sofa-test-* containers remained."
+    },
+    "logs": {
+      "fullVerifyStdout": {
+        "path": "/tmp/lcc195-verify.9jqO6x/npm-verify.stdout.log",
+        "sha256": "60ffba127ef0dd3db775cdec860febb835939d38453ea24f580caaa341ec07b7"
+      },
+      "fullVerifyStderr": {
+        "path": "/tmp/lcc195-verify.9jqO6x/npm-verify.stderr.log",
+        "sha256": "3755b732c79abf9e167ec357028e9e3de21299d1aeb285a0b62560790a8485f5"
+      },
+      "fullVerifyExit": {
+        "path": "/tmp/lcc195-verify.9jqO6x/npm-verify.exit-code",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "productCitationReport": {
+    "command": "prodshape citations verify --provider openspec --json",
+    "exitCode": 0,
+    "file": {
+      "path": "/tmp/lcc195-verify.9jqO6x/citations-post-merge.json",
+      "sha256": "7396986f3ff30e310cec0ae7cf0bfc5ff54b1696649f32e50288bd08b9105369"
+    },
+    "stderr": {
+      "path": "/tmp/lcc195-verify.9jqO6x/citations-post-merge.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exitFile": {
+      "path": "/tmp/lcc195-verify.9jqO6x/citations-post-merge.exit-code",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "limits": [
+    "Local source and fixture checks do not prove first installation, operator authentication, restart, recovery, deployment, activation, or actual App acceptance.",
+    "No provider-authenticated reads, permissions changes, remote writes, deployment, or shared-runtime operations were performed.",
+    "Stale citation counts and PRODUCT029 diagnostics are existing repository-wide/other-change findings; the issue-120-owned citations are current.",
+    "The runbook and OpenSpec inventory describe reviewed package pins, not a supported release or the operator-installed environment.",
+    "This receipt does not approve, apply, archive, or close the Product Change, issue, or pull request."
+  ]
+}
