@@ -83,6 +83,12 @@
     "markdownlint@0.42.0": {
       "re2js": "2.8.7"
     },
+    "@juangcarmona/lighthouse@0.16.0": {
+      "markdownlint-cli2@0.23.3": {
+        "markdown-it": "15.0.3",
+        "smol-toml": "1.9.1"
+      }
+    },
     "@arcshape/cli": {
       "dompurify": "3.5.1"
     }
