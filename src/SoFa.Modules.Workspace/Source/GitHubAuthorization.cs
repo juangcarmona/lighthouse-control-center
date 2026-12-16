@@ -102,7 +102,7 @@ internal sealed class GitHubAuthorization(WorkspaceOptions settings, OwnerSessio
 
   internal static void Disconnect(OwnerSession record)
   {
-    record.Sessions?.DisconnectGitHubGrant();
+    record.Sessions?.DisconnectGitHubGrant(record);
   }
 
   internal Task<GitHubConnection?> RefreshAsync(OwnerSession record, CancellationToken cancellationToken) =>
