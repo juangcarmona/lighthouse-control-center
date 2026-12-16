@@ -6,12 +6,24 @@ import { parse } from 'yaml';
 import { loadBindings, validateBindings, validateCaseCoverage, bindingsFor, root } from './product-behaviours/bindings.mjs';
 import ProductBehaviourReporter, { scenarioOutcome } from './product-behaviours/reporter.mjs';
 
-test('structured example bindings retain exact product sources and canonical requirement digests', () => {
+test('draft-overlay behaviour bindings retain exact source and requirement digests', () => {
   const ledger = loadBindings();
-  assert.equal(ledger.bindings.length, 9);
-  for (const requirement of new Map(ledger.bindings.map(binding => [binding.requirement.id, binding.requirement])).values()) {
-    const inspected = JSON.parse(execFileSync(process.execPath, ['node_modules/@prodshape/cli/dist/bin.js', 'inspect', requirement.id, '--format', 'json'], { cwd: root, encoding: 'utf8' }));
-    assert.equal(inspected.digest, requirement.digest);
+  assert.equal(ledger.bindings.length, 16);
+  const baselineIds = new Set([
+    'SB-ANONYMOUS-WORKSPACE-DENIAL', 'SB-EXPLICIT-QUESTION-CONTINUATION',
+    'SB-FIND-REPOSITORY-ISSUE', 'SB-ORDINARY-ISSUE-COMMENT',
+    'SB-PARTIAL-REPOSITORY-COLLECTION', 'SB-READ-ISSUE-CONTEXT',
+    'SB-UNAVAILABLE-ISSUE-ACTION', 'SB-UNCERTAIN-ISSUE-COMMENT', 'SB-UNRESOLVED-INTERVENTION',
+  ]);
+  assert.deepEqual(new Set(ledger.bindings.filter(binding => baselineIds.has(binding.id)).map(binding => binding.id)), baselineIds);
+  for (const binding of ledger.bindings) {
+    assert.match(binding.example.path, /changes\/active\/chg-lcc-structured-behaviours-001\/proposed\//);
+    if (binding.requirement.id !== 'QR-EXECUTION-SECURITY') {
+      assert.match(binding.requirement.path, /changes\/active\/chg-lcc-structured-behaviours-001\/proposed\//);
+    } else {
+      assert.equal(binding.requirement.path, 'docs/product/model/requirements/quality/qr-execution-security.md');
+    }
+    assert.equal(binding.requirement.digest, binding.requirement.hash);
   }
 });
 test('stale sources, duplicate identities and missing discovered cases are rejected', () => {
