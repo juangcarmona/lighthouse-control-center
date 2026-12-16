@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "workItem": "issue-123",
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "testedSource": "71ecb790020158f3a22e0a91dfc29817e1176a79",
+  "baseSource": "0282bc4177c495899cb256d25d261c502b8e68ad",
+  "change": [
+    "The mobile header identity label now has a bounded layout box, preserving its existing 4.5rem ellipsis and full accessible link name.",
+    "The shell preview retains production brand markup and no longer adds preview-only CSS to the shell.",
+    "Browser regressions cover 320px and 390px, light and dark themes, long identity containment, Refresh non-intersection, and preview brand markup fidelity."
+  ],
+  "verification": {
+    "preFixRegressionAtBase": {
+      "source": "0282bc4177c495899cb256d25d261c502b8e68ad",
+      "result": "expected regression detected",
+      "tests": 5,
+      "failures": 5,
+      "findings": [
+        "Four viewport/theme cases: the long account text box exceeded its identity container and overlapped available header space.",
+        "Preview case: shell brand markup differed from production markup."
+      ],
+      "consoleOutputRetained": false
+    },
+    "focusedBrowserRegression": { "tests": 5, "passed": 5, "failed": 0 },
+    "visualContract": { "tests": 46, "passed": 46, "failed": 0 },
+    "unitTests": { "tests": 162, "passed": 162, "failed": 0 },
+    "previewCapture": {
+      "result": "passed",
+      "shellCombinations": 6,
+      "themes": ["light", "dark", "system"],
+      "viewports": [1440, 390],
+      "axeViolations": 0,
+      "horizontalOverflow": false,
+      "keyboardFocus": "visible 3px outline",
+      "nativeIconGallery": "passed",
+      "transparentCornerAlpha": 0
+    },
+    "documentationLint": { "result": "passed", "issues": 0 },
+    "secretScan": { "result": "passed", "leaks": 0 },
+    "impeccableDetector": {
+      "result": "warnings",
+      "exitCode": 2,
+      "cliVersion": "4.10.0",
+      "engineVersion": "0.1.27",
+      "engineSha256": "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd",
+      "findings": [
+        { "file": "src/web/public/app.css", "line": 271, "rule": "border-accent-on-rounded" },
+        { "file": "src/web/public/app.css", "line": 305, "rule": "side-tab" },
+        { "file": "src/web/public/app.css", "line": 535, "rule": "side-tab" }
+      ],
+      "note": "All findings are on unchanged lines; the detector returned no findings on the pre-fix source. No unrelated design changes were made."
+    },
+    "previousFullVerification": {
+      "source": "9b9fc0f1fb4a7c4da5e315becd83a8dab2d0f11f",
+      "result": "passed before this UI correction",
+      "summary": "The complete npm verify suite passed on the pre-fix stacked source. This result is not claimed for testedSource."
+    },
+    "remoteCi": "pending exact-head publication by the authorized coordinating agent"
+  },
+  "visualApproval": {
+    "approvedSource": "516a8d21a5eeb5eec0671490365a4c4cf78f644a",
+    "trackerId": 7682410403,
+    "scope": "the approved identity assets and presented visual surfaces",
+    "approvedAssetsAndDraftEvidenceRemainByteIdentical": true,
+    "responsiveCorrectionSource": "71ecb790020158f3a22e0a91dfc29817e1176a79",
+    "responsiveCorrectionReview": "accepted by root and Sol",
+    "finalExactHeadCi": "pending"
+  },
+  "screenshots": [
+    { "file": "screens/preview-shell-light-1440.png", "sha256": "a63d015a1b01fc4e9708b2d01afc1dbe726c0568865c4fb3492ee5b08bbf0acd" },
+    { "file": "screens/preview-shell-dark-1440.png", "sha256": "9e348e7eb32205fe7a419ef89c368050bb88ec0ac7a55cfa934e3e46c5d11c56" },
+    { "file": "screens/preview-shell-light-390.png", "sha256": "11af2e4a267568fe81e7ff5b830dfd23bbfd24e76f2c7fbdaf49ed3f5da75274" },
+    { "file": "screens/preview-shell-dark-390.png", "sha256": "02407b32e4ae59f3e405548a5f75beaf22184b3a2256c8c6a42808bd997c10fc" },
+    { "file": "screens/header-320-light.png", "sha256": "8f95f8276c6d346396cd805b2276c906cbbb368ec751e5e21c0d4457c9b6463f" },
+    { "file": "screens/header-320-dark.png", "sha256": "15eac2afd3f3053e9abd4ecf793770e9fdbac50f4a3142edc266b700dd40e53f" },
+    { "file": "screens/header-390-light.png", "sha256": "7256d63e6283003f6eff0c9d3fa9b40fb5d6afaca0047fa1e52baf53a11e2e9a" },
+    { "file": "screens/header-390-dark.png", "sha256": "fc55943473cd7147481c9fac110a28e91bd8f297cd7fcd80332ed54b956f9b33" }
+  ],
+  "scopeLimits": [
+    "The previous approved draft evidence and all approved asset bytes were preserved unchanged.",
+    "This is local source and browser evidence only; no push, deployment, provider invocation, or live-host acceptance is asserted.",
+    "The existing approval for source 516a identity assets and presented surfaces remains in force. Final exact-head remote CI remains pending."
+  ]
+}
