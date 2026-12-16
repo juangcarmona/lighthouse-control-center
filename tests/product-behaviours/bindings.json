@@ -50,9 +50,9 @@
       },
       "requirement": {
         "id": "FR-INTERVENTION-INBOX",
-        "path": "docs/product/model/requirements/functional/fr-intervention-inbox.md",
-        "digest": "sha256:b60e605685fc15157ca76a876d7ee88f154b664b4cec0ec5add860c2cdb161f8",
-        "hash": "sha256:b60e605685fc15157ca76a876d7ee88f154b664b4cec0ec5add860c2cdb161f8"
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-intervention-inbox.md",
+        "digest": "sha256:f025c954ad21fc5064eed3429f07c6894ec77ee1125ebaee876161548c212c7e",
+        "hash": "sha256:f025c954ad21fc5064eed3429f07c6894ec77ee1125ebaee876161548c212c7e"
       },
       "cases": {
         "fixture": [
@@ -81,9 +81,9 @@
       },
       "requirement": {
         "id": "FR-FACTORY-DISCOVERY",
-        "path": "docs/product/model/requirements/functional/fr-factory-discovery.md",
-        "digest": "sha256:4ebd9c84897af61f0fb570eaf7a91e17a230b13192f37d470f810cd1984e94f9",
-        "hash": "sha256:4ebd9c84897af61f0fb570eaf7a91e17a230b13192f37d470f810cd1984e94f9"
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-factory-discovery.md",
+        "digest": "sha256:ea0fb30683c1b1b2c992b270be684e2e6197ee539212d46bb95eb0ef084c4462",
+        "hash": "sha256:ea0fb30683c1b1b2c992b270be684e2e6197ee539212d46bb95eb0ef084c4462"
       },
       "cases": {
         "fixture": [
@@ -116,9 +116,9 @@
       },
       "requirement": {
         "id": "FR-ISSUE-CONVERSATION",
-        "path": "docs/product/model/requirements/functional/fr-issue-conversation.md",
-        "digest": "sha256:936e13fb5556657bf62b15f7b5fb8c943b1aaa00736100b5ba4bc6c51689e463",
-        "hash": "sha256:936e13fb5556657bf62b15f7b5fb8c943b1aaa00736100b5ba4bc6c51689e463"
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-issue-conversation.md",
+        "digest": "sha256:cea69f08aab1d41002b856276ce4469392658d0415cc61e3b27daf612e0cc230",
+        "hash": "sha256:cea69f08aab1d41002b856276ce4469392658d0415cc61e3b27daf612e0cc230"
       },
       "cases": {
         "fixture": [
@@ -150,9 +150,9 @@
       },
       "requirement": {
         "id": "FR-FACTORY-DISCOVERY",
-        "path": "docs/product/model/requirements/functional/fr-factory-discovery.md",
-        "digest": "sha256:4ebd9c84897af61f0fb570eaf7a91e17a230b13192f37d470f810cd1984e94f9",
-        "hash": "sha256:4ebd9c84897af61f0fb570eaf7a91e17a230b13192f37d470f810cd1984e94f9"
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-factory-discovery.md",
+        "digest": "sha256:ea0fb30683c1b1b2c992b270be684e2e6197ee539212d46bb95eb0ef084c4462",
+        "hash": "sha256:ea0fb30683c1b1b2c992b270be684e2e6197ee539212d46bb95eb0ef084c4462"
       },
       "cases": {
         "fixture": [
@@ -184,9 +184,9 @@
       },
       "requirement": {
         "id": "FR-ISSUE-CONTEXT",
-        "path": "docs/product/model/requirements/functional/fr-issue-context.md",
-        "digest": "sha256:131544b2398250b3ff601fca471bca8c9f9504876a670809cad21829baff4a73",
-        "hash": "sha256:131544b2398250b3ff601fca471bca8c9f9504876a670809cad21829baff4a73"
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-issue-context.md",
+        "digest": "sha256:7b182d521b08b2b397ea323667d54d729ae9ea424a158b657ea593e3ec51761d",
+        "hash": "sha256:7b182d521b08b2b397ea323667d54d729ae9ea424a158b657ea593e3ec51761d"
       },
       "cases": {
         "fixture": [
@@ -218,9 +218,9 @@
       },
       "requirement": {
         "id": "FR-ISSUE-CONTEXT",
-        "path": "docs/product/model/requirements/functional/fr-issue-context.md",
-        "digest": "sha256:131544b2398250b3ff601fca471bca8c9f9504876a670809cad21829baff4a73",
-        "hash": "sha256:131544b2398250b3ff601fca471bca8c9f9504876a670809cad21829baff4a73"
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-issue-context.md",
+        "digest": "sha256:7b182d521b08b2b397ea323667d54d729ae9ea424a158b657ea593e3ec51761d",
+        "hash": "sha256:7b182d521b08b2b397ea323667d54d729ae9ea424a158b657ea593e3ec51761d"
       },
       "cases": {
         "fixture": [
@@ -253,9 +253,9 @@
       },
       "requirement": {
         "id": "FR-ISSUE-CONVERSATION",
-        "path": "docs/product/model/requirements/functional/fr-issue-conversation.md",
-        "digest": "sha256:936e13fb5556657bf62b15f7b5fb8c943b1aaa00736100b5ba4bc6c51689e463",
-        "hash": "sha256:936e13fb5556657bf62b15f7b5fb8c943b1aaa00736100b5ba4bc6c51689e463"
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-issue-conversation.md",
+        "digest": "sha256:cea69f08aab1d41002b856276ce4469392658d0415cc61e3b27daf612e0cc230",
+        "hash": "sha256:cea69f08aab1d41002b856276ce4469392658d0415cc61e3b27daf612e0cc230"
       },
       "cases": {
         "fixture": [
@@ -287,9 +287,9 @@
       },
       "requirement": {
         "id": "FR-INTERVENTION-INBOX",
-        "path": "docs/product/model/requirements/functional/fr-intervention-inbox.md",
-        "digest": "sha256:b60e605685fc15157ca76a876d7ee88f154b664b4cec0ec5add860c2cdb161f8",
-        "hash": "sha256:b60e605685fc15157ca76a876d7ee88f154b664b4cec0ec5add860c2cdb161f8"
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-intervention-inbox.md",
+        "digest": "sha256:f025c954ad21fc5064eed3429f07c6894ec77ee1125ebaee876161548c212c7e",
+        "hash": "sha256:f025c954ad21fc5064eed3429f07c6894ec77ee1125ebaee876161548c212c7e"
       },
       "cases": {
         "fixture": [
@@ -300,6 +300,207 @@
         "live": []
       },
       "limitations": "Fixture-backed checks do not establish live source/provider acceptance. A passing test contributes only its explicit assertions; conjunctive examples may require additional evidence."
+    },
+    {
+      "id": "SB-WORK-COMMAND-PREPARED",
+      "example": {
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-prepared.md",
+        "hash": "sha256:fa36bcacae7283d3a47cf0799a1d441f061006d5a1baf5d1f91cc9fae3b17c49",
+        "acceptance": "draft-overlay",
+        "given": [
+          "An operator is viewing identified repository work.",
+          "A source-supported action is available to that operator."
+        ],
+        "when": "The operator selects the action to inspect its proposed effect.",
+        "then": [
+          "The repository target and intended source effect are shown before submission.",
+          "The command remains prepared until the operator explicitly confirms it.",
+          "No source mutation occurs during preparation."
+        ]
+      },
+      "requirement": {
+        "id": "FR-AUTHORIZED-ENTRY",
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-authorized-entry.md",
+        "digest": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15",
+        "hash": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15"
+      },
+      "cases": {
+        "fixture": [],
+        "live": []
+      },
+      "limitations": "Draft-only ProductShape example. No fixture or live case is currently mapped; this binding does not claim implementation, test coverage, source acceptance or runtime evidence."
+    },
+    {
+      "id": "SB-WORK-COMMAND-SUBMITTED",
+      "example": {
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-submitted.md",
+        "hash": "sha256:4a7d548fefc8f2c4d68516511102e7db5c92ff5d4f5fe82e08decb8f386b45fc",
+        "acceptance": "draft-overlay",
+        "given": [
+          "A prepared command identifies its repository target and intended effect.",
+          "The operator still has current source authority for the action."
+        ],
+        "when": "The operator confirms the prepared command.",
+        "then": [
+          "Current authority and dependent source state are checked again before submission.",
+          "The request is sent once through the supported repository entrypoint.",
+          "The command remains pending until authoritative source evidence establishes its outcome."
+        ]
+      },
+      "requirement": {
+        "id": "FR-AUTHORIZED-ENTRY",
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-authorized-entry.md",
+        "digest": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15",
+        "hash": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15"
+      },
+      "cases": {
+        "fixture": [],
+        "live": []
+      },
+      "limitations": "Draft-only ProductShape example. No fixture or live case is currently mapped; this binding does not claim implementation, test coverage, source acceptance or runtime evidence."
+    },
+    {
+      "id": "SB-WORK-COMMAND-SOURCE-ACCEPTED",
+      "example": {
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-source-accepted.md",
+        "hash": "sha256:a631cf84fefa76aa234bb273c946ac7bc21a32c6c4624ba6e2069aae59b38d72",
+        "acceptance": "draft-overlay",
+        "given": [
+          "A work command was submitted through its supported repository entrypoint."
+        ],
+        "when": "The authoritative source confirms that it accepted the request.",
+        "then": [
+          "The accepted source identity and result are shown.",
+          "Source acceptance is not presented as execution completion, artifact approval or delivery."
+        ]
+      },
+      "requirement": {
+        "id": "FR-AUTHORIZED-ENTRY",
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-authorized-entry.md",
+        "digest": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15",
+        "hash": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15"
+      },
+      "cases": {
+        "fixture": [],
+        "live": []
+      },
+      "limitations": "Draft-only ProductShape example. No fixture or live case is currently mapped; this binding does not claim implementation, test coverage, source acceptance or runtime evidence."
+    },
+    {
+      "id": "SB-WORK-COMMAND-SOURCE-REJECTED",
+      "example": {
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-source-rejected.md",
+        "hash": "sha256:7033bf07dd3e37c96b3631ee5667100c79c915a315eeaca584eb9a9523f05bf5",
+        "acceptance": "draft-overlay",
+        "given": [
+          "A work command was submitted through its supported repository entrypoint."
+        ],
+        "when": "The authoritative source explicitly rejects the request.",
+        "then": [
+          "The rejection and source identity are shown.",
+          "The request is not presented as admitted work."
+        ]
+      },
+      "requirement": {
+        "id": "FR-AUTHORIZED-ENTRY",
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-authorized-entry.md",
+        "digest": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15",
+        "hash": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15"
+      },
+      "cases": {
+        "fixture": [],
+        "live": []
+      },
+      "limitations": "Draft-only ProductShape example. No fixture or live case is currently mapped; this binding does not claim implementation, test coverage, source acceptance or runtime evidence."
+    },
+    {
+      "id": "SB-WORK-COMMAND-UNCERTAIN",
+      "example": {
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-uncertain.md",
+        "hash": "sha256:f2fc6d7decc15248154a52b3614621b8d59b72d3cd5ae858496460fd9a811637",
+        "acceptance": "draft-overlay",
+        "given": [
+          "The operator explicitly confirmed a work command.",
+          "The response does not establish whether the source accepted or rejected it."
+        ],
+        "when": "The operator returns to inspect the command outcome.",
+        "then": [
+          "The outcome remains explicitly uncertain.",
+          "The original command identity and intended effect remain inspectable.",
+          "No replacement command is submitted automatically."
+        ]
+      },
+      "requirement": {
+        "id": "FR-AUTHORIZED-ENTRY",
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-authorized-entry.md",
+        "digest": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15",
+        "hash": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15"
+      },
+      "cases": {
+        "fixture": [],
+        "live": []
+      },
+      "limitations": "Draft-only ProductShape example. No fixture or live case is currently mapped; this binding does not claim implementation, test coverage, source acceptance or runtime evidence."
+    },
+    {
+      "id": "SB-WORK-COMMAND-RECONCILED-ACCEPTED",
+      "example": {
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-reconciled-accepted.md",
+        "hash": "sha256:26da69ada9d96079dba7264775de70f34982db9682ac54b6af694c75f4dc7bb6",
+        "acceptance": "draft-overlay",
+        "given": [
+          "A submitted work command has an uncertain outcome.",
+          "The original request identity and intended effect are retained for reconciliation.",
+          "The operator can read the authoritative repository source.",
+          "The authoritative repository source has evidence explicitly correlated to the original request and intended effect that confirms source acceptance."
+        ],
+        "when": "The operator refreshes and reads that correlated source evidence.",
+        "then": [
+          "The command outcome is shown as source-accepted without resubmitting the request.",
+          "Source acceptance does not establish execution completion or delivery acceptance."
+        ]
+      },
+      "requirement": {
+        "id": "FR-AUTHORIZED-ENTRY",
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-authorized-entry.md",
+        "digest": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15",
+        "hash": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15"
+      },
+      "cases": {
+        "fixture": [],
+        "live": []
+      },
+      "limitations": "Draft-only ProductShape example. No fixture or live case is currently mapped; this binding does not claim implementation, test coverage, source acceptance or runtime evidence."
+    },
+    {
+      "id": "SB-WORK-COMMAND-RECONCILED-REJECTED",
+      "example": {
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/behaviours/sb-work-command-reconciled-rejected.md",
+        "hash": "sha256:d976c9dd77b32dcc4691eb5b325681907ac39f8f49b69acfa3812202d1796f8c",
+        "acceptance": "draft-overlay",
+        "given": [
+          "A submitted work command has an uncertain outcome.",
+          "The original request identity and intended effect are retained for reconciliation.",
+          "The operator can read the authoritative repository source.",
+          "The authoritative repository source has evidence explicitly correlated to the original request and intended effect that confirms source rejection."
+        ],
+        "when": "The operator refreshes and reads that correlated source evidence.",
+        "then": [
+          "The command outcome is shown as source-rejected without resubmitting the request.",
+          "The request is not shown as accepted or admitted work."
+        ]
+      },
+      "requirement": {
+        "id": "FR-AUTHORIZED-ENTRY",
+        "path": "docs/product/changes/active/chg-lcc-structured-behaviours-001/proposed/requirements/functional/fr-authorized-entry.md",
+        "digest": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15",
+        "hash": "sha256:68e208d16028ade2c49a2b1b56c5f2710c8f9d442fcb0ef2b1d3a8c018e21b15"
+      },
+      "cases": {
+        "fixture": [],
+        "live": []
+      },
+      "limitations": "Draft-only ProductShape example. No fixture or live case is currently mapped; this binding does not claim implementation, test coverage, source acceptance or runtime evidence."
     }
   ]
 }
