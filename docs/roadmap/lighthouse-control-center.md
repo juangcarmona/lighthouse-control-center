@@ -1,5 +1,23 @@
 # Lighthouse Control Center evolution roadmap
 
+## Current delivery — 2026-12-16
+
+Use the [cleanup and delivery plan](../delivery/plans/116-sanitize-20261216.md)
+and [live tracker #116](https://github.com/juangcarmona/lighthouse-control-center/issues/116)
+for the current inventory, integration sequence and remaining acceptance.
+The product evolution, workspace stack, repository rename, Health history,
+application identity and published Lighthouse upgrade have progressed since the
+original tables below. Those tables retain the historical planning snapshot;
+their PR states and package versions are not a current backlog.
+
+The maintainer now authorizes unattended code delivery and Bastion testing with
+independent review. The [E2E portal #288](https://github.com/juangcarmona/lighthouse-control-center/issues/288)
+adds documented executable scenarios and on-demand/periodic reports. Integrating
+an implementation does not complete an unexecuted connected-source,
+installation, provider-operation or production criterion.
+
+## Historical evolution plan
+
 Tracking issue: [#116](https://github.com/juangcarmona/sofa/issues/116). This is an incremental evolution of the existing repository. The name is decided; the [Product Change](../product/changes/completed/chg-lcc-evolution-001/change.md) and [Proposed ADR-0010](../architecture/09-architecture-decisions/0010-administer-independent-runtime-providers.md) remain review artifacts. No product apply, merge, deployment or remote rename is authorized by a green documentation check.
 
 ## Review package and owners
