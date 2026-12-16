@@ -31,6 +31,10 @@ function healthApiPath(repository, suffix) {
   return '/api/health/' + repository.split('/').map(encodeURIComponent).join('/') + suffix;
 }
 
+function healthCoverageApiPath(repository) {
+  return '/api/health/coverage/' + repository.split('/').map(encodeURIComponent).join('/');
+}
+
 async function attachSafeHealthEvidence(info, name, evidence) {
   await info.attach(name, { body: Buffer.from(JSON.stringify(evidence, null, 2)), contentType: 'application/json' });
 }
@@ -284,7 +288,7 @@ test('connected App displays exact current coverage evidence from the selected l
   page.on('request', request => {
     if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
   });
-  const endpoint = healthApiPath(source.repository, '/coverage');
+  const endpoint = healthCoverageApiPath(source.repository);
   const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET');
   await page.goto(healthPath(source.repository));
   const sourceResponse = await response;
@@ -317,7 +321,7 @@ test('connected App leaves coverage unknown when the selected latest CI attempt 
   page.on('request', request => {
     if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
   });
-  const endpoint = healthApiPath(source.repository, '/coverage');
+  const endpoint = healthCoverageApiPath(source.repository);
   const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET');
   await page.goto(healthPath(source.repository));
   const sourceResponse = await response;
