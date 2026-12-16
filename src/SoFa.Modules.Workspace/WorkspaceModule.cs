@@ -21,10 +21,13 @@ public static class WorkspaceModule
     services.AddSingleton<GitHubAuthorization>();
     services.AddSingleton<RepositoryAccess>();
     services.AddSingleton<GetObservationsHandler>();
+    services.AddSingleton<GetRunOutputTokensHandler>();
+    services.AddSingleton<GetCoverageEvidenceHandler>();
     services.AddSingleton<GetAccountStatusHandler>();
     services.AddSingleton<GetIssueContextHandler>();
     services.AddSingleton<GetIssueEvidenceHandler>();
     services.AddSingleton<GetFactoryPageHandler>();
+    services.AddSingleton<GetActionsUsageHandler>();
     services.AddSingleton<GetRepositoryConfigurationHandler>();
     services.AddSingleton<GetPracticeAssessmentHandler>();
     services.AddSingleton<GetPracticeHistoryHandler>();
@@ -37,6 +40,7 @@ public static class WorkspaceModule
     services.AddSingleton<GetIssueControlsHandler>();
     services.AddSingleton<SourceControlAccess>();
     services.AddSingleton<IssueControlCommands>();
+    services.AddSingleton<IdeaCommands>();
     services.AddSingleton(provider =>
     {
       var options = provider.GetRequiredService<WorkspaceOptions>();
@@ -158,7 +162,9 @@ public static class WorkspaceModule
                   + candidate.UserId.ToString(System.Globalization.CultureInfo.InvariantCulture) + ".</p></details>"
                   + Form("/connections/github/confirm", token, "Confirm account replacement");
       }
-      return Html("Workspace", "<p>Owner identity verified. GitHub account connection is separate.</p>"
+      return Html("Workspace", (settings.Identity.Access is null
+          ? "<p>Owner identity verified. GitHub account connection is separate.</p>"
+          : "<p>Operator identity verified. Only explicitly assigned projects are visible. GitHub account connection is separate. Multiuser source actions and provider operations are unsupported.</p>")
           + (feedback.Length == 0 ? "" : "<p role=\"status\">" + feedback + "</p>")
               + account
               + "<p id=\"account-status\" role=\"status\" aria-live=\"polite\">Checking current repository authority…</p><ul id=\"repository-authority\" aria-label=\"Configured repository permissions\"></ul>"
@@ -168,9 +174,11 @@ public static class WorkspaceModule
               + Form("/connections/github/refresh", token, "Refresh GitHub permissions")
               + Form("/connections/github/disconnect", token, "Disconnect GitHub") + "</div>"
               + "<p><a href=\"/workspace/operations\">Open fleet operations</a></p>"
-              + "<p>Disconnect removes the locally stored GitHub grant for this owner across active sessions. To revoke the provider-side grant too, use <a href=\"https://github.com/settings/apps/authorizations\" rel=\"noreferrer\">GitHub authorized Apps</a>.</p>"
+              + (settings.Identity.Access is null
+                ? "<p>Disconnect removes the locally stored GitHub grant for this owner across active sessions. To revoke the provider-side grant too, use <a href=\"https://github.com/settings/apps/authorizations\" rel=\"noreferrer\">GitHub authorized Apps</a>.</p>"
+                : "<p>Disconnect removes this session's GitHub connection only. Sign out, expiry and application restart require fresh sign-in and GitHub linking. Other operators and sessions keep their own connections.</p>")
               + "<p>Owner sessions expire after two hours without user activity or twelve hours after authentication. Identity-provider authority is checked online at least every five minutes; a failed due check blocks access.</p>"
-              + "<p>Sign out ends this browser's owner session. The separately authorized GitHub connection remains available for a later owner session and is checked with GitHub before use.</p>"
+              + (settings.Identity.Access is null ? "<p>Sign out ends this browser's owner session. The separately authorized GitHub connection remains available for a later owner session and is checked with GitHub before use.</p>" : "")
               + Form("/auth/logout", token, "Sign out"), account: true);
     });
     app.MapPost("/connections/github/start", async (HttpContext context, IAntiforgery antiforgery, OwnerSessions sessions, GitHubAuthorization github) =>
@@ -245,6 +253,14 @@ public static class WorkspaceModule
             : record.GitHub.Current is null ? "unlinked" : "unavailable"
         }, statusCode: 409);
     });
+    app.MapGet("/api/health/coverage/{owner}/{repository}", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetCoverageEvidenceHandler coverage) =>
+    {
+      var record = sessions.Get(context.User)!;
+      var result = await coverage.Handle(new(record, owner + "/" + repository), context.RequestAborted).ConfigureAwait(false);
+      if (!ReferenceEquals(sessions.Get(record.Id), record)) return Results.StatusCode(401);
+      return Results.Json(result, statusCode: result.Availability switch { "denied" => 403, "disconnected" => 409, _ => 200 });
+    });
     app.MapGet("/api/connections/github", async (HttpContext context, OwnerSessions sessions, GetAccountStatusHandler status) =>
         Results.Json(await status.Handle(new GetAccountStatus(sessions.Get(context.User)!), context.RequestAborted).ConfigureAwait(false)));
     app.MapGet("/api/factory/{owner}/{repository}", async (string owner, string repository,
@@ -259,6 +275,15 @@ public static class WorkspaceModule
         result = result with { Availability = "unavailable", Issues = [], Complete = false, NextPage = null, Reason = "The projected page exceeded the2MiB response bound; coverage is unknown." };
       return Results.Json(result, statusCode: result.Availability switch
       { "invalid" => 400, "denied" => 403, "disconnected" => 409, "unavailable" => 503, _ => 200 });
+    });
+    app.MapGet("/api/actions/{owner}/{repository}", async (string owner, string repository,
+        HttpContext context, OwnerSessions sessions, GetActionsUsageHandler usage) =>
+    {
+      long? Parameter(string name) => context.Request.Query[name].Count == 0 ? null
+          : context.Request.Query[name].Count == 1 && long.TryParse(context.Request.Query[name], out var value) ? value : 0;
+      var result = await usage.Handle(new(sessions.Get(context.User)!, owner + "/" + repository, Parameter("run"), Parameter("attempt")), context.RequestAborted).ConfigureAwait(false);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "invalid" => 400, "denied" => 403, "disconnected" or "authority-unverified" => 409, "busy" => 429, "unavailable" => 503, _ => 200 });
     });
     app.MapGet("/api/repositories/{owner}/{repository}/configuration", async (string owner, string repository,
         HttpContext context, OwnerSessions sessions, GetRepositoryConfigurationHandler configuration) =>
@@ -354,6 +379,40 @@ public static class WorkspaceModule
     });
     app.MapGet("/api/controls/csrf", (HttpContext context, IAntiforgery antiforgery) =>
         Results.Json(new { token = antiforgery.GetAndStoreTokens(context).RequestToken }));
+    app.MapGet("/workspace/ideas", async (HttpContext context, OwnerSessions sessions) =>
+    {
+      sessions.TouchUserActivity(sessions.Get(context.User)!.Id);
+      return Results.Content(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "workspace-assets", "ideas.html"), context.RequestAborted).ConfigureAwait(false), "text/html");
+    });
+    app.MapGet("/api/ideas", (IdeaCommands ideas) => Results.Json(ideas.List()));
+    app.MapPost("/api/ideas", async (HttpContext context, IAntiforgery antiforgery, OwnerSessions sessions, IdeaCommands ideas) =>
+    {
+      if (!await Csrf(context, antiforgery).ConfigureAwait(false)) return Results.StatusCode(400);
+      if (context.Request.ContentLength is > 32768 || !context.Request.HasJsonContentType()) return Results.StatusCode(400);
+      using var input = new MemoryStream();
+      var bytes = new byte[4096]; int read;
+      while ((read = await context.Request.Body.ReadAsync(bytes, context.RequestAborted).ConfigureAwait(false)) > 0)
+      {
+        if (input.Length + read > 32768) return Results.StatusCode(400);
+        input.Write(bytes, 0, read);
+      }
+      IdeaCommand? command;
+      try
+      {
+        using var value = System.Text.Json.JsonDocument.Parse(input.ToArray());
+        if (value.RootElement.ValueKind != System.Text.Json.JsonValueKind.Object
+            || value.RootElement.EnumerateObject().Select(property => property.Name).Distinct(StringComparer.Ordinal).Count() != value.RootElement.EnumerateObject().Count()
+            || value.RootElement.EnumerateObject().Any(property => property.Name is not ("operation" or "id" or "revision" or "repository" or "title" or "outcome" or "scope" or "number"))) return Results.StatusCode(400);
+        command = System.Text.Json.JsonSerializer.Deserialize<IdeaCommand>(input.ToArray(), System.Text.Json.JsonSerializerOptions.Web);
+      }
+      catch (System.Text.Json.JsonException) { return Results.StatusCode(400); }
+      if (command is null) return Results.StatusCode(400);
+      var record = sessions.Get(context.User)!;
+      sessions.TouchUserActivity(record.Id);
+      var result = await ideas.Handle(record, command, context.RequestAborted).ConfigureAwait(false);
+      return Results.Json(result, statusCode: result.Availability switch
+      { "invalid" => 400, "denied" => 403, "conflict" or "disconnected" => 409, "unavailable" => 503, _ => 200 });
+    });
     app.MapPost("/api/issues/{owner}/{repository}/{number:int}/controls", async (string owner, string repository, int number,
         HttpContext context, IAntiforgery antiforgery, OwnerSessions sessions, IssueControlCommands commands) =>
     {
@@ -446,6 +505,14 @@ public static class WorkspaceModule
       result = GetRepositoryRunnersHandler.Bound(result);
       return Results.Json(result, statusCode: result.Availability switch { "disconnected" => 409, "denied" => 403, "busy" => 429, "unavailable" => 503, _ => 200 });
     });
+    app.MapGet("/api/health/{owner}/{repository}/runs/{run:long}/output-tokens/{attempt:long}", async (string owner, string repository,
+        long run, long attempt, HttpContext context, OwnerSessions sessions, GetRunOutputTokensHandler usage) =>
+    {
+      var record = sessions.Get(context.User)!;
+      var result = await usage.Handle(new(record, owner + "/" + repository, run, attempt), context.RequestAborted).ConfigureAwait(false);
+      if (!ReferenceEquals(sessions.Get(record.Id), record)) return Results.StatusCode(401);
+      return Results.Json(result, statusCode: result.Availability switch { "disconnected" => 409, "denied" => 403, "unavailable" => 503, _ => 200 });
+    });
     foreach (var asset in new[] { (Path: "/app.js", File: "app.js", Type: "text/javascript"),
             (Path: "/app.css", File: "app.css", Type: "text/css"), (Path: "/tokens.css", File: "tokens.css", Type: "text/css"),
             (Path: "/factory.js", File: "factory.js", Type: "text/javascript"),
@@ -453,6 +520,7 @@ public static class WorkspaceModule
             (Path: "/attention.js", File: "attention.js", Type: "text/javascript"),
             (Path: "/attention-controls.js", File: "attention-controls.js", Type: "text/javascript"),
             (Path: "/factory.css", File: "factory.css", Type: "text/css"),
+            (Path: "/ideas.js", File: "ideas.js", Type: "text/javascript"), (Path: "/ideas.css", File: "ideas.css", Type: "text/css"),
             (Path: "/runtime.js", File: "runtime.js", Type: "text/javascript"), (Path: "/runtime.css", File: "runtime.css", Type: "text/css"),
             (Path: "/health.js", File: "health.js", Type: "text/javascript"), (Path: "/health.css", File: "health.css", Type: "text/css"),
             (Path: "/practice-history.js", File: "practice-history.js", Type: "text/javascript"),

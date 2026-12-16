@@ -9,8 +9,12 @@ const repository = 'example/a-very-long-repository-name-for-engineering-health-e
 const observedAt = '2026-11-11T00:00:00Z';
 const screenshotDir = process.env.LIGHTHOUSE_EVIDENCE_DIR || 'test-results/evidence/screenshots';
 async function fixture(page) {
-  const state = { denied: false, unavailable: false, accountUnavailable: false, scope: 'health-demo', sourceScope: 'health-demo', practiceScope: 'health-demo', practiceDenied: false, practiceUnavailable: false,
-    practiceDelay: 0, runName: 'Verify workspace', dashboardUrl: null, methods: [], paths: [] };
+  const state = { denied: false, unavailable: false, accountUnavailable: false, tokenUnavailable: false, holdOutputResponse: false, outputRequests: 0, outputStarted: undefined, releaseOutputResponse: undefined, scope: 'health-demo', sourceScope: 'health-demo', runName: 'Verify workspace', methods: [], paths: [], coverage: {
+    availability: 'available', percentage: 82.5, linesCovered: 165, linesValid: 200,
+    scope: 'SoFa.Web.Tests exercising SoFa.Modules.Workspace and SoFa.Web', sourceCommit: 'a'.repeat(40), testedCommit: 'b'.repeat(40),
+    dataScope: 'health-demo', runId: 42, attempt: 2, observedAt, runUrl: 'https://github.com/' + repository + '/actions/runs/42'
+  }, practiceScope: 'health-demo', practiceDenied: false, practiceUnavailable: false,
+    practiceDelay: 0, dashboardUrl: null };
   state.practiceFacts = await readPracticeAssessment({ ...input, repository }, practiceSource({ repository }));
   await page.route('**/health.js', route => readFile(new URL('../../src/web/public/health.js', import.meta.url), 'utf8').then(body => route.fulfill({ body, contentType: 'text/javascript' })));
   await page.route('**/health.css', route => readFile(new URL('../../src/web/public/health.css', import.meta.url), 'utf8').then(body => route.fulfill({ body, contentType: 'text/css' })));
@@ -26,6 +30,16 @@ async function fixture(page) {
     if (path === '/api/connections/github') return route.fulfill({ json: state.accountUnavailable ? { state: 'unavailable' } : { state: 'linked', login: 'demo', dataScope: state.scope, userId: 1, repositories: [
       { repository, availability: state.denied ? 'denied' : 'available', actionsRead: true, issuesRead: true },
       { repository: 'example/denied', availability: 'denied' }, { repository: 'example/unavailable', availability: 'unavailable' }] } });
+    if (path.includes('/output-tokens/')) {
+      state.outputRequests++;
+      if (state.holdOutputResponse) await new Promise(resolve => { state.releaseOutputResponse = resolve; state.outputStarted?.(); });
+      return route.fulfill(state.accountUnavailable || state.tokenUnavailable
+      ? { status: 503, json: { availability: 'unavailable', reason: 'Matching telemetry evidence is unavailable.' } }
+      : { json: { availability: 'available', repository, runId: 42, attempt: 2, outputTokens: 11760,
+        sourceUrl: 'https://github.com/' + repository + '/actions/runs/42/attempts/2', revision: 'a'.repeat(40),
+        sessionId: 'ses_fixture', observedAt, sourceUpdatedAt: observedAt } });
+    }
+    if (path === '/api/health/coverage/' + repository) return route.fulfill({ json: state.coverage ?? { availability: 'unknown', dataScope: state.scope, reason: 'No matching exact-attempt coverage report is available.' } });
     if (state.unavailable) return route.fulfill({ status: 503, json: {} });
     if (path.endsWith('/practices')) {
       if (state.practiceDelay) await new Promise(resolve => setTimeout(resolve, state.practiceDelay));
@@ -56,11 +70,50 @@ test('health fleet to project to exact contributing source is read-only and hone
   for (const title of ['Delivery', 'Engineering quality', 'Lighthouse adoption/autonomy', 'Resources']) await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
   await page.getByRole('link', { name: '<img src=x> Verify', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Open exact contributing GitHub run' })).toHaveAttribute('href', 'https://github.com/' + repository + '/actions/runs/42');
+  await expect(page.locator('.health-output-tokens')).toContainText('11,760');
+  await expect(page.getByRole('link', { name: 'Open this exact run attempt' })).toHaveAttribute('href', 'https://github.com/' + repository + '/actions/runs/42/attempts/2');
   await expect(page.locator('.health-detail')).toContainText('Not supplied by this source observation');
   await expect(page.locator('.health-detail')).toContainText('numeric unit not applicable');
   await expect(page.locator('.health-detail img')).toHaveCount(0);
   await expect(page.locator('#health-results')).toContainText('Engineering and delivery history use separate private collections');
   expect(state.methods.every(method => method === 'GET')).toBe(true);
+  expect(state.paths).toContain('/api/health/' + repository + '/runs/42/output-tokens/2');
+});
+test('missing output-token evidence stays unknown and never appears as zero', async ({ page }) => {
+  const state = await fixture(page); state.tokenUnavailable = true;
+  await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
+  await expect(page.locator('.health-output-tokens')).toContainText('Output tokens');
+  await expect(page.locator('.health-output-tokens')).toContainText('Unknown');
+  await expect(page.locator('.health-output-tokens')).toContainText('Matching telemetry evidence is unavailable.');
+  await expect(page.locator('.health-output-tokens')).not.toContainText('0 tokens');
+});
+test('permission loss discards a pending token response and restored same-scope permission rereads it', async ({ page }) => {
+  const state = await fixture(page);
+  state.holdOutputResponse = true;
+  const started = new Promise(resolve => { state.outputStarted = resolve; });
+  await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
+  await started;
+  state.denied = true;
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.locator('#health-results')).toContainText('Access denied');
+  state.releaseOutputResponse();
+  state.holdOutputResponse = false;
+  await page.waitForTimeout(20);
+  await expect(page.locator('.health-output-tokens')).toHaveCount(0);
+  state.denied = false;
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.locator('.health-output-tokens')).toContainText('11,760');
+  expect(state.outputRequests).toBeGreaterThanOrEqual(2);
+});
+test('explicit refresh retries an unavailable output-token observation', async ({ page }) => {
+  const state = await fixture(page); state.tokenUnavailable = true;
+  await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
+  await expect(page.locator('.health-output-tokens')).toContainText('Matching telemetry evidence is unavailable.');
+  const firstCount = state.outputRequests;
+  state.tokenUnavailable = false;
+  await page.getByRole('button', { name: 'Refresh health evidence' }).click();
+  await expect(page.locator('.health-output-tokens')).toContainText('11,760');
+  expect(state.outputRequests).toBe(firstCount + 1);
 });
 test('health exposes only a configured secure Grafana dashboard link', async ({ page }) => {
   const state = await fixture(page); state.dashboardUrl = 'https://grafana.example/grafana/';
@@ -70,6 +123,20 @@ test('health exposes only a configured secure Grafana dashboard link', async ({ 
   await expect(dashboard).toHaveAttribute('rel', 'noreferrer noopener');
   expect(state.methods.every(method => method === 'GET')).toBe(true);
 });
+test('project Health shows coverage only with exact attempt evidence and keeps it informational', async ({ page }) => {
+  const state = await fixture(page);
+  await page.goto(origin + '/workspace/health/' + repository);
+  await expect(page.getByText('82.5% line coverage · 165 of 200 lines')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open exact CI run' })).toHaveAttribute('href', state.coverage.runUrl);
+  await expect(page.getByText('informational and does not gate CI')).toBeVisible();
+  expect(state.paths).toContain('/api/health/coverage/' + repository);
+});
+test('project Health keeps coverage unknown when no exact-attempt report exists', async ({ page }) => {
+  const state = await fixture(page); state.coverage = null;
+  await page.goto(origin + '/workspace/health/' + repository);
+  await expect(page.getByText('No matching exact-attempt coverage report is available.')).toBeVisible();
+  await expect(page.getByText(/% line coverage/)).toHaveCount(0);
+});
 test('temporary account and source failure retain stale visible evidence but denied authority removes records', async ({ page }) => {
   const state = await fixture(page); await page.goto(origin + '/workspace/health/' + repository + '/runs/42');
   await expect(page.locator('.health-detail')).toContainText('failure');
@@ -77,6 +144,7 @@ test('temporary account and source failure retain stale visible evidence but den
   await expect(page.locator('.health-detail')).toContainText('Stale');
   await expect(page.locator('.health-detail')).toHaveAttribute('data-observed-at', observedAt);
   await expect(page.locator('#health-status')).toContainText('Previously shown observations may be stale');
+  await expect(page.locator('.health-output-tokens')).toContainText('Unknown');
   state.accountUnavailable = false;
   state.unavailable = true; await page.getByRole('button', { name: 'Refresh health evidence' }).click();
   await expect(page.locator('.health-detail')).toContainText('Stale');
@@ -183,7 +251,7 @@ test('refresh during a delayed practice read discards old scope facts and restor
   await page.goto(origin + '/workspace/health/' + repository);
   await page.getByRole('button', { name: 'Read engineering practices' }).click();
   await expect(page.getByRole('button', { name: 'Reading engineering practices…' })).toBeDisabled();
-  state.scope = state.sourceScope = 'replacement-scope';
+  state.scope = state.sourceScope = 'replacement-scope'; state.coverage.dataScope = state.scope;
   await page.getByRole('button', { name: 'Refresh health evidence' }).click();
   await expect(page.getByRole('button', { name: 'Read engineering practices', exact: true })).toBeEnabled();
   await expect(page.locator('.health-practice')).toHaveCount(0);
@@ -207,6 +275,8 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) test(`he
   await page.screenshot({ path: `${screenshotDir}/health-fleet-${width}-${theme}.png`, fullPage: true });
   await page.getByRole('link', { name: repository, exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Resources', exact: true })).toBeVisible();
+  await expect(page.locator('#engineering')).toContainText('The producing repository Actions run and exact artifact identity were verified');
+  await expect(page.locator('#engineering')).toContainText('informational and does not gate CI');
   await page.screenshot({ path: `${screenshotDir}/health-project-unread-${width}-${theme}.png`, fullPage: true });
   await page.getByRole('button', { name: 'Read engineering practices' }).click();
   await expect(page.locator('.health-practice')).toHaveCount(14);

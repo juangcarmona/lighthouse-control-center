@@ -43,6 +43,13 @@ The [runtime queries](../../../src/SoFa.Modules.Workspace/Runtime/) coordinate o
 
 <!-- pdac:cite id="FR-RUNTIME-HEALTH" digest="sha256:f13856de8700ab35a6cca5fd6297e25a07719aa44f55f783d4079988eb535d7e" -->
 
+## Implemented coverage evidence
+
+The [CI producer](../../../.github/workflows/verify.yml) publishes an optional attempt-named report for the explicitly scoped `SoFa.Web.Tests` run. The [coverage query](../../../src/SoFa.Modules.Workspace/Source/GetCoverageEvidenceHandler.cs) requires current Actions read authority, a complete artifact inventory and matching numeric repository identity, source commit, workflow run and attempt. Missing, expired, oversized or mismatched reports remain unknown; the coverage step does not change CI success. Health requests this evidence only for the selected project and links the exact source run.
+
+<!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
+
 ## Proposed Control Center components
 
 These are extensions under [Proposed ADR-0010](../09-architecture-decisions/0010-administer-independent-runtime-providers.md), not deployed components.

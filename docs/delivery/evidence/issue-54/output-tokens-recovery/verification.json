@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "issue": 54,
+  "purpose": "Output-token recovery authorization, malformed-source, retry, and visual evidence",
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "base": "26ba59eb169312b70a34217062aea91178517288",
+  "reviewStart": "1bc04e660bcfe4ee15914af7e890807254ea3b77",
+  "candidateSourceCommit": "2777de16b83632d77079eca8416aed313ebcb569",
+  "inputHashesAtReviewStart": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GetRunOutputTokensHandler.cs",
+      "sha256": "fb587c1eac72126c0aeb53df5ae985f90bf3246df16dc18df9fb6dda521996d1"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs",
+      "sha256": "ccd7a432fce7fb925cd2164f172b030e43f078e42f4244705c8109e0c34925bb"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/RunOutputTokensTests.cs",
+      "sha256": "4749c2d65c12b5c2d73e7b885504f0c562da3a7698424ad6fc3e6e3665bd8337"
+    },
+    {
+      "path": "src/web/public/health.js",
+      "sha256": "19f307d637eb682d4c562b5d89ffe9954e611640b46683eba671f1deb80a4223"
+    },
+    {
+      "path": "tests/browser/health.spec.mjs",
+      "sha256": "d53ad4261acd53a954049baec8c0334531340f22658dbddbba97b3512fb7c538"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "90e304b8b0f0d89df70b7cf6d137f9e155797f4dad40dc36e59c070bf7b7115f"
+    }
+  ],
+  "inputHashesAfterChangesBeforeCommit": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GetRunOutputTokensHandler.cs",
+      "sha256": "960581e0d58cd3946f29499bdde8c98cb417b655499b23321a1bd37f0c73df48"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs",
+      "sha256": "1544e20f06a06396778c61db98656448bc3c45d98f7d9855d74d217e9f0c6ef4"
+    },
+    {
+      "path": "src/web/public/health.js",
+      "sha256": "fac444e5b439feded92a6f3dc6daead4421c6330eace9f8574089db2d50242ea"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/IssueContextTests.cs",
+      "sha256": "8f22653cc0577670fab5e35726df1f031b001bed4cf694f11cef55fe6ebda1ad"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/RunOutputTokensTests.cs",
+      "sha256": "e0577d20e48e83f64a71bc8ffeb8a119ff9ae2834537ebc15d50836b2cd8c03e"
+    },
+    {
+      "path": "tests/browser/health.spec.mjs",
+      "sha256": "2c26eef7858e4e904b285d747d7539328f2a0a2d0bdd2c38ea592926704f5fcd"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "90e304b8b0f0d89df70b7cf6d137f9e155797f4dad40dc36e59c070bf7b7115f"
+    }
+  ],
+  "changes": [
+    "Run, inventory, and ZIP reads retain the access-token snapshot used for the request; a delayed 401 is rejected against that exact credential and cannot revoke a replacement token.",
+    "Non-object successful run JSON returns unavailable before artifact inventory or download.",
+    "Health aborts and clears token reads when rechecking source authority, hides output-token data while authority is unverified, and retries unavailable evidence on explicit Refresh.",
+    "Pairing and bounded ZIP parsing behavior remains unchanged."
+  ],
+  "checks": [
+    { "order": 1, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter FullyQualifiedName~RunOutputTokensTests", "result": "passed: 28/28" },
+    { "order": 2, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npx playwright test tests/browser/health.spec.mjs", "result": "passed: 18/18 including four visual contract viewports/themes" },
+    { "order": 3, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt node scripts/verify-runtime.mjs", "result": "passed: SoFa.Runtime.Tests 38/38; SoFa.Web.Tests 410/410" },
+    { "order": 4, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm exec --yes --package=impeccable@4.10.0 -- impeccable detect --json --changed", "result": "passed: []" },
+    { "order": 5, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm test", "result": "passed: 161/161" },
+    { "order": 6, "command": "TMPDIR=/tmp/lcc-214-tests.EAajNt npm run lint:docs", "result": "passed: 546 Markdown files, 0 issues" },
+    { "order": 7, "command": "node -e 'JSON.parse(require(\"fs\").readFileSync(\"docs/delivery/evidence/issue-54/output-tokens-recovery/verification.json\"))'; git diff --check; sha256sum changed inputs and screenshots", "result": "passed; changed-source and screenshot SHA-256 values recorded above and in screenshots array" }
+  ],
+  "knownPriorFailure": {
+    "command": "npm run verify",
+    "stage": "verify:dotnet",
+    "result": "failed before these changes with Aspire fatal CLR code 0x80131506; scripts and flags were not altered, and this did not replace the successful runtime test script run"
+  },
+  "acceptanceLimit": "The application-user fixture and provider data remain unqualified; no live provider call, user acceptance, or issue closure is claimed.",
+  "screenshots": [
+    { "path": "screenshots/health-1440-light.png", "sha256": "aa74659c1383987ba35ff9b5b8c5c530a241447ed9d4fe065adeb594d215336b", "fixture": "Demonstration data · browser fixture" },
+    { "path": "screenshots/health-1440-dark.png", "sha256": "cd99ede0b21af28718cf8ddf859e4d173f5b8a4f4536a3f0ff2e6c0b0a5583ea", "fixture": "Demonstration data · browser fixture" },
+    { "path": "screenshots/health-390-light.png", "sha256": "736693444c5fe767e6f1e4e8d44eac023c2d8ba6a7a6d44962bfe86c57a2fd88", "fixture": "Demonstration data · browser fixture" },
+    { "path": "screenshots/health-390-dark.png", "sha256": "e0d2b71e000b3b8d8e254d63109d15919d0826626e7d458df568b6c445604a92", "fixture": "Demonstration data · browser fixture" }
+  ],
+  "postMergeIntegration": {
+    "date": "2026-12-13",
+    "mainCommit": "f79343aaee6643eebc16835cb4780e484a46c046",
+    "localMergeCommit": "ce09a0958c7777e7a576b6c560c05c733c9848d6",
+    "scope": "Ordinary merge; original feature files and receipt input/screenshot hash values retained.",
+    "checks": {
+      "node": "v24.22.3",
+      "npm": "11.19.1",
+      "npmCi": "passed; 0 vulnerabilities",
+      "securityCheck": "passed",
+      "markdownLint": "passed; 546 files, 0 issues",
+      "diffCheck": "passed"
+    },
+    "limits": "Local only; no push, PR update, connected-user acceptance, or full verification rerun is claimed."
+  },
+  "formatCorrection": {
+    "ciRun": 49133161583,
+    "result": "Failed at .NET whitespace verification only; source build succeeded and no functional test failure was reported.",
+    "correction": "Applied the owning dotnet whitespace formatter to indent stepStarts, stepFinishes and tokens object fields by two spaces.",
+    "formatCommand": "dotnet format whitespace . --folder --include tests/SoFa.Web.Tests/RunOutputTokensTests.cs --verbosity quiet",
+    "files": [
+      {
+        "path": "tests/SoFa.Web.Tests/RunOutputTokensTests.cs",
+        "sha256Before": "e0577d20e48e83f64a71bc8ffeb8a119ff9ae2834537ebc15d50836b2cd8c03e",
+        "sha256After": "9fb352c4656c938b764948b8c2cc3a5f7a072ce8d293beca807fb80ddc8b95ba"
+      }
+    ],
+    "checks": [
+      "dotnet format whitespace . --folder --include tests/SoFa.Web.Tests/RunOutputTokensTests.cs --verify-no-changes --verbosity quiet: passed",
+      "RunOutputTokensTests: passed 28/28"
+    ],
+    "limits": "Whitespace-only correction; full suite not repeated. Historical implementation hashes and earlier verification outcomes remain unchanged. Local only; no push or PR update."
+  }
+}

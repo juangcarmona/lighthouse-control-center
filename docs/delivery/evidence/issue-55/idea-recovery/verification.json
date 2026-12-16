@@ -1,0 +1,147 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "issue": 55,
+  "pullRequest": 198,
+  "sourceHead": "40eeb4942a13668ae867fb6bb7a61ec0d4ddd3ec",
+  "integrationBase": "f79343aaee6643eebc16835cb4780e484a46c046",
+  "integrationMerge": "0ca2b87aec46fa3499a0b5cb98ab83a13232b967",
+  "temporaryDirectory": "/tmp/lcc55-tests.6TRqUW",
+  "fixtureOnly": true,
+  "ownerAcceptance": "pending; no connected App user create or link performed",
+  "fullVerification": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "earlierCandidateFirstAttempt": "failed at verify:dotnet with CLR internal error 0x80131506 after Node 161/161 and prior gates passed",
+    "earlierCandidateRetry": "passed without code, script, or flag changes; Runtime 38/38, Web 387/387, browser 210/210",
+    "reconstructedCandidateBeforeMalformedRowGuard": {
+      "basis": "a59e691 plus uncommitted ideas session/epoch changes and #52 runbook correction; no later backend guard yet",
+      "command": "TMPDIR=/tmp/lcc55-ui-FkOpNK npm run verify",
+      "result": "passed",
+      "nodeTests": "161/161",
+      "browserTests": "215/215",
+      "runtimeTests": "38/38",
+      "webTests": "387/387",
+      "openspec": "28/28",
+      "security": "551 commits/history, index and worktree scanned; no leaks",
+      "releaseBuild": "0 warnings, 0 errors",
+      "scopeNote": "This run preceded 2 later browser regressions and 4 later .NET regressions; focused final suites include those additions."
+    }
+  },
+  "focusedTests": {
+    "ideasBrowserFinal": "13/13 on final UI; the four captured light/dark desktop/narrow screenshots in this receipt were copied from that run",
+    "ideasBrowserInitialAttempt": "11 passed, 2 timed out due to test sequencing; corrected waits/selection and repeated all 13 successfully",
+    "ideaCommandsReleaseFinal": "9/9 after malformed-row guard; Release build succeeded",
+    "frontendArchitecture": "5/5 after frontend changes",
+    "docsLintAfterReceiptEdit": "547 files, zero issues"
+  },
+  "detector": {
+    "name": "impeccable",
+    "version": "4.10.0",
+    "invocation": "official installed launcher, explicit src/web/public/ideas.html src/web/public/ideas.js src/web/public/ideas.css targets",
+    "findings": [
+      "linked /tokens.css missing; color/custom-property detection incomplete",
+      "10px shared Control Center label on ideas page"
+    ],
+    "changedMode": "returned empty results; explicit file-target scan was used and produced the findings above"
+  },
+  "inputHashes": [
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/IdeaCommands.cs",
+      "sha256": "5e09a10f1552b0df82faa4e25e375df2e78c904d177c8a98a2224760e60b919a"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/IdeaDrafts.cs",
+      "sha256": "c88d90f4c32426e4774b7f6267ef1da10fda5d38548290f049f21ad6e26d8835"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs",
+      "sha256": "3c6d1365977518ffffa966b7a842907865049c22080c4bd8f6870a0dd5d91a83"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/Source/ControlJournal.cs",
+      "sha256": "8038958830d4cc21626fe7473a8401ecec99c17104564625cb0e7a1e1dbb6e21"
+    },
+    {
+      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "sha256": "369242f84f451d1d5a3215068f6087fad8a1100a0cd36df5a10c217a775399f5"
+    },
+    {
+      "path": "src/web/public/ideas.html",
+      "sha256": "904b9f434c11d5e8b610e489cff60dc79e75f5c4505f0f72d725118ba010a479"
+    },
+    {
+      "path": "src/web/public/ideas.css",
+      "sha256": "b5aa3364731ccd7f77b4386c08cedac30883907f26c7006ec1cd5099bd3e39f8"
+    },
+    {
+      "path": "src/web/public/ideas.js",
+      "sha256": "b439c3901a9920adf9938c9b3b7ca18b343a13bfc85713c6034f70a6ad1bca3d"
+    },
+    {
+      "path": "tests/SoFa.Web.Tests/IdeaCommandsTests.cs",
+      "sha256": "fdad8c01755ec59b26307a089fe1204b89428760bcd55d5b2a2862ff35c37898"
+    },
+    {
+      "path": "tests/browser/ideas.spec.mjs",
+      "sha256": "08d346a2f2b9e138bfe1a83dd43e7d971c19c72b968b475be60fdf86029ddf54"
+    },
+    {
+      "path": "tests/frontend-architecture.test.mjs",
+      "sha256": "bee5b4f4011de7c8e30d0e2861c65fd7648f7fd7b644fef27e9793a7bd6c1493"
+    },
+    {
+      "path": "openspec/changes/issue-55-proposal/proposal.md",
+      "sha256": "8c39f5811d429b6d35b1009e8208932b4555f423032adf1d03702cec287a1505"
+    },
+    {
+      "path": "openspec/changes/issue-55-proposal/design.md",
+      "sha256": "82aa462c0813fe69c9b9be93b300edaefcf1dd8b00d87994eeee970e2e3b12df"
+    },
+    {
+      "path": "openspec/changes/issue-55-proposal/tasks.md",
+      "sha256": "3669662e06e1db0c031306f589d6b4a69b92ccb6657a154d7066118a115e01cf"
+    },
+    {
+      "path": "openspec/changes/issue-55-proposal/specs/idea-promotion/spec.md",
+      "sha256": "4dabc8f6bce4fb227cc0af0d0af2f1957c8650455f69f7c95501d732bd8f3640"
+    },
+    {
+      "path": "docs/runbooks/idea-promotion.md",
+      "sha256": "2a3503cc526936a3d969fff3a55f61db74386e76bcad490868d7481aeb732220"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/README.md",
+      "sha256": "42fc4b8992e27cbc91e96bd56788462b757dde3e32c8bb203358aa37129ab7f8"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/ideas-1280-light.png",
+      "sha256": "b288f723b40802128fb97278d158c124147fa9386130755311697c8452796ff9"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/ideas-1280-dark.png",
+      "sha256": "1697921b078692c273f5ee9b5cb6cb3a5754d87fd90f2bfbbc8085d50c8c316e"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/ideas-390-light.png",
+      "sha256": "ee48f66b5b57767318db8f3197f5539af988510cab32e9754e73997be4bbc812"
+    },
+    {
+      "path": "docs/delivery/evidence/issue-55/idea-recovery/ideas-390-dark.png",
+      "sha256": "ef7cbb4f09f80da69f49a87af4eb76152346d4a0db7c4e489c2a61b1db70e7d1"
+    }
+  ],
+  "hookRecovery": {
+    "unpublishedBypassedMerge": "bd5bddb1265ce726317444eda766bd2564f13258",
+    "originalCommand": "git -c core.hooksPath=/dev/null commit -m \"merge: integrate latest main into idea recovery\"",
+    "originalFailure": "Ordinary merge stopped with conflicts in SourceControlAccess.cs and tests/frontend-architecture.test.mjs. No normal commit attempt or hook rejection output was observed.",
+    "reconstructionBranch": "fix/55-idea-recovery-hooked",
+    "reconstructionCommits": [
+      "0ca2b87 chore(55): integrate main with idea recovery",
+      "a59e691 docs(55): record idea recovery qualification"
+    ],
+    "treeMatchedBeforeFixes": true,
+    "hooksAtReconstruction": "core.hooksPath=.husky/_; commit-msg runs scripts/lighthouse-guard.mjs; both commits used normal hooks"
+  },
+  "evidenceCommit": "a59e6913a4bf4675b0b6e8daa7ffa344135ebe8a"
+}

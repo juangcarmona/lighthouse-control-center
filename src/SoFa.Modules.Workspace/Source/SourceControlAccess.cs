@@ -18,6 +18,8 @@ internal sealed class SourceControlAccess(WorkspaceOptions settings, OwnerSessio
 
   internal async Task<ControlSourceResult> OpenRepository(OwnerSession record, string repository, CancellationToken cancellationToken)
   {
+    if (settings.Identity.Access is not null)
+      return new("unsupported", Reason: "Multiuser source controls remain unavailable until the compatible actor contract is qualified. Local read grants do not authorize writes or receipt access.");
     ControlSourceResult Failure(string availability, string reason)
     {
       lock (record.Sync) return new(availability, Reason: reason);

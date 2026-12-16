@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "title": "PR #198 source refresh verification receipt",
+  "recordedAt": "2026-12-14",
+  "repository": {
+    "fullName": "juangcarmona/lighthouse-control-center",
+    "id": 1425429121
+  },
+  "pullRequest": {
+    "number": 198,
+    "title": "feat(55): explore ideas with guarded source promotion",
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "remoteHeadAtPreflight": "41d0b28cc09408409933926f5e27ba37b53d04e6"
+  },
+  "source": {
+    "base": "f177b5f95142aaa618b0664ef62203d01366a2cf",
+    "featureParent": "f79343aaee6643eebc16835cb4780e484a46c046",
+    "testedHead": "8eca4683bd6afa2837190e4b92a54a42ce85aa36",
+    "mergeMethod": "ordinary no-fast-forward merge",
+    "mergeSubject": "chore(55): merge current main into idea promotion",
+    "conflicts": 0,
+    "productSourceEdits": 0
+  },
+  "readiness": {
+    "pr285CrossOperatorCompatibility": "UNSUPPORTED / BLOCKED: current idea journal uses issuer-owner identity; GET /api/ideas does not pass operator scope into journal reads. Do not compose with PR #285 until unsupported operators are rejected before any journal IO and composed adversarial proof demonstrates zero cross-operator disclosure, journal mutation, or upstream request.",
+    "actualGitHubCreateOrLink": "PENDING: checks use local fixtures; no real source create/link was sent. Requires independently reviewed exact-content/actor/permission acceptance.",
+    "uncertainRequest256": "Protected; do not resend or replay.",
+    "lifecycle": "Keep PR Draft; no remote writes, push, merge, activation, deploy, or production/runtime acceptance."
+  },
+  "toolchain": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "dotnetSdk": "10.0.116",
+    "globalJson": "absent"
+  },
+  "focusedChecks": [
+    {
+      "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter 'FullyQualifiedName~IdeaCommandsTests|FullyQualifiedName~OwnerBoundaryTests|FullyQualifiedName~GitHubAuthorizationTests'",
+      "result": "105 passed",
+      "stdoutSha256": "0a1d924521fa9f1e592851bca2b1f85472e9c15ed7a961a46023979b266b04ad"
+    },
+    {
+      "command": "node --test tests/frontend-architecture.test.mjs tests/web.test.mjs",
+      "result": "9 passed",
+      "stdoutSha256": "3fe64a9ddcabdf46db1aa84c2fd759301560ec89c25a5d1c95d28eb1f5a8fd41"
+    },
+    {
+      "command": "npm run test:browser -- tests/browser/ideas.spec.mjs --grep-invert 'visual contract'",
+      "result": "9 passed",
+      "stdoutSha256": "b1e8fa5c9b69a8e854c6195e4cf6e9316b729cf0d3125e62b7e76774058765cb"
+    },
+    {
+      "command": "npm run test:visual -- tests/browser/ideas.spec.mjs",
+      "result": "4 passed (1280px/390px light/dark); axe violations 0; horizontal overflow false",
+      "stdoutSha256": "da2a231f89c2c7a6e52881da24bc1b7a7b2f608ad57b8a911d6258f7e61a573d"
+    },
+    {
+      "command": "prodshape citations verify openspec/changes/issue-55-proposal",
+      "result": "16 current; 0 stale/tampered/unresolved",
+      "stdoutSha256": "353e67f57016a4280aac495bf21a76f7612392b3e7682764a8bd6d2d55260237"
+    },
+    {
+      "command": "verified Impeccable binary detect --json src/web/public/ideas.html src/web/public/ideas.js src/web/public/ideas.css src/web/public/workspace-ui.js src/web/public/factory.html",
+      "result": "exit 2; reports 10px text in ideas.html/factory.html, 11px body text in factory.html, unresolved /tokens.css; incomplete color/custom-property checks; no UI source change",
+      "binarySha256": "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd",
+      "stdoutSha256": "045d9087c41b19d910e62401496ff9df1140abeb8d7713cee6f49eb58150d744",
+      "stderrSha256": "6718a560199fe270ec9bf76283ebd79d2905cbe526708936b2ae721e638fc13d"
+    }
+  ],
+  "fullVerification": {
+    "initialAttempt": {
+      "command": "npm run verify",
+      "result": "FAILED at verify:dotnet locked restore",
+      "detail": "Fatal error. Internal CLR error. (0x80131506); cause unknown; no SDK/project/lockfile fix claimed.",
+      "stdout": {
+        "path": "/tmp/lcc-198-refresh.nz2064/full-verify.stdout",
+        "sha256": "0e0c4bdb90cef489407ad66a2cd4d675a43ac0c98eca5eace8dd42a2c3a879a7"
+      },
+      "stderr": {
+        "path": "/tmp/lcc-198-refresh.nz2064/full-verify.stderr",
+        "sha256": "2b201e598ff5daa0cae614d2c595bd6bbee94ca0588ede5d2dfbfb78f6ac48cd"
+      },
+      "exit": {
+        "path": "/tmp/lcc-198-refresh.nz2064/full-verify.exit",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    "restoreOnlyProbe": {
+      "command": "dotnet restore SoFa.slnx --locked-mode",
+      "result": "exit 0; non-reproduction only, not a cause/fix",
+      "stdout": {
+        "path": "/tmp/lcc-198-refresh.nz2064/restore-probe.stdout",
+        "sha256": "38d2ed764aebdeb8d1a5717121e85fbafde17c6199fdf9eeedd8f099978582ca"
+      },
+      "stderr": {
+        "path": "/tmp/lcc-198-refresh.nz2064/restore-probe.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": {
+        "path": "/tmp/lcc-198-refresh.nz2064/restore-probe.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "approvedRetry": {
+      "command": "npm run verify",
+      "result": "exit 0",
+      "scope": "all",
+      "node": 162,
+      "nodePassed": 162,
+      "nodeFailed": 0,
+      "openspecPassed": 28,
+      "dotnetRuntimePassed": 38,
+      "dotnetWebPassed": 396,
+      "dotnetSkipped": 0,
+      "browser": 222,
+      "browserPassed": 222,
+      "browserFailed": 0,
+      "browserDuration": "6.9m",
+      "stdout": {
+        "path": "/tmp/lcc-198-refresh.nz2064/full-retry.stdout",
+        "sha256": "8b1136f326084b29ea85a014dd34815a97e399f86b941cbfad01ba9319b7be50"
+      },
+      "stderr": {
+        "path": "/tmp/lcc-198-refresh.nz2064/full-retry.stderr",
+        "sha256": "31460aaea1831a5f7a63bcfb150e628df70e50f8a82ef2666430442ee80816df"
+      },
+      "exit": {
+        "path": "/tmp/lcc-198-refresh.nz2064/full-retry.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "environment": "SOFA_TEST_DATABASE, SOFA_RUNTIME_TEST_SCOPE and fixed-port variables unset in child process; private TMPDIR under /tmp; no shared runtime, deployment or provider operations."
+    }
+  },
+  "visualEvidence": {
+    "fixtureOnly": true,
+    "captureMethod": "Local Playwright fixture; after review panel appeared, scrollTo(0,0), await two animation frames, record scroll position, then fullPage screenshot. All corrected captures recorded scroll x=0,y=0.",
+    "initialCaptureLimitation": "Original automated captures were taken after interaction without resetting document scroll; root review found the shell header appeared mid-page. They are preserved but do not support visual conformance claims.",
+    "original": [
+      {
+        "name": "initial full-page fixture, 1280 light; header position limitation",
+        "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/screenshots/ideas-review-1280-light.png",
+        "sha256": "b288f723b40802128fb97278d158c124147fa9386130755311697c8452796ff9"
+      },
+      {
+        "name": "initial full-page fixture, 1280 dark; header position limitation",
+        "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/screenshots/ideas-review-1280-dark.png",
+        "sha256": "1697921b078692c273f5ee9b5cb6cb3a5754d87fd90f2bfbbc8085d50c8c316e"
+      },
+      {
+        "name": "initial full-page fixture, 390 light; header position limitation",
+        "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/screenshots/ideas-review-390-light.png",
+        "sha256": "06ecd7ba22b7aa05b149ec0ea12777884f1967709b0e629463f52cd21d925293"
+      },
+      {
+        "name": "initial full-page fixture, 390 dark; header position limitation",
+        "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/screenshots/ideas-review-390-dark.png",
+        "sha256": "23f22873b75933f4ab4be46bc6d5c2611402bf4c034a62c847caad052924e0a0"
+      }
+    ],
+    "corrected": [
+      {
+        "name": "top-reset full-page fixture 1280 light",
+        "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/screenshots/ideas-review-corrected-1280-light.png",
+        "sha256": "2d7d61e9d036edb1741e0fa544f378bd06eea221c8efa17b3a42662da94165ae"
+      },
+      {
+        "name": "top-reset full-page fixture 1280 dark",
+        "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/screenshots/ideas-review-corrected-1280-dark.png",
+        "sha256": "c0225bedd6cfd58ae3f781eab6eae17203fa0ce0d7d4e75768fd05fe0a66c0dc"
+      },
+      {
+        "name": "top-reset full-page fixture 390 light",
+        "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/screenshots/ideas-review-corrected-390-light.png",
+        "sha256": "73064a600dc687a1432d71944db20de82014197e9bba62a4f0bea8f60d5d3e66"
+      },
+      {
+        "name": "top-reset full-page fixture 390 dark",
+        "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/screenshots/ideas-review-corrected-390-dark.png",
+        "sha256": "4d9bea4b6581076f6a4922482a056c0205e7f6d8292dc7ae6ebfb29f0137f9c8"
+      }
+    ],
+    "acceptance": "Corrected captures are top-reset fixture evidence using the simpler preview payload above; they do not reproduce the original security-preview payload and do not prove actual-app or production acceptance.",
+    "fixtureContent": "Controlled fixture differs from the original visual-suite security fixture: input field contains literal Retain <script>literal text</script>; related item is #9 Related issue; exact preview is the simpler Retain literal text / A bounded change text. The original automated visual cases separately tested escaped literal script text and an HTML-like related title.",
+    "captureScript": {
+      "path": "docs/delivery/evidence/issue-55/idea-refresh-2026-12-14/capture-ideas-fixture.mjs",
+      "sha256": "dcae40ad80c582e39d3989b920cd72070a7092bd7156825726804cf238ad068d"
+    }
+  },
+  "productShape": {
+    "fullReport": "402 citations: 306 current, 96 stale, 0 tampered, 0 unresolved; historical/global stale citations remain outside this issue scope.",
+    "targetedIssue55": "16 current citations, 0 stale/tampered/unresolved."
+  },
+  "artifacts": {
+    "privateLogDirectory": "/tmp/lcc-198-refresh.nz2064",
+    "evidenceOnlyFiles": "dated receipt and fixture screenshots",
+    "noProductOrArchitectureModelChange": true
+  }
+}

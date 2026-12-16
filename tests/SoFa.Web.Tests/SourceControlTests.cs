@@ -6,11 +6,26 @@ using JuanGCarmona.SoFa.Modules.Workspace;
 using JuanGCarmona.SoFa.Modules.Workspace.Identity;
 using JuanGCarmona.SoFa.Modules.Workspace.Source;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.Extensions.Configuration;
 
 namespace SoFa.Web.Tests;
 
 public sealed class SourceControlTests
 {
+  [Fact]
+  public async Task ExplicitProjectReadBlocksIssueControlsAndDirectRepositoryControlReaders()
+  {
+    using var fixture = new Fixture(explicitProjectRead: true);
+    var session = await fixture.Session();
+
+    var controls = await fixture.Query.Handle(new(session, "example/repository", 7), CancellationToken.None);
+    var direct = await fixture.Practices.Handle(new(session, "example/repository"), CancellationToken.None);
+
+    Assert.Equal("unsupported", controls.Availability);
+    Assert.Equal("unsupported", direct.Availability);
+    Assert.Empty(fixture.Handler.Paths);
+  }
+
   [Fact]
   public async Task DeliveryHistoryRechecksCurrentSourceAuthorityBeforeOpeningPrivateFiles()
   {
@@ -383,6 +398,7 @@ public sealed class SourceControlTests
 
   private sealed class Fixture : IDisposable
   {
+    private readonly bool explicitProjectRead;
     private readonly TestClock clock = new();
     private readonly GitHubTransport transport;
     private readonly SourceControlBridge bridge = new();
@@ -395,15 +411,39 @@ public sealed class SourceControlTests
     internal GetPracticeAssessmentHandler Practices { get; }
     internal GetDeliveryHistoryHandler Delivery { get; }
     internal GetPracticeHistoryHandler PracticeHistory { get; }
-    internal Fixture(long? appId = 9001, string? reportingDirectory = null)
+    internal Fixture(long? appId = 9001, string? reportingDirectory = null, bool explicitProjectRead = false)
     {
-      sessions = new(OwnerAdmissionTests.Profile(), clock);
+      this.explicitProjectRead = explicitProjectRead;
+      var profile = OwnerAdmissionTests.Profile();
+      if (explicitProjectRead)
+      {
+        var values = new Dictionary<string, string?>
+        {
+          ["Access:Projects:0:Id"] = "example-project",
+          ["Access:Projects:0:Repository"] = "example/repository",
+          ["Access:Operators:0:Issuer"] = profile.Issuer.AbsoluteUri,
+          ["Access:Operators:0:Subject"] = "operator-a",
+          ["Access:Operators:0:Grants:0:Project"] = "example-project",
+          ["Access:Operators:0:Grants:0:Permission"] = "read",
+        };
+        var configuration = new Microsoft.Extensions.Configuration.ConfigurationBuilder().AddInMemoryCollection(values).Build();
+        profile = new IdentityProfile
+        {
+          Issuer = profile.Issuer,
+          ClientId = profile.ClientId,
+          ClientSecret = profile.ClientSecret,
+          OwnerSubject = profile.OwnerSubject,
+          RequiredAssurance = profile.RequiredAssurance,
+          Access = OperatorAccess.Load(configuration.GetSection("Access"), profile.Issuer, ["example/repository"]),
+        };
+      }
+      sessions = new(profile, clock);
       transport = new(Handler);
       var settings = new WorkspaceOptions
       {
         Origin = new Uri("https://workspace.invalid"),
         IdentityMode = "Development",
-        Identity = OwnerAdmissionTests.Profile(),
+        Identity = profile,
         Repositories = ["example/repository"],
         GitHubAppId = appId,
         DeliveryHistoryDirectory = reportingDirectory
@@ -418,7 +458,8 @@ public sealed class SourceControlTests
     }
     internal async Task<OwnerSession> Session()
     {
-      var principal = OwnerAdmissionTests.Principal(authenticationTime: clock.GetUtcNow().ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture));
+      var principal = OwnerAdmissionTests.Principal(subject: explicitProjectRead ? "operator-a" : "owner-subject",
+          authenticationTime: clock.GetUtcNow().ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture));
       var session = sessions.Get(await sessions.StoreAsync(new AuthenticationTicket(principal, "owner")))!;
       session.GitHub.Current = new(71, "verified-user", new("isolated-source-access", "isolated-source-refresh",
           clock.GetUtcNow().AddHours(1), clock.GetUtcNow().AddHours(4)), clock.GetUtcNow());

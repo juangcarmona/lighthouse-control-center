@@ -12,8 +12,79 @@ const selected = path ? path.slice(1, 3).map(decodeURIComponent).join('/') : nul
 const runId = path?.[3];
 let repositories = new Map(), scope, busy = false, practiceBusy = false, actingUserId, epoch = 0, deadline, sourceVerified = false;
 let deliveryRepositories = [];
+let usage, usageBusy = false, usageAllowed = false, usageController, usageEpoch = 0;
 let fleetFilter = new URL(location.href).searchParams.get('filter') || 'all', fleetQuery = new URL(location.href).searchParams.get('q') || '';
 function rememberFilter() { const url = new URL(location.href); fleetFilter === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', fleetFilter); fleetQuery ? url.searchParams.set('q', fleetQuery) : url.searchParams.delete('q'); history.replaceState(history.state, '', url); }
+let tokenReadKey, tokenReadController, tokenReadResult;
+function cancelUsageRead() { usageEpoch++; usageController?.abort(); usageController = undefined; usageBusy = false; }
+function resetActionsUsage() { cancelUsageRead(); usage = undefined; usageAllowed = false; }
+function usageView() {
+  const section = family('Actions usage', 'Read-only source observations, not a billing report. Host, CPU and model-provider costs remain unknown.');
+  section.id = 'actions-usage';
+  const run = repositories.get(selected)?.runs?.find(value => String(value.id) === runId);
+  const attempt = Number.isSafeInteger(run?.runAttempt) && run.runAttempt > 0 ? run.runAttempt : null;
+  const button = node('button', usageBusy ? 'Reading Actions usage…' : 'Read Actions usage'); button.type = 'button';
+  button.dataset.healthKey = 'usage'; button.disabled = usageBusy || busy || !sourceVerified || !usageAllowed || !!runId && !attempt;
+  button.addEventListener('click', () => readActionsUsage(attempt)); section.append(button);
+  if (runId && !attempt) section.append(node('p', 'Exact source attempt unknown; job intervals cannot be collected.'));
+  if (!usageAllowed) section.append(node('p', 'Current repository Actions-read authority is required.'));
+  if (!usage) { section.append(node('p', 'Usage unknown. Inspect this repository explicitly; collection is bounded.')); return section; }
+  section.append(node('p', usage.stale ? 'Stale usage sample · original observation times retained; current values unknown.' : 'Source snapshot · ' + time(usage.observedAt), 'notice'));
+  if (usage.reason) section.append(node('p', usage.reason));
+  section.append(node('p', 'Repository visibility: ' + (usage.visibility || 'unknown') + '. Public, private and self-hosted billing rules differ; no rate is inferred.'));
+  for (const [label, measure] of runId ? [['Attempt elapsed span', usage.duration], ['Billed Actions minutes', usage.billing]]
+    : [['Current cache', usage.cache], ['Active listed artifacts', usage.artifacts], ['Billed Actions minutes', usage.billing]]) {
+    if (!measure) continue;
+    const item = node('section'); item.append(node('h3', label));
+    item.append(node('p', (Number.isFinite(measure.value) ? measure.value + ' ' + measure.unit : 'Unknown') + ' · ' + measure.availability + (measure.stale || usage.stale ? ' · stale sample' : '')));
+    const provenance = node('details'); provenance.append(node('summary', label + ' source and coverage'), facts([
+      ['Source', measure.source], ['Observed', time(measure.observedAt)], ['Unit', measure.unit], ['Definition', measure.definition],
+      ['Scope', measure.scope], ['Coverage', measure.complete ? 'Complete selected snapshot' : 'Incomplete / unsupported; omitted values unknown'], ['Limitations', measure.reason]
+    ])); item.append(provenance); section.append(item);
+  }
+  if (!runId) section.append(node('p', `Expired listed artifacts: ${usage.expiredArtifacts ?? 'unknown'} · source artifact count: ${usage.sourceArtifacts ?? 'unknown'}. Listed bytes are not a repository billing total.`));
+  else {
+    section.append(node('p', `Collected ${usage.jobs?.length ?? 0} / ${usage.sourceJobs ?? 'unknown'} jobs for run ${runId}, attempt ${usage.attempt ?? 'unknown'}.`));
+    for (const job of usage.jobs ?? []) {
+      const item = node('details'); item.append(node('summary', (job.name || 'Job ' + job.id) + ' · ' + (Number.isFinite(job.seconds) ? job.seconds + ' seconds' : 'Unknown duration')),
+        facts([['Source job ID', String(job.id)], ['Runner kind', job.runnerKind], ['Source start', time(job.startedAt)], ['Source completion', time(job.completedAt)]])); section.append(item);
+    }
+  }
+  const source = link('Open Actions source', 'https://github.com/' + selected + (runId ? '/actions/runs/' + runId + '/attempts/' + usage.attempt : '/actions'));
+  source.rel = 'noreferrer noopener'; section.append(source);
+  return section;
+}
+async function readActionsUsage(attempt) {
+  if (usageBusy || busy || !sourceVerified || !usageAllowed || !selected) return;
+  cancelUsageRead(); usageBusy = true; const requestEpoch = epoch, requestId = usageEpoch, requestScope = scope;
+  const generation = workspaceSourceIdentityGeneration(), controller = new AbortController(); usageController = controller; render();
+  try {
+    const endpoint = '/api/actions/' + selected.split('/').map(encodeURIComponent).join('/') + (runId ? '?run=' + runId + '&attempt=' + attempt : '');
+    const response = await fetch(endpoint, { cache: 'no-store', signal: controller.signal });
+    if (requestEpoch !== epoch || requestId !== usageEpoch || controller.signal.aborted) return;
+    if ([401, 403, 409].includes(response.status)) { resetActionsUsage(); render(); return; }
+    if (!response.ok) throw new Error('Temporary source read failure');
+    const value = await response.json();
+    if (requestEpoch !== epoch || requestId !== usageEpoch || controller.signal.aborted) return;
+    if (!validateWorkspaceSourceIdentity(value, requestScope, undefined, generation) || value.dataScope !== requestScope || value.repository !== selected
+      || (runId && (String(value.run) !== runId || value.attempt !== attempt))
+      || ['authority-unverified', 'denied', 'disconnected', 'invalid'].includes(value.availability)) { resetActionsUsage(); render(); return; }
+    if (value.availability !== 'available') throw new Error('Usage source read was unavailable');
+    for (const key of ['cache', 'artifacts', 'duration']) {
+      if (value[key]?.availability === 'unavailable' && Number.isFinite(usage?.[key]?.value)) {
+        value[key] = { ...usage[key], stale: true, reason: 'Refresh unavailable; retained original sample. ' + (usage[key].reason || '') };
+        value.stale = true;
+        if (key === 'artifacts') { value.expiredArtifacts = usage.expiredArtifacts; value.sourceArtifacts = usage.sourceArtifacts; }
+        if (key === 'duration') { value.jobs = usage.jobs; value.sourceJobs = usage.sourceJobs; }
+      }
+    }
+    usage = value;
+  } catch {
+    if (requestEpoch === epoch && requestId === usageEpoch && usage) usage = { ...usage, stale: true };
+  } finally {
+    if (requestEpoch === epoch && requestId === usageEpoch) { usageBusy = false; usageController = undefined; render(); }
+  }
+}
 function link(text, href) { const value = node('a', text); value.href = href; value.dataset.healthKey = href; return value; }
 function healthHref(repository) { return '/workspace/health/' + repository.split('/').map(encodeURIComponent).join('/'); }
 const age = relativeDate;
@@ -53,6 +124,36 @@ function practiceSource(label, href, repository) {
     const source = link(label, url.href); source.rel = 'noreferrer noopener'; return source;
   } catch { return null; }
 }
+function coveragePanel(repository, row) {
+  const section = node('div', undefined, 'health-coverage');
+  section.append(node('h3', 'Test coverage'));
+  const evidence = row.coverageEvidence;
+  const expected = evidence && Number.isSafeInteger(evidence.linesCovered) && Number.isSafeInteger(evidence.linesValid)
+    && evidence.linesValid > 0 ? Math.round(evidence.linesCovered / evidence.linesValid * 10000) / 100 : NaN;
+  const matched = evidence?.availability === 'available' && evidence.dataScope === scope
+    && Number.isSafeInteger(evidence.linesCovered) && evidence.linesCovered >= 0
+    && Number.isSafeInteger(evidence.linesValid) && evidence.linesValid > 0 && evidence.linesCovered <= evidence.linesValid
+    && Number.isSafeInteger(evidence.runId) && evidence.runId > 0
+    && Number.isSafeInteger(evidence.attempt) && evidence.attempt > 0
+    && /^[a-f0-9]{40}$/.test(evidence.sourceCommit || '') && /^[a-f0-9]{40}$/.test(evidence.testedCommit || '')
+    && Number.isFinite(evidence.percentage) && evidence.percentage === expected;
+  if (!matched) {
+    section.append(node('p', evidence?.reason || 'Coverage is unknown until the repository, tested commit, CI run and attempt match.', 'health-empty-signal'));
+    return section;
+  }
+  section.append(node('p', `${evidence.percentage}% line coverage · ${evidence.linesCovered} of ${evidence.linesValid} lines`, 'health-sample-label'),
+    facts([['Definition', 'coverage-lines-v1'], ['Tested revision', evidence.testedCommit], ['Source revision', evidence.sourceCommit],
+      ['CI run / attempt', `${evidence.runId} / ${evidence.attempt}`], ['Scope', evidence.scope], ['Observed', time(evidence.observedAt)]]));
+  try {
+    const url = new URL(evidence.runUrl);
+    if (url.origin === 'https://github.com' && !url.username && !url.password && !url.search && !url.hash
+        && url.pathname === '/' + repository + '/actions/runs/' + evidence.runId) {
+      const source = link('Open exact CI run', url.href); source.rel = 'noreferrer noopener'; section.append(source);
+    }
+  } catch { /* Invalid source links are omitted. */ }
+  section.append(node('p', 'The producing repository Actions run and exact artifact identity were verified through the connected account’s Actions:read access. This measurement is informational and does not gate CI; this bounded sample does not certify engineering quality.', 'health-empty-signal'));
+  return section;
+}
 function engineeringPractices(repository, row) {
   const section = family('Engineering quality', 'Inspect source assessments and the controls needed to verify an engineering level.'); section.id = 'engineering';
   const read = node('button', practiceBusy ? 'Reading engineering practices…' : 'Read engineering practices');
@@ -63,6 +164,7 @@ function engineeringPractices(repository, row) {
     : value?.reason || value?.facts?.reason || 'No practice assessment has been read. A workflow conclusion does not establish a passing gate.');
   message.setAttribute('role', 'status'); section.append(message);
   section.append(practiceHistoryPanel(repository, { scope, actor: actingUserId, authorityLost: clear, enabled: sourceVerified && row.availability !== 'denied' }));
+  section.append(coveragePanel(repository, row));
   if (!report || !catalog) return section;
   section.append(node('h3', 'Engineering level · ' + practiceLevel(row)));
   const missing = report.practices.filter(item => !item.certified && item.requiredFrom !== null);
@@ -250,7 +352,49 @@ function detail(repository, row, run) {
     ['Source start', time(run.startedAt)], ['Source update', time(run.updatedAt)],
     ['Limitations', 'A green run is not a deployment, accepted delivery, quality score or evidence of available capacity. Missing fields remain unknown.']
   ])); section.append(provenance);
+  section.append(outputTokenSignal(repository, run));
   return section;
+}
+function outputTokenKey(repository, run) {
+  return Number.isSafeInteger(run.runAttempt) && run.runAttempt > 0
+    ? `${scope}|${repository}|${run.id}|${run.runAttempt}` : null;
+}
+function outputTokenSignal(repository, run) {
+  const section = node('section', undefined, 'health-output-tokens');
+  section.append(node('h3', 'OpenCode output tokens'), node('p', 'Tokens reported by the native telemetry source for this exact run and attempt. This is not a cost or billing measure.'));
+  const key = outputTokenKey(repository, run), result = sourceVerified && key && tokenReadKey === key ? tokenReadResult : null;
+  if (!key) section.append(facts([['Output tokens', 'Unknown'], ['Reason', 'This run does not report an exact attempt number.']]));
+  else if (!sourceVerified) section.append(facts([['Output tokens', 'Unknown'], ['Reason', 'Current source authority is not confirmed.']]));
+  else if (!result || result.availability === 'loading') section.append(node('p', 'Checking the exact attempt artifact…', 'health-empty-signal'));
+  else if (result.availability === 'available' && Number.isSafeInteger(result.outputTokens) && result.outputTokens >= 0) {
+    section.append(facts([['Output tokens', result.outputTokens.toLocaleString()], ['Source run / attempt', `${result.runId} / ${result.attempt}`],
+      ['Observed', time(result.observedAt)], ['Source updated', time(result.sourceUpdatedAt)], ['Definition', 'opencode-native · schema 1 · observed coverage'],
+      ['Revision', result.revision || 'Unknown']]));
+    if (typeof result.sourceUrl === 'string') { const source = link('Open this exact run attempt', result.sourceUrl); source.rel = 'noreferrer noopener'; section.append(source); }
+    section.append(node('p', 'Only this retained run attempt is shown. No history, provider cost or billed amount is inferred.', 'health-empty-signal'));
+  } else section.append(facts([['Output tokens', 'Unknown'], ['Reason', result.reason || 'Matching telemetry evidence is unavailable.']]));
+  return section;
+}
+function resetOutputTokens() {
+  tokenReadController?.abort(); tokenReadController = undefined; tokenReadKey = undefined; tokenReadResult = undefined;
+}
+async function loadOutputTokens(repository, run) {
+  const key = outputTokenKey(repository, run);
+  if (!key || !scope || key === tokenReadKey) return;
+  tokenReadController?.abort(); tokenReadKey = key; tokenReadResult = { availability: 'loading' };
+  const controller = new AbortController(); tokenReadController = controller;
+  try {
+    const response = await fetch('/api/health/' + repository.split('/').map(encodeURIComponent).join('/')
+      + '/runs/' + run.id + '/output-tokens/' + run.runAttempt, { cache: 'no-store', signal: controller.signal });
+    const result = await response.json();
+    if (tokenReadKey !== key || controller.signal.aborted) return;
+    tokenReadResult = response.ok && result.availability === 'available' ? result
+      : { availability: 'unavailable', reason: result.reason || 'The current source authority or matching evidence is unavailable.' };
+  } catch {
+    if (tokenReadKey !== key || controller.signal.aborted) return;
+    tokenReadResult = { availability: 'unavailable', reason: 'The exact source read failed; no token value is inferred.' };
+  }
+  if (selected === repository && runId === String(run.id)) render();
 }
 function projectView(repository, row) {
   const fragment = document.createDocumentFragment();
@@ -298,7 +442,7 @@ function projectView(repository, row) {
       }
     } catch { /* invalid configured URLs are omitted */ }
   }
-  const resources = family('Resources', 'Provider cost, tokens, CPU, memory and storage measurements are unavailable. Runner registration does not establish free capacity.');
+  const resources = family('Resources', 'An exact run detail may show matching OpenCode output tokens. Provider cost, billing, CPU, memory and storage measurements are unavailable. Runner registration does not establish free capacity.');
   resources.id = 'resources'; resources.append(node('p', 'Environment deployment is unknown: no verified PRE, PRO or production target result is in this collection.', 'health-empty-signal'));
   fragment.append(engineering, adoption, resources, link('Inspect runtime and version inventory', '/workspace/runtime'));
   return fragment;
@@ -322,24 +466,30 @@ function render() {
         fragment.append(link('Back to project health', healthHref(selected)));
         fragment.append(run ? detail(selected, row, run) : node('p', 'This run is unavailable in the current bounded collection. No result is inferred.'));
       } else fragment.append(projectView(selected, row));
+      fragment.append(usageView());
       fragment.append(node('p', 'Engineering and delivery history use separate private collections. Historical assessments do not certify the current revision.', 'notice'));
     }
   }
   root.replaceChildren(fragment);
+  if (sourceVerified && selected && runId) {
+    const row = repositories.get(selected), run = row?.runs?.find(value => String(value.id) === runId);
+    if (run) loadOutputTokens(selected, run);
+  }
   if (!selected) applyFleetFilter();
   if (searchFocused) byId('health-project-search')?.focus();
   if (key && !active.isConnected) ([...root.querySelectorAll('[data-health-key]')].find(value => value.dataset.healthKey === key) || byId('health-title')).focus();
 }
 function clear(message, expired = false) {
-  sourceVerified = false; deliveryRepositories = []; resetDeliveryComparison();
+  sourceVerified = false; deliveryRepositories = []; resetOutputTokens(); resetDeliveryComparison();
   resetDeliveryHistory(); resetPracticeHistory();
   clearProjectionCache(scope);
-  epoch++; scope = undefined; repositories.clear(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
+  epoch++; scope = undefined; resetOutputTokens(); resetActionsUsage(); repositories.clear(); clearTimeout(deadline); updateWorkspaceAccount({ state: expired ? 'expired' : 'unavailable' });
   render(); byId('health-status').textContent = message;
 }
 async function refresh() {
   if (busy) return; busy = true; const requestEpoch = ++epoch;
-  sourceVerified = false; resetDeliveryComparison();
+  sourceVerified = false; resetOutputTokens(); resetDeliveryComparison();
+  cancelUsageRead(); if (usage) usage = { ...usage, stale: true };
   resetDeliveryHistory(); resetPracticeHistory();
   byId('refresh').disabled = true; byId('health-status').textContent = repositories.size ? 'Showing saved observations while verifying current source authority…' : 'Verifying current source authority…';
   try {
@@ -358,7 +508,9 @@ async function refresh() {
     const account = await accountResponse.json(); if (requestEpoch !== epoch) return;
     updateWorkspaceAccount(account);
     if (account.state === 'unavailable') {
-      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; }
+      resetOutputTokens();
+      resetActionsUsage();
+      for (const row of repositories.values()) if (row.availability === 'available' && Array.isArray(row.runs)) { row.availability = 'stale'; row.practicesSaved = true; row.coverageEvidence = undefined; }
       render();
       byId('health-status').textContent = repositories.size
         ? 'Account verification unavailable. Previously shown observations may be stale; current authority is unknown.'
@@ -366,13 +518,17 @@ async function refresh() {
       return;
     }
     if (account.state !== 'linked' || typeof account.dataScope !== 'string' || !Array.isArray(account.repositories)) { clear('Connect and verify GitHub in Account to read Health.'); return; }
-    if (scope !== account.dataScope) repositories.clear(); scope = account.dataScope; actingUserId = account.userId;
+    if (scope !== account.dataScope) { repositories.clear(); resetOutputTokens(); resetActionsUsage(); }
+    scope = account.dataScope; actingUserId = account.userId;
     const catalog = account.repositories.filter(row => validRepository(row.repository));
+    const usagePermission = catalog.find(row => row.repository.toLowerCase() === selected?.toLowerCase());
+    usageAllowed = usagePermission?.availability === 'available' && usagePermission.actionsRead === true;
+    if (!usageAllowed) resetActionsUsage(); else if (usage) usage = { ...usage, stale: true };
     deliveryRepositories = catalog.filter(row => row.availability === 'available' && row.actionsRead === true && row.issuesRead === true).map(row => row.repository);
     const previous = repositories; repositories = new Map();
     for (const row of catalog) {
       const allowed = row.availability === 'available' && row.actionsRead === true && row.issuesRead === true;
-      repositories.set(row.repository, allowed ? { ...previous.get(row.repository), availability: previous.get(row.repository)?.runs ? 'stale' : 'unavailable' }
+      repositories.set(row.repository, allowed ? { ...previous.get(row.repository), coverageEvidence: undefined, availability: previous.get(row.repository)?.runs ? 'stale' : 'unavailable' }
         : { availability: row.availability === 'denied' || row.availability === 'available' ? 'denied' : 'unavailable', reason: 'Actions and Issues read authority is not confirmed.' });
     }
     render(); const generation = workspaceSourceIdentityGeneration();
@@ -386,8 +542,24 @@ async function refresh() {
     for (const row of data.repositories) {
       const permission = catalog.find(value => value.repository === row.repository);
       if (!permission || permission.availability !== 'available' || !permission.actionsRead || !permission.issuesRead) continue;
-      repositories.set(row.repository, ['available', 'stale'].includes(row.availability) && Array.isArray(row.runs) ? { ...row, practices: repositories.get(row.repository)?.practices, practicesSaved: true }
+      repositories.set(row.repository, ['available', 'stale'].includes(row.availability) && Array.isArray(row.runs) ? { ...row, coverageEvidence: undefined, practices: repositories.get(row.repository)?.practices, practicesSaved: true }
         : { ...row, runs: undefined, availability: 'unavailable' });
+    }
+    const selectedRow = selected && !runId ? repositories.get(selected) : null;
+    if (selectedRow && observed(selectedRow)) {
+      try {
+        const coverageResponse = await fetch('/api/health/coverage/' + selected.split('/').map(encodeURIComponent).join('/'),
+          { cache: 'no-store', signal: AbortSignal.timeout(35000) });
+        if (requestEpoch !== epoch) return;
+        if ([401, 403, 409].includes(coverageResponse.status)) { clear('Coverage source authority changed. Verify Account and refresh.'); return; }
+        const evidence = coverageResponse.ok ? await coverageResponse.json() : null;
+        if (evidence && (!validateWorkspaceSourceIdentity(evidence, scope, account.userId, generation) || evidence.dataScope !== scope)) {
+          clear('Source account changed. Refresh after verification.'); return;
+        }
+        selectedRow.coverageEvidence = evidence ?? { availability: 'unknown', reason: 'Coverage source is unavailable; the current measurement is unknown.' };
+      } catch {
+        selectedRow.coverageEvidence = { availability: 'unknown', reason: 'Coverage source could not be checked; the current measurement is unknown.' };
+      }
     }
     writeProjectionCache(scope, { repositories: [...repositories] }, 'health');
     sourceVerified = true;
@@ -396,7 +568,7 @@ async function refresh() {
     if (requestEpoch !== epoch) return;
     for (const row of repositories.values()) if (row.runs) row.availability = 'stale';
     render(); byId('health-status').textContent = 'Source check unavailable. Retained evidence is stale with original timestamps; current health is unknown.';
-  } finally { busy = false; byId('refresh').disabled = false; if (byId('read-practices')) byId('read-practices').disabled = practiceBusy; }
+  } finally { busy = false; byId('refresh').disabled = false; if (byId('read-practices')) byId('read-practices').disabled = practiceBusy; render(); }
 }
 byId('refresh').addEventListener('click', refresh);
 const display = displayContext();
@@ -404,7 +576,7 @@ if (display) {
   const saved = readProjectionCache(display.dataScope, 'health');
   if (Array.isArray(saved?.repositories)) {
     const readable = new Set(display.repositories.filter(row => row.issuesRead && row.actionsRead).map(row => row.repository.toLowerCase()));
-    repositories = new Map(saved.repositories.filter(([repository]) => readable.has(repository.toLowerCase())).map(([repository, row]) => [repository, { ...row, practicesSaved: true, availability: row.runs ? 'stale' : row.availability }]));
+    repositories = new Map(saved.repositories.filter(([repository]) => readable.has(repository.toLowerCase())).map(([repository, row]) => [repository, { ...row, coverageEvidence: undefined, practicesSaved: true, availability: row.runs ? 'stale' : row.availability }]));
     scope = display.dataScope; render(); byId('health-status').textContent = 'Saved project evidence · refreshing source authority…';
   }
 }

@@ -1,0 +1,118 @@
+{
+  "fixture": "repository-owned Actions usage browser fixture; example/repository; intercepted demo API only",
+  "source": "tests/browser/actions-usage.spec.mjs fixture semantics",
+  "captures": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "before": {
+        "scrollY": 939,
+        "width": 1440,
+        "height": 900,
+        "headerTop": 0,
+        "cardTop": 626.15625
+      },
+      "atTop": {
+        "scrollY": 0,
+        "width": 1440,
+        "height": 900,
+        "headerTop": 0,
+        "cardTop": 1565.15625
+      },
+      "panelView": {
+        "scrollY": 1402,
+        "width": 1440,
+        "height": 900,
+        "headerTop": 0,
+        "cardTop": 163.15625,
+        "cardBottom": 817.0625
+      },
+      "fullPage": "/tmp/lcc-159-verify.s7rTdd/actions-usage-corrected/actions-usage-1440-light-top-full.png",
+      "viewport": "/tmp/lcc-159-verify.s7rTdd/actions-usage-corrected/actions-usage-1440-light-panel-viewport.png"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "before": {
+        "scrollY": 939,
+        "width": 1440,
+        "height": 900,
+        "headerTop": 0,
+        "cardTop": 626.15625
+      },
+      "atTop": {
+        "scrollY": 0,
+        "width": 1440,
+        "height": 900,
+        "headerTop": 0,
+        "cardTop": 1565.15625
+      },
+      "panelView": {
+        "scrollY": 1402,
+        "width": 1440,
+        "height": 900,
+        "headerTop": 0,
+        "cardTop": 163.15625,
+        "cardBottom": 817.0625
+      },
+      "fullPage": "/tmp/lcc-159-verify.s7rTdd/actions-usage-corrected/actions-usage-1440-dark-top-full.png",
+      "viewport": "/tmp/lcc-159-verify.s7rTdd/actions-usage-corrected/actions-usage-1440-dark-panel-viewport.png"
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "before": {
+        "scrollY": 1823,
+        "width": 390,
+        "height": 900,
+        "headerTop": 48,
+        "cardTop": 524.890625
+      },
+      "atTop": {
+        "scrollY": 0,
+        "width": 390,
+        "height": 900,
+        "headerTop": 48,
+        "cardTop": 2347.890625
+      },
+      "panelView": {
+        "scrollY": 2225,
+        "width": 390,
+        "height": 900,
+        "headerTop": 48,
+        "cardTop": 122.890625,
+        "cardBottom": 856.109375
+      },
+      "fullPage": "/tmp/lcc-159-verify.s7rTdd/actions-usage-corrected/actions-usage-390-light-top-full.png",
+      "viewport": "/tmp/lcc-159-verify.s7rTdd/actions-usage-corrected/actions-usage-390-light-panel-viewport.png"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "before": {
+        "scrollY": 1823,
+        "width": 390,
+        "height": 900,
+        "headerTop": 48,
+        "cardTop": 524.890625
+      },
+      "atTop": {
+        "scrollY": 0,
+        "width": 390,
+        "height": 900,
+        "headerTop": 48,
+        "cardTop": 2347.890625
+      },
+      "panelView": {
+        "scrollY": 2225,
+        "width": 390,
+        "height": 900,
+        "headerTop": 48,
+        "cardTop": 122.890625,
+        "cardBottom": 856.109375
+      },
+      "fullPage": "/tmp/lcc-159-verify.s7rTdd/actions-usage-corrected/actions-usage-390-dark-top-full.png",
+      "viewport": "/tmp/lcc-159-verify.s7rTdd/actions-usage-corrected/actions-usage-390-dark-panel-viewport.png"
+    }
+  ]
+}

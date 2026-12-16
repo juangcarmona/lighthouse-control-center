@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-14",
+  "repository": {
+    "fullName": "juangcarmona/lighthouse-control-center",
+    "id": 1425429121
+  },
+  "pullRequest": {
+    "number": 283,
+    "title": "feat(156): verify exact Actions coverage evidence",
+    "stateAtRefresh": "open-draft",
+    "testedSource": "89839a2ade0bf328f53b44be885d8bae950405b9",
+    "baseMain": "f177b5f95142aaa618b0664ef62203d01366a2cf",
+    "mainIntegrationCommit": "a7b04dffdd97cbedce1db9c97849262bc86c7ccd",
+    "citationRefreshCommit": "89839a2ade0bf328f53b44be885d8bae950405b9"
+  },
+  "sourceReview": {
+    "productShape": "Issue 156's eight OpenSpec citations and two architecture view markers were checked with the owner CLI and are current. No product semantics changed.",
+    "workflow": "The required main verify job remains unchanged. The optional coverage job remains bounded by needs: verify, continue-on-error, a 10-minute job timeout, an 8-minute step timeout, and 30-day artifact retention.",
+    "coverageEvidence": "The repository-owned producer uses Coverlet 6.0.4 and Cobertura to produce coverage.json; this is not SDLC telemetry. The consumer checks repository, ref, source/tested revisions, run, and attempt and uses Actions read access only; no source POST was added. The PR's numeric coverage value is unknown until an authoritative tested merge/run mapping exists. The regex XML extractor does not claim general XML well-formedness validation."
+  },
+  "toolchain": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "dotnetSdk": "10.0.116",
+    "npmCi": {
+      "result": "passed; zero audit findings",
+      "log": "/tmp/lcc-156-refresh.O9pZHD/npm-ci.log",
+      "sha256": "3c9379b37b0dd6c416a3afed369f06056d022c989ccf4659091a91db7a876070"
+    }
+  },
+  "checks": [
+    {
+      "name": "focused Node coverage/report/workflow/health routes",
+      "command": "node --test tests/coverage-report.test.mjs tests/coverage-workflow.test.mjs tests/health-routes.test.mjs",
+      "result": "passed 4/4"
+    },
+    {
+      "name": "focused .NET CoverageEvidenceTests, GitHubAuthorizationTests, and OwnerBoundaryTests: initial run",
+      "result": "94 passed, 26 failed. Owner fixture setup returned HTTP 503 at OwnerApplication.Begin (line 638). This is preserved as the original observed failure; output was only in the command transcript, so no durable log hash is claimed. No private configuration was read and no source fix was made."
+    },
+    {
+      "name": "Sol isolated public-GET boundary diagnostic",
+      "result": "IssueEffectsRequireOwnerSessionAndCsrfBeforeAnySourceRequest (an owner Begin case) passed 1/1 without a fix. Diagnostic receipt: /tmp/lcc-156-sol-begin.22i5nbly/receipt.json; stdout SHA-256 5db58cc084404573fc61726fa19c25a331e36fe919491a8eb77eefaba437b062. The separate public GET diagnostic showed that the public GET path does not call Begin: /tmp/lcc-156-sol-diag.9wmi8_9v/receipt.json. No cause or fix is claimed."
+    },
+    {
+      "name": "focused .NET group rerun",
+      "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter 'FullyQualifiedName~CoverageEvidenceTests|FullyQualifiedName~GitHubAuthorizationTests|FullyQualifiedName~OwnerBoundaryTests'",
+      "result": "passed 120/120",
+      "logDirectory": "/tmp/lcc-156-focused.SPxEfL",
+      "stdoutSha256": "62edc8cef2f3a740c5054cecf82b759b0936bd2935af2b9a572347db17775ccc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCodeFileSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "Impeccable explicit health-surface detection",
+      "command": "detect --json src/web/public/health.html src/web/public/health.js src/web/public/health.css",
+      "binary": "/home/juan/.npm/_npx/2660fc27213f0d00/node_modules/@impeccable/cli-linux-x64/bin/impeccable",
+      "binarySha256": "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd",
+      "result": "exit 2; not a pass. Found a primary undersized-ui-text advisory for 10px text and a repeating-gradient-stripes advisory. The detector could not resolve linked /tokens.css from src/web/public, so color/custom-property checks are incomplete. No source change was made.",
+      "logDirectory": "/tmp/lcc-156-impeccable.Fw7X7O",
+      "stdoutSha256": "6331eef9aaa0290210d3dacc4a3e38795b0925f49892dd50bebf92ab70b3056a",
+      "stderrSha256": "2e1e8c8fc3ede6d7a8d2d14c7066d015e337f80924bc7f4ce7e6711d54eb103b"
+    },
+    {
+      "name": "visual browser suite",
+      "command": "npm run test:visual",
+      "result": "passed 46/46",
+      "logDirectory": "/tmp/lcc-156-visual.fjuNhI",
+      "stdoutSha256": "51f4bb7dd594d69ea7f5a2f769be2915a45a6a978786076733371f07a57d30c8",
+      "stderrSha256": "5288a464700eb7aeea7d1595ba91536451e2ca930006a83116c7ce21c05457ad"
+    },
+    {
+      "name": "full repository verification",
+      "command": "npm run verify",
+      "result": "passed: Node 165/165; .NET 449/449 (Web 411, Runtime 38); browser 211/211; docs lint, security check, ProductShape validation/integrity/doctor/citations, OpenSpec validation, architecture check, and .NET verification passed. Runtime verifier reported scope all; its unconditional engine fixture initialization includes native Docker Engine tests. This is local automated verification, not shared-runtime, deployment, or real-App acceptance.",
+      "logDirectory": "/tmp/lcc-156-verify.rZ4lA3",
+      "stdoutSha256": "848e36e609a1c79603ced9572bc4dad5216bb2c1a04825e8a6403dd95397a5c0",
+      "stderrSha256": "6bf7f94f5980098e7de4ed02b4b963a1178022169fbdaf7a4b81c852904e3d04",
+      "exitCodeFileSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "runtimeEnvironmentProvenance": "SOFA_TEST_DATABASE and SOFA_RUNTIME_TEST_SCOPE were not explicitly unset; a post-run environment probe found both absent but cannot establish their state when the test command started. No shared-database qualification is claimed."
+    }
+  ],
+  "visualEvidence": {
+    "classification": "Synthetic exact-attempt coverage panel captures. They show the current coverage facet, not historical trend or actual App/connected-account artifact acceptance.",
+    "captures": [
+      {
+        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-dark.png",
+        "sha256": "4873d6622b2ad96216291e758035018fac25396a3ece964abc60d9dbef42f6c0"
+      },
+      {
+        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-1440-light.png",
+        "sha256": "0747a4466af3a57e5488d74e60053be007829ba8986ec9c49b85e3033962a86a"
+      },
+      {
+        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-390-dark.png",
+        "sha256": "48706d52b12378beef585c088d699957765db6a856c781186f4e42638af7c6bd"
+      },
+      {
+        "path": "docs/delivery/evidence/issue-156/coverage-recovery/screenshots/health-project-unread-390-light.png",
+        "sha256": "494113fe6ad15dfa43a2c2e0f526fb0b41faac48b3c03901bafacb88a9fc9015"
+      }
+    ],
+    "reviewedObservation": "The four light/dark desktop/narrow captures show 82.5% (165/200), source/tested revisions, and the 42/2 scope/informational indicators legibly. Fresh visual-run captures reproduce these existing evidence blobs byte-for-byte; the historical tracked screenshots were preserved without duplication."
+  },
+  "remainingGates": [
+    "Keep PR #283 Draft. Actual App acceptance and authoritative artifact-to-tested-revision/run mapping remain pending.",
+    "Coverage numeric value remains unknown until authoritative evidence maps the artifact to the tested merge/run.",
+    "The explicit detector reported advisories and incomplete stylesheet resolution; no redesign or source change is included in this refresh."
+  ]
+}

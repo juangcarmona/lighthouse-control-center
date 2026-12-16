@@ -9,6 +9,48 @@ const origin = process.env.LCC_E2E_ORIGIN;
 const issuePath = '/workspace/issues/' + repository + '/' + issue;
 const controlsPath = '/api/issues/' + repository + '/' + issue + '/controls';
 
+function healthSource(prefix, info) {
+  const selectedRepository = process.env[prefix + '_REPOSITORY'];
+  const selectedRun = process.env[prefix + '_RUN_ID'];
+  const selectedAttempt = process.env[prefix + '_ATTEMPT'];
+  test.skip(!selectedRepository && !selectedRun && !selectedAttempt,
+    `Select an exact connected-App health source with ${prefix}_REPOSITORY, ${prefix}_RUN_ID and ${prefix}_ATTEMPT.`);
+  expect(selectedRepository, `${prefix}_REPOSITORY must be explicit; operator gh credentials are not used.`)
+    .toMatch(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/);
+  const runId = Number(selectedRun), attempt = Number(selectedAttempt);
+  expect(Number.isSafeInteger(runId) && runId > 0, `${prefix}_RUN_ID must be an exact positive source run ID.`).toBe(true);
+  expect(Number.isSafeInteger(attempt) && attempt > 0, `${prefix}_ATTEMPT must be an exact positive source attempt.`).toBe(true);
+  return { repository: selectedRepository, runId, attempt };
+}
+
+function healthPath(repository, runId) {
+  return '/workspace/health/' + repository.split('/').map(encodeURIComponent).join('/') + (runId ? '/runs/' + runId : '');
+}
+
+function healthApiPath(repository, suffix) {
+  return '/api/health/' + repository.split('/').map(encodeURIComponent).join('/') + suffix;
+}
+
+function healthCoverageApiPath(repository) {
+  return '/api/health/coverage/' + repository.split('/').map(encodeURIComponent).join('/');
+}
+
+async function attachSafeHealthEvidence(info, name, evidence) {
+  await info.attach(name, { body: Buffer.from(JSON.stringify(evidence, null, 2)), contentType: 'application/json' });
+}
+
+async function captureHealthThemes(page, info, stem) {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const theme of ['Light', 'Dark']) {
+      await page.getByRole('button', { name: theme + ' appearance', exact: true }).click();
+      await expect(page.locator('#health-results')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.screenshot({ path: info.outputPath(`${stem}-${width}-${theme.toLowerCase()}.png`), fullPage: true });
+    }
+  }
+}
+
 const test = base.extend({
   owner: [async ({ browser }, use) => {
     if (!process.env.LCC_E2E_REALM_FILE || !process.env.LCC_E2E_USER) throw Error('Explicit development realm file and user are required.');
@@ -102,6 +144,205 @@ test('live anonymous denial returns no protected issue information', async ({ re
   const response = await request.get('/api/issues/' + repository + '/' + issue, { maxRedirects: 0 });
   expect([401, 403]).toContain(response.status());
   expect(await response.text()).not.toContain('"issue"');
+});
+
+test('connected App reads and renders OpenCode output tokens for the selected exact attempt', async ({ signedPage: page }, info) => {
+  const source = healthSource('LCC_E2E_OUTPUT_TOKENS', info);
+  const expectedTokens = Number(process.env.LCC_E2E_OUTPUT_TOKENS_EXPECTED);
+  expect(Number.isSafeInteger(expectedTokens) && expectedTokens >= 0,
+    'Pin the retained artifact value with LCC_E2E_OUTPUT_TOKENS_EXPECTED.').toBe(true);
+  const attempts = [];
+  page.on('request', request => {
+    if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
+  });
+  const endpoint = healthApiPath(source.repository,
+    `/runs/${source.runId}/output-tokens/${source.attempt}`);
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET', { timeout: 60_000 });
+  await page.goto(healthPath(source.repository, source.runId));
+  const sourceResponse = await response;
+  const result = await sourceResponse.json();
+  await attachSafeHealthEvidence(info, 'health-source-evidence', {
+    feature: 'output-tokens', repository: source.repository, runId: source.runId, attempt: source.attempt,
+    availability: result.availability, outputTokens: result.outputTokens ?? null,
+    revision: result.revision ?? null, observedAt: result.observedAt ?? null,
+    sourceUpdatedAt: result.sourceUpdatedAt ?? null, sourceWritePerformed: false,
+    reason: result.availability === 'available' ? undefined : result.reason
+  });
+  expect(sourceResponse.status()).toBe(200);
+  expect(result.repository).toBe(source.repository);
+  expect(result.runId).toBe(source.runId);
+  expect(result.attempt).toBe(source.attempt);
+  expect(result.availability, result.reason || 'The exact retained telemetry artifact must be readable by the connected App user.').toBe('available');
+  expect(result.outputTokens).toBe(expectedTokens);
+  expect(result.revision).toMatch(/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/);
+  expect(result.sourceUrl).toBe(`https://github.com/${source.repository}/actions/runs/${source.runId}/attempts/${source.attempt}`);
+  await expect(page.locator('.health-output-tokens')).toContainText('OpenCode output tokens');
+  await expect(page.locator('.health-output-tokens')).toContainText(expectedTokens.toLocaleString());
+  await expect(page.getByRole('link', { name: 'Open this exact run attempt' })).toHaveAttribute('href', result.sourceUrl);
+  await captureHealthThemes(page, info, 'output-tokens');
+  expect(attempts.every(method => method === 'GET')).toBe(true);
+});
+
+test('connected App keeps a missing or expired OpenCode artifact unknown for the selected attempt', async ({ signedPage: page }, info) => {
+  const source = healthSource('LCC_E2E_OUTPUT_TOKENS_UNKNOWN', info);
+  const attempts = [];
+  page.on('request', request => {
+    if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
+  });
+  const endpoint = healthApiPath(source.repository,
+    `/runs/${source.runId}/output-tokens/${source.attempt}`);
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET', { timeout: 60_000 });
+  await page.goto(healthPath(source.repository, source.runId));
+  const result = await (await response).json();
+  await attachSafeHealthEvidence(info, 'health-source-evidence', {
+    feature: 'output-tokens', repository: source.repository, runId: source.runId, attempt: source.attempt,
+    availability: result.availability, outputTokens: result.outputTokens ?? null,
+    reason: result.reason ?? null, sourceWritePerformed: false
+  });
+  expect(result.repository).toBe(source.repository);
+  expect(result.runId).toBe(source.runId);
+  expect(result.attempt).toBe(source.attempt);
+  expect(result.availability, 'A selected missing/expired artifact is an unresolved negative-control source if the API does not explicitly reject it.').toBe('unavailable');
+  expect(result.outputTokens).toBeNull();
+  await expect(page.locator('.health-output-tokens')).toContainText('Output tokens');
+  await expect(page.locator('.health-output-tokens')).toContainText('Unknown');
+  await expect(page.locator('.health-output-tokens')).not.toContainText(/\d[\d,]* tokens/);
+  await captureHealthThemes(page, info, 'output-tokens-unknown');
+  expect(attempts.every(method => method === 'GET')).toBe(true);
+});
+
+test('connected App reads exact Actions attempt usage without inferring billing', async ({ signedPage: page }, info) => {
+  const source = healthSource('LCC_E2E_ACTIONS_USAGE', info);
+  const attempts = [];
+  page.on('request', request => {
+    if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
+  });
+  const endpoint = `/api/actions/${source.repository.split('/').map(encodeURIComponent).join('/')}?run=${source.runId}&attempt=${source.attempt}`;
+  await page.goto(healthPath(source.repository, source.runId));
+  const readUsage = page.getByRole('button', { name: 'Read Actions usage', exact: true });
+  await expect(readUsage).toBeEnabled({ timeout: 60_000 });
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint.split('?')[0]
+    && new URL(value.url()).search === endpoint.slice(endpoint.indexOf('?')) && value.request().method() === 'GET', { timeout: 60_000 });
+  await readUsage.click();
+  const result = await (await response).json();
+  await attachSafeHealthEvidence(info, 'health-source-evidence', {
+    feature: 'actions-usage', repository: source.repository, runId: source.runId, attempt: source.attempt,
+    availability: result.availability, duration: { value: result.duration?.value ?? null, unit: result.duration?.unit,
+      availability: result.duration?.availability, complete: result.duration?.complete },
+    jobCount: Array.isArray(result.jobs) ? result.jobs.length : null, sourceJobs: result.sourceJobs ?? null,
+    billing: { value: result.billing?.value ?? null, availability: result.billing?.availability }, sourceWritePerformed: false
+  });
+  expect(result.repository).toBe(source.repository);
+  expect(result.run).toBe(source.runId);
+  expect(result.attempt).toBe(source.attempt);
+  expect(result.availability, result.reason || 'Current connected-user Actions read must succeed for the exact run.').toBe('available');
+  expect(Number.isFinite(result.duration?.value)).toBe(true);
+  expect(result.duration.availability).toBe('available');
+  expect(Array.isArray(result.jobs) && result.jobs.length > 0).toBe(true);
+  expect(result.sourceJobs).toBe(result.jobs.length);
+  expect(result.billing.availability).toBe('unsupported');
+  expect(result.billing.value).toBeNull();
+  await expect(page.locator('#actions-usage')).toContainText('Attempt elapsed span');
+  await expect(page.locator('#actions-usage')).toContainText(`${result.duration.value} seconds`);
+  await expect(page.locator('#actions-usage')).toContainText('Unknown · unsupported');
+  await captureHealthThemes(page, info, 'actions-usage');
+  expect(attempts.every(method => method === 'GET')).toBe(true);
+});
+
+test('connected App retains unknown Actions duration when the selected attempt has incomplete job evidence', async ({ signedPage: page }, info) => {
+  const source = healthSource('LCC_E2E_ACTIONS_USAGE_UNKNOWN', info);
+  const attempts = [];
+  page.on('request', request => {
+    if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
+  });
+  const endpoint = `/api/actions/${source.repository.split('/').map(encodeURIComponent).join('/')}?run=${source.runId}&attempt=${source.attempt}`;
+  await page.goto(healthPath(source.repository, source.runId));
+  const readUsage = page.getByRole('button', { name: 'Read Actions usage', exact: true });
+  await expect(readUsage).toBeEnabled({ timeout: 60_000 });
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint.split('?')[0]
+    && new URL(value.url()).search === endpoint.slice(endpoint.indexOf('?')) && value.request().method() === 'GET', { timeout: 60_000 });
+  await readUsage.click();
+  const result = await (await response).json();
+  await attachSafeHealthEvidence(info, 'health-source-evidence', {
+    feature: 'actions-usage', repository: source.repository, runId: source.runId, attempt: source.attempt,
+    availability: result.availability, duration: { value: result.duration?.value ?? null, unit: result.duration?.unit,
+      availability: result.duration?.availability, complete: result.duration?.complete },
+    sourceJobs: result.sourceJobs ?? null, jobCount: Array.isArray(result.jobs) ? result.jobs.length : null,
+    sourceWritePerformed: false, reason: result.duration?.reason ?? null
+  });
+  expect(result.repository).toBe(source.repository);
+  expect(result.run).toBe(source.runId);
+  expect(result.attempt).toBe(source.attempt);
+  expect(result.availability).toBe('available');
+  expect(result.duration.value).toBeNull();
+  expect(['partial', 'unavailable']).toContain(result.duration.availability);
+  expect(result.billing.value).toBeNull();
+  await expect(page.locator('#actions-usage')).toContainText('Unknown');
+  await captureHealthThemes(page, info, 'actions-usage-unknown');
+  expect(attempts.every(method => method === 'GET')).toBe(true);
+});
+
+test('connected App displays exact current coverage evidence from the selected latest CI attempt', async ({ signedPage: page }, info) => {
+  const source = healthSource('LCC_E2E_COVERAGE', info);
+  const sourceRevision = process.env.LCC_E2E_COVERAGE_SOURCE_REVISION;
+  const testedRevision = process.env.LCC_E2E_COVERAGE_TESTED_REVISION;
+  expect(sourceRevision).toMatch(/^[a-f0-9]{40}$/);
+  expect(testedRevision).toMatch(/^[a-f0-9]{40}$/);
+  const attempts = [];
+  page.on('request', request => {
+    if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
+  });
+  const endpoint = healthCoverageApiPath(source.repository);
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET', { timeout: 60_000 });
+  await page.goto(healthPath(source.repository));
+  const sourceResponse = await response;
+  const result = await sourceResponse.json();
+  await attachSafeHealthEvidence(info, 'health-source-evidence', {
+    feature: 'coverage', repository: source.repository, runId: result.runId ?? null, attempt: result.attempt ?? null,
+    availability: result.availability, percentage: result.percentage ?? null,
+    linesCovered: result.linesCovered ?? null, linesValid: result.linesValid ?? null,
+    sourceCommit: result.sourceCommit ?? null, testedCommit: result.testedCommit ?? null,
+    scope: result.scope ?? null, sourceWritePerformed: false, reason: result.availability === 'available' ? undefined : result.reason
+  });
+  expect(sourceResponse.status()).toBe(200);
+  expect(result.availability, result.reason || 'The exact latest CI coverage artifact must be readable by the connected App user.').toBe('available');
+  expect(result.runId).toBe(source.runId);
+  expect(result.attempt).toBe(source.attempt);
+  expect(result.sourceCommit).toBe(sourceRevision);
+  expect(result.testedCommit).toBe(testedRevision);
+  expect(Number.isSafeInteger(result.linesCovered) && result.linesCovered >= 0).toBe(true);
+  expect(Number.isSafeInteger(result.linesValid) && result.linesValid > 0).toBe(true);
+  expect(result.percentage).toBe(Math.round(result.linesCovered / result.linesValid * 10000) / 100);
+  await expect(page.locator('.health-coverage')).toContainText(`${result.percentage}% line coverage`);
+  await expect(page.getByRole('link', { name: 'Open exact CI run' })).toHaveAttribute('href', result.runUrl);
+  await captureHealthThemes(page, info, 'coverage');
+  expect(attempts.every(method => method === 'GET')).toBe(true);
+});
+
+test('connected App leaves repository coverage unknown when no current report is available', async ({ signedPage: page }, info) => {
+  const source = healthSource('LCC_E2E_COVERAGE_UNKNOWN', info);
+  const attempts = [];
+  page.on('request', request => {
+    if (new URL(request.url()).origin === new URL(origin).origin && new URL(request.url()).pathname.startsWith('/api/')) attempts.push(request.method());
+  });
+  const endpoint = healthCoverageApiPath(source.repository);
+  const response = page.waitForResponse(value => new URL(value.url()).pathname === endpoint && value.request().method() === 'GET', { timeout: 60_000 });
+  await page.goto(healthPath(source.repository));
+  const sourceResponse = await response;
+  const result = await sourceResponse.json();
+  await attachSafeHealthEvidence(info, 'health-source-evidence', {
+    feature: 'coverage', repository: source.repository, runId: result.runId ?? null, attempt: result.attempt ?? null,
+    availability: result.availability, percentage: result.percentage ?? null,
+    linesCovered: result.linesCovered ?? null, linesValid: result.linesValid ?? null,
+    sourceWritePerformed: false, reason: result.reason ?? null
+  });
+  expect(sourceResponse.status()).toBe(200);
+  expect(result.availability).toBe('unknown');
+  expect(result.percentage).toBeNull();
+  await expect(page.locator('.health-coverage')).toContainText(result.reason || 'Coverage is unknown');
+  await expect(page.locator('.health-coverage')).not.toContainText(/% line coverage/);
+  await captureHealthThemes(page, info, 'coverage-unknown');
+  expect(attempts.every(method => method === 'GET')).toBe(true);
 });
 
 test('live delivery evidence distinguishes an exact integrated result from an unmerged proposal', async ({ signedPage: page }, info) => {

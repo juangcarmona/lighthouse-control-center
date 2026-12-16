@@ -184,6 +184,7 @@ public sealed class IssueContextTests
     internal OwnerSessions Sessions { get; }
     internal GetIssueContextHandler Query { get; }
     internal GetIssueEvidenceHandler Evidence { get; }
+    internal GetRunOutputTokensHandler OutputTokens { get; }
     private readonly GitHubTransport transport;
     internal Fixture()
     {
@@ -200,6 +201,7 @@ public sealed class IssueContextTests
       var access = new RepositoryAccess(settings, Sessions, authorization, transport, Clock);
       Query = new(Sessions, authorization, access, transport, Clock);
       Evidence = new(Sessions, Query, authorization, access, transport, Clock);
+      OutputTokens = new(settings, Sessions, authorization, access, transport, Clock);
     }
     internal async Task<OwnerSession> Session()
     {
@@ -220,11 +222,16 @@ public sealed class IssueContextTests
     internal bool Revoked { get; set; }
     internal bool UserUnavailable { get; set; }
     internal string ActionsGrant { get; set; } = "read";
+    internal string ExpectedAccessToken { get; set; } = "isolated-source-access";
     internal string IssueGrant { get; set; } = "read";
     internal int Count { get; set; } = 101;
     internal bool PullRequest { get; set; }
     internal bool ConversationUnavailable { get; set; }
     internal Task? Wait { get; set; }
+    internal string? DelayedUnauthorizedPath { get; set; }
+    internal int? DelayedUnauthorizedOccurrence { get; set; }
+    internal TaskCompletionSource? UnauthorizedStarted { get; set; }
+    internal Task? UnauthorizedRelease { get; set; }
     internal string? ReportBody { get; set; }
     internal Dictionary<string, Func<HttpRequestMessage, HttpResponseMessage>> Responses { get; } = [];
     internal Dictionary<string, byte[]> Assets { get; } = [];
@@ -238,8 +245,14 @@ public sealed class IssueContextTests
         return new(HttpStatusCode.OK) { Content = new ByteArrayContent(Assets[request.RequestUri.AbsolutePath]) };
       }
       Assert.Equal("api.github.com", request.RequestUri.Host);
-      Assert.Equal("isolated-source-access", request.Headers.Authorization?.Parameter);
+      Assert.Equal(ExpectedAccessToken, request.Headers.Authorization?.Parameter);
       var path = request.RequestUri.AbsolutePath; Paths.Add(path);
+      if (path == DelayedUnauthorizedPath && (DelayedUnauthorizedOccurrence is null || Paths.Count(candidate => candidate == path) == DelayedUnauthorizedOccurrence))
+      {
+        UnauthorizedStarted?.TrySetResult();
+        if (UnauthorizedRelease is not null) await UnauthorizedRelease.WaitAsync(cancellationToken);
+        return Response(new { message = "Unauthorized" }, HttpStatusCode.Unauthorized);
+      }
       if (Responses.TryGetValue(path, out var overridden)) return overridden(request);
       object value;
       switch (path)

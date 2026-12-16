@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "workItem": "issue-54-output-token-recovery-integration",
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "authorization": "Existing PR #214 draft authorization for one read-only output-token observation; this receipt does not expand it.",
+  "source": {
+    "testedRevision": "28d03d25570ad35f814edd877c21295f6a233da2",
+    "testedRevisionParents": [
+      "c4b212aebda993cb5d14e0f9fdd89de1416902e6",
+      "71ecb790020158f3a22e0a91dfc29817e1176a79"
+    ],
+    "identitySource": "71ecb790020158f3a22e0a91dfc29817e1176a79",
+    "actualMain": "f177b5f95142aaa618b0664ef62203d01366a2cf",
+    "actualMainIntegration": "079dab14c98a7a91c6a440d056634e1107d8e2ca",
+    "postIntegrationTreeComparison": "Only the #282 dated receipt and eight screenshots were added; src, tests, package manifests, .lighthouse, docs/product, docs/architecture, and .agents trees match testedRevision.",
+    "localCitationRefresh": "Exactly seven citation marker digests in four existing issue-54 OpenSpec documents; no product-model content changed.",
+    "remoteHistory": {
+      "pullRequest214HeadAtPreflight": "c4b212aebda993cb5d14e0f9fdd89de1416902e6",
+      "remoteWrites": false
+    },
+    "citationRefresh": "2aa6581872cd4ae944e9a2a8648b11cd51965b91"
+  },
+  "validation": {
+    "toolchain": {
+      "node": "v24.22.3",
+      "npm": "11.19.1"
+    },
+    "install": {
+      "command": "npm ci",
+      "result": "passed; 461 packages installed, zero audit vulnerabilities",
+      "note": "npm reported that the Puppeteer install script was not approved; browser checks used the installed system Chromium."
+    },
+    "fullVerify": {
+      "command": "npm run verify",
+      "result": "passed",
+      "testedRevision": "28d03d25570ad35f814edd877c21295f6a233da2",
+      "scope": "full npm verify including native .NET profile gates and browser suite",
+      "privateLog": {
+        "path": "/tmp/lcc-214-verify.WG6rSF/full-verify.log",
+        "sha256": "a6a7eb86646db7d1cf80986f73f5c5a0e966c5e8f13b184439b36dd3534af513"
+      },
+      "results": {
+        "nodeTests": "162/162",
+        "runtimeTests": "38/38",
+        "webTests": "415/415",
+        "browserTests": "212/212",
+        "markdown": "550 files, 0 issues",
+        "productValidation": "0 errors, 4 existing warnings",
+        "productIntegrity": "passed",
+        "productDoctor": "passed",
+        "strictOpenSpec": "28/28",
+        "productCitationsBeforeTargetedRefresh": "87 documents current; 406 citations: 303 current, 103 stale, 0 tampered, 0 unresolved",
+        "arcShape": "12 sections valid"
+      }
+    },
+    "focused": {
+      "dotnetRunOutputTokensAndIssueContext": "39/39 passed",
+      "healthBrowser": "18/18 passed"
+    },
+    "visual": {
+      "command": "npm run test:visual",
+      "testedRevision": "28d03d25570ad35f814edd877c21295f6a233da2",
+      "result": "46/46 passed"
+    },
+    "impeccableDetector": {
+      "engine": {
+        "cliVersion": "4.10.0",
+        "engineVersion": "0.1.27",
+        "sha256": "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd"
+      },
+      "changedScan": {
+        "command": "impeccable detect --json --changed",
+        "result": "[]",
+        "scope": "No UI files were included by the clean-worktree --changed scan; this is not evidence that the changed UI was clean."
+      },
+      "explicitHealthScan": {
+        "command": "impeccable detect --json src/web/public/health.html src/web/public/health.js src/web/public/health.css",
+        "exitCode": 2,
+        "report": {
+          "path": "/tmp/lcc-214-verify.WG6rSF/impeccable-explicit.json",
+          "sha256": "a320f7c8f8f732f8de5bca82f681df120b1f7f62cbf82a36a4b4563bd12658f7"
+        },
+        "stderr": {
+          "path": "/tmp/lcc-214-verify.WG6rSF/impeccable-explicit.stderr",
+          "sha256": "361674bb2a2156e4276e667915ae15afab4cfea821e32c2c7d33d3f5a76acdf6"
+        },
+        "findings": [
+          {
+            "rule": "undersized-ui-text",
+            "severity": "warning",
+            "detail": "10px functional text \"Control Center\" below the 11px floor."
+          },
+          {
+            "rule": "repeating-stripes-gradient",
+            "severity": "advisory",
+            "detail": "Decorative repeating-gradient stripes."
+          }
+        ],
+        "limitation": "The scanner could not read linked /tokens.css because src/web/public/tokens.css is absent; color and custom-property analysis is incomplete. Route-served tokens were exercised separately by browser checks."
+      }
+    },
+    "productShapeCitationRefresh": {
+      "commands": [
+        "prodshape inspect --format json FR-PROJECT-HEALTH",
+        "prodshape inspect --format json BR-EXPLAINABLE-SIGNALS",
+        "prodshape cite --id FR-PROJECT-HEALTH --file docs/product/model/requirements/functional/fr-project-health.md",
+        "prodshape cite --id BR-EXPLAINABLE-SIGNALS --file docs/product/model/business-rules/br-explainable-signals.md"
+      ],
+      "updatedMarkers": {
+        "FR-PROJECT-HEALTH": 3,
+        "BR-EXPLAINABLE-SIGNALS": 4
+      },
+      "currentDigests": {
+        "FR-PROJECT-HEALTH": "sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb",
+        "BR-EXPLAINABLE-SIGNALS": "sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f"
+      },
+      "postRefresh": {
+        "documents": "87 current",
+        "citations": "406 total; 310 current, 96 stale, 0 tampered, 0 unresolved"
+      },
+      "productValidation": "0 errors; 4 existing warnings",
+      "productIntegrity": "passed",
+      "productDoctor": "passed",
+      "strictOpenSpec": "28/28",
+      "markdown": "550 files, 0 issues",
+      "security": "no leaks",
+      "arcShape": "12 sections valid"
+    },
+    "screenshots": [
+      {
+        "path": "screenshots/health-1440-light.png",
+        "sha256": "aa74659c1383987ba35ff9b5b8c5c530a241447ed9d4fe065adeb594d215336b",
+        "fixture": "Demonstration data · browser fixture"
+      },
+      {
+        "path": "screenshots/health-1440-dark.png",
+        "sha256": "cd99ede0b21af28718cf8ddf859e4d173f5b8a4f4536a3f0ff2e6c0b0a5583ea",
+        "fixture": "Demonstration data · browser fixture"
+      },
+      {
+        "path": "screenshots/health-390-light.png",
+        "sha256": "736693444c5fe767e6f1e4e8d44eac023c2d8ba6a7a6d44962bfe86c57a2fd88",
+        "fixture": "Demonstration data · browser fixture"
+      },
+      {
+        "path": "screenshots/health-390-dark.png",
+        "sha256": "e0d2b71e000b3b8d8e254d63109d15919d0826626e7d458df568b6c445604a92",
+        "fixture": "Demonstration data · browser fixture"
+      }
+    ],
+    "staticCatalogCompatibility": {
+      "package": "lighthouse-sdlc@0.34.0",
+      "review": "Static compatibility review found the schema-1 opencode-native observed summary, step starts/finishes and outputTokens fields, paired host summary/events, exact repository/issue/revision/run/attempt/session correlation, deduplication, and artifact ZIP prefix/name conventions compatible with this source.",
+      "acceptanceLimit": "Static format compatibility only; no connected App artifact acceptance."
+    },
+    "impeccableDetectorResult": "Explicit UI scan returned the findings above; the earlier --changed scan was scope-limited."
+  },
+  "acceptanceLimits": [
+    "Browser screenshots show demonstration fixture data, not connected application-user data.",
+    "Connected App artifact acceptance and any live provider read remain pending.",
+    "No issue closure, deployment, permission change, new grant, or remote write is asserted.",
+    "Hosted final-head CI remains pending the authorized coordinating agent."
+  ]
+}

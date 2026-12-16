@@ -58,6 +58,10 @@
 .health-detail-view>a {display:inline-block;margin:.3rem 0 1rem}
 .health-detail {padding:1.2rem}
 .health-detail h2 {font-size:clamp(1.15rem,2.2vw,1.5rem)}
+.health-output-tokens {min-width:0;margin-top:1rem;padding:1rem;border:1px solid var(--lh-border);background:var(--lh-surface)}
+.health-output-tokens h3 {font-size:.9rem;margin:0}
+.health-output-tokens>p {font-size:.78rem;color:var(--lh-text-muted)}
+.health-output-tokens dl {margin:.8rem 0}
 .health-kicker {margin:0 0 1rem;color:var(--lh-text-muted);font-size:.85rem}
 .health-source {display:inline-block;margin:.9rem 0 .2rem;font-weight:650}
 #health-results dl {display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:.55rem 1rem;font-size:.85rem}
@@ -65,6 +69,9 @@
 #health-results dd {margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .health-summary {border:1px solid var(--lh-border);border-radius:2px;background:var(--lh-surface-muted);padding:1rem;margin:0}
 .health-provenance dl {margin:1rem 0 .25rem}
+#actions-usage {grid-column:1/-1;margin-top:1rem}
+#actions-usage h3 {font-size:.85rem;margin:.8rem 0 .25rem}
+#actions-usage section {border-top:1px solid var(--lh-border);margin-top:.75rem;font-size:.8rem}
 .health-project>#engineering {grid-column:1/-1}
 .health-practices {margin-top:var(--lh-space-4,1rem)}
 .health-practice {border-top:1px solid var(--lh-border);padding:.25rem 0}
@@ -253,3 +260,6 @@
 }
 
 .health-project>#engineering { grid-column: 1 / -1; }
+.health-coverage { border-block: 1px solid var(--lh-border); margin-block: 20px; padding-block: 14px; min-width: 0; }
+.health-coverage h3 { margin-top: 0; }
+.health-coverage .health-empty-signal { max-width: 90ch; }
