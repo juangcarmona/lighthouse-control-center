@@ -31,6 +31,35 @@ try {
   const page = await context.newPage();
   const response = await page.goto(new URL('/workspace?view=board', base).href);
   assert.equal(response.status(), 401);
+  const policy = response.headers()['content-security-policy'] ?? '';
+  assert.ok(policy.split(';').some(directive => directive.trim() === "manifest-src 'self'"), 'Supported host CSP must permit its same-origin manifest');
+  const cdp = await context.newCDPSession(page);
+  try {
+    const manifestLoaded = page.waitForResponse(response => new URL(response.url()).pathname === '/site.webmanifest');
+    const { url: manifestUrl, data: manifestData, errors: manifestErrors } = await cdp.send('Page.getAppManifest');
+    const manifestResponse = await manifestLoaded;
+    assert.equal(manifestUrl, new URL('/site.webmanifest', base).href);
+    assert.ok(manifestData?.includes('"name"'), 'Chromium must parse the served web app manifest');
+    assert.deepEqual(manifestErrors, []);
+    assert.equal(manifestResponse.status(), 200);
+    assert.equal(manifestResponse.headers()['content-type'], 'application/manifest+json');
+
+    const deniedUrl = new URL('/workspace?view=manifest-csp-deny', base).href;
+    await context.route(deniedUrl, route => route.fulfill({ status: 401,
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" },
+      body: html }));
+    const deniedPage = await context.newPage();
+    const deniedRequests = [];
+    deniedPage.on('request', request => { if (new URL(request.url()).pathname === '/site.webmanifest') deniedRequests.push(request.url()); });
+    await deniedPage.goto(deniedUrl);
+    const deniedCdp = await context.newCDPSession(deniedPage);
+    try {
+      const deniedManifest = await deniedCdp.send('Page.getAppManifest');
+      assert.equal(deniedManifest.url, '');
+      assert.equal(deniedManifest.data ?? '', '');
+      assert.deepEqual(deniedRequests, [], 'Without manifest-src, default-src none must block manifest retrieval');
+    } finally { await deniedCdp.detach(); await deniedPage.close(); }
+  } finally { await cdp.detach(); }
   await page.locator('img.brand-mark').evaluate(image => image.decode());
   assert.equal(await page.locator('h1').innerText(), 'Sign in required');
   assert.equal(await page.locator('.access-failure').count(), 1);

@@ -36,19 +36,29 @@ test('web cannot dispatch, select arbitrary repos, traverse files or serve cross
   assert.equal((await fetch(`${root}/tokens.css`)).status, 200);
 });
 
-test('public browser and touch icons use the exact exported bytes and narrow MIME routes', async t => {
+test('legacy web host serves only the declared application identity exports', async t => {
   const root = await start(t);
+  const manifestLink = await fetch(root);
+  assert.match(await manifestLink.text(), /rel="manifest" href="\/site\.webmanifest"/);
   for (const [path, file, mediaType] of [
     ['/favicon.ico', 'favicon.ico', 'image/x-icon'],
     ['/apple-touch-icon.png', 'apple-touch-icon.png', 'image/png'],
+    ['/icon-192.png', 'icon-192.png', 'image/png'],
+    ['/icon-512.png', 'icon-512.png', 'image/png'],
+    ['/site.webmanifest', 'site.webmanifest', 'application/manifest+json'],
   ]) {
     const response = await fetch(root + path);
-    assert.equal(response.status, 200);
-    assert.equal(response.headers.get('content-type'), mediaType);
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get('content-type'), mediaType, path);
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(new URL(`../assets/lighthouse-control-center/${file}`, import.meta.url)));
   }
-  assert.equal((await fetch(root + '/favicon.ico/extra')).status, 404);
-  assert.equal((await fetch(root + '/site.webmanifest')).status, 404);
+  assert.equal((await fetch(root + '/site.webmanifest/extra')).status, 404);
+  const manifest = JSON.parse(await (await fetch(root + '/site.webmanifest')).text());
+  assert.equal(manifest.name, 'Lighthouse Control Center');
+  assert.deepEqual(manifest.icons, [
+    { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+  ]);
 });
 
 test('collection failure is generic, retriable and does not expose credentials', async t => {

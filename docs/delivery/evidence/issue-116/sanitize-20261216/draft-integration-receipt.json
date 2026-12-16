@@ -1,0 +1,88 @@
+{
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "observedAt": "2026-12-16 01:12:34 UTC",
+  "main": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+  "checks": [
+    "GitHub reports each source PR MERGED",
+    "git merge-base --is-ancestor <source-head> <main> succeeds for all nine"
+  ],
+  "sourcePullRequests": [
+    {
+      "number": 195,
+      "state": "MERGED",
+      "head": "b800799fefda62d7b5306f92a9c662be35473db5",
+      "mergeCommit": "58fe38b257e99d3ceb7c4cb38b8de733753db41d",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/195",
+      "headIncludedInMain": true
+    },
+    {
+      "number": 144,
+      "state": "MERGED",
+      "head": "41bf9d085b4053ce67bb334e498b6ad86589d942",
+      "mergeCommit": "c9c4c09666df17075e0295fdcfb399b0a42b4405",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/144",
+      "headIncludedInMain": true
+    },
+    {
+      "number": 183,
+      "state": "MERGED",
+      "head": "6abab4f15816b368476dd53be2e1646867ebc075",
+      "mergeCommit": "c9c4c09666df17075e0295fdcfb399b0a42b4405",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/183",
+      "headIncludedInMain": true
+    },
+    {
+      "number": 280,
+      "state": "MERGED",
+      "head": "4571ca866b316d3cc067e2c377eddbf2b0520f97",
+      "mergeCommit": "c9c4c09666df17075e0295fdcfb399b0a42b4405",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/280",
+      "headIncludedInMain": true
+    },
+    {
+      "number": 214,
+      "state": "MERGED",
+      "head": "0b2b20435925059910e6575dadb86e8aafa1bb2f",
+      "mergeCommit": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/214",
+      "headIncludedInMain": true
+    },
+    {
+      "number": 200,
+      "state": "MERGED",
+      "head": "a652b03836bf8fccc4f8f9f44678b50783a91749",
+      "mergeCommit": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/200",
+      "headIncludedInMain": true
+    },
+    {
+      "number": 283,
+      "state": "MERGED",
+      "head": "44b8a3489e72876d95a08b56235e754fdd2f63e2",
+      "mergeCommit": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/283",
+      "headIncludedInMain": true
+    },
+    {
+      "number": 285,
+      "state": "MERGED",
+      "head": "5e8d24f72f11cebafb862e6c09d8d2bc3a9113fb",
+      "mergeCommit": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/285",
+      "headIncludedInMain": true
+    },
+    {
+      "number": 198,
+      "state": "MERGED",
+      "head": "c2a9bf487a9a7c8c11b91637cdc1f0b01246474a",
+      "mergeCommit": "e4da88aa6f4fbd2f98822e1c0b9970de1689331a",
+      "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/pull/198",
+      "headIncludedInMain": true
+    }
+  ],
+  "limits": [
+    "Proposal delivery preserves draft Product Change and Proposed ADR status.",
+    "A merged implementation does not complete wider issue acceptance."
+  ]
+}

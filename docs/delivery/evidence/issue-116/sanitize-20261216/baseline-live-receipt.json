@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-16T00:26:47.164Z",
+  "repository": "juangcarmona/lighthouse-control-center",
+  "repositoryId": 1425429121,
+  "harness": "11db9f5f98676b1f4567631d7c808d9d9d329533",
+  "application": "9a91bf1621b4e81404a69515a147d1f377d0d220",
+  "origin": "https://192.168.0.3:5443",
+  "testAccount": "admin",
+  "sourceAuthority": "retained connected GitHub App user; no operator token fallback",
+  "tests": 3,
+  "passed": 3,
+  "sourceWrites": 0,
+  "testsRun": [
+    "repository discovery",
+    "issue context source and conversation",
+    "anonymous denial"
+  ],
+  "limitations": [
+    "Running preview predates new candidates; does not qualify candidate-specific routes."
+  ]
+}

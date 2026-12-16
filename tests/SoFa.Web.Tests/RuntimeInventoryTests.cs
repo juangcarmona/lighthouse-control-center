@@ -15,6 +15,57 @@ namespace SoFa.Web.Tests;
 
 public sealed class RuntimeInventoryTests
 {
+  [Fact]
+  public void LocalProviderProjectionKeepsConfiguredSourceRunnerAndUnknownHostPoolAndTelemetrySeparate()
+  {
+    var observed = DateTimeOffset.Parse("2026-12-16T12:00:00Z", CultureInfo.InvariantCulture);
+    using var document = JsonDocument.Parse("""
+      {"registrations":[{"alias":"runner-a","availability":"available","repository":"example/repository","id":22,"name":"runner-a","modifiedAt":"2026-12-16T11:00:00Z","collectedAt":"2026-12-16T12:00:00Z"}]}
+      """);
+    var providers = LocalProviderInventory.Project(new("available", observed, 1, 0, true, document.RootElement.Clone()));
+    var provider = Assert.Single(providers);
+    Assert.Equal("configured-local-registration", provider.RegistrationSource.Scope);
+    Assert.Equal("runner-a", provider.RegistrationSource.Id);
+    Assert.Equal("private Runtime:Registrations configuration", provider.RegistrationSource.Provenance);
+    Assert.Equal("unknown", provider.ProviderIdentityAvailability);
+    Assert.Equal("available", provider.InventoryAvailability);
+    Assert.Equal("unknown", provider.TelemetryAvailability);
+    Assert.Equal("unsupported", provider.OperationsAvailability);
+    var runner = Assert.Single(provider.Runners);
+    Assert.Equal("github-repository-runner", runner.Identity.Scope);
+    Assert.Equal("example/repository", runner.Identity.Repository);
+    Assert.Equal(22, runner.Identity.Id);
+    Assert.Equal(".runner registration", runner.Identity.Provenance);
+    Assert.Equal("unknown", runner.HostIdentityAvailability);
+    Assert.Equal("unknown", runner.PoolIdentityAvailability);
+    Assert.Equal("unknown", runner.TelemetryAvailability);
+    Assert.Equal(observed, runner.CollectedAt);
+  }
+
+  [Fact]
+  public void LocalProviderProjectionDoesNotTurnUnavailableRegistrationIntoAnEmptyHealthyProvider()
+  {
+    using var document = JsonDocument.Parse("""
+      {"registrations":[{"alias":"runner-a","availability":"unavailable","collectedAt":"2026-12-16T12:00:00Z"}]}
+      """);
+    var provider = Assert.Single(LocalProviderInventory.Project(new("available", DateTimeOffset.UtcNow, 1, 0, false, document.RootElement.Clone())));
+    Assert.Equal("unavailable", provider.RegistrationAvailability);
+    Assert.Empty(provider.Runners);
+    Assert.Equal("unknown", provider.TelemetryAvailability);
+  }
+
+  [Fact]
+  public void LocalProviderProjectionRejectsAnAvailableRowWithoutItsScopedRunnerIdentity()
+  {
+    using var document = JsonDocument.Parse("""
+      {"registrations":[{"alias":"runner-a","availability":"available","repository":"example/repository","name":"runner-a"}]}
+      """);
+    var provider = Assert.Single(LocalProviderInventory.Project(new("available", DateTimeOffset.UtcNow, 1, 0, true, document.RootElement.Clone())));
+    Assert.Equal("unavailable", provider.RegistrationAvailability);
+    Assert.Equal("unavailable", provider.InventoryAvailability);
+    Assert.Empty(provider.Runners);
+  }
+
   [Theory]
   [InlineData("admin")]
   [InlineData("metadata")]

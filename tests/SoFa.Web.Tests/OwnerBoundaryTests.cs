@@ -68,24 +68,31 @@ public sealed class OwnerBoundaryTests
 
     var signIn = await client.GetAsync("/");
     Assert.Equal(HttpStatusCode.OK, signIn.StatusCode);
+    AssertSupportedHostAllowsSameOriginManifest(signIn);
     Assert.Contains("Lighthouse Control Center", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     Assert.Contains("/lighthouse.svg", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     Assert.Contains("/favicon.ico", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     Assert.Contains("/apple-touch-icon.png", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    Assert.Contains("href=\"/site.webmanifest\"", await signIn.Content.ReadAsStringAsync(), StringComparison.Ordinal);
 
     var failure = await client.GetAsync("/workspace?view=board");
     Assert.Equal(HttpStatusCode.Unauthorized, failure.StatusCode);
+    AssertSupportedHostAllowsSameOriginManifest(failure);
     Assert.Equal("text/html", failure.Content.Headers.ContentType?.MediaType);
     var html = await failure.Content.ReadAsStringAsync();
     AssertIdentityFailureHtml(html, "Sign in required");
     Assert.Contains("/lighthouse.svg", html, StringComparison.Ordinal);
     Assert.Contains("href=\"/favicon.ico\"", html, StringComparison.Ordinal);
     Assert.Contains("href=\"/apple-touch-icon.png\" sizes=\"180x180\"", html, StringComparison.Ordinal);
+    Assert.Contains("href=\"/site.webmanifest\"", html, StringComparison.Ordinal);
     Assert.Contains("returnUrl", html, StringComparison.Ordinal);
     Assert.Contains("view%3Dboard", html, StringComparison.Ordinal);
 
     await AssertPublicIdentityAsset(client, "/favicon.ico", "image/x-icon", "favicon.ico");
     await AssertPublicIdentityAsset(client, "/apple-touch-icon.png", "image/png", "apple-touch-icon.png");
+    await AssertPublicIdentityAsset(client, "/icon-192.png", "image/png", "icon-192.png");
+    await AssertPublicIdentityAsset(client, "/icon-512.png", "image/png", "icon-512.png");
+    await AssertPublicIdentityAsset(client, "/site.webmanifest", "application/manifest+json", "site.webmanifest");
 
     var apiFailure = await client.GetAsync("/api/session");
     Assert.Equal(HttpStatusCode.Unauthorized, apiFailure.StatusCode);
@@ -558,6 +565,15 @@ public sealed class OwnerBoundaryTests
 
   private static string DisplayContext(string html) => WebUtility.HtmlDecode(Regex.Match(html,
       "name=\"lcc-display-context\" content=\"([^\"]+)\"", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)).Groups[1].Value);
+
+  private static void AssertSupportedHostAllowsSameOriginManifest(HttpResponseMessage response)
+  {
+    var policy = Assert.Single(response.Headers.GetValues("Content-Security-Policy"));
+    var manifestSource = Assert.Single(policy.Split(';', StringSplitOptions.TrimEntries),
+        directive => directive.StartsWith("manifest-src ", StringComparison.Ordinal));
+    Assert.Equal("manifest-src 'self'", manifestSource);
+    Assert.DoesNotContain("default-src 'self'", policy, StringComparison.Ordinal);
+  }
 
   private static string Token(string html) => WebUtility.HtmlDecode(Regex.Match(html,
       "name=\"__RequestVerificationToken\" value=\"([^\"]+)\"", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)).Groups[1].Value);

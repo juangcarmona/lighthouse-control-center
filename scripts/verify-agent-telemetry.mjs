@@ -10,9 +10,10 @@ const prometheus = 'http://127.0.0.1:9090';
 process.env.GRAFANA_ADMIN_PASSWORD ??= randomBytes(24).toString('base64url');
 
 function run(args) {
-  const result = spawnSync('docker', [...compose, ...args], { encoding: 'utf8', stdio: 'pipe' });
-  if (result.status !== 0) throw Error(result.stderr || result.stdout || `docker ${args.join(' ')} failed`);
-  return result.stdout;
+  // Image pulls can exceed spawnSync's buffered-output limit before any service starts.
+  const result = spawnSync('docker', [...compose, ...args], { stdio: 'inherit' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw Error(`docker ${args.join(' ')} failed (exit ${result.status ?? 'unknown'})`);
 }
 
 async function ready(url, path) {
@@ -33,84 +34,6 @@ async function json(url, options) {
   return body ? JSON.parse(body) : {};
 }
 
-const stream = randomUUID();
-const eventId = createHash('sha256').update(`${stream}:1`).digest('hex');
-const event = {
-  schemaVersion: 1,
-  id: eventId,
-  stream,
-  sequence: 1,
-  type: 'session.step.ended',
-  time: new Date().toISOString(),
-  observedAt: new Date().toISOString(),
-  producer: { component: 'opencode-telemetry', packageVersion: '2.1.0', installationId: 'f'.repeat(32), environment: 'local' },
-  correlation: {
-    repository: 'sample/project', issue: '42', pullRequest: null, revision: 'a'.repeat(40), worker: 'sample-worker', stage: 'implement', runId: 'sample-run', workflowRunId: '1001', workflowAttempt: '1', job: 'agent', runner: 'sample-runner', sessionId: 'sample-session', parentSessionId: null, requestId: null, routerRunId: null, routerAttempt: null, signalId: null,
-  },
-  traceId: 'a'.repeat(32),
-  spanId: 'b'.repeat(16),
-  source: { kind: 'opencode', id: 'sample-step', sequence: 1, artifact: 'native-events.jsonl' },
-  attributes: { model: 'gpt-test-model', provider: 'openai', modelSource: 'executed', action: 'lighthouse-sdlc-implement', inputTokens: 120, outputTokens: 30, reasoningTokens: 5, cacheReadTokens: 50, cacheWriteTokens: 0, durationMs: 1200, status: 'completed' },
-};
-const payload = {
-  resourceLogs: [{
-    resource: { attributes: [{ key: 'service.name', value: { stringValue: 'lighthouse' } }, { key: 'service.version', value: { stringValue: '0.29.0' } }] },
-    scopeLogs: [{
-      scope: { name: 'lighthouse.telemetry', version: '1' },
-      logRecords: [{
-        timeUnixNano: String(BigInt(Date.parse(event.time)) * 1_000_000n),
-        observedTimeUnixNano: String(BigInt(Date.parse(event.observedAt)) * 1_000_000n),
-        severityNumber: 9,
-        body: { stringValue: JSON.stringify(event) },
-        traceId: event.traceId,
-        spanId: event.spanId,
-        attributes: [{ key: 'event.name', value: { stringValue: event.type } }, { key: 'lighthouse.event.id', value: { stringValue: event.id } }],
-      }],
-    }],
-  }],
-};
-const claudeContractUsage = {
-  ...event,
-  id: createHash('sha256').update(`${stream}:claude-usage`).digest('hex'),
-  type: 'claude.usage.observed',
-  source: { kind: 'claude-code', id: 'claude-usage-source', sequence: null, artifact: null },
-  attributes: { model: 'claude-contract-model', provider: 'anthropic', modelSource: 'runtime-reported', skill: 'contract-skill', tokenType: 'input', inputTokens: 250 },
-};
-const claudeContractCost = {
-  ...event,
-  id: createHash('sha256').update(`${stream}:claude-cost`).digest('hex'),
-  type: 'claude.cost.observed',
-  source: { kind: 'claude-code', id: 'claude-cost-source', sequence: null, artifact: null },
-  attributes: { model: 'claude-contract-model', provider: 'anthropic', modelSource: 'runtime-reported', skill: 'contract-skill', costUsd: 0.0125, costSource: 'claude-estimated' },
-};
-const lighthousePayload = sourceEvent => ({
-  resourceLogs: [{
-    resource: { attributes: [{ key: 'service.name', value: { stringValue: 'lighthouse' } }, { key: 'service.version', value: { stringValue: '0.30.1' } }] },
-    scopeLogs: [{ scope: { name: 'lighthouse.telemetry', version: '1' }, logRecords: [{
-      timeUnixNano: String(BigInt(Date.parse(sourceEvent.time)) * 1_000_000n),
-      observedTimeUnixNano: String(BigInt(Date.parse(sourceEvent.observedAt)) * 1_000_000n),
-      severityNumber: 9,
-      body: { stringValue: JSON.stringify(sourceEvent) },
-      traceId: sourceEvent.traceId,
-      spanId: sourceEvent.spanId,
-      attributes: [{ key: 'event.name', value: { stringValue: sourceEvent.type } }, { key: 'lighthouse.event.id', value: { stringValue: sourceEvent.id } }],
-    }] }],
-  }],
-});
-const claudeMetrics = {
-  resourceMetrics: [{
-    resource: { attributes: [{ key: 'service.name', value: { stringValue: 'claude-code' } }, { key: 'user.email', value: { stringValue: 'private@example.test' } }] },
-    scopeMetrics: [{ scope: { name: 'com.anthropic.claude_code', version: '1' }, metrics: [
-      { name: 'claude_code.token.usage', unit: 'tokens', sum: { aggregationTemporality: 1, isMonotonic: true, dataPoints: [{ attributes: [
-        { key: 'model', value: { stringValue: 'claude-test-model' } }, { key: 'type', value: { stringValue: 'input' } }, { key: 'skill.name', value: { stringValue: 'test-skill' } }, { key: 'user.email', value: { stringValue: 'private@example.test' } },
-      ], timeUnixNano: String(BigInt(Date.now()) * 1_000_000n), asDouble: 250 }] } },
-      { name: 'claude_code.cost.usage', unit: 'USD', sum: { aggregationTemporality: 1, isMonotonic: true, dataPoints: [{ attributes: [
-        { key: 'model', value: { stringValue: 'claude-test-model' } }, { key: 'skill.name', value: { stringValue: 'test-skill' } },
-      ], timeUnixNano: String(BigInt(Date.now()) * 1_000_000n), asDouble: 0.0125 }] } },
-    ] }],
-  }],
-};
-
 let started = false;
 try {
   run(['up', '-d']);
@@ -119,6 +42,85 @@ try {
   await ready(grafana, '/api/health');
   await ready('http://127.0.0.1:13133', '/');
   await ready(prometheus, '/-/ready');
+
+  // Emit fresh fixture timestamps after slow image pulls and service startup.
+  const stream = randomUUID();
+  const eventId = createHash('sha256').update(`${stream}:1`).digest('hex');
+  const event = {
+    schemaVersion: 1,
+    id: eventId,
+    stream,
+    sequence: 1,
+    type: 'session.step.ended',
+    time: new Date().toISOString(),
+    observedAt: new Date().toISOString(),
+    producer: { component: 'opencode-telemetry', packageVersion: '2.1.0', installationId: 'f'.repeat(32), environment: 'local' },
+    correlation: {
+      repository: 'sample/project', issue: '42', pullRequest: null, revision: 'a'.repeat(40), worker: 'sample-worker', stage: 'implement', runId: 'sample-run', workflowRunId: '1001', workflowAttempt: '1', job: 'agent', runner: 'sample-runner', sessionId: 'sample-session', parentSessionId: null, requestId: null, routerRunId: null, routerAttempt: null, signalId: null,
+    },
+    traceId: 'a'.repeat(32),
+    spanId: 'b'.repeat(16),
+    source: { kind: 'opencode', id: 'sample-step', sequence: 1, artifact: 'native-events.jsonl' },
+    attributes: { model: 'gpt-test-model', provider: 'openai', modelSource: 'executed', action: 'lighthouse-sdlc-implement', inputTokens: 120, outputTokens: 30, reasoningTokens: 5, cacheReadTokens: 50, cacheWriteTokens: 0, durationMs: 1200, status: 'completed' },
+  };
+  const payload = {
+    resourceLogs: [{
+      resource: { attributes: [{ key: 'service.name', value: { stringValue: 'lighthouse' } }, { key: 'service.version', value: { stringValue: '0.29.0' } }] },
+      scopeLogs: [{
+        scope: { name: 'lighthouse.telemetry', version: '1' },
+        logRecords: [{
+          timeUnixNano: String(BigInt(Date.parse(event.time)) * 1_000_000n),
+          observedTimeUnixNano: String(BigInt(Date.parse(event.observedAt)) * 1_000_000n),
+          severityNumber: 9,
+          body: { stringValue: JSON.stringify(event) },
+          traceId: event.traceId,
+          spanId: event.spanId,
+          attributes: [{ key: 'event.name', value: { stringValue: event.type } }, { key: 'lighthouse.event.id', value: { stringValue: event.id } }],
+        }],
+      }],
+    }],
+  };
+  const claudeContractUsage = {
+    ...event,
+    id: createHash('sha256').update(`${stream}:claude-usage`).digest('hex'),
+    type: 'claude.usage.observed',
+    source: { kind: 'claude-code', id: 'claude-usage-source', sequence: null, artifact: null },
+    attributes: { model: 'claude-contract-model', provider: 'anthropic', modelSource: 'runtime-reported', skill: 'contract-skill', tokenType: 'input', inputTokens: 250 },
+  };
+  const claudeContractCost = {
+    ...event,
+    id: createHash('sha256').update(`${stream}:claude-cost`).digest('hex'),
+    type: 'claude.cost.observed',
+    source: { kind: 'claude-code', id: 'claude-cost-source', sequence: null, artifact: null },
+    attributes: { model: 'claude-contract-model', provider: 'anthropic', modelSource: 'runtime-reported', skill: 'contract-skill', costUsd: 0.0125, costSource: 'claude-estimated' },
+  };
+  const lighthousePayload = sourceEvent => ({
+    resourceLogs: [{
+      resource: { attributes: [{ key: 'service.name', value: { stringValue: 'lighthouse' } }, { key: 'service.version', value: { stringValue: '0.30.1' } }] },
+      scopeLogs: [{ scope: { name: 'lighthouse.telemetry', version: '1' }, logRecords: [{
+        timeUnixNano: String(BigInt(Date.parse(sourceEvent.time)) * 1_000_000n),
+        observedTimeUnixNano: String(BigInt(Date.parse(sourceEvent.observedAt)) * 1_000_000n),
+        severityNumber: 9,
+        body: { stringValue: JSON.stringify(sourceEvent) },
+        traceId: sourceEvent.traceId,
+        spanId: sourceEvent.spanId,
+        attributes: [{ key: 'event.name', value: { stringValue: sourceEvent.type } }, { key: 'lighthouse.event.id', value: { stringValue: sourceEvent.id } }],
+      }] }],
+    }],
+  });
+  const claudeMetrics = {
+    resourceMetrics: [{
+      resource: { attributes: [{ key: 'service.name', value: { stringValue: 'claude-code' } }, { key: 'user.email', value: { stringValue: 'private@example.test' } }] },
+      scopeMetrics: [{ scope: { name: 'com.anthropic.claude_code', version: '1' }, metrics: [
+        { name: 'claude_code.token.usage', unit: 'tokens', sum: { aggregationTemporality: 1, isMonotonic: true, dataPoints: [{ attributes: [
+          { key: 'model', value: { stringValue: 'claude-test-model' } }, { key: 'type', value: { stringValue: 'input' } }, { key: 'skill.name', value: { stringValue: 'test-skill' } }, { key: 'user.email', value: { stringValue: 'private@example.test' } },
+        ], timeUnixNano: String(BigInt(Date.now()) * 1_000_000n), asDouble: 250 }] } },
+        { name: 'claude_code.cost.usage', unit: 'USD', sum: { aggregationTemporality: 1, isMonotonic: true, dataPoints: [{ attributes: [
+          { key: 'model', value: { stringValue: 'claude-test-model' } }, { key: 'skill.name', value: { stringValue: 'test-skill' } },
+        ], timeUnixNano: String(BigInt(Date.now()) * 1_000_000n), asDouble: 0.0125 }] } },
+      ] }],
+    }],
+  };
 
   const body = JSON.stringify(payload);
   for (let replay = 0; replay < 2; replay++) {

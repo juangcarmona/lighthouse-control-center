@@ -1,4 +1,4 @@
-name: Development identity E2E
+name: E2E scenario portal and development identity
 
 on:
   workflow_dispatch:
@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -31,16 +32,25 @@ jobs:
       - name: Restore locked application dependencies
         run: dotnet restore SoFa.slnx --locked-mode --disable-build-servers
       - name: Install Chromium and isolated browser trust tooling
+        id: browser-tools
         run: |
           npx --no -- playwright install --with-deps chromium
           sudo apt-get update && sudo apt-get install -y libnss3-tools
+      - name: Run disposable browser scenarios and build the scenario portal
+        run: npm run test:e2e:portal
       - name: Exercise real provider sessions, revocation and outage
+        if: ${{ !cancelled() && steps.browser-tools.outcome == 'success' }}
         run: npm run verify:identity:host
-      - name: Retain identity E2E evidence
+      - name: Retain E2E portal, reports and safe evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: development-identity-e2e
-          path: test-results/identity/
+          name: lcc-e2e-evidence
+          path: |
+            test-results/identity/
+            test-results/browser/
+            test-results/product-behaviours/
+            test-reports/browser/
+            test-reports/product-behaviours/
           if-no-files-found: ignore
           retention-days: 30

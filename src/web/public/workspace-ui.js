@@ -151,6 +151,9 @@ function enhance() {
 }
 document.head.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(link => link.remove());
 const favicon = document.createElement('link'); favicon.rel = 'icon'; favicon.type = 'image/x-icon'; favicon.href = '/favicon.ico'; document.head.append(favicon);
+if (!document.head.querySelector('link[rel="manifest"]')) {
+  const manifest = document.createElement('link'); manifest.rel = 'manifest'; manifest.href = '/site.webmanifest'; document.head.append(manifest);
+}
 const svgFavicon = document.createElement('link'); svgFavicon.rel = 'icon'; svgFavicon.type = 'image/svg+xml'; svgFavicon.href = '/lighthouse.svg'; document.head.append(svgFavicon);
 const touchIcon = document.createElement('link'); touchIcon.rel = 'apple-touch-icon'; touchIcon.href = '/apple-touch-icon.png'; touchIcon.sizes = '180x180'; document.head.append(touchIcon);
 enhance();
