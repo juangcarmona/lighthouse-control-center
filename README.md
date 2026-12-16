@@ -9,7 +9,7 @@ Lighthouse Control Center observes engineering activity and delivery evidence ac
 The supported entrypoint is the .NET workspace composed by Aspire with an isolated development Keycloak provider. Follow the [development identity runbook](docs/runbooks/development-identity.md) to create private HTTPS configuration, register the separate GitHub App and sign in. Then run:
 
 ```sh
-SOFA_CONFIG_FILE="$HOME/.config/sofa-dev/development.json" npm start
+SOFA_CONFIG_FILE="$HOME/.lighthouse-control-center-private/development.json" npm start
 ```
 
 Open the exact HTTPS address configured in that private file. Owner admission uses the configured issuer/subject and verified password in development; the external identity profile retains MFA. Connect a GitHub account separately; repository observations use that user's effective app/repository authority. Credentials remain server-side in the protected access-continuity store. A valid returning session survives an application restart after online provider verification; a new session for the same operator reuses the separately retained GitHub connection after source verification. The [development identity runbook](docs/runbooks/development-identity.md) covers custody, first-upgrade migration and revocation.
