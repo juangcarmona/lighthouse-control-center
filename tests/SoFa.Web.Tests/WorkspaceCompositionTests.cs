@@ -8,7 +8,7 @@ namespace SoFa.Web.Tests;
 public sealed class WorkspaceCompositionTests
 {
   [Fact]
-  public void ExternalProfileComposesOnlyTheWorkspaceWithoutReadingDevelopmentProviderFiles()
+  public void ExternalProfileComposesOnlyTheWorkspace()
   {
     var builder = Builder("External");
     WorkspaceComposition.Add(builder, Path.Combine(Path.GetTempPath(), "unprovisioned-identity", "external.json"));
@@ -17,46 +17,6 @@ public sealed class WorkspaceCompositionTests
     Assert.Equal(2, builder.Resources.Count);
     Assert.Equal(resource, Assert.Single(builder.Resources.OfType<IResourceWithParent>()).Parent);
     Assert.Empty(builder.Resources.OfType<ContainerResource>());
-  }
-
-  [Fact]
-  public void DevelopmentProfileComposesThePinnedIsolatedProviderAndWorkspaceWithoutExecutionResources()
-  {
-    var directory = Path.Combine(Path.GetTempPath(), "sofa-composition-" + Guid.NewGuid().ToString("N"));
-    Directory.CreateDirectory(directory);
-    Directory.CreateDirectory(Path.Combine(directory, "tls"));
-    Directory.CreateDirectory(Path.Combine(directory, "import"));
-    File.WriteAllText(Path.Combine(directory, "provider.env"), "KC_BOOTSTRAP_ADMIN_USERNAME=development-admin\nKC_BOOTSTRAP_ADMIN_PASSWORD=isolated-test-admin-value\n");
-    try
-    {
-      var builder = Builder("Development");
-      WorkspaceComposition.Add(builder, Path.Combine(directory, "development.json"));
-      Assert.Equal(4, builder.Resources.Count);
-      var workspace = Assert.Single(builder.Resources.OfType<ProjectResource>());
-      Assert.Equal(workspace, Assert.Single(builder.Resources.OfType<IResourceWithParent>()).Parent);
-      var identity = Assert.Single(builder.Resources.OfType<ContainerResource>());
-      Assert.Equal("development-identity", identity.Name);
-      var image = Assert.Single(identity.Annotations.OfType<ContainerImageAnnotation>());
-      // Aspire selects the immutable digest instead of retaining a mutable tag selector.
-      Assert.Null(image.Tag);
-      Assert.Equal("a78d6b79572168cb25886b80a8b5b8d4ed4390743e3eecb810538683e209dd6b", image.SHA256);
-      Assert.True(Assert.Single(builder.Resources.OfType<ParameterResource>()).Secret);
-    }
-    finally { Directory.Delete(directory, recursive: true); }
-  }
-
-  [Theory]
-  [InlineData("0:0")]
-  [InlineData("1001:1001")]
-  [InlineData("4294967295:0")]
-  [InlineData("1001:0 --privileged")]
-  public void UnsafeProviderUsersFailBeforeResourceComposition(string user)
-  {
-    var builder = Builder("Development");
-    builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
-    { ["SoFa:Identity:Development:ProviderUser"] = user });
-    Assert.Throws<InvalidOperationException>(() => WorkspaceComposition.Add(builder, "/unused/private/development.json"));
-    Assert.Empty(builder.Resources);
   }
 
   [Fact]

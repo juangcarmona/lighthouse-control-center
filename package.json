@@ -23,8 +23,6 @@
     "spec:validate": "openspec validate --all --strict --no-interactive",
     "product:citations": "prodshape citations verify --provider openspec",
     "verify:dotnet": "node scripts/verify-runtime.mjs --profile",
-    "identity:setup": "node scripts/setup-development-identity.mjs",
-    "verify:identity:host": "node scripts/verify-identity-host.mjs",
     "prepare:aspire": "node scripts/prepare-aspire.mjs",
     "test:visual": "playwright test --grep \"visual contract\"",
     "test:e2e:live": "playwright test --config playwright.e2e.config.mjs",
