@@ -38,5 +38,4 @@ For an isolated .NET container with host-provisioned `LHCC_TEST_DATABASE`, run `
 
 `WorkspaceArchitectureTests` inspects the compiled Workspace assembly's public handler surface and referenced module assemblies. `npm run verify:dotnet` checks Release/format/module activation, compiles a valid semantic handler fixture, independently proves LH1001 and LH1002 fail with their own diagnostics, and runs the compiled architecture tests in the provisioned solution-test lanes.
 
-
 The `live uncertain comment recovery` case requires `LCC_E2E_UNCERTAIN_ACTION_ID` for an existing uncertain ordinary comment. It reads and reconciles that same action, asserts the original intent and unknown source receipt, and retains light/dark desktop/narrow captures beside the editor. It performs zero prepare/submit operations and cannot establish why the original response was lost or that GitHub published the comment. It fails if the selected action has moved to a different state.
