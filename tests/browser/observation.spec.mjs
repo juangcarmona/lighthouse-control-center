@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 const payload = { repositories: [
   { repository: 'owner/lighthouse', observedAt: '2026-10-26T07:00:00Z', availability: 'available', runs: [{ id: 1, name: 'refine #45', status: 'in_progress', conclusion: null, sourceRevision: 'abc1234', updatedAt: '2026-10-26T07:00:00Z', url: 'https://github.com/owner/lighthouse/actions/runs/1' }], attention: [{ number: 45, title: 'Initialize the factory view', labels: ['agent-working'], url: 'https://github.com/owner/lighthouse/issues/45' }, { number: 46, title: '<img src=x onerror=alert(1)>', labels: ['waiting-review'], url: 'javascript:alert(1)' }] },
-  { repository: 'owner/sofa', observedAt: '2026-10-26T07:00:00Z', availability: 'unavailable' },
+  { repository: 'owner/lhcc', observedAt: '2026-10-26T07:00:00Z', availability: 'unavailable' },
 ] };
 for (const theme of ['dark', 'light']) test(`${theme}: evidence, safe links, keyboard, mobile and accessibility`, async ({ page }, info) => {
   await page.route('**/api/observations', route => route.fulfill({ json: payload }));
@@ -22,7 +22,7 @@ for (const theme of ['dark', 'light']) test(`${theme}: evidence, safe links, key
   await page.keyboard.press('Control+Home'); await page.keyboard.press('Tab');
   await page.getByRole('button', { name: 'Refresh observations' }).focus();
   await page.keyboard.press('Enter'); await expect(page.locator('#refresh')).toBeEnabled();
-  const evidence = process.env.SOFA_BROWSER_EVIDENCE;
+  const evidence = process.env.LHCC_BROWSER_EVIDENCE;
   if (evidence) await mkdir(evidence, { recursive: true });
   await page.screenshot({ path: evidence ? join(evidence, `fixture-${theme}-desktop.png`) : info.outputPath(`${theme}-desktop.png`), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -92,7 +92,7 @@ test('all active states, human waits, bounded evidence, source ages and local fi
   await page.getByRole('button', { name: 'Refresh observations' }).click();
   await expect(page.getByRole('status')).toContainText('may be stale');
   await expect(page.locator('#repository-filter')).toHaveValue('owner/other');
-  await page.selectOption('#repository-filter', 'owner/sofa');
+  await page.selectOption('#repository-filter', 'owner/lhcc');
   await expect(page.locator('#active-count')).toHaveText('Unavailable');
   await expect(page.locator('#attention-count')).toHaveText('Unavailable');
   await expect(page.locator('#unknown-count')).toHaveText('1');
@@ -113,7 +113,7 @@ test('operations retains account navigation when GitHub needs reconnecting', asy
 
 test('operations navigation opens source-backed mission context and repository-scoped mission discovery', async ({ page }) => {
   const current = { ...operationalPayload(), dataScope: 'navigation-fixture' };
-  const issueFixture = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
+  const issueFixture = `http://127.0.0.1:${process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'}`;
   await page.route('**/api/observations', route => route.fulfill({ json: current }));
   await page.route('**/workspace/operations', async route => {
     const root = await route.fetch({ url: new URL('/', route.request().url()).href });
@@ -257,7 +257,7 @@ for (const theme of ['dark', 'light']) test(`${theme}: operational fixture phone
   await page.locator('.record-details').evaluateAll(items => items.forEach(item => item.open = true));
   await expect(page.getByText(`Triggering event: ${repo.runs[0].event}`, { exact: true })).toBeVisible();
   await page.locator('article').first().getByText('Recent completed runs', { exact: true }).click();
-  const evidence = process.env.SOFA_BROWSER_EVIDENCE;
+  const evidence = process.env.LHCC_BROWSER_EVIDENCE;
   if (evidence) await mkdir(evidence, { recursive: true });
   for (const [size, width, height] of [['desktop', 1280, 900], ['mobile', 390, 844]]) {
     await page.setViewportSize({ width, height });
@@ -267,7 +267,7 @@ for (const theme of ['dark', 'light']) test(`${theme}: operational fixture phone
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.screenshot({ path: evidence ? join(evidence, `fixture-operational-${theme}-${size}.png`) : info.outputPath(`${theme}-${size}.png`), fullPage: true });
-    await page.selectOption('#repository-filter', 'owner/sofa');
+    await page.selectOption('#repository-filter', 'owner/lhcc');
     await expect(page.locator('#active-count')).toHaveText('Unavailable');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);

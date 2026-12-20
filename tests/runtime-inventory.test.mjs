@@ -9,7 +9,7 @@ import { observeRuntime, validateRuntimeInput } from '../src/workspace-tools/run
 
 const config = scratch => ({ scratch, registrations: [], checkouts: [], trustedGroupIds: [process.getgid()] });
 async function fixture(run) {
-  const root = await mkdtemp(join(tmpdir(), 'sofa-runtime-inventory-'));
+  const root = await mkdtemp(join(tmpdir(), 'lhcc-runtime-inventory-'));
   try { await run(root); } finally { await rm(root, { recursive: true, force: true }); }
 }
 const git = (root, ...args) => execFileSync('git', ['-c', 'user.name=Runtime fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'core.hooksPath=/dev/null', ...args], {

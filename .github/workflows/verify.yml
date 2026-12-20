@@ -47,7 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: sofa-web-evidence
+          name: lhcc-web-evidence
           path: |
             test-results/
             test-reports/
@@ -75,7 +75,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: npm ci
-      - run: dotnet restore tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --locked-mode
+      - run: dotnet restore tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj --locked-mode
       - name: Produce optional exact-attempt coverage evidence
         if: always()
         continue-on-error: true

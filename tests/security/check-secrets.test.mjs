@@ -16,7 +16,7 @@ test('scanner verifies archive bytes and rejects a changed download', () => {
 });
 
 test('scanner honors only absolute XDG cache roots while retaining platform defaults', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'sofa-cache-home-'));
+  const home = await mkdtemp(join(tmpdir(), 'lhcc-cache-home-'));
   const cache = join(home, 'executable-cache');
   const moduleUrl = new URL('../../src/tooling/security/check-secrets.mjs', import.meta.url).href;
   const script = `import { cacheRoot } from ${JSON.stringify(moduleUrl)}; process.stdout.write(cacheRoot);`;
@@ -27,8 +27,8 @@ test('scanner honors only absolute XDG cache roots while retaining platform defa
       const result = spawnSync(process.execPath, ['--input-type=module', '--eval', script], { encoding: 'utf8', env });
       assert.equal(result.status, 0, result.stderr);
       const expected = process.platform === 'win32'
-        ? join(env.LOCALAPPDATA, 'SoFa', 'Cache')
-        : join(value === cache ? cache : join(home, '.cache'), 'sofa');
+        ? join(env.LOCALAPPDATA, 'Lhcc', 'Cache')
+        : join(value === cache ? cache : join(home, '.cache'), 'lhcc');
       assert.equal(result.stdout, expected);
     }
   } finally { await rm(home, { recursive: true, force: true }); }
@@ -84,7 +84,7 @@ test('scanner execution errors and unknown history fail closed', () => {
 });
 
 test('real scanner detects an ignored synthetic secret and redacts reports', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'sofa-scan-test-'));
+  const directory = await mkdtemp(join(tmpdir(), 'lhcc-scan-test-'));
   try {
     const binary = await installScanner();
     const token = ['ghp', randomBytes(18).toString('hex')].join('_');
@@ -104,7 +104,7 @@ test('real scanner detects an ignored synthetic secret and redacts reports', asy
   }
 });
 async function fixture(t, { bytes, checksum } = {}) {
-  const directory = await mkdtemp(join(tmpdir(), 'sofa-installer-test-'));
+  const directory = await mkdtemp(join(tmpdir(), 'lhcc-installer-test-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const archive = bytes || Buffer.from(zipSync({ 'nested/gitleaks.exe': strToU8('synthetic executable') }));
   const digest = checksum || createHash('sha256').update(archive).digest('hex');

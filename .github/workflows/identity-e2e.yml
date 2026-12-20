@@ -30,7 +30,7 @@ jobs:
           dotnet-version: '10.0.x'
       - run: npm ci
       - name: Restore locked application dependencies
-        run: dotnet restore SoFa.slnx --locked-mode --disable-build-servers
+        run: dotnet restore LighthouseControlCenter.slnx --locked-mode --disable-build-servers
       - name: Install Chromium
         id: browser-tools
         run: npx --no -- playwright install --with-deps chromium

@@ -14,7 +14,7 @@ async function exercise(scenario, reply = request => request.kind === 'authority
     : request.path === 'user' ? { id: 11, type: 'User', login: 'owner' }
       : request.path.startsWith('actions/runs/') ? { total_count: 1, artifacts: [{ id: 9, name: 'lighthouse-input-7-1', expired: false, size_in_bytes: 100 }] }
         : { id: 22, full_name: 'example/repository' }, input = initial, publicSdk = null) {
-  const root = await mkdtemp(join(tmpdir(), 'sofa-source-read-'));
+  const root = await mkdtemp(join(tmpdir(), 'lhcc-source-read-'));
   let child;
   try {
     const module = join(root, 'sdk.mjs');
@@ -135,8 +135,8 @@ test('optional source 404 is absence while other HTTP failures stay unavailable'
 
 test('the selected public SDK observes through host callbacks without requiring an installed source contract', async () => {
   // An isolated packed candidate may be exercised before publication; this never changes application dependencies.
-  const selected = createRequire(process.env.SOFA_TEST_PUBLIC_SDK_ROOT
-    ? join(process.env.SOFA_TEST_PUBLIC_SDK_ROOT, 'package.json') : new URL('../package.json', import.meta.url));
+  const selected = createRequire(process.env.LHCC_TEST_PUBLIC_SDK_ROOT
+    ? join(process.env.LHCC_TEST_PUBLIC_SDK_ROOT, 'package.json') : new URL('../package.json', import.meta.url));
   let sdk;
   try { sdk = selected.resolve('@juangcarmona/lighthouse-sdlc/issue-control'); }
   catch (error) {
@@ -164,8 +164,8 @@ test('the selected public SDK observes through host callbacks without requiring 
 });
 
 test('generic initial-read failures become bounded category/status reasons without source details', async () => {
-  const selected = createRequire(process.env.SOFA_TEST_PUBLIC_SDK_ROOT
-    ? join(process.env.SOFA_TEST_PUBLIC_SDK_ROOT, 'package.json') : new URL('../package.json', import.meta.url));
+  const selected = createRequire(process.env.LHCC_TEST_PUBLIC_SDK_ROOT
+    ? join(process.env.LHCC_TEST_PUBLIC_SDK_ROOT, 'package.json') : new URL('../package.json', import.meta.url));
   const sdk = selected.resolve('@juangcarmona/lighthouse-sdlc/issue-control');
   const owner = { id: 11, login: 'owner', type: 'User' };
   const failures = [

@@ -143,7 +143,7 @@ export function renderActions(area, facts, target, scope, live, clear, contextLa
       if (!live() || typeof token !== 'string') return;
       if (identityGeneration !== workspaceSourceIdentityGeneration()) { clear(); return; }
       const response = await fetch('/api/issues/' + target.repository.split('/').map(encodeURIComponent).join('/') + '/' + target.number + '/controls',
-        { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-SoFa-Csrf': token }, body: JSON.stringify(value) });
+        { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Lhcc-Csrf': token }, body: JSON.stringify(value) });
       if (!live()) return;
       const data = await response.json().catch(() => null);
       if (response.status === 401) { updateWorkspaceAccount({ state: 'expired' }); clear(typeof data?.reason === 'string' ? data.reason : undefined); return; }

@@ -10,11 +10,6 @@ test('canonical mark bytes and every original remain intact', async () => {
     'lighthouse-icon.svg': '775e7674efa07f17ac02d10d321bbd591813bc4ba0ddc0c9f26f2eb4a1d42903',
     'lighthouse-icon-light.svg': '0be4d7cccc9d753317a9ff1dcb419cbf019dae30e9864f146eb4e4ebadaaa8de',
     '../socialpreview_1.png': '65784f3108c66c9121c7a25e8746087ec72712db4a30fc514bdfe440a67e4f26',
-    '../sofa-banner-v2.png': '90ff57db067989b3d511752bcc8cec1e97f4f3efaa332e46fb083a2feb6dbc9d',
-    '../sofa-banner-v3.png': '3abd48c7bdd91b05423ca590344d38e51a52a7d6c8461603c21df2dab7ac913d',
-    '../sofa-banner-v4.png': 'a9946ba73e78bf3c7d7365e59ce9aa79bda1621c8489df696a10b4efd022d473',
-    '../sofa-banner.png': 'e147b7425af67853e1b1d66e690ff2331fb819c6ece9812809c01c961aaa90d0',
-    '../sofa-linear-banner.png': 'a1c0e0de37688f6c1fc58bffd84147c2f014b0d14f606e5bdea4e58e0f03f3db',
   };
   for (const [file, digest] of Object.entries(expected)) assert.equal(hash(await readFile(new URL(file, assetRoot))), digest, file);
 });
@@ -46,7 +41,7 @@ test('raster exports have documented dimensions and ICO contains three PNG sizes
 test('candidate copy and composite mark are correct; application remains unchanged', async () => {
   const shell = await shellPreview();
   assert.match(shell, /Lighthouse Control Center/);
-  assert.doesNotMatch(shell, /SoFa|Software factory|Factory operations|FACTORY OVERVIEW/);
+  assert.doesNotMatch(shell, /Lhcc|Software factory|Factory operations|FACTORY OVERVIEW/);
   for (const theme of ['dark', 'light']) {
     const svg = await readFile(new URL(`wordmark-${theme}.svg`, assetRoot), 'utf8');
     const encoded = svg.match(/base64,([^\"]+)/)[1];

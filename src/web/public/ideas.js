@@ -121,7 +121,7 @@ async function act(operation, extra = {}) {
     if ([401, 403].includes(csrf.status)) { loseOwnerAuthority('Owner session ended. Sign in again; retained ideas remain saved.'); return; }
     if (!csrf.ok) throw Error();
     const { token } = await csrf.json();
-    const response = await fetch('/api/ideas', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-SoFa-Csrf': token },
+    const response = await fetch('/api/ideas', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Lhcc-Csrf': token },
       body: JSON.stringify({ operation, ...(selected ? { id: selected.id, revision: selected.revision } : {}), ...extra }), signal: activeController.signal });
     if (epoch !== requestEpoch) return;
     if (response.status === 401) { loseOwnerAuthority('Owner session ended. Sign in again; retained ideas remain saved.'); return; }

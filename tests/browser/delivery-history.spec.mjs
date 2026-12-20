@@ -4,7 +4,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { issueJourney } from '../../src/reporting/delivery-history.mjs';
 
-const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`, repository = 'example/repo';
+const origin = `http://127.0.0.1:${process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'}`, repository = 'example/repo';
 const now = new Date(), month = now.toISOString().slice(0, 7), start = month + '-01T00:00:00.000Z';
 const window = { start, end: new Date(Math.max(Date.parse(start) + 6 * 3600000, now.getTime())).toISOString() };
 const event = (id, hours, name, label) => ({ id, created_at: new Date(Date.parse(start) + hours * 3600000).toISOString(), event: name, label: { name: label }, actor: { id: 1, type: 'User' } });

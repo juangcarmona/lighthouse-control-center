@@ -22,7 +22,7 @@
   },
   "repository": {
     "provider": "github",
-    "repo": "juangcarmona/sofa"
+    "repo": "juangcarmona/lighthouse-control-center"
   },
   "declaration": {
     "schemaVersion": 1,

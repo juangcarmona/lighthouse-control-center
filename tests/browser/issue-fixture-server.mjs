@@ -18,4 +18,4 @@ createServer(async (request, response) => {
   response.writeHead(200, { 'Content-Type': extension === 'html' ? 'text/html' : extension === 'js' ? 'text/javascript' : extension === 'svg' ? 'image/svg+xml' : 'text/css',
     'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'", 'Cache-Control': 'no-store' });
   response.end(await readFile(file));
-}).listen(Number(process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'), '127.0.0.1');
+}).listen(Number(process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'), '127.0.0.1');

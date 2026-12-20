@@ -25,7 +25,7 @@ test('generated foundation guard and manifest admit the established automation b
   const manifest = JSON.parse(await readFile(new URL('../lighthouse.json', import.meta.url), 'utf8'));
   const pattern = new RegExp(manifest.repository.conventions.branchPattern, 'u');
   const guard = fileURLToPath(new URL('../scripts/lighthouse-guard.mjs', import.meta.url));
-  const directory = await mkdtemp(join(tmpdir(), 'sofa-branch-guard-'));
+  const directory = await mkdtemp(join(tmpdir(), 'lhcc-branch-guard-'));
   try {
     assert.equal(spawnSync('git', ['init', '--quiet', directory]).status, 0);
     for (const [allowed, branches] of [

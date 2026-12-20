@@ -3,7 +3,7 @@ import http from 'node:http';
 import { readFile, writeFile, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
-const socketPath = process.env.SOFA_SOCKET ?? '/run/sofa/bridge.sock';
+const socketPath = process.env.LHCC_SOCKET ?? '/run/lhcc/bridge.sock';
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 function call(method, path, body) {
   return new Promise((resolve, reject) => {

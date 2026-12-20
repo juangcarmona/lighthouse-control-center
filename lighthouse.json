@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@juangcarmona/lighthouse/assets/schemas/lighthouse-manifest.schema.json",
   "schemaVersion": 1,
   "baseline": "0.1.0",
-  "product": "sofa",
+  "product": "lhcc",
   "profiles": [
     "dotnet-backend",
     "visual-theme"

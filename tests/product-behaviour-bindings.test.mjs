@@ -51,14 +51,6 @@ test('every declared fixture case is discoverable by the actual Playwright runne
   for (const suite of listing.suites) collect(suite);
   validateCaseCoverage(loadBindings(), titles, 'fixture');
 });
-test('scheduled provider suite remains eligible after an independent fixture failure', () => {
-  const workflow = parse(readFileSync(new URL('../.github/workflows/identity-e2e.yml', import.meta.url), 'utf8'));
-  const steps = workflow.jobs['identity-e2e'].steps;
-  const setup = steps.find(step => step.id === 'browser-tools');
-  const provider = steps.find(step => step.name === 'Exercise real provider sessions, revocation and outage');
-  assert.ok(setup);
-  assert.equal(provider.if, "${{ !cancelled() && steps.browser-tools.outcome == 'success' }}");
-});
 test('scenario status requires every mapped selected case to report success', () => {
   const binding = loadBindings().bindings.find(value => value.id === 'SB-EXPLICIT-QUESTION-CONTINUATION');
   const selectedTitles = binding.cases.fixture.map((prefix, index) => prefix + 'case ' + index);

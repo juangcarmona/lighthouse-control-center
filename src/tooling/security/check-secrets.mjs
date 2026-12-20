@@ -14,8 +14,8 @@ const archives = {
   'win32-x64': `gitleaks_${version}_windows_x64.zip`,
 };
 export const cacheRoot = process.platform === 'win32'
-  ? join(process.env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local'), 'SoFa', 'Cache')
-  : join(process.env.XDG_CACHE_HOME && isAbsolute(process.env.XDG_CACHE_HOME) ? process.env.XDG_CACHE_HOME : join(homedir(), '.cache'), 'sofa');
+  ? join(process.env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local'), 'Lhcc', 'Cache')
+  : join(process.env.XDG_CACHE_HOME && isAbsolute(process.env.XDG_CACHE_HOME) ? process.env.XDG_CACHE_HOME : join(homedir(), '.cache'), 'lhcc');
 
 export function verifyArchive(bytes, expected) {
   if (!/^[a-f0-9]{64}$/.test(expected) || createHash('sha256').update(bytes).digest('hex') !== expected) {
@@ -53,7 +53,7 @@ async function download(url, fetcher) {
   if (![502, 503, 504].includes(response.status)) throw new Error(`Gitleaks download failed: HTTP ${response.status} (${url})`);
   await response.body?.cancel();
   // The release CDN can fail while the same official release remains available via its API.
-  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'SoFa-Scanner-Installer' };
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'Lhcc-Scanner-Installer' };
   const metadata = await fetcher(`https://api.github.com/repos/gitleaks/gitleaks/releases/tags/v${version}`, { signal, headers });
   if (!metadata.ok) throw Error(`Gitleaks release metadata failed: HTTP ${metadata.status}`);
   const release = JSON.parse((await boundedBytes(metadata, 2 * 1024 * 1024)).toString('utf8'));

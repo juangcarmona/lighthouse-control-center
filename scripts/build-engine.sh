@@ -6,6 +6,6 @@ context=$(mktemp -d)
 trap 'rm -rf "$context"' EXIT
 cp src/execution/* "$context/"
 cp "$engine_binary" "$context/opencode"
-docker build -t sofa-engine:2.1.0 "$context"
+docker build -t lhcc-engine:2.1.0 "$context"
 
-docker run --rm --entrypoint node sofa-engine:2.1.0 -e 'const c = require("/etc/opencode/opencode.json"); if (!c.policies.some(p => p.action === "tool.use" && p.resource === "*:*" && p.effect === "deny")) throw Error("Missing readable managed policy");'
+docker run --rm --entrypoint node lhcc-engine:2.1.0 -e 'const c = require("/etc/opencode/opencode.json"); if (!c.policies.some(p => p.action === "tool.use" && p.resource === "*:*" && p.effect === "deny")) throw Error("Missing readable managed policy");'
