@@ -12,7 +12,7 @@
       "isMinimized": false,
       "minimizedReason": "",
       "reactionGroups": [],
-      "url": "https://github.com/juangcarmona/sofa/pull/68#issuecomment-6443031423",
+      "url": "https://github.com/juangcarmona/lighthouse-control-center/pull/68#issuecomment-6443031423",
       "viewerDidAuthor": true
     },
     {
@@ -21,13 +21,13 @@
         "login": "github-actions"
       },
       "authorAssociation": "NONE",
-      "body": "Applying review feedback. [Follow progress](https://github.com/juangcarmona/sofa/actions/runs/40511904732).",
+      "body": "Applying review feedback. [Follow progress](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/40511904732).",
       "createdAt": "2026-10-27T13:25:39Z",
       "includesCreatedEdit": false,
       "isMinimized": false,
       "minimizedReason": "",
       "reactionGroups": [],
-      "url": "https://github.com/juangcarmona/sofa/pull/68#issuecomment-6443036523",
+      "url": "https://github.com/juangcarmona/lighthouse-control-center/pull/68#issuecomment-6443036523",
       "viewerDidAuthor": false
     },
     {
@@ -36,13 +36,13 @@
         "login": "github-actions"
       },
       "authorAssociation": "NONE",
-      "body": "Updated the PR with your feedback. [Checks and evidence](https://github.com/juangcarmona/sofa/actions/runs/40511904732).\n\n<!-- lighthouse-review:comment:6443031423:aaba0865b6ae5d437db7ec73505026303a3b29ac89bef9f12d1593ae91d7a58a -->",
+      "body": "Updated the PR with your feedback. [Checks and evidence](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/40511904732).\n\n<!-- lighthouse-review:comment:6443031423:aaba0865b6ae5d437db7ec73505026303a3b29ac89bef9f12d1593ae91d7a58a -->",
       "createdAt": "2026-10-27T13:30:58Z",
       "includesCreatedEdit": false,
       "isMinimized": false,
       "minimizedReason": "",
       "reactionGroups": [],
-      "url": "https://github.com/juangcarmona/sofa/pull/68#issuecomment-6443147219",
+      "url": "https://github.com/juangcarmona/lighthouse-control-center/pull/68#issuecomment-6443147219",
       "viewerDidAuthor": false
     }
   ],
@@ -82,5 +82,5 @@
   "isDraft": true,
   "number": 68,
   "state": "OPEN",
-  "url": "https://github.com/juangcarmona/sofa/pull/68"
+  "url": "https://github.com/juangcarmona/lighthouse-control-center/pull/68"
 }

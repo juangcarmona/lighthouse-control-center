@@ -1,7 +1,7 @@
 ---
 id: CHG-INITIAL
 type: product-change
-title: Establish SoFa as a personal Software Factory
+title: Establish LHCC as a personal Software Factory
 status: applied
 base-revision: '23223e5ded1e124b9133f5087adac47ac967745e'
 operations:
@@ -60,17 +60,17 @@ operations:
 
 ## Problem
 
-SoFa has no accepted Product Definition. This `CHG-INITIAL` proposal establishes the complete Software Factory product: backlog, execution, delivery, scheduling, and maintenance capabilities. The earlier Repository Attention proposal is retained separately as historical draft material and is not part of this product scope.
+LHCC has no accepted Product Definition. This `CHG-INITIAL` proposal establishes the complete Software Factory product: backlog, execution, delivery, scheduling, and maintenance capabilities. The earlier Repository Attention proposal is retained separately as historical draft material and is not part of this product scope.
 
 ## Intended Product Outcome
 
-SoFa is a personal Software Factory in which Juan can capture ideas, promote them to GitHub issues, select GitHub work from any configured project, shape a small work unit, run an authorized recoverable engineering loop, inspect evidence through verification and delivery, and schedule work across projects within explicit risk and human-decision boundaries.
+LHCC is a personal Software Factory in which Juan can capture ideas, promote them to GitHub issues, select GitHub work from any configured project, shape a small work unit, run an authorized recoverable engineering loop, inspect evidence through verification and delivery, and schedule work across projects within explicit risk and human-decision boundaries.
 
-This change proposes the Software Factory outcome as SoFa's initial product definition. Execution, GitHub writes, autonomous work, and delivery require this change and the relevant human decisions to be accepted first.
+This change proposes the Software Factory outcome as LHCC's initial product definition. Execution, GitHub writes, autonomous work, and delivery require this change and the relevant human decisions to be accepted first.
 
 ## Rationale
 
-The attention slice provides visibility but cannot close the loop from backlog to verified delivery. A small vertical factory slice gives SoFa durable evidence and recovery before broader scheduling or autonomy is attempted. GitHub remains the backlog authority, ProductShape remains the product authority, ArcShape remains the architecture authority, and Lighthouse supplies the shared engineering baseline rather than becoming SoFa's orchestration layer.
+The attention slice provides visibility but cannot close the loop from backlog to verified delivery. A small vertical factory slice gives LHCC durable evidence and recovery before broader scheduling or autonomy is attempted. GitHub remains the backlog authority, ProductShape remains the product authority, ArcShape remains the architecture authority, and Lighthouse supplies the shared engineering baseline rather than becoming LHCC's orchestration layer.
 
 ### Refinement decision — earlier baseline proposal
 
@@ -88,7 +88,7 @@ The product definition therefore targets the complete Software Factory outcome d
 
 Juan's answer: “Ambas, pero no es tan completo, porque las ideas pueden (DEBEN) transformarse en issues y ya seguir el flujo habitual.”
 
-SoFa may capture and manage ideas before promotion, but it does not create a second authoritative backlog. A promoted idea MUST become or link to a GitHub issue; GitHub then owns the normal backlog, triage, work-unit, execution, and delivery flow.
+LHCC may capture and manage ideas before promotion, but it does not create a second authoritative backlog. A promoted idea MUST become or link to a GitHub issue; GitHub then owns the normal backlog, triage, work-unit, execution, and delivery flow.
 
 ### Refinement decision — project and runtime boundaries
 
@@ -130,19 +130,19 @@ Initially, security, privileged operations, and destructive data actions are cri
 
 Juan's answer: “3, creo que Attention no aporta nada y que podríamos quitarlo del producto...”.
 
-The factory is not limited to SoFa or to a fixed five-repository set. It may operate on any project configured in SoFa, subject to project policy, authorization, risk controls, and the applicable engineering baseline. Repository Attention is excluded from the product scope. Its existing implementation and historical draft remain preserved, but are not part of this initial product definition.
+The factory is not limited to LHCC or to a fixed five-repository set. It may operate on any project configured in LHCC, subject to project policy, authorization, risk controls, and the applicable engineering baseline. Repository Attention is excluded from the product scope. Its existing implementation and historical draft remain preserved, but are not part of this initial product definition.
 
 ### Refinement decision — minimum project configuration
 
 Juan's answer: “diría que 3”.
 
-A project requires only a repository identity and its default branch to be configured explicitly. SoFa discovers additional project, engineering, workflow, policy, and delivery metadata from the configured sources. Discovery results, gaps, and uncertainty must remain visible; SoFa must not silently treat unavailable metadata as confirmed.
+A project requires only a repository identity and its default branch to be configured explicitly. LHCC discovers additional project, engineering, workflow, policy, and delivery metadata from the configured sources. Discovery results, gaps, and uncertainty must remain visible; LHCC must not silently treat unavailable metadata as confirmed.
 
 ### Refinement decision — partial project discovery
 
 Juan's answer: “1”.
 
-An incomplete discovery does not prevent project registration. SoFa MUST block only the operations that depend on unavailable or conflicting metadata, record the reason, and keep the project and its known evidence visible.
+An incomplete discovery does not prevent project registration. LHCC MUST block only the operations that depend on unavailable or conflicting metadata, record the reason, and keep the project and its known evidence visible.
 
 ### Refinement decision — incomplete baseline or risk policy
 
@@ -154,7 +154,7 @@ Intake, triage, and work-unit shaping remain available when the engineering base
 
 Juan's answer: “3”.
 
-When GitHub does not provide a project or issue priority, SoFa applies the shared default priority policy for scheduling. It preserves any source priority, records whether the value was sourced or defaulted, and does not write the default back to GitHub.
+When GitHub does not provide a project or issue priority, LHCC applies the shared default priority policy for scheduling. It preserves any source priority, records whether the value was sourced or defaulted, and does not write the default back to GitHub.
 
 ### Refinement decision — priority ordering
 
@@ -166,7 +166,7 @@ Scheduling orders eligible work by project priority first and issue priority sec
 
 Juan's answer: “3”.
 
-SoFa derives live capacity from worker availability and active leases, applies a project-configurable capacity limit, and uses a shared default limit when no project override exists. The exact default and limit values remain configuration decisions.
+LHCC derives live capacity from worker availability and active leases, applies a project-configurable capacity limit, and uses a shared default limit when no project override exists. The exact default and limit values remain configuration decisions.
 
 ### Refinement decision — capacity unit and default
 
@@ -184,7 +184,7 @@ The scheduler continuously evaluates eligible work and may dispatch it automatic
 
 Juan's answer: “1”.
 
-Juan can always pause or revoke the scheduler. SoFa may also auto-pause or revoke dispatch when it detects critical security impact, loss of required runtime health, or lease/fencing anomalies. Each action MUST record its reason and affected scope.
+Juan can always pause or revoke the scheduler. LHCC may also auto-pause or revoke dispatch when it detects critical security impact, loss of required runtime health, or lease/fencing anomalies. Each action MUST record its reason and affected scope.
 
 ### Refinement decision — scheduler resume policy
 
@@ -208,13 +208,13 @@ Deterministic checks and semantic review MAY classify work-unit risk. Critical o
 
 Juan's answer: “1”.
 
-When deterministic and semantic risk assessments disagree, SoFa MUST use the higher risk classification and route the work to a human gate. It MUST retain both assessments and the disagreement evidence.
+When deterministic and semantic risk assessments disagree, LHCC MUST use the higher risk classification and route the work to a human gate. It MUST retain both assessments and the disagreement evidence.
 
 ### Refinement decision — execution recovery
 
 Juan's answer: “1”.
 
-After Worker failure, SoFa MAY retry or recover automatically from the latest valid checkpoint when the execution policy, lease, fencing, and workspace evidence permit it. Any uncertainty MUST stop recovery for a human decision.
+After Worker failure, LHCC MAY retry or recover automatically from the latest valid checkpoint when the execution policy, lease, fencing, and workspace evidence permit it. Any uncertainty MUST stop recovery for a human decision.
 
 ### Refinement decision — recovery retry bounds
 
@@ -247,7 +247,7 @@ No unresolved product-boundary questions remain for this sitting. The accepted p
 - Recovery uses a bounded retry count or time budget, then blocks for a human decision.
 - Scheduling continuously evaluates eligible work and supports policy-controlled automatic dispatch, pause, and revocation.
 - Juan always retains pause and revocation authority; critical security, health, and lease anomalies may trigger an automatic fail-safe pause or revocation.
-- GitHub is the source of backlog and repository evidence; local SoFa state is a coordination projection with source identity and timestamps.
+- GitHub is the source of backlog and repository evidence; local LHCC state is a coordination projection with source identity and timestamps.
 - Work units carry priority, dependencies, acceptance criteria, risk, and a decision boundary.
 - Execution can be interrupted and recovered without duplicate active ownership or an unsupported success claim.
 - Verification distinguishes deterministic checks, source evidence, human decisions, and unknowns.

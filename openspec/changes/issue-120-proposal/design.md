@@ -41,7 +41,7 @@ Stop the single application writer, capture consistent complete directory pairs 
 Observe an independently admitted workflow during an authorized application stop interval. Keep its original source run ID and outcome, or an explicit evidence gap after reconnect. Do not dispatch replacement work, cancel source work or restart the retired supervisor, including during rollback. Upgrade/rollback requires compatible artifacts, configuration, bindings and a protected backup; stop on incompatible state rather than overwrite newer data.
 
 <!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
-<!-- pdac:cite id="QR-EXECUTION-RECOVERY" digest="sha256:735fb5afb4c75ba744b7864c7ead1822b6e5ef1f1397460de6df582feaee38a6" -->
+<!-- pdac:cite id="QR-EXECUTION-RECOVERY" digest="sha256:2dce386885aaa78963fbabc5054b1967c985cda377ca2b4e6e30dff6a028d10d" -->
 
 ## Acceptance and evidence plan
 

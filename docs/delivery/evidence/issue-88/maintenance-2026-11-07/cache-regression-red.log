@@ -15,16 +15,16 @@ test at tests/security/check-secrets.test.mjs:18:1
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
   
-  + '/tmp/sofa-cache-home-zPhKjW/.cache/sofa'
-  - '/tmp/sofa-cache-home-zPhKjW/executable-cache/sofa'
+  + '/tmp/lhcc-cache-home-zPhKjW/.cache/lhcc'
+  - '/tmp/lhcc-cache-home-zPhKjW/executable-cache/lhcc'
   
-      at TestContext.<anonymous> (file:///home/juan/.codex/worktrees/sofa-autonomous-ops/sofa/tests/security/check-secrets.test.mjs:32:14)
+      at TestContext.<anonymous> (file:///tests/security/check-secrets.test.mjs:32:14)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
     generatedMessage: true,
     code: 'ERR_ASSERTION',
-    actual: '/tmp/sofa-cache-home-zPhKjW/.cache/sofa',
-    expected: '/tmp/sofa-cache-home-zPhKjW/executable-cache/sofa',
+    actual: '/tmp/lhcc-cache-home-zPhKjW/.cache/lhcc',
+    expected: '/tmp/lhcc-cache-home-zPhKjW/executable-cache/lhcc',
     operator: 'strictEqual',
     diff: 'simple'
   }

@@ -12,7 +12,7 @@ uses-terms: [TERM-PROJECT, TERM-WORK-UNIT, TERM-WORK-COMMAND, TERM-EXECUTION-RUN
 
 ## Goal
 
-Understand what an issue needs and perform an allowed action from SoFa while following its source-backed outcome.
+Understand what an issue needs and perform an allowed action from LHCC while following its source-backed outcome.
 
 ## Trigger
 
@@ -24,12 +24,12 @@ The owner is signed in. Repository access is verified or its absence is explicit
 
 ## Main Flow
 
-1. SoFa presents the issue description, conversation, lifecycle evidence, related work, current execution or reservation and any pending human information or decision.
-2. SoFa explains the recommended next action and other permitted actions using the repository's capabilities and shared Lighthouse rules. It shows reasons for unavailable actions and limitations of the evidence.
+1. LHCC presents the issue description, conversation, lifecycle evidence, related work, current execution or reservation and any pending human information or decision.
+2. LHCC explains the recommended next action and other permitted actions using the repository's capabilities and shared Lighthouse rules. It shows reasons for unavailable actions and limitations of the evidence.
 3. The owner selects Refine, Propose or a conversation action and sees the intended effect and acting GitHub identity before submitting.
-4. SoFa verifies current authority and relevant source state on the server and submits the explicit action through the supported source entrypoint.
-5. SoFa distinguishes the submitted command, source admission or rejection, any exactly correlated execution, human waits and published outcome.
-6. The owner reads the result and related proposal, PR, checks or evidence within SoFa and decides whether another explicit action is appropriate.
+4. LHCC verifies current authority and relevant source state on the server and submits the explicit action through the supported source entrypoint.
+5. LHCC distinguishes the submitted command, source admission or rejection, any exactly correlated execution, human waits and published outcome.
+6. The owner reads the result and related proposal, PR, checks or evidence within LHCC and decides whether another explicit action is appropriate.
 
 ## Alternative Flows
 
@@ -41,4 +41,4 @@ Missing permission, unsupported capabilities, conflicting reservations, stale ev
 
 ## Postconditions
 
-The owner sees a confirmed source result, an active or waiting execution, a rejection, or an explicitly uncertain request with a recovery path. Closing SoFa does not interrupt work already admitted by the repository.
+The owner sees a confirmed source result, an active or waiting execution, a rejection, or an explicitly uncertain request with a recovery path. Closing LHCC does not interrupt work already admitted by the repository.

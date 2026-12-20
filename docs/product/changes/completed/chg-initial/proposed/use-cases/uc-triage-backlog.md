@@ -24,9 +24,9 @@ GitHub evidence is reachable or its limitation is explicit.
 
 ## Main Flow
 
-1. SoFa captures a new idea or reads configured GitHub projects and issues.
+1. LHCC captures a new idea or reads configured GitHub projects and issues.
 2. If the candidate is an idea, Juan promotes it to or links it with a GitHub issue before normal backlog processing.
-3. SoFa reconciles GitHub source identities and records priority, status, dependencies, and evidence time.
+3. LHCC reconciles GitHub source identities and records priority, status, dependencies, and evidence time.
 4. Juan selects a candidate for shaping or marks it needing clarification.
 
 ## Alternative Flows

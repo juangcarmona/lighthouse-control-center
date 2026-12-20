@@ -29,6 +29,6 @@
     "status": "passed"
   },
   "nativeQualificationComplete": false,
-  "priorNativeRun": "https://github.com/juangcarmona/sofa/actions/runs/42429047634",
+  "priorNativeRun": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42429047634",
   "priorNativeResult": "Failed at the original one-hour route limit during the single genuine precision correction; no candidate PR published."
 }

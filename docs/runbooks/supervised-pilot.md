@@ -1,12 +1,12 @@
 # Supervised pilot operations
 
-Historical rollback runbook. The presentations pilot now uses repository workflows and an independent executor. SoFa execution is disabled by default; do not deploy this supervisor as the normal path. See [ADR-0006](../architecture/09-architecture-decisions/0006-observe-repository-owned-workflows.md).
+Historical rollback runbook. The presentations pilot now uses repository workflows and an independent executor. LHCC execution is disabled by default; do not deploy this supervisor as the normal path. See [ADR-0006](../architecture/09-architecture-decisions/0006-observe-repository-owned-workflows.md).
 
 This runbook covers the first triage/refine adapter from issue 16. It requires Linux, Docker, Node 24, .NET 10 and an exact released Lighthouse SDLC host contract. The maintained contract is documented in the installed package's `host-contract.md`.
 
 ## Prepare the host
 
-Use a private supervisor directory outside repository workspaces. Install the pinned SDLC package there with a lockfile. Keep the policy and GitHub publisher credential readable only by the supervisor account. Configure `Runtime__Socket`, `Runtime__ClientUid`, `Runtime__PolicyFile`, `Runtime__ContractRoot`, `Runtime__WorkRoot`, `Runtime__GithubTokenFile`, `Runtime__EngineImage`, `Runtime__EngineAuthVolume` and `Runtime__Model`; set `ConnectionStrings__sofa` to the operational PostgreSQL database. `SoFa.AppHost` supplies the database connection when running through Aspire.
+Use a private supervisor directory outside repository workspaces. Install the pinned SDLC package there with a lockfile. Keep the policy and GitHub publisher credential readable only by the supervisor account. Configure `Runtime__Socket`, `Runtime__ClientUid`, `Runtime__PolicyFile`, `Runtime__ContractRoot`, `Runtime__WorkRoot`, `Runtime__GithubTokenFile`, `Runtime__EngineImage`, `Runtime__EngineAuthVolume` and `Runtime__Model`; set `ConnectionStrings__lhcc` to the operational PostgreSQL database. `Lhcc.AppHost` supplies the database connection when running through Aspire.
 
 The trusted policy declares the repository, owner, enabled stages, exact package version, trusted workflow commit and maximum stage duration. The request validator rejects mismatches. Updating the workflow commit or package requires an explicit operator policy update; do not derive trusted policy from a job or model response.
 
@@ -16,7 +16,7 @@ The supervisor account can operate Docker and holds the GitHub mutation credenti
 
 ## Start and verify
 
-Run `dotnet run --project src/SoFa.AppHost` for local composition with the runtime configuration above, or run the published `SoFa.Runtime.dll` under a persistent supervisor with the same PostgreSQL connection. The HTTP transport binds only the Unix socket. `/health` returns ready after leadership and recovery complete. A second supervisor cannot take the PostgreSQL leadership lock. Remove a stale socket only after confirming its owning service has stopped.
+Run `dotnet run --project src/Lhcc.AppHost` for local composition with the runtime configuration above, or run the published `Lhcc.Runtime.dll` under a persistent supervisor with the same PostgreSQL connection. The HTTP transport binds only the Unix socket. `/health` returns ready after leadership and recovery complete. A second supervisor cannot take the PostgreSQL leadership lock. Remove a stale socket only after confirming its owning service has stopped.
 
 Install the compatible Lighthouse package in the consumer, project `lighthouse-host.yml` from its host-contract command, and commit it. Register the resulting main commit in host policy before dispatch. The bridge does not execute repository scripts. Owner issue events and `/lh:triage` comments request triage; an exact `/lh:refine <runId>` owner comment resumes a published passing triage result. The source, policy and predecessor digest must still match. These commands do not approve integration.
 
@@ -36,9 +36,9 @@ Source snapshots and output workspaces are deleted after termination. The superv
 
 ## Verification evidence
 
-`npm run verify` includes PostgreSQL contention/fencing tests, kernel peer-identity tests, publisher authority/receipt checks, process cancellation and bridge artifact cleanup. `npm run test:runtime` provisions an isolated PostgreSQL test container unless `SOFA_TEST_DATABASE` is supplied.
+`npm run verify` includes PostgreSQL contention/fencing tests, kernel peer-identity tests, publisher authority/receipt checks, process cancellation and bridge artifact cleanup. `npm run test:runtime` provisions an isolated PostgreSQL test container unless `LHCC_TEST_DATABASE` is supplied.
 
-The OpenAI provider smoke request on 2026-10-24 returned `SOFA_PROVIDER_OK` from the dedicated engine image and authentication volume. This proves provider access. Consumer deployment, a live stage receipt, refinement approval and the eventual product PR need their own recorded evidence; local fixtures do not prove those outcomes.
+The OpenAI provider smoke request on 2026-10-24 returned `LHCC_PROVIDER_OK` from the dedicated engine image and authentication volume. This proves provider access. Consumer deployment, a live stage receipt, refinement approval and the eventual product PR need their own recorded evidence; local fixtures do not prove those outcomes.
 
 ## Owner label refinement
 

@@ -13,8 +13,8 @@
 ## 3. Candidate verification
 
 - [x] 3.1 Run the configured checks, strict OpenSpec and citation verification; retain terminal receipts and retrospective.
-<!-- pdac:cite id="FR-IDEA-PROMOTION" digest="sha256:02726ca033f3c323ee9b2898ea36086cdebe41aa270c6d785ececc5c1912b9e3" -->
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="FR-IDEA-PROMOTION" digest="sha256:475cde2933a23e1dacc25b51ed8928f404d9a424cf8bbe4fc80e1eedee12415b" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
 ## Workflow follow-up
 

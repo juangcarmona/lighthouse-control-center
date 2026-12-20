@@ -6,7 +6,7 @@ status: draft
 derived-from: [UC-OPERATE-ISSUE, BR-GITHUB-SOURCE, BR-EXPLICIT-WORK-COMMANDS]
 uses-terms: [TERM-WORK-UNIT, TERM-WORK-COMMAND, TERM-EXECUTION-RUN, TERM-DELIVERY-EVIDENCE]
 verification:
-  - scenario: An owner opens a refined issue and reads its description, conversation, prior results, active work, human waits and related evidence without leaving SoFa; a valid Propose action has a plain-language effect explanation.
+  - scenario: An owner opens a refined issue and reads its description, conversation, prior results, active work, human waits and related evidence without leaving LHCC; a valid Propose action has a plain-language effect explanation.
   - scenario: A stale refinement, unavailable contract or active reservation explains why a dependent command is unavailable instead of treating a ready label as sufficient.
   - scenario: Incomplete or old source collections show their bounds and observation time; omitted records are not presented as proof that no work exists.
 ---

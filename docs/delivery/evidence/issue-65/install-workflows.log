@@ -1,10 +1,10 @@
-Write /srv/workspaces/juangcarmona/sofa/lighthouse-65/.github/workflows/lighthouse-sdlc-router.yml
-Write /srv/workspaces/juangcarmona/sofa/lighthouse-65/.github/workflows/lighthouse-sdlc-refine.md
-Write /srv/workspaces/juangcarmona/sofa/lighthouse-65/.github/workflows/shared/lighthouse-opencode.md
-Write /srv/workspaces/juangcarmona/sofa/lighthouse-65/.github/workflows/lighthouse-sdlc-propose.md
-Write /srv/workspaces/juangcarmona/sofa/lighthouse-65/.github/workflows/lighthouse-sdlc-implement.md
-Write /srv/workspaces/juangcarmona/sofa/lighthouse-65/.github/workflows/lighthouse-sdlc-integrate.md
-Write /srv/workspaces/juangcarmona/sofa/lighthouse-65/.github/workflows/lighthouse-sdlc-review.md
+Write .github/workflows/lighthouse-sdlc-router.yml
+Write .github/workflows/lighthouse-sdlc-refine.md
+Write .github/workflows/shared/lighthouse-opencode.md
+Write .github/workflows/lighthouse-sdlc-propose.md
+Write .github/workflows/lighthouse-sdlc-implement.md
+Write .github/workflows/lighthouse-sdlc-integrate.md
+Write .github/workflows/lighthouse-sdlc-review.md
 ⚠ Action actions/checkout@v5 is outdated; latest available version is v7.0.1.
   Consider upgrading (update the version tag in your workflow file).
 ⚠ Action actions/setup-node@v5 is outdated; latest available version is v7.1.0.

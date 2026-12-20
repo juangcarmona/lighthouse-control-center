@@ -9,7 +9,7 @@ uses-terms: [TERM-IDEA, TERM-WORK-UNIT, TERM-DELIVERY-EVIDENCE]
 
 ## Rule
 
-SoFa MAY capture an idea before it has a GitHub identity. Before the idea enters the normal backlog flow, it MUST become or link to a GitHub issue. SoFa MUST preserve GitHub issue, project, pull request, check, review, workflow, commit, and artifact identities when projecting or explaining work. Local state may coordinate execution, but it MUST NOT silently replace GitHub backlog state or present an unverified local claim as source fact.
+LHCC MAY capture an idea before it has a GitHub identity. Before the idea enters the normal backlog flow, it MUST become or link to a GitHub issue. LHCC MUST preserve GitHub issue, project, pull request, check, review, workflow, commit, and artifact identities when projecting or explaining work. Local state may coordinate execution, but it MUST NOT silently replace GitHub backlog state or present an unverified local claim as source fact.
 
 ## Rationale
 

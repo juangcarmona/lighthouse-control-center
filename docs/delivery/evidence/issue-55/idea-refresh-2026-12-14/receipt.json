@@ -37,7 +37,7 @@
   },
   "focusedChecks": [
     {
-      "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter 'FullyQualifiedName~IdeaCommandsTests|FullyQualifiedName~OwnerBoundaryTests|FullyQualifiedName~GitHubAuthorizationTests'",
+      "command": "dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj --no-restore --filter 'FullyQualifiedName~IdeaCommandsTests|FullyQualifiedName~OwnerBoundaryTests|FullyQualifiedName~GitHubAuthorizationTests'",
       "result": "105 passed",
       "stdoutSha256": "0a1d924521fa9f1e592851bca2b1f85472e9c15ed7a961a46023979b266b04ad"
     },
@@ -88,7 +88,7 @@
       }
     },
     "restoreOnlyProbe": {
-      "command": "dotnet restore SoFa.slnx --locked-mode",
+      "command": "dotnet restore LighthouseControlCenter.slnx --locked-mode",
       "result": "exit 0; non-reproduction only, not a cause/fix",
       "stdout": {
         "path": "/tmp/lcc-198-refresh.nz2064/restore-probe.stdout",
@@ -130,7 +130,7 @@
         "path": "/tmp/lcc-198-refresh.nz2064/full-retry.exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "environment": "SOFA_TEST_DATABASE, SOFA_RUNTIME_TEST_SCOPE and fixed-port variables unset in child process; private TMPDIR under /tmp; no shared runtime, deployment or provider operations."
+      "environment": "LHCC_TEST_DATABASE, LHCC_RUNTIME_TEST_SCOPE and fixed-port variables unset in child process; private TMPDIR under /tmp; no shared runtime, deployment or provider operations."
     }
   },
   "visualEvidence": {

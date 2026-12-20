@@ -8,7 +8,7 @@ actor-kind: human
 
 ## Purpose
 
-Juan uses SoFa to select, supervise, and accept work across his repositories.
+Juan uses LHCC to select, supervise, and accept work across his repositories.
 
 ## Goals
 

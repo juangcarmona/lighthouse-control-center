@@ -14,7 +14,7 @@
     ]
   },
   "serviceCleanup": true,
-  "workflow": "https://github.com/juangcarmona/sofa/actions/runs/42351913300",
+  "workflow": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42351913300",
   "nativeControllerResult": "blocked",
   "meaning": "Original trusted checks passed; these receipts do not qualify the later operator changes or complete native FF.",
   "checks": [

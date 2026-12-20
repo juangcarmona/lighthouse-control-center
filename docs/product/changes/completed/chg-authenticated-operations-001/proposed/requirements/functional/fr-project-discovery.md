@@ -5,7 +5,7 @@ title: Discover project metadata from configured sources
 status: draft
 derived-from: [BR-GITHUB-SOURCE]
 uses-terms: [TERM-PROJECT]
-verification: [{scenario: "Given only a repository identity and default branch, SoFa discovers available project, engineering, workflow, policy, and delivery metadata and records each source and observation time."}, {scenario: "Given unavailable or conflicting metadata, SoFa registers the project, reports the gap or conflict explicitly, blocks only dependent operations, and does not treat the value as confirmed configuration."}]
+verification: [{scenario: "Given only a repository identity and default branch, LHCC discovers available project, engineering, workflow, policy, and delivery metadata and records each source and observation time."}, {scenario: "Given unavailable or conflicting metadata, LHCC registers the project, reports the gap or conflict explicitly, blocks only dependent operations, and does not treat the value as confirmed configuration."}]
 ---
 
 ## Requirement

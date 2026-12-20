@@ -29,27 +29,27 @@
       "digest": "sha256:d29bdb0478f58ef5851dcc36026e80c877d2c8701363608ffaed07257133ee33"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/GetPracticeAssessmentHandler.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/GetPracticeAssessmentHandler.cs",
       "digest": "sha256:4e88ac01bf0e367c13d6276ef510697e7f23e4e308fceae60197453fe930e621"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/PracticeLogs.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/PracticeLogs.cs",
       "digest": "sha256:7a7704dea432be787a83e278a2e24b5180fe8ba5af7c9465a4fc8d8fddae46cf"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/SourceControlAccess.cs",
       "digest": "sha256:3c6d1365977518ffffa966b7a842907865049c22080c4bd8f6870a0dd5d91a83"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/SourceControlBridge.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/SourceControlBridge.cs",
       "digest": "sha256:4f5180d808097d078269b805d3054071f9d107b38d14ecd4b4123c55f72f4121"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "path": "src/Lhcc.Modules.Workspace/WorkspaceModule.cs",
       "digest": "sha256:71505e6f11b03b8f53e86fce4ac9ba7c3d5c7b3a43278c106882f1b03fafeafd"
     },
     {
-      "path": "src/SoFa.Web/SoFa.Web.csproj",
+      "path": "src/Lhcc.Web/Lhcc.Web.csproj",
       "digest": "sha256:4f88ce211548fe421723c57c0618b328d06fd09ed2ab9651f5c1febb3b7f3e01"
     },
     {
@@ -118,7 +118,7 @@
           "digest": "sha256:d29bdb0478f58ef5851dcc36026e80c877d2c8701363608ffaed07257133ee33"
         },
         {
-          "path": "src/SoFa.Web/SoFa.Web.csproj",
+          "path": "src/Lhcc.Web/Lhcc.Web.csproj",
           "digest": "sha256:4f88ce211548fe421723c57c0618b328d06fd09ed2ab9651f5c1febb3b7f3e01"
         },
         {

@@ -9,7 +9,7 @@
   "runId": 49690181420,
   "attempt": 1,
   "workflowPath": ".github/workflows/verify.yml",
-  "scope": "SoFa.Web.Tests exercising SoFa.Modules.Workspace and SoFa.Web",
+  "scope": "Lhcc.Web.Tests exercising Lhcc.Modules.Workspace and Lhcc.Web",
   "tool": "coverlet.collector 6.0.4 / Cobertura",
   "generatedAt": "2026-12-16T01:21:16.316Z",
   "linesCovered": 4747,

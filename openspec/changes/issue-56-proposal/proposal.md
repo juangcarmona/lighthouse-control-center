@@ -7,7 +7,7 @@ pdac-scope: cited
 ## Why
 
 Operators can already inspect issue history and referenced PRs, but cannot inspect checks for the exact integrated commit. A newer green branch run must not replace evidence for the issue's result.
-<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:5a56ea8e0030730dfdf0d8fd51027c45c2e6ddd65393b6d7726c85c27e543074" -->
+<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:ecd572d06d93eef6c4cf8eea48af99f5ad600023ac118073c0a922fbd92c5b36" -->
 
 ## What Changes
 
@@ -15,7 +15,7 @@ Operators can already inspect issue history and referenced PRs, but cannot inspe
 - Keep PR-head checks, review revisions, integration facts, human decisions and deployment evidence separate. Label mismatched or unknown check bindings.
 - Explain that Implement, Integrate and Review are unavailable through the selected public SDK; preserve supported shared controls and receipt recovery unchanged.
 - Present source identifiers and times in accessible disclosures using existing issue-view styling, with controlled HTTP and browser coverage.
-<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:f2639559cb8742b8f4642d3a5a3b5031b5b1bded58778bbc499067f44abd4ae5" -->
+<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:452e6b156c782c8592296c4cb0c7af90aed0700c902a1b1b1d47e57b2adb5922" -->
 
 ## Capabilities
 

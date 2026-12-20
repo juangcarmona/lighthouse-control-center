@@ -17,11 +17,11 @@ The accepted product model requires authenticated access and a separate GitHub a
 
 Accepted by Juan García Carmona on 2026-10-31.
 
-Use an external Keycloak instance for authentication. SoFa manages its own application sessions and separately obtains GitHub user authorization. Compose an independent Keycloak instance for development.
+Use an external Keycloak instance for authentication. LHCC manages its own application sessions and separately obtains GitHub user authorization. Compose an independent Keycloak instance for development.
 
 ## Alternatives considered
 
-- **Embed identity in SoFa:** duplicates identity administration and couples it to the application.
+- **Embed identity in Lhcc:** duplicates identity administration and couples it to the application.
 - **Use a managed provider:** viable, but the selected product direction uses shared Keycloak.
 
 ## Consequences

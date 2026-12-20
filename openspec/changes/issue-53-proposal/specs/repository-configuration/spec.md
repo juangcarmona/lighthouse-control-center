@@ -9,8 +9,8 @@ Let operators inspect repository configuration facts and explained differences t
 ### Requirement: Configuration facts retain provenance
 
 Supported configuration facts SHALL preserve source provenance, with declarations and lock resolutions independently inspectable.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:fb93a1c32232be6a679aa7aa074e9b6c0efd871cd48592b6b8d56996c36a2382" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:f1a1225f722444996419d43f5ac024724da5c3b7b483cb3f89bbf9df295ed09b" -->
 
 #### Scenario: Separate source dimensions
 
@@ -26,8 +26,8 @@ Supported configuration facts SHALL preserve source provenance, with declaration
 ### Requirement: Comparisons name compatible expectations
 
 Comparisons SHALL name their compatible expectation and origin; absent or unsupported expectations remain unassessed without implying policy violations.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Matching baseline
 
@@ -52,7 +52,7 @@ Comparisons SHALL name their compatible expectation and origin; absent or unsupp
 ### Requirement: Version evidence categories remain distinct
 
 Declared, lock-resolved, evidenced installed, latest available and policy-required values SHALL remain distinct. Installed state, registry availability and policy requirements MUST remain unknown without supporting evidence. Manifest baseline MUST NOT substitute for a latest CLI version or universal requirement.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
 
 #### Scenario: Declarations do not establish runtime or policy
 
@@ -67,8 +67,8 @@ Declared, lock-resolved, evidenced installed, latest available and policy-requir
 ### Requirement: Coverage freshness and applicability are explained
 
 Evidence states SHALL have reasons, independent coverage and freshness, and no inference of non-adoption from missing access.
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
-<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:fb93a1c32232be6a679aa7aa074e9b6c0efd871cd48592b6b8d56996c36a2382" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
+<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:f1a1225f722444996419d43f5ac024724da5c3b7b483cb3f89bbf9df295ed09b" -->
 
 #### Scenario: Conflicting declarations
 
@@ -104,8 +104,8 @@ Evidence states SHALL have reasons, independent coverage and freshness, and no i
 ### Requirement: Declared exceptions do not imply validity
 
 Exception declarations SHALL retain their sources; validity remains unsupported/unassessed without a released shared contract.
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
 
 #### Scenario: Intentional exception without validation contract
 
@@ -121,8 +121,8 @@ Exception declarations SHALL retain their sources; validity remains unsupported/
 ### Requirement: Unsupported contracts retain honest source facts
 
 The system SHALL use released definitions, expose incompatible contracts and distinguish raw evidence from validated facts.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Released SDLC contract conflicts with its schema
 
@@ -143,7 +143,7 @@ The system SHALL use released definitions, expose incompatible contracts and dis
 ### Requirement: Safe read-only evidence navigation
 
 Operators SHALL be able to open exact revision-bound configuration evidence and explicitly source-linked maintenance work through authorized readers or safe repository-bound GitHub links. Viewing, refreshing, selecting a comparison or navigating MUST NOT upgrade, write configuration, create issues or dispatch work. Missing linkage MUST NOT prove absence of work.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
 
 #### Scenario: Exact evidence and linked work
 
@@ -159,7 +159,7 @@ Operators SHALL be able to open exact revision-bound configuration evidence and 
 ### Requirement: Authority changes invalidate inspection
 
 Inspection SHALL stay within configured repositories and the effective connected-user read scope. Current authority MUST precede reuse. Account, session, connection or repository authority changes MUST clear affected projections and reject late responses from the former scope; credentials MUST remain server-side.
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Lost or changed source authority
 
@@ -175,8 +175,8 @@ Inspection SHALL stay within configured repositories and the effective connected
 ### Requirement: Accessible explainable inspection
 
 Inspection SHALL support keyboard and narrow-screen use with visible focus and explanations beyond color.
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Keyboard and narrow-screen evidence review
 

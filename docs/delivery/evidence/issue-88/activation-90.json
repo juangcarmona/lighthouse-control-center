@@ -34,7 +34,7 @@
   "issue": 90,
   "activationIssue": 88,
   "baseRevision": "e54ff638f21e1aea335e9c9718ff1b1b27c2405e",
-  "appPreflight": "https://github.com/juangcarmona/sofa/actions/runs/42345617735",
+  "appPreflight": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42345617735",
   "appTokenRevoked": true,
   "protectionObservation": {
     "id": 25811689,

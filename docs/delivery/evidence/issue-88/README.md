@@ -1,6 +1,6 @@
 # Issue #88: qualified Lighthouse adoption
 
-This implements the adoption portion of [#88](https://github.com/juangcarmona/sofa/issues/88), authorized directly by the owner on 2026-11-06. Native delivery qualification, App-push CI at a real candidate and delegated merge remain separate. No unattended delivery, merge or deployment was dispatched. The issue must remain open for those criteria.
+This implements the adoption portion of [#88](https://github.com/juangcarmona/lighthouse-control-center/issues/88), authorized directly by the owner on 2026-11-06. Native delivery qualification, App-push CI at a real candidate and delegated merge remain separate. No unattended delivery, merge or deployment was dispatched. The issue must remain open for those criteria.
 
 ## Approved scope and implementation
 
@@ -23,11 +23,11 @@ The registry returned CLI **0.12.42** depending on SDLC **0.20.9**; both tarball
 
 `lighthouse reconcile` initially reported the old command projection differing from the new package; `lighthouse upgrade --scope all --format json` classified it as adoptable against its recorded ownership hash. The reviewed official upgrade applied it. The project-owned manifest's SDLC selection was set to 0.20.9 before the second official upgrade regenerated its control-plane projection and guide. Subsequent regeneration preserves identical workflow bytes.
 
-The new CLI resolves bundled ArcShape 0.4.0 while SoFa retains direct ArcShape 0.1.6. `lighthouse authorities --adopt-existing` validated the current documents with both provider authorities; applying its reviewed plan recorded the resolved validator version without initializing or rewriting provider files. SoFa's existing `architecture:check` still uses direct 0.1.6. ProductShape remains 0.23.0. Accepted models, active Product Changes, architecture/ADRs, installed provider skills and application source are unchanged.
+The new CLI resolves bundled ArcShape 0.4.0 while LHCC retains direct ArcShape 0.1.6. `lighthouse authorities --adopt-existing` validated the current documents with both provider authorities; applying its reviewed plan recorded the resolved validator version without initializing or rewriting provider files. LHCC's existing `architecture:check` still uses direct 0.1.6. ProductShape remains 0.23.0. Accepted models, active Product Changes, architecture/ADRs, installed provider skills and application source are unchanged.
 
 Live ruleset 25811673 requires `verify` from integration 15368 with strict status checks, prevents deletion/non-fast-forward writes and permits no bypass. Evidence-branch ruleset 25811689 retains deletion/non-fast-forward protection and no bypass. The official protection observer returned the existing adopted digest unchanged. Classic branch protection returned 404; effective rulesets provide the protection. No repository/account settings, credentials or protection rules were changed.
 
-Existing open PRs [#60](https://github.com/juangcarmona/sofa/pull/60), [#71](https://github.com/juangcarmona/sofa/pull/71) and [#84](https://github.com/juangcarmona/sofa/pull/84) and issue decisions were preserved. In particular #49 retains `future`, its pending proposal and security/product approval boundaries. Catalog creation added no request label to any issue.
+Existing open PRs [#60](https://github.com/juangcarmona/lighthouse-control-center/pull/60), [#71](https://github.com/juangcarmona/lighthouse-control-center/pull/71) and [#84](https://github.com/juangcarmona/lighthouse-control-center/pull/84) and issue decisions were preserved. In particular #49 retains `future`, its pending proposal and security/product approval boundaries. Catalog creation added no request label to any issue.
 
 ## Verification
 
@@ -50,4 +50,4 @@ After adoption merges, run the owner-only App preflight from `main` and retain i
 
 Verify actual provider access to both models and private runner resource configuration. An available capability declaration or successful environment probe does not prove model execution. Recheck rules, evidence publication and cleanup before the owner separately grants a specific issue and activation change. Retain default owner review and add only that issue's explicit candidate-review override when authorized.
 
-Eligible native App push CI at the exact integration head, a first accepted native SoFa PR and any later separately granted delegated merge/post-merge review remain unqualified. They require real bounded work; no dummy commit or synthetic verification ref was created. The [activation and rollback runbook](../../../runbooks/lighthouse-unattended.md) is explicit about those gates. Keep execution and merge disabled until then.
+Eligible native App push CI at the exact integration head, a first accepted native LHCC PR and any later separately granted delegated merge/post-merge review remain unqualified. They require real bounded work; no dummy commit or synthetic verification ref was created. The [activation and rollback runbook](../../../runbooks/lighthouse-unattended.md) is explicit about those gates. Keep execution and merge disabled until then.

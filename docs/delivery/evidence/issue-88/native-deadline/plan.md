@@ -2,9 +2,9 @@
 
 ## Observed failure and authority
 
-Native [run 42429047634](https://github.com/juangcarmona/sofa/actions/runs/42429047634) stopped at the 3,600-second route limit during its one allowed candidate correction. Its first trusted verification passed. The candidate reviewer found a real precision defect: a fractional attempt such as `1.00000000000000001` can round to an integer during JSON parsing. Correction began but final trusted verification, candidate acceptance and PR publication did not finish. The attempt remains failed and does not qualify #88.
+Native [run 42429047634](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42429047634) stopped at the 3,600-second route limit during its one allowed candidate correction. Its first trusted verification passed. The candidate reviewer found a real precision defect: a fractional attempt such as `1.00000000000000001` can round to an integer during JSON parsing. Correction began but final trusted verification, candidate acceptance and PR publication did not finish. The attempt remains failed and does not qualify #88.
 
-The owner authorized autonomous completion and necessary technical dependencies and merges for #88/#51/#52/#57. This plan uses that authorization for a bounded operational correction. Product intent, protected publication and production decisions retain their existing owners. SoFa remains an observer; repository workflows own delivery under ADR-0006 and BR-HUMAN-DECISION-BOUNDARIES.
+The owner authorized autonomous completion and necessary technical dependencies and merges for #88/#51/#52/#57. This plan uses that authorization for a bounded operational correction. Product intent, protected publication and production decisions retain their existing owners. LHCC remains an observer; repository workflows own delivery under ADR-0006 and BR-HUMAN-DECISION-BOUNDARIES.
 
 ## Proposed change
 

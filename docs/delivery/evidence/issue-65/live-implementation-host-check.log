@@ -1,9 +1,9 @@
 
-> sofa@0.0.0 verify
+> lhcc@0.0.0 verify
 > npm run lint:docs && npm run test && npm run security:check && npm run product:validate && npm run product:integrity && npm run product:doctor && npm run architecture:check && npm run test:runtime && npm run test:browser
 
 
-> sofa@0.0.0 lint:docs
+> lhcc@0.0.0 lint:docs
 > markdownlint-cli2 "**/*.md"
 
 markdownlint-cli2 v0.24.0 (markdownlint v0.42.0)
@@ -11,7 +11,7 @@ Finding: **/*.md !**/node_modules/** !**/bin/** !**/obj/** !.agents/** !.claude/
 Linting: 206 files
 Summary: 0 issues in 0 files
 
-> sofa@0.0.0 test
+> lhcc@0.0.0 test
 > node --test
 
 ✔ accepts numbered authored branches and dependency-provider branches (311.108136ms)
@@ -50,7 +50,7 @@ Summary: 0 issues in 0 files
 ℹ todo 0
 ℹ duration_ms 4467.512774
 
-> sofa@0.0.0 security:check
+> lhcc@0.0.0 security:check
 > node src/tooling/security/check-secrets.mjs
 
 [90m1:23PM[0m [32mINF[0m [1m1 commits scanned.[0m
@@ -60,17 +60,17 @@ Summary: 0 issues in 0 files
 [90m1:23PM[0m [32mINF[0m [1mno leaks found[0m
 Index and working-tree scans passed (including untracked and ignored environment/log files)
 
-> sofa@0.0.0 product:validate
+> lhcc@0.0.0 product:validate
 > prodshape validate
 
 0 error(s), 0 warning(s) across 52 artifact(s)
 
-> sofa@0.0.0 product:integrity
+> lhcc@0.0.0 product:integrity
 > prodshape integration update --check
 
 All managed integration files match the installation lock.
 
-> sofa@0.0.0 product:doctor
+> lhcc@0.0.0 product:doctor
 > prodshape doctor
 
 ok   configuration: .product/config.yaml valid (or defaults in effect)
@@ -84,12 +84,12 @@ ok   openspec integration: OpenSpec workspace detected; integration not installe
 ok   generated outputs: .product/generated absent (informational; run: prodshape graph)
 All checks passed.
 
-> sofa@0.0.0 architecture:check
+> lhcc@0.0.0 architecture:check
 > arcshape validate --links
 
 Valid arc42 documentation: 12 sections (/workspace/docs/architecture)
 
-> sofa@0.0.0 test:runtime
+> lhcc@0.0.0 test:runtime
 > node scripts/verify-runtime.mjs
 
 Runtime test scope: all

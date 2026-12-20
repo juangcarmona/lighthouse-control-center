@@ -5,7 +5,7 @@ title: Classify work-unit risk with evidence
 status: draft
 derived-from: [BR-UNKNOWN-RISK]
 uses-terms: [TERM-WORK-UNIT, TERM-EXECUTION-RUN]
-verification: [{scenario: "Given deterministic and semantic evidence for a work unit, SoFa records a risk classification, confidence, and evidence references."}, {scenario: "Given critical or ambiguous risk evidence, SoFa creates a human-gate decision instead of authorizing execution."}, {scenario: "Given disagreement between deterministic and semantic assessments, SoFa uses the higher risk, preserves both assessments, and creates a human-gate decision."}]
+verification: [{scenario: "Given deterministic and semantic evidence for a work unit, LHCC records a risk classification, confidence, and evidence references."}, {scenario: "Given critical or ambiguous risk evidence, LHCC creates a human-gate decision instead of authorizing execution."}, {scenario: "Given disagreement between deterministic and semantic assessments, LHCC uses the higher risk, preserves both assessments, and creates a human-gate decision."}]
 ---
 
 ## Requirement

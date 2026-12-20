@@ -26,7 +26,7 @@ The personal-factory model expresses intake and shaping as owner-driven steps an
 
 ## Intended Product Outcome
 
-SoFa verifies repository capabilities, admits requesters through triage and authorized engineers through direct workflow entry, and preserves bounded authorization throughout execution and recovery. Per-run autonomy and integration permission are separate. Lighthouse owns routing and stage semantics; SoFa enforces execution and publication authority. An authenticated future control surface uses the same boundary.
+LHCC verifies repository capabilities, admits requesters through triage and authorized engineers through direct workflow entry, and preserves bounded authorization throughout execution and recovery. Per-run autonomy and integration permission are separate. Lighthouse owns routing and stage semantics; LHCC enforces execution and publication authority. An authenticated future control surface uses the same boundary.
 
 ## Rationale
 

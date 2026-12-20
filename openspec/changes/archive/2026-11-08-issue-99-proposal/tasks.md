@@ -9,10 +9,10 @@
 - [x] 1.3 Update README.md with runAttempt/event field semantics, explicit unknowns and the retry-versus-recovery limitation. Verify documented examples match Node and .NET serialized cases and keep historical CLI authentication separate from the supported web adapter.
 
 These tasks consume source evidence without inferring recovery or replacing source identity.
-<!-- pdac:cite id="FR-RECOVERABLE-EXECUTION" digest="sha256:02460c262c7ad33b35456a43d2f878a3791494aae51aa1b70f2578069054f176" -->
-<!-- pdac:cite id="BR-RECOVERABLE-EXECUTION" digest="sha256:91ee12d11c59c0ce7c865014a1d44f800b69733a8b915de25f57c4cb4631f014" -->
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:1b8ec288714357b03b030a921f70b7f1dd0e82a590d05430cc8b4bf638c933a9" -->
+<!-- pdac:cite id="FR-RECOVERABLE-EXECUTION" digest="sha256:f42f8e7fdba3c3dd1788ef27963c92022798a531112e7f31470f796cb9d298f1" -->
+<!-- pdac:cite id="BR-RECOVERABLE-EXECUTION" digest="sha256:e770e2f13015aa8dfe18212727b297e6b994a329c01228e018d0450b4f1f7045" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 <!-- pdac:cite id="TERM-EXECUTION-RUN" digest="sha256:642146e1d05adc446743fc42425532ad889bcc8ecb6b03d2e26fec133bb59ba6" -->
 
 ## 2. Shared run cards
@@ -21,8 +21,8 @@ These tasks consume source evidence without inferring recovery or replacing sour
 - [x] 2.2 Extend browser cases for hostile/long event text and attempt changes across refresh. Verify inert text, unchanged repository-bound links, source times, counts, filters, stale warnings, keyboard focus and accessibility in light/dark desktop and 390px layouts, preserving every existing assertion.
 
 Presentation remains source-backed and keyboard-accessible; it gains no authority.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 ## 3. Candidate integration evidence
 
@@ -31,9 +31,9 @@ Presentation remains source-backed and keyboard-accessible; it gains no authorit
 - [x] 3.3 Reconcile the delivered behavior with the delta and refresh affected citations only from current provider-generated payloads if needed. Verify exactly one scope declaration per document, all citations current and zero strict OpenSpec issues; preserve the diagnosed citation placement and record any design deviation without expanding #99.
 
 These checks must preserve authentication, session, source authority and independent repository execution; no new credentials, gh, Docker socket or model enter the app.
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:318c7d8d4d3b2e27109e24628f99dd1825494fa9858dc13410032d73650f1cc8" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:9f39dd08a392db995a75f26c9a30ed4d4ec43f73ad0ccafbdfaa3d0eabc1528a" -->
-<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:3e183bdd765a663d966e19e3c645ee91e36c8e30b14dacc9f4724c670fd21a2d" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
+<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
 
 ## Candidate evidence
 

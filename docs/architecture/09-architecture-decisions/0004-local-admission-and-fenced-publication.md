@@ -13,7 +13,7 @@ Superseded by [ADR-0006](0006-observe-repository-owned-workflows.md) after the o
 
 ## Context
 
-Accepted ADRs assign repository delivery to Lighthouse and runtime operation to SoFa on one execution host. Repository-scoped runners are required for the personal account, but runner labels do not invoke SoFa or enforce capacity. PostgreSQL fencing protects database writes only; an old worker holding a GitHub token could still push after losing its lease.
+Accepted ADRs assign repository delivery to Lighthouse and runtime operation to LHCC on one execution host. Repository-scoped runners are required for the personal account, but runner labels do not invoke LHCC or enforce capacity. PostgreSQL fencing protects database writes only; an old worker holding a GitHub token could still push after losing its lease.
 
 The user selected `presentations`, locally adopting Lighthouse 0.9.0, for the first end-to-end pilot. OpenCode remains the baseline engine. The user permits direct Codex as an alternative, but no alternate engine is needed to settle the interface or build two adapters now.
 
@@ -25,7 +25,7 @@ Bind bridge access to a registered repository identity with OS permissions and s
 
 Use PostgreSQL transactions for admission, one active execution per work item, a global pilot capacity of one and the existing default of one active execution per project. The initial capacity is a rollout configuration, not a change to the accepted five-to-six-run sizing target. Allocate one isolated workspace and process group per attempt.
 
-Keep GitHub mutation credentials in a trusted publication component, outside the engine. Load enforcement code and effective policy from a pinned host-owned installation outside the agent-writable workspace. All issue, branch, PR and merge effects pass through Lighthouse validation and a SoFa fencing check. Serialize the final lease check, effect dispatch and recovery handover for the same publication resource. Record an effect identity, target revision and receipt. If a network failure leaves publication uncertain, reconcile the remote object before permitting retry or a new owner to publish. A database lease cannot make a remote API call transactional.
+Keep GitHub mutation credentials in a trusted publication component, outside the engine. Load enforcement code and effective policy from a pinned host-owned installation outside the agent-writable workspace. All issue, branch, PR and merge effects pass through Lighthouse validation and a LHCC fencing check. Serialize the final lease check, effect dispatch and recovery handover for the same publication resource. Record an effect identity, target revision and receipt. If a network failure leaves publication uncertain, reconcile the remote object before permitting retry or a new owner to publish. A database lease cannot make a remote API call transactional.
 
 Keep OpenCode installed and authenticated persistently, but create a separate execution process/session per run. Persist checkpoints at verified operation boundaries, not model turns. A restart recovers from verified artifacts and remote receipts; it does not presume that a model session can safely resume an interrupted tool call.
 
@@ -47,7 +47,7 @@ Keep OpenCode installed and authenticated persistently, but create a separate ex
 
 ## References
 
-- [ADR-0001](0001-lighthouse-delivery-workflow-sofa-runtime.md)
+- [ADR-0001](0001-lighthouse-delivery-workflow-lhcc-runtime.md)
 - [ADR-0002](0002-bounded-parallel-execution.md)
 - [ADR-0003](0003-opencode-codex-authentication.md)
 - [Runtime interactions](../06-runtime-view/README.md)

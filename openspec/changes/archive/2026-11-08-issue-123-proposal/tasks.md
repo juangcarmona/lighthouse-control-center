@@ -12,7 +12,7 @@ pdac-scope: cited
 ## 2. Shell rehearsal
 
 - [x] 2.1 Provide an isolated preview of the existing shell using candidate identity and installed tokens without active reference changes; verify light/dark/system, narrow layout, focus and accessibility with browser evidence.
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 ## 3. Integration and acceptance
 

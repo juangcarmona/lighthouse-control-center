@@ -24,7 +24,7 @@
       "juangcarmona/scoremap"
     ],
     "registrationRepositories": [
-      "juangcarmona/sofa",
+      "juangcarmona/lighthouse-control-center",
       "juangcarmona/lighthouse",
       "juangcarmona/domusmind",
       "juangcarmona/scoremap"
@@ -73,7 +73,7 @@
         },
         {
           "id": 22,
-          "name": "bastion-sofa-gh-aw",
+          "name": "bastion-lhcc-gh-aw",
           "status": "offline",
           "busy": false,
           "labelsComplete": true,

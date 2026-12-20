@@ -9,11 +9,11 @@ The owner authorized this development proposal and necessary dependencies on 202
 - [x] 1.1 Record the adopted Lighthouse 0.12.53 / SDLC 0.21.4 identity guide revision/hash against the verified owner answer and check its installed copy when dependencies are available; verify a review matrix covers external identity, isolated development provider, code/PKCE, server sessions, issuer/subject, separate GitHub authorization and real-provider evidence (AC6).
 - [x] 1.2 Record Juan's acceptance of ADR-0007 through `arcshape-adr` (accepted on 2026-10-31 in this PR, pending merge). Record his acceptance of the .NET/Aspire application direction in ADR-0009. The 2026-11-07 owner grant covers this reviewed development proposal, including its concrete session/assurance/revalidation and process-local storage choices, and releases the development implementation hold (issue comment 6706085004). Preserve that linked decision; no production authorization is inferred. ADR-0008 remains Proposed.
 
-- [x] 1.3 Assess the existing application against the selected Lighthouse `dotnet-backend` profile. Adopt its relevant pinned analyzers and CQRS guidance without overwriting SoFa; implement real `npm run verify:dotnet` and applicable .NET tests, connect them to CI, and record any justified differences. The official creator is only for an empty target, not this existing repository. Profile selection alone is not implementation evidence.
+- [x] 1.3 Assess the existing application against the selected Lighthouse `dotnet-backend` profile. Adopt its relevant pinned analyzers and CQRS guidance without overwriting LHCC; implement real `npm run verify:dotnet` and applicable .NET tests, connect them to CI, and record any justified differences. The official creator is only for an empty target, not this existing repository. Profile selection alone is not implementation evidence.
 
 ## 2. Compose isolated identity and application
 
-- [x] 2.1 Add `SoFa.Web`, solution/test references, locked OIDC middleware 10.0.14 and the generic Aspire 13.6.1 container pinned to the exact Keycloak 26.8.1 digest; verify locked restore/build and actual development resources start with no supervisor or execution database (AC1, AC6).
+- [x] 2.1 Add `Lhcc.Web`, solution/test references, locked OIDC middleware 10.0.14 and the generic Aspire 13.6.1 container pinned to the exact Keycloak 26.8.1 digest; verify locked restore/build and actual development resources start with no supervisor or execution database (AC1, AC6).
 - [x] 2.2 Add non-secret realm/client/MFA configuration and isolated development/external issuer profiles; verify mixed-profile and missing-owner/credential settings fail safely, external mode provisions no provider, and no production credentials/connectivity are used (AC1, AC2).
 - [x] 2.3 Document operator-supplied development credentials, exact callbacks, HTTPS issuer/application addressing and phone trust setup without committing secrets; verify configuration tests and an actual browser reachability check for both endpoints, retaining safe startup evidence (AC1, AC2).
 
@@ -29,7 +29,7 @@ The owner authorized this development proposal and necessary dependencies on 202
 - [x] 4.1 Implement session-bound explicit GitHub App user authorization, five-minute single-use state, server token exchange, verified `/user` and different-account confirmation; verify callback-session mismatch, replay, cancellation and failed replacement tests leave no forged association and no installation/operator token is used (AC5).
 - [x] 4.2 Implement configured-repository live permission/app-grant checks, safe source reads and expiring user-token refresh. Deterministic insufficient/unknown/out-of-scope/revocation and atomic read-stop cases pass. The owner confirmed actual desktop GitHub connection and repository/operations data; further manual source-grant transitions were not requested after the owner directed us to stop manual test prompts. Retain that development verification limit in the acceptance index rather than claiming an actual grant-revocation rehearsal (AC5, AC6).
 
-- [x] 4.3 Implement disconnect, permission-loss/revocation cache invalidation and connection-status freshness; document process-local lifetime and separate GitHub grant revocation. Verify recognized token loss blocks dependent operations, refresh never extends the SoFa session, logout removes local source credentials, and link/reconnect/disconnect send no issue mutation, label change, workflow request or execution cancellation (AC4, AC5).
+- [x] 4.3 Implement disconnect, permission-loss/revocation cache invalidation and connection-status freshness; document process-local lifetime and separate GitHub grant revocation. Verify recognized token loss blocks dependent operations, refresh never extends the LHCC session, logout removes local source credentials, and link/reconnect/disconnect send no issue mutation, label change, workflow request or execution cancellation (AC4, AC5).
 
 ## 5. Deliver accessible account and denial states
 
@@ -52,8 +52,8 @@ Task6.3 settled at reviewed head `4bd1f84863bd91e5d60656c3e939b2c0a2e129d0`: ind
 
 ## Product grounding
 
-<!-- pdac:cite id="UC-ACCESS-FACTORY" digest="sha256:0b58747905a775c38f02b058ea90e2a63481cf69e4708e9b14aabf79d1335170" -->
+<!-- pdac:cite id="UC-ACCESS-FACTORY" digest="sha256:a1636b3cd8f0bce9d58c51beca3b349491e8e1f50de2cd10366f9effc9ce46a7" -->
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:9f39dd08a392db995a75f26c9a30ed4d4ec43f73ad0ccafbdfaa3d0eabc1528a" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->

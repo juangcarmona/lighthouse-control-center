@@ -10,7 +10,7 @@ uses-terms: [TERM-WORK-UNIT]
 
 ## Definition
 
-A recorded source scheduling decision or SoFa recommendation explaining why a work unit was eligible, selected, deferred, or blocked across projects, including eligibility checks, project and issue priority order, and whether priority was sourced or derived from the shared default.
+A recorded source scheduling decision or LHCC recommendation explaining why a work unit was eligible, selected, deferred, or blocked across projects, including eligibility checks, project and issue priority order, and whether priority was sourced or derived from the shared default.
 
 ## Distinguish From
 

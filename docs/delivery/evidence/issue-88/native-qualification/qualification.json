@@ -37,7 +37,7 @@
     "producerArtifact": 13607583370,
     "producerArtifactName": "lighthouse-unattended-42452259718-1",
     "binding": {
-      "repository": "juangcarmona/sofa",
+      "repository": "juangcarmona/lighthouse-control-center",
       "issue": 99,
       "runId": "9a9125903d2ec0935965b3e0b32b1265346ea2059472844b74597c5fec70ec68",
       "workflowRunId": "42452259718",
@@ -165,7 +165,7 @@
         "merge": false
       },
       "binding": {
-        "repository": "juangcarmona/sofa",
+        "repository": "juangcarmona/lighthouse-control-center",
         "issue": 99,
         "pr": 113,
         "head": "6b5b4219d20df81e73c9656b1e139cc3c8ba062a",
@@ -184,7 +184,7 @@
           "state": "passed",
           "status": "passed",
           "runId": 42456523349,
-          "url": "https://github.com/juangcarmona/sofa/actions/runs/42456523349"
+          "url": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42456523349"
         }
       ]
     },

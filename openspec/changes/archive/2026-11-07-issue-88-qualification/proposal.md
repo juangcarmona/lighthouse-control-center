@@ -4,8 +4,8 @@ pdac-scope: cited
 
 ## Why
 
-Native SoFa delivery reached implementation and passed trusted host checks, but its author correctly reported a scanner executable failure in the editing container. The scanner ignores the supplied executable XDG cache and writes to the noexec home cache. The owner has authorized finishing #88 and necessary merges. Repository workflows and the independent runtime retain execution ownership; SoFa remains optional.
-<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:3e183bdd765a663d966e19e3c645ee91e36c8e30b14dacc9f4724c670fd21a2d" -->
+Native LHCC delivery reached implementation and passed trusted host checks, but its author correctly reported a scanner executable failure in the editing container. The scanner ignores the supplied executable XDG cache and writes to the noexec home cache. The owner has authorized finishing #88 and necessary merges. Repository workflows and the independent runtime retain execution ownership; LHCC remains optional.
+<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
 
 ## What Changes
 

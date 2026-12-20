@@ -71,11 +71,11 @@
   ],
   "currentSourceInputs": [
     {
-      "path": "src/SoFa.Modules.Workspace/Runtime/GetHostInventoryHandler.cs",
+      "path": "src/Lhcc.Modules.Workspace/Runtime/GetHostInventoryHandler.cs",
       "sha256": "53f573bd2084b24191dec353946f96b0807fee8b4be06a1fb6c235c1e28236d7"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Runtime/GetRepositoryRunnersHandler.cs",
+      "path": "src/Lhcc.Modules.Workspace/Runtime/GetRepositoryRunnersHandler.cs",
       "sha256": "77eaa46a05dd38cfd2744e5ee1a9d519466874b05d4c9ea549997463538445d6"
     },
     {
@@ -83,11 +83,11 @@
       "sha256": "f00025fa0b194c7ba9f618dff3d7e22e63a517f215b95bff66fb9f4c1748e2f2"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "path": "src/Lhcc.Modules.Workspace/WorkspaceModule.cs",
       "sha256": "0ca428f9a194ab8aeb90759f010c54dbae71d1d6c72ab48bc4a6136d4bd7d0da"
     },
     {
-      "path": "tests/SoFa.Web.Tests/RuntimeInventoryTests.cs",
+      "path": "tests/Lhcc.Web.Tests/RuntimeInventoryTests.cs",
       "sha256": "54b454950124d54fb5ff66aac79f9b648d3270a59bce0108561223a1d41d3d6f"
     },
     {
@@ -145,7 +145,7 @@
   ],
   "currentImplementationFacts": {
     "hostReader": {
-      "handler": "src/SoFa.Modules.Workspace/Runtime/GetHostInventoryHandler.cs",
+      "handler": "src/Lhcc.Modules.Workspace/Runtime/GetHostInventoryHandler.cs",
       "helper": "src/workspace-tools/runtime-inventory.mjs",
       "claims": [
         "configured local registrations/checkouts",
@@ -161,7 +161,7 @@
       ]
     },
     "runnerReader": {
-      "handler": "src/SoFa.Modules.Workspace/Runtime/GetRepositoryRunnersHandler.cs",
+      "handler": "src/Lhcc.Modules.Workspace/Runtime/GetRepositoryRunnersHandler.cs",
       "endpoint": "GET /repos/{owner}/{repository}/actions/runners?per_page=100&page=1",
       "claims": [
         "current connected-account/repository authority",

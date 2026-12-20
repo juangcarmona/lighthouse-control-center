@@ -31,7 +31,7 @@
   },
   "checks": {
     "focusedDotnet": {
-      "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --filter 'FullyQualifiedName~IssueContextTests|FullyQualifiedName~ActionsUsageTests' --verbosity minimal",
+      "command": "dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj --filter 'FullyQualifiedName~IssueContextTests|FullyQualifiedName~ActionsUsageTests' --verbosity minimal",
       "exitCode": 0,
       "passed": 26,
       "failed": 0,

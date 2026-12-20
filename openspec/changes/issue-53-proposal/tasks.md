@@ -19,8 +19,8 @@ The owner authorized the bounded, read-only configuration inspection now impleme
 - [x] 2.3 Preserve separate facts and unsupported states; tests cover denied/missing content and bounded applicability without inferring runtime installation or non-adoption (VG-4).
 - [x] 2.4 Document supported paths, versions, unsupported semantics and fixture lineage in [repository-configuration.md](../../../docs/repository-configuration.md) (VG-1, VG-4, VG-7).
 - [x] 2.5 Preserve current ProductShape/ArcShape CLI package names as distinct source identities alongside legacy names; declaration and all root/nested lock-resolution regression assertions in `RepositoryConfigurationTests.cs` pass against committed package files in the supported .NET container check (`dotnet-02` receipt).
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:fb93a1c32232be6a679aa7aa074e9b6c0efd871cd48592b6b8d56996c36a2382" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:f1a1225f722444996419d43f5ac024724da5c3b7b483cb3f89bbf9df295ed09b" -->
 
 ## 3. Deliver the authorized bounded read query
 
@@ -28,8 +28,8 @@ The owner authorized the bounded, read-only configuration inspection now impleme
 - [x] 3.2 Enforce the content-read, file, aggregate and response limits; boundary tests verify partial/unknown results without truncation (VG-4).
 - [x] 3.3 Scope the short cache to session, account, repository and authority, check permissions before reuse, and clear results on authority changes; tests cover stale reads, permission loss and late responses (VG-4, VG-8).
 - [x] 3.4 Document route, authority, read limits, refresh and content-grant constraints in [repository-configuration.md](../../../docs/repository-configuration.md) (VG-1, VG-6).
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ## 4. Explain comparisons and navigation in project detail
 
@@ -39,24 +39,24 @@ The owner authorized the bounded, read-only configuration inspection now impleme
 - [x] 4.4 Add immutable source links and exact, same/configured-repository issue links; unsafe strings remain inert and no write is sent (VG-6).
 - [x] 4.5 Bound browser memory to two repository projections and 4 MiB, clear on scope/account changes and avoid persistent storage (VG-4, VG-8).
 - [x] 4.6 Document comparison limitations, exception status and refresh semantics in [repository-configuration.md](../../../docs/repository-configuration.md) (VG-2, VG-3, VG-5, VG-6).
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 ## 5. Prove accessible inspection as it lands
 
 - [x] 5.1 Add keyboard-operable controls, visible focus, textual state explanations, stable refresh focus and wrapping source details; supplemental browser checks pass at desktop and 390px in light/dark themes, including removed focused sources and unrelated control focus. Inline configuration links are underlined in both themes (VG-8).
 - [x] 5.2 Capture browser evidence for matching, exception-unassessed, outdated, stale, conflicting, no applicable package, inaccessible and unsupported fixtures; `configuration-browser-04/report.json` records 32 state/layout/theme captures, zero Axe violations, no horizontal overflow, four focus checks and GET-only request traces. Workflow evidence binds these synthetic fixtures to the supplied source revision plus candidate diff, not a future published commit (VG-8).
 - [x] 5.3 Document the supplemental browser reproduction, artifact locations and physical-device limitation in [repository-configuration.md](../../../docs/repository-configuration.md); the retained script reproduces the eight-fixture journey without live credentials (VG-8).
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ## 6. Verify the integrated candidate
 
 - [x] 6.1 Check current citations and the proposal verification-group-to-scenario/task matrix against the accepted product baseline; `npm run spec:validate` and `npm run product:citations` pass with no scope drift (included in `verify-01` before its later test failure).
 - [ ] 6.2 Run `npm run verify` and the configured required CI on the exact implementation head using the supported host lanes; verify linked results include projection, .NET, browser, security and documentation checks without claiming unperformed real-provider or physical-device checks.
 - [ ] 6.3 Obtain independent source-bound review and developer review of every lifecycle DoD dimension; verify the PR links VG-1–VG-8 evidence, known limitations and explicit protected decisions before requesting integration.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
 
 ## Workflow follow-up
 

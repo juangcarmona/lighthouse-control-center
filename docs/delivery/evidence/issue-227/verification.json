@@ -51,23 +51,23 @@
   ],
   "sourceFiles": [
     {
-      "file": "src/SoFa.Modules.Workspace/Identity/OwnerIdentity.cs",
+      "file": "src/Lhcc.Modules.Workspace/Identity/OwnerIdentity.cs",
       "sha256": "71d098fe8adc49653e2abfa11812bc25e33daa65f21c6aa9eea75df1974efb57"
     },
     {
-      "file": "src/SoFa.Modules.Workspace/Source/GitHubSession.cs",
+      "file": "src/Lhcc.Modules.Workspace/Source/GitHubSession.cs",
       "sha256": "b595ed21589389e835b598d12fba0ff1dc91f314c6f2bbdecb1e3ffe6a2bbcac"
     },
     {
-      "file": "src/SoFa.Modules.Workspace/Source/RepositoryAccess.cs",
+      "file": "src/Lhcc.Modules.Workspace/Source/RepositoryAccess.cs",
       "sha256": "fe941dcca90098bdc439c7e549f08d2e37597fdce80fdb086b0a0a676be05ed9"
     },
     {
-      "file": "src/SoFa.Modules.Workspace/Source/WorkspaceDisplayContext.cs",
+      "file": "src/Lhcc.Modules.Workspace/Source/WorkspaceDisplayContext.cs",
       "sha256": "5c4ce8bda026f87c98ae15365e3cfacef543f9c458b07a1da72d203f5ec5f3b9"
     },
     {
-      "file": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "file": "src/Lhcc.Modules.Workspace/WorkspaceModule.cs",
       "sha256": "3237781502f975798161d983067dfafd2da562ea063b24740e7f99fdb36dbf3a"
     },
     {
@@ -151,15 +151,15 @@
       "sha256": "546cb81fc6b7e99beaaf6c150934528245da31cc11611b70f0fc11c239599522"
     },
     {
-      "file": "tests/SoFa.Web.Tests/FactoryDiscoveryTests.cs",
+      "file": "tests/Lhcc.Web.Tests/FactoryDiscoveryTests.cs",
       "sha256": "02fe5a5e83d4decd459b3cd5fbdc7c519882eadd8eaf1f82bb586d72d6f583b6"
     },
     {
-      "file": "tests/SoFa.Web.Tests/OwnerBoundaryTests.cs",
+      "file": "tests/Lhcc.Web.Tests/OwnerBoundaryTests.cs",
       "sha256": "2e9474e611c5a7541e07e52af87367c161fc4e08a9c4aa328091d9169fdb99e7"
     },
     {
-      "file": "tests/SoFa.Web.Tests/WorkspaceDisplayContextTests.cs",
+      "file": "tests/Lhcc.Web.Tests/WorkspaceDisplayContextTests.cs",
       "sha256": "0e77a621adf9079ad488fd6eca97cf1e7de1c6c3e2160d1d40ae83167ef298f6"
     },
     {

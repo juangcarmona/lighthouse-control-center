@@ -25,9 +25,9 @@ Repository identity is configured; unavailable source access is explicit.
 ## Main Flow
 
 1. The repository workflow authorizes and starts its independent runtime.
-2. SoFa observes stage progress and source-linked results when reachable.
-3. SoFa exposes missing or conflicting evidence and the source action needed.
-4. Execution and publication continue when SoFa is stopped.
+2. LHCC observes stage progress and source-linked results when reachable.
+3. LHCC exposes missing or conflicting evidence and the source action needed.
+4. Execution and publication continue when LHCC is stopped.
 
 ## Alternative Flows
 
@@ -39,4 +39,4 @@ An observation cannot authorize work or claim success without evidence.
 
 ## Postconditions
 
-The owner can inspect source-backed state without SoFa becoming an execution dependency.
+The owner can inspect source-backed state without LHCC becoming an execution dependency.

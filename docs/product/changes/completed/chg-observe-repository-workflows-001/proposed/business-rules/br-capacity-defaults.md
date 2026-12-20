@@ -9,7 +9,7 @@ uses-terms: [TERM-PROJECT, TERM-EXECUTION-RUN, TERM-SCHEDULING-DECISION]
 
 ## Rule
 
-SoFa MUST preserve the capacity limits, reservations and queue state reported by repository workflows and runtime operators. It MUST distinguish unavailable capacity from zero capacity and identify every derived recommendation. Enforcement belongs to those sources; SoFa MUST NOT allocate workers or impose its own mandatory global capacity limit.
+LHCC MUST preserve the capacity limits, reservations and queue state reported by repository workflows and runtime operators. It MUST distinguish unavailable capacity from zero capacity and identify every derived recommendation. Enforcement belongs to those sources; LHCC MUST NOT allocate workers or impose its own mandatory global capacity limit.
 
 ## Rationale
 
@@ -17,8 +17,8 @@ The owner supervises work across repositories without making that view a prerequ
 
 ## Examples
 
-An unavailable workflow is shown as unknown with its source link; no replacement execution starts in SoFa.
+An unavailable workflow is shown as unknown with its source link; no replacement execution starts in Lhcc.
 
 ## Exceptions
 
-None that makes SoFa an implicit execution authority.
+None that makes LHCC an implicit execution authority.

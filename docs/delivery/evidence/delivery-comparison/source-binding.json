@@ -3,7 +3,7 @@
   "revision": "eb9c482e05a05ca7b440cb1ba87d3f193fa7ae768d3ee87a4ba23252b0b1f2d0",
   "method": "SHA-256 of sorted compact JSON file fingerprint map; exact Git candidate and CI are recorded on the PR",
   "files": {
-    "src/SoFa.Modules.Workspace/WorkspaceModule.cs": "2a03070ba4ab1327b742976e6cc6f244ca204dd1d562ddba5a2af8278aa92a01",
+    "src/Lhcc.Modules.Workspace/WorkspaceModule.cs": "2a03070ba4ab1327b742976e6cc6f244ca204dd1d562ddba5a2af8278aa92a01",
     "src/web/public/delivery-comparison.js": "3142edd268a63d1b4c29b4fb07f1376757264216a4ddbdf3eddf7374c76a62dd",
     "src/web/public/delivery-history.js": "d991056696391bf7b32fc82e58eaaacfa7ab036e824bc54d405174475e0380e8",
     "src/web/public/health.css": "79f428f37bc8f2b1e28da431e179b00a7b13e63b7fecfb1fda8629f54ad7a480",

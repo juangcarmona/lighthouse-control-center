@@ -24,14 +24,14 @@ The owner is authenticated. Configured source access and collection limitations 
 
 ## Main Flow
 
-1. SoFa lists source-backed requests for information, proposal review, approval, or operator action with the reason, age and related issue or run.
+1. LHCC lists source-backed requests for information, proposal review, approval, or operator action with the reason, age and related issue or run.
 2. The owner opens the request and reads the actual question, evidence and responsible actor, including why action is needed now.
-3. SoFa offers only supported source-authorized actions, distinguishing ordinary comments from reply-and-continue and protected approvals.
-4. After an explicit action, SoFa follows its receipt and refreshed source state before showing the request resolved.
+3. LHCC offers only supported source-authorized actions, distinguishing ordinary comments from reply-and-continue and protected approvals.
+4. After an explicit action, LHCC follows its receipt and refreshed source state before showing the request resolved.
 
 ## Alternative Flows
 
-A stale or already-resolved request is refreshed and explained. Several requests for one issue keep their separate identities and contexts. Source policy may resolve a wait without a SoFa action.
+A stale or already-resolved request is refreshed and explained. Several requests for one issue keep their separate identities and contexts. Source policy may resolve a wait without a LHCC action.
 
 ## Failure Conditions
 

@@ -9,7 +9,7 @@ uses-terms: ["TERM-ATTENTION-ITEM"]
 
 ## Rule
 
-SoFa MUST distinguish findings, pending evidence, unavailable evidence, and an inspected category with no matching findings.
+LHCC MUST distinguish findings, pending evidence, unavailable evidence, and an inspected category with no matching findings.
 
 - PR check failures apply to the current head revision or its corresponding current merge revision. An old failed revision is not a current failure. Report the latest attempt of an identified check; a pending attempt does not imply success. Preserve the exact source conclusion rather than treating skipped or cancelled runs as successful.
 - An open, non-draft PR awaits Juan’s approval when Juan is its author, when it has an outstanding review request to Juan, or when an explicitly mapped repository convention identifies owner review. Juan’s own PRs qualify without a reviewer request or label and remain listed while open and non-draft, including after other reviewers approve. Draft, closed, and merged PRs do not qualify. Matching several signals produces one approval finding with all applicable reasons. This classification does not constitute a GitHub review or merge authorization. An explicit owner-review label remains a signal until removed.

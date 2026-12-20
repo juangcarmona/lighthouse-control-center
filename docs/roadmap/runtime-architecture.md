@@ -1,12 +1,12 @@
 # Runtime architecture navigation
 
-Historical runtime plan. [ADR-0006](../architecture/09-architecture-decisions/0006-observe-repository-owned-workflows.md) supersedes SoFa execution ownership; consult the current architecture before using this plan.
+Historical runtime plan. [ADR-0006](../architecture/09-architecture-decisions/0006-observe-repository-owned-workflows.md) supersedes LHCC execution ownership; consult the current architecture before using this plan.
 
-The canonical target design is the [ArcShape architecture](../architecture/README.md). The current source remains a scaffold; no SoFa runtime is implemented.
+The canonical target design is the [ArcShape architecture](../architecture/README.md). The current source remains a scaffold; no LHCC runtime is implemented.
 
 | Concern | Owning section |
 | --- | --- |
-| Lighthouse, GitHub, engine and SoFa ownership | [Context](../architecture/03-context-and-scope/README.md) |
+| Lighthouse, GitHub, engine and LHCC ownership | [Context](../architecture/03-context-and-scope/README.md) |
 | .NET, Aspire, PostgreSQL and engine strategy | [Strategy](../architecture/04-solution-strategy/README.md) |
 | Modules and execution interface | [Building blocks](../architecture/05-building-block-view/README.md) |
 | Admission, execution, publication and recovery | [Runtime](../architecture/06-runtime-view/README.md) |

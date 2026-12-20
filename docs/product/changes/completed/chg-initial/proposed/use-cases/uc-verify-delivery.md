@@ -24,9 +24,9 @@ The run and its source revision are known.
 
 ## Main Flow
 
-1. SoFa collects deterministic checks and source-side review/PR evidence.
+1. LHCC collects deterministic checks and source-side review/PR evidence.
 2. Juan reviews evidence and explicitly authorizes integration when required.
-3. SoFa identifies the exact post-integration commit on the default branch, verifies the relevant default-branch pipelines and generated artifacts, and records limitations.
+3. LHCC identifies the exact post-integration commit on the default branch, verifies the relevant default-branch pipelines and generated artifacts, and records limitations.
 
 ## Alternative Flows
 

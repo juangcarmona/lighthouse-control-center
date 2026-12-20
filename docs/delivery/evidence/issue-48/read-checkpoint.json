@@ -1,7 +1,7 @@
 {
   "kind": "read-only-development-checkpoint",
   "issue": 48,
-  "pullRequest": "https://github.com/juangcarmona/sofa/pull/112",
+  "pullRequest": "https://github.com/juangcarmona/lighthouse-control-center/pull/112",
   "codeHead": "7ed4fb78f51e104e8ac38af2e497f52740c57f46",
   "observedAt": "2026-11-08T06:34:22.083436+00:00",
   "localVerification": {
@@ -16,7 +16,7 @@
     "publishOutsideCheckout": "passed"
   },
   "packedCandidateTest": {
-    "command": "SOFA_TEST_PUBLIC_SDK_ROOT=<isolated packed consumer> node --test tests/source-control-read.test.mjs",
+    "command": "LHCC_TEST_PUBLIC_SDK_ROOT=<isolated packed consumer> node --test tests/source-control-read.test.mjs",
     "result": "passed",
     "tests": 10,
     "sourceCandidate": "02996035f14e3d9f8d05eeb736ee1d89711d3a1a",

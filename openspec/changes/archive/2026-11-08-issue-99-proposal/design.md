@@ -9,22 +9,22 @@ See proposal.md for motivation and the factory-overview delta for behavior. The 
 ## Goals / Non-Goals
 
 **Goals:** Add two source facts with identical known/unknown semantics and no loss of run identity, source times or limitations. A greater attempt is evidence of a retry, not proof of recovery.
-<!-- pdac:cite id="FR-RECOVERABLE-EXECUTION" digest="sha256:02460c262c7ad33b35456a43d2f878a3791494aae51aa1b70f2578069054f176" -->
-<!-- pdac:cite id="BR-RECOVERABLE-EXECUTION" digest="sha256:91ee12d11c59c0ce7c865014a1d44f800b69733a8b915de25f57c4cb4631f014" -->
+<!-- pdac:cite id="FR-RECOVERABLE-EXECUTION" digest="sha256:f42f8e7fdba3c3dd1788ef27963c92022798a531112e7f31470f796cb9d298f1" -->
+<!-- pdac:cite id="BR-RECOVERABLE-EXECUTION" digest="sha256:e770e2f13015aa8dfe18212727b297e6b994a329c01228e018d0450b4f1f7045" -->
 <!-- pdac:cite id="TERM-EXECUTION-RUN" digest="sha256:642146e1d05adc446743fc42425532ad889bcc8ecb6b03d2e26fec133bb59ba6" -->
 
 **Non-Goals:** No execution/recovery control, inferred event, new source lookup, source-link rewrite, schema migration, account UI or authority change. Preserve source guards, permission-before-cache checks, coalescing, connection-generation invalidation and session deadlines. Do not introduce gh or operator authentication into the application.
-<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:3e183bdd765a663d966e19e3c645ee91e36c8e30b14dacc9f4724c670fd21a2d" -->
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:318c7d8d4d3b2e27109e24628f99dd1825494fa9858dc13410032d73650f1cc8" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:9f39dd08a392db995a75f26c9a30ed4d4ec43f73ad0ccafbdfaa3d0eabc1528a" -->
+<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 ## Decisions
 
 ### Add nullable evidence to existing run objects
 
 Map `run_attempt` to `runAttempt` (positive exact integer representable as a safe JSON/JavaScript integer, through 9007199254740991) and `event` to `event` (nonblank string, preserved as source text). Serialize both properties explicitly, using null for absent, null, malformed or unrepresentable values. Do not coerce strings/booleans to attempts or derive event from workflow name, status or labels. Keep other fields and the CLI array versus HTTP wrapper unchanged. Explicit nulls are preferable to omitted keys or mixed number/string sentinels because both clients can express unknown consistently.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:1b8ec288714357b03b030a921f70b7f1dd0e82a590d05430cc8b4bf638c933a9" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ### Validate source numbers before precision is lost
 
@@ -37,8 +37,8 @@ Evaluate sign, decimal digits and exponent exactly: account for decimal scale an
 ### Extend the shared renderer, not identity or navigation
 
 Append labeled Source attempt and Triggering event text in runCard; use unknown for null/missing values, including older snapshots. Use the existing textContent-based node creation and unchanged repository-bound source link. Do not add attempt to sourceKey: refreshed metadata belongs to the same run. Preserve groups, counts, disclosures, filters, timestamps and stale handling. Prefer existing styles; touch app.css/index.html only for necessary text/layout support. Long hostile event strings must wrap and remain inert.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 ## Risks / Trade-offs
 

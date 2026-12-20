@@ -28,7 +28,7 @@ issue identity, checks, exact attempts and artifact metadata:
 - [Post-merge verification](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/43957187988)
   and foundation run43957187915 belong to that integrated commit, attempt1,
   default branch and push event. The current branch tip is a separate revision.
-- Artifact14272284019 is listed as `sofa-web-evidence`; its contents/provenance
+- Artifact14272284019 is listed as `lhcc-web-evidence`; its contents/provenance
   are not verified. The older stage input/result artifacts remain unavailable,
   with explicit reasons. No successful stage result is reconstructed.
 

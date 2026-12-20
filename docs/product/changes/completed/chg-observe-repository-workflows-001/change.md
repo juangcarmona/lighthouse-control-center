@@ -41,15 +41,15 @@ operations:
 
 ## Problem
 
-The current definition makes SoFa a scheduler and execution supervisor. That makes repository automation depend on a product whose intended value is cross-repository observation and verification.
+The current definition makes LHCC a scheduler and execution supervisor. That makes repository automation depend on a product whose intended value is cross-repository observation and verification.
 
 ## Intended Product Outcome
 
-SoFa presents source-backed work, execution progress, delivery evidence and decisions across repositories. Repository workflows own orchestration; an independent runtime executes agents. SoFa can be stopped without stopping delivery. Future authenticated controls use the same repository entrypoints as direct GitHub interaction.
+LHCC presents source-backed work, execution progress, delivery evidence and decisions across repositories. Repository workflows own orchestration; an independent runtime executes agents. LHCC can be stopped without stopping delivery. Future authenticated controls use the same repository entrypoints as direct GitHub interaction.
 
 ## Rationale
 
-Juan clarified that SoFa is an observer and verifier and explicitly accepted this separation on 2026-10-25, then requested its correction in Lighthouse, SoFa and the presentations pilot. This supersedes the earlier assignment of runtime ownership to SoFa. His acceptance was: “Eso es. Pues corrige Lighthouse y SoFa en esa dirección y deja el piloto de presentations funcionando desde sus workflows, sin depender de SoFa. Sin pisar lo que hay en curso.”
+Juan clarified that LHCC is an observer and verifier and explicitly accepted this separation on 2026-10-25, then requested its correction in Lighthouse, LHCC and the presentations pilot. This supersedes the earlier assignment of runtime ownership to Lhcc. His acceptance was: “Eso es. Pues corrige Lighthouse y LHCC en esa dirección y deja el piloto de presentations funcionando desde sus workflows, sin depender de Lhcc. Sin pisar lo que hay en curso.”
 
 ## Affected Product Areas
 
@@ -61,7 +61,7 @@ None for this responsibility boundary. Future user-interface design is outside t
 
 ## Product Acceptance
 
-Repository execution proceeds while SoFa is unavailable. Observations retain source identity and limitations. SoFa neither schedules agents nor supplies mandatory execution authorization; its optional controls record authenticated user requests in the repository workflow.
+Repository execution proceeds while LHCC is unavailable. Observations retain source identity and limitations. LHCC neither schedules agents nor supplies mandatory execution authorization; its optional controls record authenticated user requests in the repository workflow.
 
 ## Out of Scope
 

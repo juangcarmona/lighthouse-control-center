@@ -9,7 +9,7 @@ steps: [{use-case: UC-ACCESS-FACTORY}, {use-case: UC-EXPLORE-FACTORY}, {use-case
 
 ## Intended Outcome
 
-Juan understands what is happening across his repositories, what needs his intervention and what he can do next, and follows the effect without leaving SoFa for routine operations.
+Juan understands what is happening across his repositories, what needs his intervention and what he can do next, and follows the effect without leaving LHCC for routine operations.
 
 ## Entry Conditions
 

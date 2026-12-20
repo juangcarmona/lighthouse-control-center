@@ -14,7 +14,7 @@ An observation tied to a repository and source item that explains a current fail
 
 ## Distinguish From
 
-A collection problem means SoFa could not establish the repository state; it is not a failed repository check. An attention item is neither a new work item nor an authorization to act.
+A collection problem means LHCC could not establish the repository state; it is not a failed repository check. An attention item is neither a new work item nor an authorization to act.
 
 ## Usage
 

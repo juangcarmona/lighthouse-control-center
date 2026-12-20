@@ -25,8 +25,8 @@ Add an internal read query in the workspace module, exposed as `GET /api/reposit
 Response contract: repository, configuredBranch, observedRevision, dataScope, observedAt, availability, coverage, freshness, limits, sources[], facts[] and reasons[]. A source records path, revision, observedAt, availability and interpretation diagnostics. A fact records a stable ID derived from repository/revision/path/field pointer, component, factKind, rawValue, contract identity/version, interpretation status and safe immutable source URL. Comparison records reference both fact IDs, expected origin, comparable scope, outcome (match/different/unassessed), calculation and reason. Coverage and freshness are separate fields; conflict is a relation between facts, not destructive merging.
 
 Alternatives: a new adapter/service duplicates authority and discovery; extending historical Node/gh collection would use the wrong identity. Reuse transport with a bounded content-read operation, not a second provider. If existing app grants cannot read contents, expose that unavailable capability rather than introduce credentials or broaden grants in this story.
-<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:fb93a1c32232be6a679aa7aa074e9b6c0efd871cd48592b6b8d56996c36a2382" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:f1a1225f722444996419d43f5ac024724da5c3b7b483cb3f89bbf9df295ed09b" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 ### 2. Support facts without inventing shared semantics
 
@@ -48,8 +48,8 @@ Unknown schema versions, invalid JSON, conflicting duplicate keys, nullable pins
 The supplied SDLC contract has `assets.browserE2eSchema`, `capabilityCatalog`, `capabilityCatalogSchema`, `commandAliases` and `commandAliasesSchema`, which are absent from the supplied `assets.properties` under `additionalProperties: false`. This static incompatibility is sufficient to choose unsupported consumption; implementation will assert it with a pinned fixture. Do not patch upstream schemas or claim a runtime validation was run here. Missing control-plane and alias schemas do not block honest raw-source inspection; adding validated semantics later requires released evidence.
 
 Alternative: parse everything as one version or relax schemas to accept the current files. Rejected because it creates false adoption and comparison claims. Unsupported interpretation preserves useful evidence at lower semantic coverage.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ### 3. Explicit comparison selection, not implicit policy
 
@@ -60,8 +60,8 @@ Compare exact numeric `x.y.z` package pins within the same source contract using
 Latest available, installed and required-by-policy slots display unknown with reasons in this increment: no registry, runtime or shared policy reader is added. An operator-selected expected declaration is labelled selected baseline, never required policy. Exceptions are inert declarations opened through the existing source/evidence reader or explicitly linked source text; no exception file format, automatic extraction policy or validity validator is introduced. Show the declaration alongside the difference and validity unsupported/unassessed. Root npm not-applicable is established only by a complete supported package declaration with no relevant entries; it says nothing about nested projects or other ecosystems.
 
 Alternatives: manual universal version input loses provenance; a registry integration expands scope without supplying required-policy meaning; an exception validator invents policy. All are excluded.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ### 4. Bounded on-demand collection and ephemeral retention
 
@@ -72,8 +72,8 @@ Coalesce identical reads for 15 seconds within the existing live session/connect
 A transient content-read failure can retain prior evidence as stale only after authority is still verified. Failed authority verification, 401/403, connection generation change, logout or repository removal clears affected projections, baselines and outstanding browser epochs. The response must match requested repository and current dataScope before rendering. Never retain data from a former account under a stale banner.
 
 Alternative: polling all repositories or durable snapshots adds load/history outside this story. On-demand reads reduce that load but leave older facts visibly stale until refreshed.
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 ### 5. Source-first navigation and accessible presentation
 
@@ -82,8 +82,8 @@ Use the existing project detail extension point, not a separate fleet dashboard.
 Construct exact evidence links from validated configured repository identity, immutable commit and allowlisted path. Reuse safe HTTPS GitHub repository-bound link validation; source text is inert. Maintenance work is shown only when an existing source explicitly links it, using accepted issue/evidence readers or safe links. Do not search the whole issue backlog or infer no work from missing linkage. Cross-repository links outside current authorized scope are not opened by the internal reader.
 
 Alternative: upgrade buttons or automatic maintenance issue creation change authority and are excluded.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 ## Risks / Trade-offs
 

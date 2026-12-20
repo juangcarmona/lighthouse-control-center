@@ -25,7 +25,7 @@ The source item and its priority are known, and unresolved dependencies are reco
 ## Main Flow
 
 1. Juan defines scope, acceptance criteria, risk, decision boundary, and verification.
-2. SoFa records dependencies and rejects a ready state when a prerequisite is unresolved.
+2. LHCC records dependencies and rejects a ready state when a prerequisite is unresolved.
 3. Juan accepts the work unit for scheduling.
 
 ## Alternative Flows

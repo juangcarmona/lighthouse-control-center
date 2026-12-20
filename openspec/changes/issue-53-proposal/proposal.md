@@ -7,7 +7,7 @@ pdac-scope: cited
 ## Why
 
 Operators need to inspect configuration differences before deciding on maintenance. A read-only projection can distinguish repository declarations, lock resolutions and selected expectations without inventing an upgrade policy or treating missing access as non-adoption.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
 
 ## What Changes
 
@@ -16,9 +16,9 @@ Operators need to inspect configuration differences before deciding on maintenan
 - Compare an observed fact only with an explicitly selected compatible source fact. Name the expectation and origin; report unsupported or missing comparisons as unassessed. Latest, installed and required-by-policy remain unknown without their own evidence.
 - Show declared exceptions through existing source evidence with validity unsupported/unassessed. They do not suppress a difference.
 - Open revision-bound configuration evidence and explicitly linked maintenance work without writes, upgrades, new commands or dispatch.
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
-<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:fb93a1c32232be6a679aa7aa074e9b6c0efd871cd48592b6b8d56996c36a2382" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
+<!-- pdac:cite id="FR-PROJECT-DISCOVERY" digest="sha256:f1a1225f722444996419d43f5ac024724da5c3b7b483cb3f89bbf9df295ed09b" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ## Capabilities
 
@@ -39,8 +39,8 @@ PR #100 is merged to `main`, so its discovery and connected-user reader componen
 ## Product Authority and Evidence
 
 Consumes the applied model from CHG-LCC-EVOLUTION-001 accepted through #126, not a new Product Change. `docs/product/README.md` identifies model/ as accepted despite individual draft frontmatter. Impact review used the host-prepared baseline reports and direct canonical requirements. The primary dependencies are FR-CONFIGURATION-DRIFT, FR-PROJECT-DISCOVERY and BR-EXPLAINABLE-SIGNALS, cited above. Security and accessible inspection also depend on QR-EXECUTION-SECURITY and QR-MOBILE-OPERATIONS.
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 Checked neighbouring concerns: project health/trends, runtime capacity/provider operations, delivery verification and scheduling do not change. Issue navigation and project discovery are reused, not replaced. Questioned graph links in BR-EXPLAINABLE-SIGNALS do not confer authority or change the directly read rule. No product-definition drift is proposed.
 

@@ -1,5 +1,7 @@
 # Post-rename repository continuity
 
+> **Naming note.** This runbook was written while the application and its identifiers still carried the old name. A later rename moved the .NET projects, namespaces, `Lhcc` configuration section, `LHCC_*` variables, cookies, headers and the run table to LHCC. Statements below that say those identifiers stay stable describe the state when this plan was accepted.
+
 This runbook completes the bounded checks for [#121](https://github.com/juangcarmona/lighthouse-control-center/issues/121). The [rename roadmap](../roadmap/lighthouse-control-center-rename.md) retains the broader inventory and original preparation sequence. The issue reports the existing repository and main folder renamed on 2026-11-08; this document is not a receipt that the checks below ran.
 
 ## Preserve the active work
@@ -57,7 +59,7 @@ At source revision `19a180791df017ae41e2f61144a8995650340ac1`:
 | --- | --- |
 | Installation instructions | Use the new direct clone URL; retain the documented pinned commit and operator-owned configuration |
 | `package.json` repository/bugs/homepage | Old-name links remain; frozen verification input, requiring a separately authorized correction rather than this candidate changing its own inputs |
-| `scripts/setup-development-identity.mjs` | Sample repository list still includes the old name; frozen input remains unchanged. Set `SoFa.Repositories` explicitly through the supported private configuration route; do not regenerate or overwrite an existing setup |
+| `scripts/setup-development-identity.mjs` | Sample repository list still includes the old name; frozen input remains unchanged. Set `Lhcc.Repositories` explicitly through the supported private configuration route; do not regenerate or overwrite an existing setup |
 | `src/web/server.mjs` | Retained legacy observer default still includes the old name; do not start that service as a rename probe. Its explicit repository configuration and any future default correction need their normal owner |
 | `.github/workflows/` | Targeted literal scan found no old repository/main-folder references; generated sources and pins remain untouched. This does not establish live workflow eligibility or CI |
 | Historical reports, fixtures and reconciliation records | Preserve original old-name URLs/identities; no global substitution or replay |
@@ -68,7 +70,7 @@ The initial broken worktree pointers were reported by the issue. The operator su
 
 Keep #121 open while repair, required continuity receipts or actual integration failures remain unresolved. Missing product-independent operational evidence needs the repository administrator or Bastion operator, not a new product decision.
 
-Keep .NET namespaces, `SOFA_CONFIG_FILE`, `SoFa:*`, cryptographic purposes, application origin, issuer/client identities and provider registrations stable. No credential, callback, storage or namespace migration is implied. Coordinate visual identity with #123 and Lighthouse dogfooding with #124. #120 owns independent installation; #58 owns production identity and custody. Neither is a prerequisite for the bounded repository/folder rename, and no visual publication or production acceptance is claimed here.
+Keep .NET namespaces, `LHCC_CONFIG_FILE`, `Lhcc:*`, cryptographic purposes, application origin, issuer/client identities and provider registrations stable. No credential, callback, storage or namespace migration is implied. Coordinate visual identity with #123 and Lighthouse dogfooding with #124. #120 owns independent installation; #58 owns production identity and custody. Neither is a prerequisite for the bounded repository/folder rename, and no visual publication or production acceptance is claimed here.
 
 ## Recorded post-rename observations
 

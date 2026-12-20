@@ -29,7 +29,7 @@ For reconstruction, the exact lockfile installation ran `npm ci` under Node `v24
 - Focused .NET regressions for `ExplicitProjectReadBlocksIssueControlsAndDirectRepositoryControlReaders` and `ExplicitOperatorSessionsDoNotShareOrRevokeEachOthersGitHubConnection`: 2 passed.
 - Browser tests for account and factory: 34 passed. The separate visual run covered account and factory at desktop and 390px, light and dark: 8 passed. Factory fixture axe checks reported no violations; this is fixture-scoped evidence, not connected-user acceptance or overall visual-conformance proof.
 - Eight sanitized synthetic-fixture screenshots are stored beside this receipt: account and factory, light/dark, desktop/390px. They contain fixture data only.
-- Preparatory diagnostic, `dotnet vstest tests/SoFa.Runtime.Tests/bin/Release/net10.0/SoFa.Runtime.Tests.dll --ListTests`: exit 0; VSTest 18.0.2 enumerated tests. This did not run the suite and does not establish a test pass.
+- Preparatory diagnostic, `dotnet vstest tests/Lhcc.Runtime.Tests/bin/Release/net10.0/Lhcc.Runtime.Tests.dll --ListTests`: exit 0; VSTest 18.0.2 enumerated tests. This did not run the suite and does not establish a test pass.
 - Preparatory `npm run verify` failed twice with the same CLR error `0x80131506`. The first run failed during Aspire bundle extraction at `scripts/verify-runtime.mjs:30`, before test execution. The one normal retry passed restore, Release build and analyzer checks, then failed while invoking `dotnet` at `scripts/verify-runtime.mjs:33`, before the VSTest banner. No assertion failure was observed. Per instruction, there was no third full retry, no build-server restart, and no verifier/flag changes.
 - The Impeccable detector was explicitly run with `detect --json --changed` and exited 2. It could not resolve the linked `/tokens.css` from this worktree and reported existing CSS warnings for side-tab accents, rounded accent borders, and 10px functional text. No CSS was changed. Accessibility assertions in the fixture tests are not presented as Impeccable or connected-user acceptance.
 - `git diff --check f79343aaee6643eebc16835cb4780e484a46c046...HEAD` passed. A first-parent check includes inherited main evidence logs with trailing whitespace; those files were preserved and the comparison against the selected main base is clean.
@@ -58,12 +58,12 @@ Each hash is SHA-256 of the file at the candidate tree recorded above.
 
 | Path | SHA-256 |
 | --- | --- |
-| `src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs` | `078d8e1ff1038cf679863925b11497f702607bbdee2998d276395ba44b86dda7` |
-| `src/SoFa.Modules.Workspace/Identity/OwnerIdentity.cs` | `e4347821846e2502739c634fb4f084cc33016d82979d6a3b0e60d31d49443311` |
-| `src/SoFa.Modules.Workspace/Identity/OwnerSessions.cs` | `af2a45079830a98d197f150d448506d98860ca64fdb21c39ef2e3a3805a84c77` |
-| `tests/SoFa.Web.Tests/SourceControlTests.cs` | `853ecbf55b7d9127f6f1d8843c924e7865942aec3508be600013eddc7779d8a7` |
-| `tests/SoFa.Web.Tests/OperatorAccessTests.cs` | `cedff523bb2b21b6b77633da1759f8b19f8aff04f70fad12570a880b0c4562f4` |
-| `tests/SoFa.Web.Tests/OwnerBoundaryTests.cs` | `1cf076ba6ae00065e7b97bc321c4a221434f415985f9ea2dd43a5fe5710c3bc4` |
+| `src/Lhcc.Modules.Workspace/Source/SourceControlAccess.cs` | `078d8e1ff1038cf679863925b11497f702607bbdee2998d276395ba44b86dda7` |
+| `src/Lhcc.Modules.Workspace/Identity/OwnerIdentity.cs` | `e4347821846e2502739c634fb4f084cc33016d82979d6a3b0e60d31d49443311` |
+| `src/Lhcc.Modules.Workspace/Identity/OwnerSessions.cs` | `af2a45079830a98d197f150d448506d98860ca64fdb21c39ef2e3a3805a84c77` |
+| `tests/Lhcc.Web.Tests/SourceControlTests.cs` | `853ecbf55b7d9127f6f1d8843c924e7865942aec3508be600013eddc7779d8a7` |
+| `tests/Lhcc.Web.Tests/OperatorAccessTests.cs` | `cedff523bb2b21b6b77633da1759f8b19f8aff04f70fad12570a880b0c4562f4` |
+| `tests/Lhcc.Web.Tests/OwnerBoundaryTests.cs` | `1cf076ba6ae00065e7b97bc321c4a221434f415985f9ea2dd43a5fe5710c3bc4` |
 | `openspec/changes/issue-119-proposal/specs/factory-overview/spec.md` | `2fc6798b5bd3cca3c04fdbeacc7247640696e699f495890221112582bc21e57c` |
 | `openspec/changes/issue-119-proposal/specs/github-user-connection/spec.md` | `288673df0d98007363b84c96ca430734e2b05a6caa8794761bf1e0fe0bb5f777` |
 | `openspec/changes/issue-119-proposal/specs/owner-access/spec.md` | `0f9cf8bf4a7a6cd9537b034af2cbb9206cef8b8b6d4c214c22e3a965096bf0b9` |

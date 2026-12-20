@@ -10,7 +10,7 @@ uses-terms: []
 
 ## Definition
 
-A candidate problem, opportunity, or improvement captured in SoFa before it has become a GitHub issue.
+A candidate problem, opportunity, or improvement captured in LHCC before it has become a GitHub issue.
 
 ## Distinguish From
 

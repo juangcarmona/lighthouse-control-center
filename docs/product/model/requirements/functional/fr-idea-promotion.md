@@ -12,7 +12,7 @@ verification:
 
 ## Requirement
 
-SoFa MUST let the owner capture and revisit an idea, clarify its intended outcome and scope, choose a repository and review the proposed issue content. It MUST show candidate existing issues before explicit promotion or linking, and preserve the confirmed GitHub identity. Uncertain creation MUST be reconciled before creating another issue. An idea MUST NOT enter normal repository execution before promotion or linking. Exploration does not require an embedded terminal or automatically start an agent; any agent assistance uses an explicit supported repository capability.
+LHCC MUST let the owner capture and revisit an idea, clarify its intended outcome and scope, choose a repository and review the proposed issue content. It MUST show candidate existing issues before explicit promotion or linking, and preserve the confirmed GitHub identity. Uncertain creation MUST be reconciled before creating another issue. An idea MUST NOT enter normal repository execution before promotion or linking. Exploration does not require an embedded terminal or automatically start an agent; any agent assistance uses an explicit supported repository capability.
 
 ## Rationale
 

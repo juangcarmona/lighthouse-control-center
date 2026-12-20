@@ -16,7 +16,7 @@ The product MUST support an on-demand refresh of exactly the initial selected po
 - `juangcarmona/productshape`
 - `juangcarmona/domusmind`
 - `juangcarmona/raccord`
-- `juangcarmona/sofa`
+- `juangcarmona/lighthouse-control-center`
 
 It MUST collect available evidence for current PR check failures, PRs awaiting Juan’s approval, including his own open non-draft PRs, explicitly blocked issues, and configured failed release runs under BR-EVIDENCED-ATTENTION. Each selected repository and category MUST have an explicit collection outcome. The initial selection is product scope, not a requirement to hard-code repository identities. No new workflows or adoption packages are required in monitored repositories.
 

@@ -6,9 +6,9 @@
 
 ### Requirement: Read ordinary source issues and conversation
 
-SoFa SHALL allow the signed-in owner with verified configured-repository authority to open an ordinary issue by repository/number and read its description and paginated conversation with source identities, source times, observation time and collection bounds. A partial or unavailable collection SHALL NOT be presented as empty or complete.
+LHCC SHALL allow the signed-in owner with verified configured-repository authority to open an ordinary issue by repository/number and read its description and paginated conversation with source identities, source times, observation time and collection bounds. A partial or unavailable collection SHALL NOT be presented as empty or complete.
 
-<!-- pdac:cite id="FR-ISSUE-CONTEXT" digest="sha256:131544b2398250b3ff601fca471bca8c9f9504876a670809cad21829baff4a73" -->
+<!-- pdac:cite id="FR-ISSUE-CONTEXT" digest="sha256:05e62d1262c9daf91927b0ef644a56b50f008072b42f55b371451e1bdb809bd7" -->
 
 #### Scenario: Long ordinary issue without attention labels
 
@@ -24,9 +24,9 @@ SoFa SHALL allow the signed-in owner with verified configured-repository authori
 
 ### Requirement: Distinguish and correlate lifecycle evidence
 
-SoFa SHALL show issue state, lifecycle stage/result, requested command, execution, reservation and human wait as separate source-backed facts. Related results, runs/attempts, revisions, PRs, checks and artifacts SHALL preserve exact source association. Unsupported or unavailable verification SHALL remain explicit and SHALL NOT grant command authority.
+LHCC SHALL show issue state, lifecycle stage/result, requested command, execution, reservation and human wait as separate source-backed facts. Related results, runs/attempts, revisions, PRs, checks and artifacts SHALL preserve exact source association. Unsupported or unavailable verification SHALL remain explicit and SHALL NOT grant command authority.
 
-<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:5d2f308b670bdf6e577d2205ebc246ec56505253d81d6a5a5efe0b92b55d735e" -->
+<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:452e6b156c782c8592296c4cb0c7af90aed0700c902a1b1b1d47e57b2adb5922" -->
 
 #### Scenario: Successful execution publishes a blocked proposal
 
@@ -40,9 +40,9 @@ SoFa SHALL show issue state, lifecycle stage/result, requested command, executio
 
 ### Requirement: Read safe context with keyboard and phone layouts
 
-SoFa SHALL render source Markdown without executing source HTML, scripts, embedded forms or unsafe links, and SHALL preserve readable original content. Issue navigation, paging and refresh SHALL remain read-only and usable with keyboard and a narrow phone viewport.
+LHCC SHALL render source Markdown without executing source HTML, scripts, embedded forms or unsafe links, and SHALL preserve readable original content. Issue navigation, paging and refresh SHALL remain read-only and usable with keyboard and a narrow phone viewport.
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 #### Scenario: Hostile content in a long conversation
 
@@ -53,14 +53,14 @@ SoFa SHALL render source Markdown without executing source HTML, scripts, embedd
 
 <!-- pdac:cite id="UC-OPERATE-ISSUE" digest="sha256:125cec42bb77d281e22920ae2b491eb2f43afe7dfd5f0a700fd289842af11d62" -->
 
-<!-- pdac:cite id="FR-ISSUE-CONTEXT" digest="sha256:131544b2398250b3ff601fca471bca8c9f9504876a670809cad21829baff4a73" -->
+<!-- pdac:cite id="FR-ISSUE-CONTEXT" digest="sha256:05e62d1262c9daf91927b0ef644a56b50f008072b42f55b371451e1bdb809bd7" -->
 
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
-<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:5d2f308b670bdf6e577d2205ebc246ec56505253d81d6a5a5efe0b92b55d735e" -->
+<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:452e6b156c782c8592296c4cb0c7af90aed0700c902a1b1b1d47e57b2adb5922" -->
 
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:097bc0b8e03247590799169e30b51a946c463f327c240a9ba9d1e41d98ea63ac" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->

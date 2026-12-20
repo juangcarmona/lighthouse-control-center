@@ -1,6 +1,6 @@
 # Bounded activation for the first operational view
 
-On 2026-11-07 Juan explicitly requested activation of autonomous delivery with `merge:true`, followed by the first small read-only operational view from #52/#51/#57. [Issue #90](https://github.com/juangcarmona/sofa/issues/90) records the bounded scope, acceptance and delegation. This grants the requested first native delivery and merge together; it replaces the earlier suggested `merge:false` rollout sequence without weakening checks or forge rules.
+On 2026-11-07 Juan explicitly requested activation of autonomous delivery with `merge:true`, followed by the first small read-only operational view from #52/#51/#57. [Issue #90](https://github.com/juangcarmona/lighthouse-control-center/issues/90) records the bounded scope, acceptance and delegation. This grants the requested first native delivery and merge together; it replaces the earlier suggested `merge:false` rollout sequence without weakening checks or forge rules.
 
 ## Change and authority
 
@@ -13,7 +13,7 @@ On 2026-11-07 Juan explicitly requested activation of autonomous delivery with `
 ## Observed prerequisites
 
 - Current default branch at inspection: `e54ff638f21e1aea335e9c9718ff1b1b27c2405e`; adoption default-branch CI passed.
-- [App preflight 42345617735](https://github.com/juangcarmona/sofa/actions/runs/42345617735) passed: existing installation, repository-only contents:write token and confirmed revocation. No ref or delivery created.
+- [App preflight 42345617735](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42345617735) passed: existing installation, repository-only contents:write token and confirmed revocation. No ref or delivery created.
 - `main` ruleset `25811673` is active with required `verify` / integration `15368`, strict checks, PR required, zero required approvals and no bypass actors. Evidence ruleset `25811689` remains active; official observation matches the committed digest.
 - Repository workflow runner online and idle when inspected. Its service reads the existing private engine configuration and host-wide gateway hook. Operator configuration and credential values were not changed.
 - Official pinned .NET environment preflight passed for Node 24, npm, Git, Chromium, OpenCode 2.1.0, .NET SDK 10.0.100 and PostgreSQL 17; temporary service/network cleanup passed.

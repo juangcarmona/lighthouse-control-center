@@ -29,7 +29,7 @@ None. The existing `owner-access`, `github-user-connection`, `identity-environme
 
 ## Impact
 
-Operational documentation, its OpenSpec plan and additive assertions in `tests/SoFa.Web.Tests/OwnerSessionsTests.cs` and `tests/SoFa.Web.Tests/WorkspaceOptionsTests.cs`; no API, configuration schema, data format, dependency lock or cryptographic-purpose change. One non-root Linux x64 instance reuses the existing .NET/native UI and Aspire composition. Other operating systems, HA, concurrent writers, enterprise infrastructure and provider administration remain excluded.
+Operational documentation, its OpenSpec plan and additive assertions in `tests/Lhcc.Web.Tests/OwnerSessionsTests.cs` and `tests/Lhcc.Web.Tests/WorkspaceOptionsTests.cs`; no API, configuration schema, data format, dependency lock or cryptographic-purpose change. One non-root Linux x64 instance reuses the existing .NET/native UI and Aspire composition. Other operating systems, HA, concurrent writers, enterprise infrastructure and provider administration remain excluded.
 
 This reuses unmerged proposal PR #153 at `1bb987a9e9b52febec11473f8da930c1a15e30a4`. Its original inspected main `d24953debaab37dfedf7745add1b47dae538a6d7`, historical runbook pin `4c457c337640795a31492f7219cb0e497df9e232` and owner-reported assembled #100 head `281bb63a0782b986603d9275fa1d38350404b00e` retain their separate meanings. Proposal drafting inspected source `d3a166bc2de76a0aa4b25c970baba30c29eb00f2`, where journal and access-continuity code was present but not accepted. The later reviewed main baseline `f177b5f95142aaa618b0664ef62203d01366a2cf` is used for the current tooling inventory; neither source establishes an accepted executable or actual-source qualification. No owner-reported feature head is promoted to a release.
 
@@ -39,5 +39,5 @@ ProductShape under `docs/product/` remains authoritative; accepted ADR-0006/0007
 
 <!-- pdac:cite id="CON-DEPLOYMENT-INDEPENDENCE" digest="sha256:8e325bbc00521d12e730cb0d5faacbd737c749504b5bfe3888ce0d14e6c0b2c0" -->
 <!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
-<!-- pdac:cite id="QR-EXECUTION-RECOVERY" digest="sha256:735fb5afb4c75ba744b7864c7ead1822b6e5ef1f1397460de6df582feaee38a6" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
+<!-- pdac:cite id="QR-EXECUTION-RECOVERY" digest="sha256:2dce386885aaa78963fbabc5054b1967c985cda377ca2b4e6e30dff6a028d10d" -->

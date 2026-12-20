@@ -8,7 +8,7 @@ uses-terms: [TERM-WORK-UNIT, TERM-WORK-COMMAND]
 verification:
   - scenario: An issue detail preserves scope, acceptance criteria, dependencies, risk and current decision boundaries from source evidence.
   - scenario: An eligible authenticated owner explicitly requests refinement through the normal repository path; a refreshed page alone never requests work.
-  - scenario: Revised scope makes earlier refinement stale under the repository contract and SoFa explains the need for new refinement rather than treating an old Ready verdict as current.
+  - scenario: Revised scope makes earlier refinement stale under the repository contract and LHCC explains the need for new refinement rather than treating an old Ready verdict as current.
 ---
 
 ## Requirement

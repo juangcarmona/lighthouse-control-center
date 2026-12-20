@@ -1,6 +1,6 @@
 # Authorized development resumption
 
-The owner explicitly authorized implementing #49 and necessary dependencies on 2026-11-07, lifting its development hold. The grant is recorded in [issue comment 6706085004](https://github.com/juangcarmona/sofa/issues/49#issuecomment-6706085004). Existing PR #84 and its accepted ADR-0007/0009 are reused. Production remains separate.
+The owner explicitly authorized implementing #49 and necessary dependencies on 2026-11-07, lifting its development hold. The grant is recorded in [issue comment 6706085004](https://github.com/juangcarmona/lighthouse-control-center/issues/49#issuecomment-6706085004). Existing PR #84 and its accepted ADR-0007/0009 are reused. Production remains separate.
 
 The existing proposal is reconciled with the #98 maintenance tree before implementation. The two generated merge conflicts were resolved using current delivery ownership/guide bytes, followed by the official CLI upgrade: its preview reported only adoptable/unchanged paths, then regenerated the profile-aware guide and recorded the already byte-identical published .NET guidance. No provider files or shared skills were hand-edited. The final branch must incorporate the actual #98 merge before publication; #98 is still under its independent final gate at this checkpoint.
 

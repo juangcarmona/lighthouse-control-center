@@ -8,7 +8,7 @@
       "path": "openspec/changes/issue-57-proposal/design.md",
       "lines": "19",
       "title": "Owner-session loss does not cancel an in-flight local read",
-      "detail": "The design says to recheck the owner session before publishing and to kill children on cancellation, but the existing session lifecycle (`src/SoFa.Modules.Workspace/Identity/OwnerSessions.cs:154-177`) has no cancellation signal for local work when a session expires or is removed. `RequestAborted` alone does not fire when the owner logs out in another request. A Node/Git helper can therefore continue reading configured private paths after authorization is revoked, even if its response is ultimately discarded.",
+      "detail": "The design says to recheck the owner session before publishing and to kill children on cancellation, but the existing session lifecycle (`src/Lhcc.Modules.Workspace/Identity/OwnerSessions.cs:154-177`) has no cancellation signal for local work when a session expires or is removed. `RequestAborted` alone does not fire when the owner logs out in another request. A Node/Git helper can therefore continue reading configured private paths after authorization is revoked, even if its response is ultimately discarded.",
       "minimal_fix": "Link host-reader cancellation to session lifetime (add and cancel a session-scoped token on removal/expiry), and test logout/expiry during a blocked helper: the process tree must stop and no result may publish."
     },
     {
@@ -84,5 +84,5 @@
   "requestedEffort": "high",
   "reviewedAt": "2026-11-07T20:49:04.893Z",
   "sourceReadOnly": true,
-  "requestPath": "/tmp/sofa-review-57-plan-231460e617-673bb9b8/context.json"
+  "requestPath": "/tmp/lhcc-review-57-plan-231460e617-673bb9b8/context.json"
 }

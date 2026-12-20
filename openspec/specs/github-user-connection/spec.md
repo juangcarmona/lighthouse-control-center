@@ -12,20 +12,20 @@ Verify the connected GitHub acting account and its effective repository permissi
 
 ### Requirement: Explicit actor-preserving connection
 
-An authenticated owner SHALL explicitly initiate GitHub user authorization independently of provider login. SoFa MUST verify the source user, bind the connection to the initiating owner session and display the verified account. Email matching, operator credentials and installation bot tokens MUST NOT substitute for user authority.
+An authenticated owner SHALL explicitly initiate GitHub user authorization independently of provider login. LHCC MUST verify the source user, bind the connection to the initiating owner session and display the verified account. Email matching, operator credentials and installation bot tokens MUST NOT substitute for user authority.
 
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:097bc0b8e03247590799169e30b51a946c463f327c240a9ba9d1e41d98ea63ac" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
 #### Scenario: Explicit connection
 
 - **WHEN** the owner initiates and completes separate GitHub authorization
-- **THEN** SoFa verifies the user through GitHub, associates the returned stable user ID with that session and displays its account login and source profile link
+- **THEN** LHCC verifies the user through GitHub, associates the returned stable user ID with that session and displays its account login and source profile link
 - **AND** the provider subject and GitHub account remain distinct facts
 
 #### Scenario: Callback belongs to another session
 
 - **WHEN** a GitHub callback is unsolicited, expired, replayed or belongs to a different initiating session
-- **THEN** SoFa rejects it and leaves the existing connection unchanged
+- **THEN** LHCC rejects it and leaves the existing connection unchanged
 
 #### Scenario: Provider login only
 
@@ -34,13 +34,13 @@ An authenticated owner SHALL explicitly initiate GitHub user authorization indep
 
 ### Requirement: Current repository authority
 
-SoFa SHALL check the actual connected user's permissions and application grants for the configured repository on the server. It MUST distinguish readable repository access from authority needed by a dependent operation and MUST NOT use cached observations as permission evidence.
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:097bc0b8e03247590799169e30b51a946c463f327c240a9ba9d1e41d98ea63ac" -->
+LHCC SHALL check the actual connected user's permissions and application grants for the configured repository on the server. It MUST distinguish readable repository access from authority needed by a dependent operation and MUST NOT use cached observations as permission evidence.
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
 #### Scenario: Designated repository is authorized
 
 - **WHEN** live source checks establish the connected user's access and the required application grants
-- **THEN** SoFa displays the verified actor and repository-specific available authority
+- **THEN** LHCC displays the verified actor and repository-specific available authority
 - **AND** those checks do not approve any future command or bypass repository policy
 
 #### Scenario: Insufficient or unknown permission
@@ -53,12 +53,12 @@ SoFa SHALL check the actual connected user's permissions and application grants 
 
 Missing, expired, revoked or disconnected source authority SHALL block dependent operations. Source authority MUST be rechecked before each dependent operation; connection status displayed as current MUST be revalidated at least every five minutes. Link, reconnect and disconnect MUST NOT request repository work.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Source permission is lost
 
 - **WHEN** the source rejects a token or a current permission check detects removal of required permission
-- **THEN** SoFa disables the affected capability, discards invalid authority and explains whether reconnection or permission correction is required
+- **THEN** LHCC disables the affected capability, discards invalid authority and explains whether reconnection or permission correction is required
 
 #### Scenario: Reconnect or disconnect
 
@@ -70,4 +70,4 @@ Missing, expired, revoked or disconnected source authority SHALL block dependent
 
 - **WHEN** refreshing an expiring source credential or checking authority fails
 - **THEN** dependent operations remain blocked until authority is re-established
-- **AND** SoFa does not silently switch to a bot or operator credential
+- **AND** LHCC does not silently switch to a bot or operator credential

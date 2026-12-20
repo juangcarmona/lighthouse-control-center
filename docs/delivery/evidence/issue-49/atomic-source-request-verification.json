@@ -13,7 +13,7 @@
     "logSha256": "1127d8f67d94dc74eb8a25e03ff04d3d0f71a114a493bdf17d44908efc5e07ef"
   },
   "green": {
-    "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj -c Release --no-restore",
+    "command": "dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj -c Release --no-restore",
     "exitCode": 0,
     "webTests": 70,
     "logSha256": "4794f09b4e13d255e8fd5f072d17d8eb963ae53d5da32133a518366e7252e409"

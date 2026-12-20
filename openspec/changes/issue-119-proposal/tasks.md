@@ -10,7 +10,7 @@ The grants and authority intersections below implement the existing operator and
 
 <!-- pdac:cite id="ACT-OPERATOR" digest="sha256:3c7098ab0c9185df4aa56b88f3837b6aedf1f56362bb3a718e90260c531f47dd" -->
 <!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 ## 1. Protected pickup and dependency reconciliation
 
@@ -21,7 +21,7 @@ The grants and authority intersections below implement the existing operator and
 ## 2. Configuration and admission slice
 
 - [ ] 2.1 Add credential-free legacy and A/B/C configuration fixtures; verify the existing exact owner retains the configured repositories and previously supported actions, while C and matching-email identities are denied (AC2).
-- [ ] 2.2 Compile optional `SoFa:Access` configuration into immutable exact identities, project mappings and qualified provider/resource references; verify duplicate/invalid/ambiguous/wildcard/unknown grants and explicit-empty mode fail closed without legacy fallback (AC1, AC2).
+- [ ] 2.2 Compile optional `Lhcc:Access` configuration into immutable exact identities, project mappings and qualified provider/resource references; verify duplicate/invalid/ambiguous/wildcard/unknown grants and explicit-empty mode fail closed without legacy fallback (AC1, AC2).
 - [ ] 2.3 Implement independent read/operate/admin grants with named actions and required matching read grants; verify truth-table unit tests show no inheritance, cross-target expansion or implicit source authority (AC1, AC4).
 - [ ] 2.4 Bind sessions to admitted identity and active policy while retaining existing assurance, bounds, capacity, reference rotation and CSRF; verify admission/session/boundary suites for both A and B, including forged callbacks and cross-session callback denial (AC2, AC6).
 - [ ] 2.5 Document explicit versus legacy mode, selected issuer, synthetic grant examples and restart-required application of changes; verify examples against configuration tests and rehearse old-cookie rejection after scope/identity removal and restart (AC1, AC2, AC5).
@@ -54,7 +54,7 @@ Provider effect qualification remains outside this change; local grants cannot b
 - [ ] 5.4 Update operator/runbook documentation and relevant architecture views through their owning workflows; verify restart/removal, rollback, provider/source limitations and #58's separate production boundary match delivered behavior and links (AC1, AC6).
 - [ ] 5.5 Refresh affected ProductShape citations through the prepared/current provider payloads without editing accepted intent; verify `npm run product:citations` and strict specification validation pass on the candidate (AC6).
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 <!-- pdac:cite id="CON-DEPLOYMENT-INDEPENDENCE" digest="sha256:8e325bbc00521d12e730cb0d5faacbd737c749504b5bfe3888ce0d14e6c0b2c0" -->
 
 ## 6. Integration acceptance

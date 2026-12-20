@@ -4,8 +4,8 @@ pdac-scope: cited
 
 ## Boundary
 
-Preserve repository-owned execution and independent runtime. No SoFa service becomes a delivery prerequisite.
-<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:3e183bdd765a663d966e19e3c645ee91e36c8e30b14dacc9f4724c670fd21a2d" -->
+Preserve repository-owned execution and independent runtime. No LHCC service becomes a delivery prerequisite.
+<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
 
 ## Maintenance implementation
 

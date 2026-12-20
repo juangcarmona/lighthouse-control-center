@@ -5,10 +5,10 @@
   "registrations": [
     {
       "source": "operator-selected .runner registration",
-      "alias": "runner-sofa",
-      "repositoryUrl": "https://github.com/juangcarmona/sofa",
+      "alias": "runner-lhcc",
+      "repositoryUrl": "https://github.com/juangcarmona/lighthouse-control-center",
       "runnerId": 22,
-      "runnerName": "bastion-sofa-gh-aw",
+      "runnerName": "bastion-lhcc-gh-aw",
       "collectedAt": "2026-11-07T20:42:59.708023+00:00",
       "modifiedAt": "2026-10-26T07:33:39.509780+00:00",
       "processHealth": "unobserved",
@@ -29,9 +29,9 @@
     }
   ],
   "adoption": {
-    "repository": "juangcarmona/sofa",
+    "repository": "juangcarmona/lighthouse-control-center",
     "revision": "210acf27ee9911535094b12013759ad12cf5afe5",
-    "origin": "https://github.com/juangcarmona/sofa.git",
+    "origin": "https://github.com/juangcarmona/lighthouse-control-center.git",
     "cliDeclaration": "0.12.55",
     "cliLocked": "0.12.55",
     "sdlcManifest": {

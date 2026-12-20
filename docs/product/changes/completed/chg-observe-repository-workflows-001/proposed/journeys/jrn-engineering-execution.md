@@ -25,7 +25,7 @@ A requester enters through triage and may receive automated delivery under a sta
 
 Missing evidence, failed checks, stale leases, unavailable workers, changed dependencies, or a required human decision stop the journey with an explicit outcome.
 
-SoFa observes and verifies the journey across repositories. GitHub workflows and an independent runtime own execution; they continue when SoFa is unavailable.
+LHCC observes and verifies the journey across repositories. GitHub workflows and an independent runtime own execution; they continue when LHCC is unavailable.
 
 ## Completion Conditions
 

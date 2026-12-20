@@ -1,10 +1,10 @@
 [
   {
     "command": [
-      "/tmp/sofa-actionlint/actionlint",
+      "/tmp/lhcc-actionlint/actionlint",
       "-shellcheck=",
       "-config-file",
-      "/tmp/sofa-adoption-74/actionlint.yaml",
+      "/tmp/lhcc-adoption-74/actionlint.yaml",
       "-ignore",
       "unexpected key \"queue\" for \"concurrency\" section",
       ".github/workflows/lighthouse-sdlc-router.yml"
@@ -14,10 +14,10 @@
   },
   {
     "command": [
-      "/tmp/sofa-actionlint/actionlint",
+      "/tmp/lhcc-actionlint/actionlint",
       "-shellcheck=",
       "-config-file",
-      "/tmp/sofa-adoption-74/actionlint.yaml",
+      "/tmp/lhcc-adoption-74/actionlint.yaml",
       "-ignore",
       "unexpected key \"queue\" for \"concurrency\" section",
       "-ignore",

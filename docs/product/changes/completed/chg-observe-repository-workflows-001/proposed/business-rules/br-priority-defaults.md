@@ -9,7 +9,7 @@ uses-terms: [TERM-PROJECT, TERM-WORK-UNIT, TERM-SCHEDULING-DECISION]
 
 ## Rule
 
-SoFa MUST preserve source project and issue priorities. When a recommendation uses a default, it MUST mark the value as derived and MUST NOT write it back or change the repository scheduling policy. Recommendations cannot authorize work or bypass a human gate.
+LHCC MUST preserve source project and issue priorities. When a recommendation uses a default, it MUST mark the value as derived and MUST NOT write it back or change the repository scheduling policy. Recommendations cannot authorize work or bypass a human gate.
 
 ## Rationale
 
@@ -17,8 +17,8 @@ The owner supervises work across repositories without making that view a prerequ
 
 ## Examples
 
-An unavailable workflow is shown as unknown with its source link; no replacement execution starts in SoFa.
+An unavailable workflow is shown as unknown with its source link; no replacement execution starts in Lhcc.
 
 ## Exceptions
 
-None that makes SoFa an implicit execution authority.
+None that makes LHCC an implicit execution authority.

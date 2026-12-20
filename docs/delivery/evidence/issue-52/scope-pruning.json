@@ -73,7 +73,7 @@
     "requestedEffort": "high",
     "reviewedAt": "2026-11-07T19:54:14.367Z",
     "sourceReadOnly": true,
-    "requestPath": "/tmp/sofa-review-52-implementation-checkpoint-7d3869bed6-ce884864/context.json"
+    "requestPath": "/tmp/lhcc-review-52-implementation-checkpoint-7d3869bed6-ce884864/context.json"
   },
   "correction": "Prune cached repositories against each successful current account catalog, clear earlier-scope evidence and redraw before slower collection reads. Unread configured repositories are placeholders with incomplete coverage, never false empty backlogs.",
   "regression": {

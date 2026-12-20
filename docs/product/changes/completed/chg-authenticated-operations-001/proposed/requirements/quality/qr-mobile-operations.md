@@ -7,7 +7,7 @@ quality-attribute: usability
 applies-to: [UC-ACCESS-FACTORY, UC-OPERATE-ISSUE]
 uses-terms: [TERM-WORK-COMMAND, TERM-EXECUTION-RUN]
 verification:
-  - scenario: On a real phone connected through LAN or VPN, the owner signs in, opens a real issue, requests an eligible command, posts a comment and reads the source result in SoFa.
+  - scenario: On a real phone connected through LAN or VPN, the owner signs in, opens a real issue, requests an eligible command, posts a comment and reads the source result in Lhcc.
   - scenario: Keyboard-only interaction reaches issue context, action explanations, confirmation and outcomes with visible focus and no mutation on refresh.
   - scenario: Reconnecting after a command submission shows the existing request and any correlated execution rather than submitting the action again.
 ---

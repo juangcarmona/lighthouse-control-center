@@ -39,8 +39,8 @@ Operators must provision private persistence and preserve its key ring. Losing k
 ## References
 
 - [Requested access-continuity Product Change](../../product/changes/active/chg-access-continuity-001/change.md)
-- [Identity implementation](../../../src/SoFa.Modules.Workspace/Identity/)
-- [Separate GitHub authority](../../../src/SoFa.Modules.Workspace/Source/GitHubAuthorization.cs)
+- [Identity implementation](../../../src/Lhcc.Modules.Workspace/Identity/)
+- [Separate GitHub authority](../../../src/Lhcc.Modules.Workspace/Source/GitHubAuthorization.cs)
 - [Development identity operation](../../runbooks/development-identity.md)
 - [External identity boundary](0007-shared-identity-custody-and-recovery.md)
 - [Independent command journal](0008-source-correlated-issue-commands.md)

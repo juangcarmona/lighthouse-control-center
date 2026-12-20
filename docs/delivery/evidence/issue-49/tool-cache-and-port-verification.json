@@ -10,7 +10,7 @@
   "tooling": {
     "cliPackage": "@microsoft/aspire-cli-linux-x64@13.6.1",
     "verifiedHost": "linux/x64",
-    "publicPayloadCache": "ignored node_modules/.cache/sofa/aspire/<version>",
+    "publicPayloadCache": "ignored node_modules/.cache/lhcc/aspire/<version>",
     "privateRuntimeState": "user cache outside the checkout",
     "setupEnvironment": "PATH/HOME and fixed Aspire-only setup variables; no workspace/provider/source credentials"
   },

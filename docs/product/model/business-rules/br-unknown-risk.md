@@ -9,7 +9,7 @@ uses-terms: [TERM-WORK-UNIT, TERM-EXECUTION-RUN]
 
 ## Rule
 
-SoFa MUST show absent, stale, ambiguous or conflicting risk evidence as a limitation requiring attention. Execution eligibility and required risk gates belong to the repository workflow. SoFa MUST NOT infer approval, dispatch work or impose an unconfigured gate from its own risk assessment.
+LHCC MUST show absent, stale, ambiguous or conflicting risk evidence as a limitation requiring attention. Execution eligibility and required risk gates belong to the repository workflow. LHCC MUST NOT infer approval, dispatch work or impose an unconfigured gate from its own risk assessment.
 
 ## Rationale
 
@@ -17,8 +17,8 @@ The owner supervises work across repositories without making that view a prerequ
 
 ## Examples
 
-An unavailable workflow is shown as unknown with its source link; no replacement execution starts in SoFa.
+An unavailable workflow is shown as unknown with its source link; no replacement execution starts in Lhcc.
 
 ## Exceptions
 
-None that makes SoFa an implicit execution authority.
+None that makes LHCC an implicit execution authority.

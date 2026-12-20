@@ -17,7 +17,7 @@ The application serves the existing HTML/CSS/JavaScript presentation through a .
 | Established application direction | One workspace process and an isolated development provider in Aspire | [Deployment](../07-deployment-view/README.md), [ADR-0009](../09-architecture-decisions/0009-dotnet-and-aspire.md) |
 | Source attribution | Check effective user/app authority before reading or reusing source data | [Runtime interactions](../06-runtime-view/README.md) |
 
-<!-- pdac:cite id="FR-AUTHORIZED-ENTRY" digest="sha256:9d9205257c47d81d2f01866ea9d643bc5f169f4295cf37a600086a405eab8463" -->
+<!-- pdac:cite id="FR-AUTHORIZED-ENTRY" digest="sha256:90943b9c51f1f2d1e3c32824b78cfbf0fd02388c5a4a6a8f4aacbd4d17f2a961" -->
 
 ## Remaining extension strategy
 

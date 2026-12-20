@@ -8,25 +8,25 @@ description: Quality goals and concrete scenarios for evaluating them.
 
 Stop Lighthouse Control Center and run repository refinement: the workflow must publish its result. Refresh an inaccessible repository: the observer must report unavailable evidence. Inspect a run: preparation, execution, validation, publication and cleanup must be distinguishable. Change the issue during execution: publication must stop. A read refresh must never dispatch or cancel work.
 
-<!-- pdac:cite id="QR-EXECUTION-RECOVERY" digest="sha256:735fb5afb4c75ba744b7864c7ead1822b6e5ef1f1397460de6df582feaee38a6" -->
+<!-- pdac:cite id="QR-EXECUTION-RECOVERY" digest="sha256:2dce386885aaa78963fbabc5054b1967c985cda377ca2b4e6e30dff6a028d10d" -->
 
 See [ADR-0006](../09-architecture-decisions/0006-observe-repository-owned-workflows.md) for the accepted boundary and superseded design.
 
 ## Implemented development evidence and remaining gaps
 
-Owner admission, real middleware callbacks, deadlines, concurrent refresh, source-state isolation and CSRF have deterministic coverage. The host-only provider harness exercises the exact pinned Keycloak image through trusted HTTPS, development password login without OTP, wrong-password/wrong-owner denial, fresh password despite provider SSO, online refresh, revocation and provider outage. Full host CI also checks account UI accessibility using explicitly identified source fixtures. The [provider harness](../../../scripts/verify-identity-provider.mjs) and [tests](../../../tests/SoFa.Web.Tests/) are the evidence owners.
+Owner admission, real middleware callbacks, deadlines, concurrent refresh, source-state isolation and CSRF have deterministic coverage. The retired development Keycloak host harness no longer exists; real-provider behaviour is verified against the shared provider outside this repository. Full host CI also checks account UI accessibility using explicitly identified source fixtures. The [tests](../../../tests/Lhcc.Web.Tests/) are the evidence owner.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 Phone-width browser automation remains distinct from a physical device. Actual GitHub App user consent/repository permission and actual-phone reachability/login/link/logout are open delivery acceptance; neither synthetic source fixtures nor issuer discovery satisfy them.
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 ## Proposed delivery acceptance
 
 | Journey boundary | Evidence required |
 | --- | --- |
-| Authentication and source authority | Actual local Keycloak login through Aspire; denied owner, expired session, CSRF rejection; separately verified GitHub actor |
+| Authentication and source authority | Deterministic middleware tests with signed synthetic issuer responses; denied owner, expired session, CSRF rejection; separately verified GitHub actor |
 | Context | Real issue with paginated conversation, previous stage result, missing artifact and stale refresh shown honestly |
 | Command | Eligible Refine and Propose, changed-state denial, repeated click, lost response, restart, competing source reservation and exact run mapping |
 | Conversation | Ordinary comment on needs-info does not resume; explicit supported reply does; uncertain post creates at most one source comment |
@@ -42,7 +42,7 @@ The source tests cover ordinary/unlabelled issues, a second conversation page, h
 
 These deterministic fixtures establish implementation behavior, not actual GitHub user consent or a physical-phone journey. Source reservation coverage and final acceptance remain open under #50 and #49.
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 ## Proposed provider and portability acceptance
 

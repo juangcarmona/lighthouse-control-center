@@ -135,7 +135,7 @@ Running 97 tests using 1 worker
       173 |   await expect(page.locator('#issue-title')).toHaveText('Issue #7');
       174 |   await expect(page.locator('#issue-comments > li')).toHaveCount(0);
       175 |   await expect(page.locator('#issue-body')).toBeEmpty();
-        at /srv/workspaces/juangcarmona/sofa/lcc-stack-integration/tests/browser/issue.spec.mjs:172:47
+        at tests/browser/issue.spec.mjs:172:47
 
     Error Context: test-results/browser/issue-a-changed-connection-74f78-the-earlier-account-context/error-context.md
 

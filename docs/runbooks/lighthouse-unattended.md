@@ -34,13 +34,13 @@ Historical qualification record
 
 The current public control contract selects CLI 0.12.61 / SDLC 0.22.0 and workflow release `d7ce30a91a9d6c195cc9b6a34e7a42a36737099d`. The [#48 prerequisite adoption](../delivery/evidence/issue-48/contract-adoption.md) preserves the exact #99 grant. Qualification sections below retain their original source/package evidence.
 
-This is the activation procedure for [#88](https://github.com/juangcarmona/sofa/issues/88). The owner-authorized, reviewed project policy enables unattended FF and delegated merge for the exact #99 override. Activation still requires current merged-source checks and App/provider/environment preflights; the complete native evidence chain must pass before #88 qualifies. The [repository workflow runbook](repository-workflows.md) governs supervised work.
+This is the activation procedure for [#88](https://github.com/juangcarmona/lighthouse-control-center/issues/88). The owner-authorized, reviewed project policy enables unattended FF and delegated merge for the exact #99 override. Activation still requires current merged-source checks and App/provider/environment preflights; the complete native evidence chain must pass before #88 qualifies. The [repository workflow runbook](repository-workflows.md) governs supervised work.
 
 ## Installed policy
 
 On 2026-11-07 the owner authorized autonomous delivery with `merge:true`, then completion of #88/#51/#52/#57 and necessary dependencies. The owner separately authorized lifting #49's `future` hold for development Keycloak and the GitHub user connection; production remains separate. These grants are recorded in the issues. They do not expand unattended agent write scope.
 
-The original read-only slice [#90](https://github.com/juangcarmona/sofa/issues/90) was delivered by the operator in [#97](https://github.com/juangcarmona/sofa/pull/97) after native execution blocked. Its native run remains blocked and does not qualify #88. The current exact native grant is [#99](https://github.com/juangcarmona/sofa/issues/99): source workflow attempts and triggering events. Its initial reviewed prerequisite is [#98](https://github.com/juangcarmona/sofa/pull/98). All broader delivery continues through the shared lifecycle.
+The original read-only slice [#90](https://github.com/juangcarmona/lighthouse-control-center/issues/90) was delivered by the operator in [#97](https://github.com/juangcarmona/lighthouse-control-center/pull/97) after native execution blocked. Its native run remains blocked and does not qualify #88. The current exact native grant is [#99](https://github.com/juangcarmona/lighthouse-control-center/issues/99): source workflow attempts and triggering events. Its initial reviewed prerequisite is [#98](https://github.com/juangcarmona/lighthouse-control-center/pull/98). All broader delivery continues through the shared lifecycle.
 
 | Boundary | Adopted setting |
 | --- | --- |
@@ -51,7 +51,7 @@ The original read-only slice [#90](https://github.com/juangcarmona/sofa/issues/9
 | Implementation | `build`: `openai/gpt-6.1-sol`, `medium` |
 | Independent review | `plan`: `openai/gpt-6-luna`, `high`; planning and candidate review run separately with read-only source |
 | Default acceptance | `.lighthouse/implement.json` retains `reviewRequired: true` and the existing supervised scope and commands |
-| Trusted verification | Complete defaults inventory stays frozen. Only issue #99 may extend `tests/observation.test.mjs`, `tests/browser/observation.spec.mjs` and `tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs` with admitted reasons and independent review; existing safety assertions remain required |
+| Trusted verification | Complete defaults inventory stays frozen. Only issue #99 may extend `tests/observation.test.mjs`, `tests/browser/observation.spec.mjs` and `tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs` with admitted reasons and independent review; existing safety assertions remain required |
 | Required GitHub CI | Existing `verify` check, integration ID 15368, including browser and full host .NET/Docker suites |
 | Recovery | Maintenance installed; maintenance, automatic recovery, CI repair and report publication require separate opt-ins |
 
@@ -59,7 +59,7 @@ Hotfix, authentication, .NET runtime, ProductShape, ArcShape, credentials, workf
 
 ## Current authorized delivery
 
-1. Verify the App preflight, distinct provider access, pinned environment, required checks and evidence protection below. The default-branch App preflight [42345617735](https://github.com/juangcarmona/sofa/actions/runs/42345617735) passed with repository-only scope and confirmed token revocation.
+1. Verify the App preflight, distinct provider access, pinned environment, required checks and evidence protection below. The default-branch App preflight [42345617735](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42345617735) passed with repository-only scope and confirmed token revocation.
 2. Review and merge this activation through the existing required `verify` check and independent review. Do not dispatch from an unmerged policy branch.
 3. Dispatch `lighthouse-sdlc-unattended.yml` exactly once from current `main` with `issue=99` and `route=ff`. Lost responses require reconciliation rather than blind redispatch.
 4. Require source-bound refinement, planning review, implementation, trusted container checks, candidate review, App-created verification ref and full native `verify` before delegated integration. Retain the actual PR/head, merge and post-merge verification and review evidence. No required forge approval may be bypassed.
@@ -100,10 +100,10 @@ The owner replaced the staged first-delivery/merge sequence below with the origi
 3. After approval and all preflights, dispatch exactly once from the current default branch:
 
    ```sh
-   gh workflow run lighthouse-sdlc-unattended.yml --repo juangcarmona/lighthouse-control-center --ref main -f issue="$SOFA_FF_ISSUE" -f route=ff
+   gh workflow run lighthouse-sdlc-unattended.yml --repo juangcarmona/lighthouse-control-center --ref main -f issue="$LHCC_FF_ISSUE" -f route=ff
    ```
 
-   Set `SOFA_FF_ISSUE` to the separately approved issue number. Do not rerun an uncertain attempt: inspect its effects and receipt first.
+   Set `LHCC_FF_ISSUE` to the separately approved issue number. Do not rerun an uncertain attempt: inspect its effects and receipt first.
 4. Require the complete chain: issue intent → authenticated request/run/attempt → provider-generated plan and independent planning review → bounded candidate → unchanged verification inputs and host checks → distinct candidate review → PR/head/base → immutable App verification ref and native push CI → existing required `verify`. The container check excludes the two Docker engine tests; the full hosted `verify` includes them and cannot be waived. `merge: false` leaves the PR for the owner; a successful workflow is not merge or deployment evidence.
 5. Exercise a safe negative control in local contract tests or a separately authorized qualification: disabled policy, unavailable reviewer or out-of-scope candidate must stop with a concrete blocker. Do not revoke credentials, alter protections or create synthetic remote work merely to test this.
 6. Restore `enabled: false` and remove the exact per-issue override through a reviewed change after qualification. Record the real run, reviews, CI, PR and owner decision. Keep #88 open for its remaining native qualification criteria.
@@ -120,11 +120,11 @@ After #49 moved the supported observation adapter to .NET, the exact #99 grant i
 
 Lighthouse [PR #558](https://github.com/juangcarmona/lighthouse/pull/558), pinned at `860624fcca7eeb676a8d1945088452a6d321061d`, gives each admitted verification command its existing ten-minute deadline independently. Setup and dependency installation no longer consume the following checks’ window. The outer workflow timeout, resource limits, cancellation, fail-stop behavior and exact issue #99 scope remain unchanged. The same source also includes bounded asynchronous engine admission; the private operator may configure its documented wait without increasing concurrent capacity. Do not run manual model reviews or diagnostic engine work during a native qualification run.
 
-A credential-free operator replay of the exact candidate tree from native run [42411980410](https://github.com/juangcarmona/sofa/actions/runs/42411980410) passed all three admitted commands and cleaned its resources with this verifier. That diagnostic result is separate from the still-required native PR, CI, review, integration and postmerge evidence. Prior failures remain retained.
+A credential-free operator replay of the exact candidate tree from native run [42411980410](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42411980410) passed all three admitted commands and cleaned its resources with this verifier. That diagnostic result is separate from the still-required native PR, CI, review, integration and postmerge evidence. Prior failures remain retained.
 
 ## Original route deadline and bounded retry
 
-Native [run 42429047634](https://github.com/juangcarmona/sofa/actions/runs/42429047634) passed its first trusted checks, then exhausted 3,600 seconds during its single candidate correction for fractional-number precision. It published no PR and remains failed. Its managed correction observations do not replace final host verification or independent acceptance.
+Native [run 42429047634](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42429047634) passed its first trusted checks, then exhausted 3,600 seconds during its single candidate correction for fractional-number precision. It published no PR and remains failed. Its managed correction observations do not replace final host verification or independent acceptance.
 
 The reviewed source of [Lighthouse #569](https://github.com/juangcarmona/lighthouse/pull/569), `ee3f2e591b8ad78db87bc28e6242f1d0f0b7b34c`, shares one original deadline across provider work, CI/mergeability waiting and final authority checks. Source post-merge [verification](https://github.com/juangcarmona/lighthouse/actions/runs/42436609043) and [package checks](https://github.com/juangcarmona/lighthouse/actions/runs/42436608982) passed. The workflow source manifest is SDLC 0.21.11; installed public CLI/SDLC were 0.12.55/0.21.6 at that checkpoint.
 
@@ -132,7 +132,7 @@ The project route window is 6,600 seconds (110 minutes), leaving fifteen minutes
 
 ## Opaque source-link checked-tree correction
 
-Native [run 42440808113](https://github.com/juangcarmona/sofa/actions/runs/42440808113) passed planning, three trusted commands and independent candidate review, then created draft [PR #109](https://github.com/juangcarmona/sofa/pull/109). Publication stopped because its tested tree omitted 33 authenticated source links preserved by the GitHub overlay. The attempt remains failed; neither its draft nor its earlier passing commands establish native qualification.
+Native [run 42440808113](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42440808113) passed planning, three trusted commands and independent candidate review, then created draft [PR #109](https://github.com/juangcarmona/lighthouse-control-center/pull/109). Publication stopped because its tested tree omitted 33 authenticated source links preserved by the GitHub overlay. The attempt remains failed; neither its draft nor its earlier passing commands establish native qualification.
 
 Merged [Lighthouse #572](https://github.com/juangcarmona/lighthouse/pull/572), `59ded863109b045e399931dbad61e6cfdb698107`, binds opaque path/mode/blob identity into the checked tree through a separate index, without materializing source links or reading their target contents. Its evidence reader reconstructs that metadata from the admitted commit. The publisher still requires exact tree equality. Source post-merge [verification](https://github.com/juangcarmona/lighthouse/actions/runs/42446337107) and [package checks](https://github.com/juangcarmona/lighthouse/actions/runs/42446337068) passed.
 

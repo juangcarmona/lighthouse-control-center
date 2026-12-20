@@ -12,7 +12,7 @@ Keep isolated password-based development identity and external multi-factor iden
 
 ### Requirement: Isolated development composition
 
-The development startup SHALL compose SoFa and a dedicated version-pinned identity provider with non-secret test realm/client configuration. It MUST NOT start production identity connectivity, the retired supervisor or an execution database.
+The development startup SHALL compose LHCC and a dedicated version-pinned identity provider with non-secret test realm/client configuration. It MUST NOT start production identity connectivity, the retired supervisor or an execution database.
 <!-- pdac:cite id="UC-ACCESS-FACTORY" digest="sha256:a1636b3cd8f0bce9d58c51beca3b349491e8e1f50de2cd10366f9effc9ce46a7" -->
 
 #### Scenario: Development startup
@@ -45,7 +45,7 @@ The application and selected issuer SHALL expose stable HTTPS addresses reachabl
 ### Requirement: External issuer configuration
 
 The same application boundary SHALL accept an externally configured production issuer and client without provisioning that provider. Development accounts, clients, callbacks and credentials MUST remain separate; configuration validation MUST reject mixed environment settings.
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Alternate external issuer configuration
 
@@ -61,7 +61,7 @@ The same application boundary SHALL accept an externally configured production i
 ### Requirement: Shared identity guidance and runtime proof
 
 Delivery SHALL record the adopted Lighthouse package and matching identity guidance, and verify the implemented boundary against that contract. Documentation, package restoration and provider discovery MUST NOT substitute for actual sign-in and source-identity evidence.
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Delivery evidence review
 

@@ -15,4 +15,4 @@ The product MUST make each refresh and its per-repository outcomes, duration, an
 
 ## Measurement
 
-For a refresh covering the five selected repositories, each attempted repository has an attributable outcome and duration; each failed attempt has a useful reason. Inspect captured output and telemetry with a distinctive test credential and confirm that neither the credential nor authorization headers are present. This measures SoFa’s own operation, not repository delivery performance.
+For a refresh covering the five selected repositories, each attempted repository has an attributable outcome and duration; each failed attempt has a useful reason. Inspect captured output and telemetry with a distinctive test credential and confirm that neither the credential nor authorization headers are present. This measures LHCC’s own operation, not repository delivery performance.

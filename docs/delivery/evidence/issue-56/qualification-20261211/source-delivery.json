@@ -228,7 +228,7 @@
       "artifactsAvailability": "available",
       "artifacts": [
         {
-          "name": "sofa-web-evidence",
+          "name": "lhcc-web-evidence",
           "id": 14272284019,
           "expired": false,
           "compressedBytes": 11835263,

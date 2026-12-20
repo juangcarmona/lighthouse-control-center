@@ -15,12 +15,12 @@ Repository workflows need an execution engine without making the workflow respon
 
 ## Decision
 
-OpenCode uses the operator's Codex authentication in the independently operated execution environment. Provider credentials remain outside GitHub workflow inputs and the repository workspace. The original SoFa supervision arrangement was superseded by [ADR-0006](0006-observe-repository-owned-workflows.md).
+OpenCode uses the operator's Codex authentication in the independently operated execution environment. Provider credentials remain outside GitHub workflow inputs and the repository workspace. The original LHCC supervision arrangement was superseded by [ADR-0006](0006-observe-repository-owned-workflows.md).
 
 ## Alternatives considered
 
 - **Put a provider API key in the workflow:** moves provider authentication into the repository workflow.
-- **Make SoFa a model server:** duplicates provider routing and expands its responsibility.
+- **Make LHCC a model server:** duplicates provider routing and expands its responsibility.
 
 ## Consequences
 

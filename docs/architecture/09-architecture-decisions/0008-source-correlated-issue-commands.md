@@ -11,7 +11,7 @@ deciders: [Juan García Carmona]
 
 ## Context
 
-SoFa needs to relate a user's request to its GitHub result, including when a response is lost. Repository workflows remain responsible for execution.
+LHCC needs to relate a user's request to its GitHub result, including when a response is lost. Repository workflows remain responsible for execution.
 
 ## Decision
 

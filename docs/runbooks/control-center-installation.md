@@ -1,10 +1,10 @@
 # Independent source installation: current development baseline
 
-This procedure installs Lighthouse Control Center with a new operator's configuration. Existing `SoFa` configuration keys and .NET assembly names remain in use. Production packaging and a clean-operator recovery rehearsal are tracked by [#120](https://github.com/juangcarmona/lighthouse-control-center/issues/120) and [#58](https://github.com/juangcarmona/lighthouse-control-center/issues/58). This document does not attest that those release gates passed.
+This procedure installs Lighthouse Control Center with a new operator's configuration. Existing `Lhcc` configuration keys and .NET assembly names remain in use. Production packaging and a clean-operator recovery rehearsal are tracked by [#120](https://github.com/juangcarmona/lighthouse-control-center/issues/120) and [#58](https://github.com/juangcarmona/lighthouse-control-center/issues/58). This document does not attest that those release gates passed.
 
 ## Prerequisites and source
 
-Use a non-root Linux x64 account with Node 22 or newer, .NET 10 SDK, Git, Docker, OpenSSL and the Chromium prerequisites. The application host needs Docker for the development Keycloak container; the web application and agent workloads receive no new Docker privilege from this procedure. The pinned Aspire CLI is supplied by `npm ci`. Repository workflows, runners and inference services are independently configured and do not need to run on this machine.
+Use a non-root Linux x64 account with Node 22 or newer, .NET 10 SDK, Git, Docker, OpenSSL and the Chromium prerequisites. Docker is needed only by the verification lanes; the web application and agent workloads receive no new Docker privilege from this procedure. The pinned Aspire CLI is supplied by `npm ci`. Repository workflows, runners and inference services are independently configured and do not need to run on this machine.
 
 The following commands reproduce the **historical development baseline**, not the current candidate or a supported production release, in a new directory:
 
@@ -20,9 +20,9 @@ That immutable revision provides the authenticated observer and development iden
 
 ## Configure and start
 
-Follow the canonical [development identity procedure](development-identity.md#prepare-private-development-configuration) to create a new private setup outside the checkout. Choose your own explicit HTTPS application and issuer origins. The setup generator requires its configured `sofa-dev` realm path and refuses an existing directory. It creates development credentials and certificates locally; no original operator account, ambient `gh` login, provider credentials or personal host is required.
+Follow the canonical [identity procedure](development-identity.md#prepare-private-configuration) to create a new private setup outside the checkout. Choose your own explicit HTTPS application and issuer origins and your own OpenID Connect client; no original operator account, ambient `gh` login, provider credentials or personal host is required.
 
-Set `SoFa.Repositories` in that private configuration to your permitted repositories rather than retaining the generator's sample list. Keep the exact configured owner subject. Trust the generated development CA only in the designated browser after checking its fingerprint; do not disable TLS verification or expand private file modes. Use the documented `SOFA_CONFIG_FILE` launch command. An unavailable GitHub source is an explicit application state until you connect an authorized source account.
+Set `Lhcc.Repositories` in that private configuration to your permitted repositories rather than retaining the generator's sample list. Keep the exact configured owner subject. Trust the generated development CA only in the designated browser after checking its fingerprint; do not disable TLS verification or expand private file modes. Use the documented `LHCC_CONFIG_FILE` launch command. An unavailable GitHub source is an explicit application state until you connect an authorized source account.
 
 Follow [Connect the real GitHub user](development-identity.md#connect-the-real-github-user) for the current read-observation App permission set, exact callback, private client configuration and browser consent. This baseline does not dispatch workflow actions. The later #48 controls and #57 administration-read inventory require their independently accepted capability and permission changes; do not pre-grant broader access as part of installation.
 
@@ -50,8 +50,7 @@ The version inventory below is reconciled to the reviewed default-branch baselin
 | Original proposal inspection | `d24953debaab37dfedf7745add1b47dae538a6d7` | Historical plan input, distinct from this inspection |
 | Assembled workspace | Owner reported #100 head `281bb63a0782b986603d9275fa1d38350404b00e`, including #112/#103/#105/#111 | Not an accepted artifact receipt. Juan, integration owner, must nominate the accepted #100/#48 executable; current code presence does not prove real-source acceptance |
 | Distributed release | No accepted artifact/checksum supplied | Unresolved/conditional. Juan, release owner, selects artifact plus digest if distributed, otherwise records not distributed; no binary install route is promised |
-| Aspire CLI / SDK / Hosting | **13.6.5**, [npm manifest](../../package.json) and [AppHost project](../../src/SoFa.AppHost/SoFa.AppHost.csproj) | Pinned inputs; earlier proposal's 13.6.1 is historical |
-| Development provider | Keycloak **26.8.1**, SHA256 `a78d6b79572168cb25886b80a8b5b8d4ed4390743e3eecb810538683e209dd6b`, [composition](../../src/SoFa.AppHost/WorkspaceComposition.cs) | Pinned development dependency; not external-provider acceptance |
+| Aspire CLI / SDK / Hosting | **13.6.5**, [npm manifest](../../package.json) and [AppHost project](../../src/Lhcc.AppHost/Lhcc.AppHost.csproj) | Pinned inputs; earlier proposal's 13.6.1 is historical |
 | Dependency graphs | [npm lockfile](../../package-lock.json) v3 and .NET `packages.lock.json` files; [launcher](../../scripts/start-workspace.mjs) uses locked restore | Pinned inputs. Developer records lockfile hashes with the selected revision |
 | Shared tooling | Lighthouse CLI **0.15.2**, SDLC **0.34.0**, UI **0.2.2**, OpenSpec **2.3.0**, ProductShape CLI **0.26.1**, direct ArcShape **0.1.6**, Playwright **1.64.1** | Pinned declarations in manifest/lock, not observed installed tools or a release tuple |
 | Linux/toolchain | Linux x64, Node >=22, .NET 10 target; exact distribution and patch versions not nominated here | Unresolved support baseline. Juan/release owner and operator select and record exact OS, Node/npm, SDK/runtime and Git versions |
@@ -75,20 +74,20 @@ The operator supplies their own origin, identity, repositories and optional runt
 
 | Input | Requirement and source |
 | --- | --- |
-| `SOFA_CONFIG_FILE` | Absolute private file outside checkout, owned/access-controlled by operator; [launcher](../../scripts/start-workspace.mjs). Record only a sanitized profile identifier, not contents |
-| `SoFa.Origin` | Exact HTTPS origin, no userinfo/query/fragment/path; operator-owned DNS and certificate trust |
-| `SoFa.Identity.Mode` | Explicit `Development` or `External`; no mixed active profile credentials. External provisions no identity resource |
-| `SoFa.Identity.External` | Independently managed Keycloak issuer, ClientId, ClientSecret and exact OwnerSubject; HTTPS issuer, accepted claims and assurance2/MFA. Development assurance1 is not an external-security waiver |
-| OIDC registration | Exact callback `<SoFa.Origin>/signin-oidc` (origin without trailing slash). Confirm any logout registration against accepted version; do not invent a route |
-| GitHub registration | Exact callback `<SoFa.Origin>/connections/github/callback`; independently managed App, selected-repository installation and separate browser user consent |
-| `SoFa.GitHub` | ClientId/ClientSecret both supplied or both absent. `AppId` is the intended positive numeric App ID for source controls, not an OIDC owner identifier |
-| `SoFa.Repositories` | Explicit one-to-ten distinct permitted `owner/repository` names; never retain sample repositories as authority. Optional `RepositoryBranches` names only configured repositories and supplies expected metadata, not permission |
-| `SoFa.Identity.SessionDirectory` / `SessionKeyDirectory` | Required separate absolute private data/key paths in current source, outside checkout/publish tree; see custody below |
-| `SoFa.Controls.JournalDirectory` / `KeyDirectory` | Both configured or both absent; four storage directories must be pairwise separate/non-overlapping. Missing/unsafe command storage blocks controls, not ordinary authorized reads |
-| Optional runtime | `SoFa.Runtime.Registrations`, `Checkouts`, `TrustedGroupIds` only when explicitly selected; follow [runtime inventory guidance](runtime-inventory.md). Absent telemetry/administration is unavailable, not healthy/zero, and does not block supported repository/mission reads |
+| `LHCC_CONFIG_FILE` | Absolute private file outside checkout, owned/access-controlled by operator; [launcher](../../scripts/start-workspace.mjs). Record only a sanitized profile identifier, not contents |
+| `Lhcc.Origin` | Exact HTTPS origin, no userinfo/query/fragment/path; operator-owned DNS and certificate trust |
+| `Lhcc.Identity.Mode` | Explicit `Development` or `External`; no mixed active profile credentials. External provisions no identity resource |
+| `Lhcc.Identity.External` | Independently managed Keycloak issuer, ClientId, ClientSecret and exact OwnerSubject; HTTPS issuer, accepted claims and assurance2/MFA. Development assurance1 is not an external-security waiver |
+| OIDC registration | Exact callback `<Lhcc.Origin>/signin-oidc` (origin without trailing slash). Confirm any logout registration against accepted version; do not invent a route |
+| GitHub registration | Exact callback `<Lhcc.Origin>/connections/github/callback`; independently managed App, selected-repository installation and separate browser user consent |
+| `Lhcc.GitHub` | ClientId/ClientSecret both supplied or both absent. `AppId` is the intended positive numeric App ID for source controls, not an OIDC owner identifier |
+| `Lhcc.Repositories` | Explicit one-to-ten distinct permitted `owner/repository` names; never retain sample repositories as authority. Optional `RepositoryBranches` names only configured repositories and supplies expected metadata, not permission |
+| `Lhcc.Identity.SessionDirectory` / `SessionKeyDirectory` | Required separate absolute private data/key paths in current source, outside checkout/publish tree; see custody below |
+| `Lhcc.Controls.JournalDirectory` / `KeyDirectory` | Both configured or both absent; four storage directories must be pairwise separate/non-overlapping. Missing/unsafe command storage blocks controls, not ordinary authorized reads |
+| Optional runtime | `Lhcc.Runtime.Registrations`, `Checkouts`, `TrustedGroupIds` only when explicitly selected; follow [runtime inventory guidance](runtime-inventory.md). Absent telemetry/administration is unavailable, not healthy/zero, and does not block supported repository/mission reads |
 | TLS and private material | Operator owns application/issuer reachability, exact redirects and certificate/key custody. No TLS bypass, broad file modes, private configuration dump or public backup |
 
-Validation comes from [WorkspaceOptions](../../src/SoFa.Modules.Workspace/WorkspaceOptions.cs), [RuntimeOptions](../../src/SoFa.Modules.Workspace/Runtime/RuntimeOptions.cs) and [composition](../../src/SoFa.AppHost/WorkspaceComposition.cs). R2 below must exercise both valid and negative configurations on the selected version; documentation is not a configuration-validation receipt.
+Validation comes from [WorkspaceOptions](../../src/Lhcc.Modules.Workspace/WorkspaceOptions.cs), [RuntimeOptions](../../src/Lhcc.Modules.Workspace/Runtime/RuntimeOptions.cs) and [composition](../../src/Lhcc.AppHost/WorkspaceComposition.cs). R2 below must exercise both valid and negative configurations on the selected version; documentation is not a configuration-validation receipt.
 
 ### Capability-specific GitHub grants
 
@@ -108,7 +107,7 @@ Complete the following custody worksheet for the accepted version. Each row addi
 | `Identity.SessionDirectory` | Private session/grant SQLite data, including any required WAL; separate from key and command directories | Restore stopped, together with its matching key pair; unsafe/corrupt storage blocks access. Never expose or inspect credential payloads in evidence |
 | `Identity.SessionKeyDirectory` | Private Data Protection ring; separate mode0700 directory. Session application name `LighthouseControlCenter.OwnerSessions.v1` | Preserve purposes and issuer/client/subject bindings; grant also binds GitHub client/App. Missing keys require fresh authentication/consent, not an authority bypass |
 | `Controls.JournalDirectory` | Private `intents.sqlite` plus required companion files; [command backup procedure](issue-controls.md#operation-and-recovery) requires stopping the writer and capturing the complete directory | Restore with matching key/marker directory while stopped; old preparations become uncertain and reconciliation-only |
-| `Controls.KeyDirectory` | Private keys and `.sofa-journal-v1` marker; application name `SoFa.IssueControls.v1`, purpose `SoFa.IssueControls.PreparedAndReceipt.v1` plus journal binding | Missing/wrong keys, marker or schema block actions; never delete/reset journal or regenerate bindings to clear an uncertain send |
+| `Controls.KeyDirectory` | Private keys and `.lhcc-journal-v1` marker; application name `Lhcc.IssueControls.v1`, purpose `Lhcc.IssueControls.PreparedAndReceipt.v1` plus journal binding | Missing/wrong keys, marker or schema block actions; never delete/reset journal or regenerate bindings to clear an uncertain send |
 | Version/binding metadata | Exact artifact/revision, lock hashes, schema/key-purpose compatibility and sanitized binding/profile references; protected original command/source correlation | Validate before enabling access. Stop on incompatible rollback, incomplete backup or uncertain custody; never overwrite newer journal state |
 
 Current setup uses non-root application ownership, separate mode0700 directories and private files; command SQLite/marker/key files require mode0600. Preserve ownership/modes and private parents. See [identity storage](development-identity.md#access-continuity-storage-and-migration) and [journal setup](issue-controls.md#private-journal-setup); do not merge directories or loosen permissions to fix a startup failure. Provider recovery is independent. Browser observation projections, pending OAuth transactions and action eligibility are not durable authority.

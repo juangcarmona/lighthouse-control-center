@@ -47,23 +47,23 @@
   },
   "inputHashes": [
     {
-      "path": "src/SoFa.Modules.Workspace/Source/IdeaCommands.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/IdeaCommands.cs",
       "sha256": "5e09a10f1552b0df82faa4e25e375df2e78c904d177c8a98a2224760e60b919a"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/IdeaDrafts.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/IdeaDrafts.cs",
       "sha256": "c88d90f4c32426e4774b7f6267ef1da10fda5d38548290f049f21ad6e26d8835"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/SourceControlAccess.cs",
       "sha256": "3c6d1365977518ffffa966b7a842907865049c22080c4bd8f6870a0dd5d91a83"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/ControlJournal.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/ControlJournal.cs",
       "sha256": "8038958830d4cc21626fe7473a8401ecec99c17104564625cb0e7a1e1dbb6e21"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "path": "src/Lhcc.Modules.Workspace/WorkspaceModule.cs",
       "sha256": "369242f84f451d1d5a3215068f6087fad8a1100a0cd36df5a10c217a775399f5"
     },
     {
@@ -79,7 +79,7 @@
       "sha256": "b439c3901a9920adf9938c9b3b7ca18b343a13bfc85713c6034f70a6ad1bca3d"
     },
     {
-      "path": "tests/SoFa.Web.Tests/IdeaCommandsTests.cs",
+      "path": "tests/Lhcc.Web.Tests/IdeaCommandsTests.cs",
       "sha256": "fdad8c01755ec59b26307a089fe1204b89428760bcd55d5b2a2862ff35c37898"
     },
     {
