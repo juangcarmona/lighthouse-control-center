@@ -49,7 +49,7 @@ Each measurement exposes purpose, unit, definition/version, execution window, so
 - D-hold: the current request authorizes this implementation assessment, not label changes, acceptance, publication approval or release. Historical proposal/feature-branch merges are not presumed accepted on main.
 
 Reads require current connected-user Actions-read authority and clear private values if that identity or authority changes.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
 ### Product and architecture impact
 

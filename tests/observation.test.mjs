@@ -89,7 +89,7 @@ test('raw source attempts remain exact through production parsing and serialized
 });
 
 test('default CLI stdout parsing preserves fractional evidence without a real GitHub credential', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'sofa-attempt-'));
+  const directory = await mkdtemp(join(tmpdir(), 'lhcc-attempt-'));
   try {
     const json = `{"workflow_runs":[${sourceRows.join(',')}]}`;
     await writeFile(join(directory, 'gh'), `#!${process.execPath}\nconst path = process.argv[3];\nif (process.argv[2] !== 'api' || !/^repos\\/owner\\/repo\\/(actions\\/runs\\?per_page=20|issues\\?state=open&per_page=100)$/.test(path)) process.exit(1);\nconsole.log(path.includes('/actions/runs') ? ${JSON.stringify(json)} : '[]');\n`, { mode: 0o700 });

@@ -6,7 +6,7 @@ pdac-scope: cited
 
 ## Context
 
-See proposal.md for motivation. The selected 1280×640 source shows a lighthouse on the left, coastal village, boats and a foreground sofa on the right. The maintainer supplied the Loira reference photograph during review. The installed UI package already supplies semantic tokens to the observation shell and authenticated workspace. Existing verification inputs are frozen.
+See proposal.md for motivation. The selected 1280×640 source shows a lighthouse on the left, coastal village, boats and a foreground lhcc on the right. The maintainer supplied the Loira reference photograph during review. The installed UI package already supplies semantic tokens to the observation shell and authenticated workspace. Existing verification inputs are frozen.
 
 ## Goals / Non-Goals
 
@@ -15,7 +15,7 @@ See proposal.md for motivation. The selected 1280×640 source shows a lighthouse
 **Non-Goals:** no automatic visual publication, namespace migration, authentication change, new theme engine, layout rewrite or modification of frozen tests/checks.
 
 Keyboard and narrow-layout rehearsal preserves QR-MOBILE-OPERATIONS; physical-phone authentication and source operations are not claimed by this preview.
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 ## Decisions
 

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
+const origin = `http://127.0.0.1:${process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'}`;
 const head = 'a'.repeat(40), merged = 'c'.repeat(40), old = 'b'.repeat(40);
 
 // Synthetic handling evidence only. No connected-user result or merge is claimed.

@@ -12,7 +12,7 @@ verification:
 
 ## Requirement
 
-SoFa MUST present source-backed signals for delivery, adoption of the harness and workflows, quality and resource consumption when their data is available. Each signal MUST have a decision purpose and drill-down to its inputs, formula or source assessment, scope, age, coverage and limitations. Trend comparisons MUST expose incompatible samples and changes in definition. A composite score, universal target or copied threshold MUST NOT be inferred from reference screenshots.
+LHCC MUST present source-backed signals for delivery, adoption of the harness and workflows, quality and resource consumption when their data is available. Each signal MUST have a decision purpose and drill-down to its inputs, formula or source assessment, scope, age, coverage and limitations. Trend comparisons MUST expose incompatible samples and changes in definition. A composite score, universal target or copied threshold MUST NOT be inferred from reference screenshots.
 
 ## Rationale
 

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
+const origin = `http://127.0.0.1:${process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'}`;
 async function fixture(page) {
   let labels = ['needs-info', 'waiting-review'], status = 200, scope = 'attention-owner';
   const methods = [];

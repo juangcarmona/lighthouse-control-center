@@ -9,7 +9,7 @@ uses-terms: [TERM-PROJECT, TERM-WORK-UNIT, TERM-SCHEDULING-DECISION]
 
 ## Rule
 
-When GitHub does not provide a project or issue priority, SoFa MUST apply the shared default priority policy for scheduling. It MUST preserve source priority when present, record whether the value was sourced or defaulted, and MUST NOT write a derived default back to GitHub.
+When GitHub does not provide a project or issue priority, LHCC MUST apply the shared default priority policy for scheduling. It MUST preserve source priority when present, record whether the value was sourced or defaulted, and MUST NOT write a derived default back to GitHub.
 
 ## Rationale
 

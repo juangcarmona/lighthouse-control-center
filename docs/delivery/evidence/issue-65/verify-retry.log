@@ -1,9 +1,9 @@
 
-> sofa@0.0.0 verify
+> lhcc@0.0.0 verify
 > npm run lint:docs && npm run test && npm run security:check && npm run product:validate && npm run product:integrity && npm run product:doctor && npm run architecture:check && npm run test:runtime && npm run test:browser
 
 
-> sofa@0.0.0 lint:docs
+> lhcc@0.0.0 lint:docs
 > markdownlint-cli2 "**/*.md"
 
 markdownlint-cli2 v0.24.0 (markdownlint v0.42.0)
@@ -11,7 +11,7 @@ Finding: **/*.md !**/node_modules/** !**/bin/** !**/obj/** !.agents/** !.claude/
 Linting: 203 files
 Summary: 0 issues in 0 files
 
-> sofa@0.0.0 test
+> lhcc@0.0.0 test
 > node --test
 
 TAP version 13
@@ -187,7 +187,7 @@ ok 27 - collection failure is generic, retriable and does not expose credentials
 # todo 0
 # duration_ms 2648.242411
 
-> sofa@0.0.0 security:check
+> lhcc@0.0.0 security:check
 > node src/tooling/security/check-secrets.mjs
 
 [90m1:11PM[0m [32mINF[0m [1m98 commits scanned.[0m
@@ -197,17 +197,17 @@ ok 27 - collection failure is generic, retriable and does not expose credentials
 [90m1:11PM[0m [32mINF[0m [1mno leaks found[0m
 Index and working-tree scans passed (including untracked and ignored environment/log files)
 
-> sofa@0.0.0 product:validate
+> lhcc@0.0.0 product:validate
 > prodshape validate
 
 0 error(s), 0 warning(s) across 52 artifact(s)
 
-> sofa@0.0.0 product:integrity
+> lhcc@0.0.0 product:integrity
 > prodshape integration update --check
 
 All managed integration files match the installation lock.
 
-> sofa@0.0.0 product:doctor
+> lhcc@0.0.0 product:doctor
 > prodshape doctor
 
 ok   configuration: .product/config.yaml valid (or defaults in effect)
@@ -220,28 +220,28 @@ ok   skill references: all skill references resolve
 ok   generated outputs: .product/generated absent (informational; run: prodshape graph)
 All checks passed.
 
-> sofa@0.0.0 architecture:check
+> lhcc@0.0.0 architecture:check
 > arcshape validate --links
 
-Valid arc42 documentation: 12 sections (/srv/workspaces/juangcarmona/sofa/lighthouse-65/docs/architecture)
+Valid arc42 documentation: 12 sections (docs/architecture)
 
-> sofa@0.0.0 test:runtime
+> lhcc@0.0.0 test:runtime
 > node scripts/verify-runtime.mjs
 
 Runtime test scope: all
   Determining projects to restore...
   All projects are up-to-date for restore.
-  SoFa.Runtime -> /srv/workspaces/juangcarmona/sofa/lighthouse-65/src/SoFa.Runtime/bin/Debug/net10.0/SoFa.Runtime.dll
-  SoFa.Runtime.Tests -> /srv/workspaces/juangcarmona/sofa/lighthouse-65/tests/SoFa.Runtime.Tests/bin/Debug/net10.0/SoFa.Runtime.Tests.dll
-Test run for /srv/workspaces/juangcarmona/sofa/lighthouse-65/tests/SoFa.Runtime.Tests/bin/Debug/net10.0/SoFa.Runtime.Tests.dll (.NETCoreApp,Version=v10.0)
+  Lhcc.Runtime -> src/Lhcc.Runtime/bin/Debug/net10.0/Lhcc.Runtime.dll
+  Lhcc.Runtime.Tests -> tests/Lhcc.Runtime.Tests/bin/Debug/net10.0/Lhcc.Runtime.Tests.dll
+Test run for tests/Lhcc.Runtime.Tests/bin/Debug/net10.0/Lhcc.Runtime.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:    38, Skipped:     0, Total:    38, Duration: 6 s - SoFa.Runtime.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    38, Skipped:     0, Total:    38, Duration: 6 s - Lhcc.Runtime.Tests.dll (net10.0)
 
-> sofa@0.0.0 test:browser
+> lhcc@0.0.0 test:browser
 > playwright test
 
 [WebServer] (node:2153262) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.

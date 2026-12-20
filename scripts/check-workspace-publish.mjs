@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
 // Publishing outside the checkout prevents an ancestor node_modules directory from hiding missing runtime files.
-const directory = await mkdtemp(join(tmpdir(), 'sofa-published-workspace-'));
+const directory = await mkdtemp(join(tmpdir(), 'lhcc-published-workspace-'));
 try {
-  const publish = spawnSync('dotnet', ['publish', 'src/SoFa.Web/SoFa.Web.csproj', '-c', 'Release', '--no-build', '--no-restore', '--disable-build-servers', '-o', directory], { encoding: 'utf8' });
+  const publish = spawnSync('dotnet', ['publish', 'src/Lhcc.Web/Lhcc.Web.csproj', '-c', 'Release', '--no-build', '--no-restore', '--disable-build-servers', '-o', directory], { encoding: 'utf8' });
   if (publish.status !== 0) {
     process.stderr.write(publish.stdout ?? '');
     process.stderr.write(publish.stderr ?? '');

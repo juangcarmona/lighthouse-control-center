@@ -23,4 +23,4 @@ These tasks cover the next bounded read-only increment, not every task in histor
 - The source operator qualifies an actual connected-user delivery chain, including explicit decisions and exact post-integration evidence; controlled tests are not this acceptance.
 - The publisher runs independent candidate checks and source-bound review; required exact-head forge CI and authorized integration remain separate. Owner visual publication authority is not delegated here.
 - Broader full-chain proposal artifact inspection and any future typed later-stage action remain separately qualified, not implemented by a local fork. Archive only after the normal review process.
-<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:5a56ea8e0030730dfdf0d8fd51027c45c2e6ddd65393b6d7726c85c27e543074" -->
+<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:ecd572d06d93eef6c4cf8eea48af99f5ad600023ac118073c0a922fbd92c5b36" -->

@@ -1,6 +1,6 @@
 {
   "issue": 48,
-  "pullRequest": "https://github.com/juangcarmona/sofa/pull/112",
+  "pullRequest": "https://github.com/juangcarmona/lighthouse-control-center/pull/112",
   "approvedHead": "9ef04de748b49f606bb923bb1ccbbb007aeeadd0",
   "decision": "approved",
   "adr": "ADR-0008",

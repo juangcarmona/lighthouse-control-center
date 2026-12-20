@@ -9,7 +9,7 @@
     "authority_and_isolation": "Pass: gates reads on configured repository and effective user authority; isolates issue cache and removes prior data on authority/account loss while retaining stale data only for transient failures.",
     "evidence_and_presentation": "Pass: missing, expired, inaccessible, malformed, spoofed, unsupported, and incomplete evidence remains explicit; specifies safe Markdown and keyboard/phone accessibility.",
     "readiness_and_later_gates": "Pass: readiness and owner authorization are recorded; actual connected-user/source consent and final current-head CI remain later gates, not claimed complete. Existing #49 and separate production boundary are respected.",
-    "shared_lifecycle": "Pass: follows the adopted shared lifecycle, Done dimensions, and integration gate; does not introduce SoFa-specific lifecycle policy."
+    "shared_lifecycle": "Pass: follows the adopted shared lifecycle, Done dimensions, and integration gate; does not introduce Lhcc-specific lifecycle policy."
   },
   "kind": "plan",
   "issue": 50,
@@ -17,5 +17,5 @@
   "requestedEffort": "high",
   "reviewedAt": "2026-11-07T15:17:32.962Z",
   "sourceReadOnly": true,
-  "requestPath": "/tmp/sofa-review-50-plan-c9b2d6434d-a49a07b0/context.json"
+  "requestPath": "/tmp/lhcc-review-50-plan-c9b2d6434d-a49a07b0/context.json"
 }

@@ -84,7 +84,7 @@
     }
   ],
   "focusedVerification": {
-    "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --filter 'FullyQualifiedName~OwnerSessionsTests|FullyQualifiedName~WorkspaceOptionsTests' --verbosity minimal",
+    "command": "dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj --filter 'FullyQualifiedName~OwnerSessionsTests|FullyQualifiedName~WorkspaceOptionsTests' --verbosity minimal",
     "testedCommit": "8e15049c6a77d2007d7e6438a5abb1fcbd7ad262",
     "exitCode": 0,
     "result": "25 passed; 0 skipped",
@@ -127,7 +127,7 @@
     "runtimeFixture": {
       "description": "Local ephemeral PostgreSQL Docker fixture, dynamically bound to loopback and removed by the verifier.",
       "externalServices": "No external database, provider, credential, or authenticated GitHub call.",
-      "cleanup": "Verified after completion; no sofa-test-* containers remained."
+      "cleanup": "Verified after completion; no lhcc-test-* containers remained."
     },
     "logs": {
       "fullVerifyStdout": {

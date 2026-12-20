@@ -5,7 +5,7 @@ title: Apply standard retention with project defaults
 status: draft
 derived-from: [BR-RETENTION-STANDARDS, UC-MAINTAIN-RUNTIME]
 uses-terms: [TERM-RETENTION-POLICY, TERM-DELIVERY-EVIDENCE]
-verification: [{scenario: "Given a project with no retention override, SoFa applies the shared default policy and exposes the effective policy."}, {scenario: "Given a project override outside accepted standards, SoFa rejects or reports the invalid policy rather than silently applying it."}]
+verification: [{scenario: "Given a project with no retention override, LHCC applies the shared default policy and exposes the effective policy."}, {scenario: "Given a project override outside accepted standards, LHCC rejects or reports the invalid policy rather than silently applying it."}]
 ---
 
 ## Requirement

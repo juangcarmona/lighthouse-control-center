@@ -4,7 +4,7 @@
 
 ## Existing implementation
 
-Reuse `GetFactoryPageHandler` for configured repository pages (25 raw records, at most ten explicit pages), `GetIssueContextHandler`/`GetIssueEvidenceHandler` for the same shared reader, and the existing source authorization/generation/stop guards. The current factory collector exposes partial pages and raw PR exclusions. Its report summaries are historical observations, not current-question eligibility. The accepted source boundary remains repository execution independent of SoFa.
+Reuse `GetFactoryPageHandler` for configured repository pages (25 raw records, at most ten explicit pages), `GetIssueContextHandler`/`GetIssueEvidenceHandler` for the same shared reader, and the existing source authorization/generation/stop guards. The current factory collector exposes partial pages and raw PR exclusions. Its report summaries are historical observations, not current-question eligibility. The accepted source boundary remains repository execution independent of Lhcc.
 
 Add the protected inbox HTML/static assets through the existing workspace module. Keep the query adapter read-only. Initial navigation can collect the first bounded page per configured repository; Load more and Refresh explicitly extend/restart that scope. Do not introduce a parallel collector service, cache authority, execution store or transition machine.
 
@@ -34,8 +34,8 @@ Cover new/repeated requests, two contexts on one issue, label-only unknown quest
 
 Run `npm run verify`, configured CI and independent review of all eleven Done dimensions. Use the existing real-identity host lane; actual connected-user inbox/current-question/continuation proof remains separate from browser fixtures. The owner deferred physical-phone rehearsal; do not request it again or claim it ran. A read-only code checkpoint can be previewed and reviewed while controls remain unavailable, but complete #51 acceptance needs #50/#48 dependencies and the real pending/resolved source trace. Rollback removes the new view/navigation and preserves repository execution, source records and existing issue controls.
 
-<!-- pdac:cite id="UC-RESOLVE-INTERVENTION" digest="sha256:03ccd559e108d41bf3e5c9a324370b0bbd9ef3a4d914d68305f7144769be32ef" -->
-<!-- pdac:cite id="FR-INTERVENTION-INBOX" digest="sha256:b60e605685fc15157ca76a876d7ee88f154b664b4cec0ec5add860c2cdb161f8" -->
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
-<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:5d2f308b670bdf6e577d2205ebc246ec56505253d81d6a5a5efe0b92b55d735e" -->
+<!-- pdac:cite id="UC-RESOLVE-INTERVENTION" digest="sha256:9ff0f76b061e1a3c8ca248b360bbf2a8d50398644c8a5c9ed7bfc8847acfec1c" -->
+<!-- pdac:cite id="FR-INTERVENTION-INBOX" digest="sha256:55ac1ddf76fc08814c75f2e2e996e599793905cbc1c5a259c26e5d35fe4cf93b" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
+<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:452e6b156c782c8592296c4cb0c7af90aed0700c902a1b1b1d47e57b2adb5922" -->
 <!-- pdac:cite id="BR-HUMAN-DECISION-BOUNDARIES" digest="sha256:e18b9a12d0dd80fe7a4f5ee7e7acc6a6329a6c07ec87cb6a59813f1eaea450f9" -->

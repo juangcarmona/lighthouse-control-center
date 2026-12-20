@@ -7,7 +7,7 @@
   "installedSdlc": "0.21.6",
   "policyChanges": false,
   "nativeQualificationComplete": false,
-  "priorNativeRun": "https://github.com/juangcarmona/sofa/actions/runs/42411980410",
+  "priorNativeRun": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42411980410",
   "operatorReplay": {
     "kind": "operator-provider-replay-not-native-delivery",
     "candidateTree": "b572a214d87e4cf7886bdc0fa27ec0d5023243f8",

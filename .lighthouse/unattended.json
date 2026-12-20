@@ -12,8 +12,8 @@
     "tests/observation.test.mjs",
     "tests/browser/observation.spec.mjs",
     "README.md",
-    "src/SoFa.Modules.Workspace/Source/GitHubObservations.cs",
-    "tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs",
+    "src/Lhcc.Modules.Workspace/Source/GitHubObservations.cs",
+    "tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs",
     "assets/",
     "docs/runbooks/",
     "docs/roadmap/"

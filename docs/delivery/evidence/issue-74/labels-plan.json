@@ -22,7 +22,7 @@
   },
   "repository": {
     "provider": "github",
-    "repo": "juangcarmona/sofa"
+    "repo": "juangcarmona/lighthouse-control-center"
   },
   "declaration": {
     "schemaVersion": 1,
@@ -1301,5 +1301,5 @@
     "required": true,
     "planHash": "820d2585b738c1d3a58af87d4d7e87710e7c077fb53f027240fc6e27d71ca762"
   },
-  "nextAction": "lighthouse capabilities apply --plan-file /tmp/sofa-adoption-74/labels-plan.json --authorize <plan-hash>"
+  "nextAction": "lighthouse capabilities apply --plan-file /tmp/lhcc-adoption-74/labels-plan.json --authorize <plan-hash>"
 }

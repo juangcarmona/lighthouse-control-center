@@ -24,9 +24,9 @@ Repository identity is configured; unavailable source access is explicit.
 
 ## Main Flow
 
-1. SoFa reads repository priorities, dependencies and queue evidence.
-2. SoFa presents candidates and limitations without dispatching work.
-3. Juan may request an action through the repository entrypoint directly or a separately authenticated SoFa control.
+1. LHCC reads repository priorities, dependencies and queue evidence.
+2. LHCC presents candidates and limitations without dispatching work.
+3. Juan may request an action through the repository entrypoint directly or a separately authenticated LHCC control.
 4. The repository workflow owns authorization and scheduling.
 
 ## Alternative Flows
@@ -39,4 +39,4 @@ An observation cannot authorize work or claim success without evidence.
 
 ## Postconditions
 
-The owner can inspect source-backed state without SoFa becoming an execution dependency.
+The owner can inspect source-backed state without LHCC becoming an execution dependency.

@@ -10,12 +10,12 @@
     "complete": false,
     "registrations": [
       {
-        "alias": "sofa-registration",
+        "alias": "lhcc-registration",
         "availability": "available",
         "collectedAt": "2026-11-08T00:09:10.889Z",
-        "repository": "juangcarmona/sofa",
+        "repository": "juangcarmona/lighthouse-control-center",
         "id": 22,
-        "name": "bastion-sofa-gh-aw",
+        "name": "bastion-lhcc-gh-aw",
         "modifiedAt": "2026-10-26T07:33:39.510Z"
       },
       {
@@ -30,7 +30,7 @@
     ],
     "adoptions": [
       {
-        "repository": "juangcarmona/sofa",
+        "repository": "juangcarmona/lighthouse-control-center",
         "availability": "available",
         "collectedAt": "2026-11-08T00:09:10.895Z",
         "revision": "bb3c2aef11951937a9203a6abc861ae9483791b2",
@@ -38,7 +38,7 @@
         "lockedCli": "0.12.55",
         "sdlcVersion": "0.21.6",
         "workflowRef": "860624fcca7eeb676a8d1945088452a6d321061d",
-        "sourceUrl": "https://github.com/juangcarmona/sofa/tree/bb3c2aef11951937a9203a6abc861ae9483791b2",
+        "sourceUrl": "https://github.com/juangcarmona/lighthouse-control-center/tree/bb3c2aef11951937a9203a6abc861ae9483791b2",
         "complete": true
       },
       {
@@ -59,7 +59,7 @@
     "kind": "operator-container-state-observation-not-runtime-health-feature",
     "before": [
       {
-        "name": "lighthouse-sofa-ghaw-runner",
+        "name": "lighthouse-lhcc-ghaw-runner",
         "running": true,
         "pid": 2946004,
         "startedAt": "2026-11-07T08:24:33.484084188Z"
@@ -73,7 +73,7 @@
     ],
     "after": [
       {
-        "name": "lighthouse-sofa-ghaw-runner",
+        "name": "lighthouse-lhcc-ghaw-runner",
         "running": true,
         "pid": 2946004,
         "startedAt": "2026-11-07T08:24:33.484084188Z"

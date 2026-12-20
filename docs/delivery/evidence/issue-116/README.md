@@ -4,11 +4,11 @@ Inspected 2026-11-08 UTC. This is preparation evidence, not product acceptance, 
 
 ## Source and tracking bindings
 
-- SoFa inspected default branch: `4c457c337640795a31492f7219cb0e497df9e232`.
+- LHCC inspected default branch: `4c457c337640795a31492f7219cb0e497df9e232`.
 - Lighthouse inspected default branch: `1e76be4b46e6e402e030fa22d3e233a154fe73bc`.
 - Platform revisions and source comparisons are in the [research](../../../roadmap/lighthouse-control-center-research.md); 48 immutable source references were checked for path existence against inspected objects/archives. Foundations README and tree were read at the exact remote revision after its complete tarball fetch timed out; no inaccessible archive is claimed inspected.
 - Live GitHub state/check fields were read directly because connector search omitted them. The dated assessment records exact active heads; all five active workspace PRs had successful listed checks and remained open. Required owner/source acceptance and the #50 correction limit were preserved.
-- Created [#116](https://github.com/juangcarmona/sofa/issues/116) and five missing increments #117–#121. Verified 16 native children: #47/#48/#50–#58 plus #117–#121. No request label, dispatch, merge, release or deployment was performed. Existing issue bodies/grants were preserved; only newly created bodies received dependency clarifications.
+- Created [#116](https://github.com/juangcarmona/lighthouse-control-center/issues/116) and five missing increments #117–#121. Verified 16 native children: #47/#48/#50–#58 plus #117–#121. No request label, dispatch, merge, release or deployment was performed. Existing issue bodies/grants were preserved; only newly created bodies received dependency clarifications.
 
 ## Validation
 

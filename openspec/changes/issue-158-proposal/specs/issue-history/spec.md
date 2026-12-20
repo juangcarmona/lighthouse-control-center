@@ -12,7 +12,7 @@ Explain one selected issue's available lifecycle and delivery evidence through c
 
 An authorized operator SHALL open one selected issue's history from its repository context. Each available run, result, PR, review, decision and integration fact SHALL retain its source identity, association, revision, link and source time separately from observation time; unavailable fields MUST remain explicit.
 
-<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:5a56ea8e0030730dfdf0d8fd51027c45c2e6ddd65393b6d7726c85c27e543074" -->
+<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:ecd572d06d93eef6c4cf8eea48af99f5ad600023ac118073c0a922fbd92c5b36" -->
 
 #### Scenario: Repository to selected issue
 
@@ -30,7 +30,7 @@ An authorized operator SHALL open one selected issue's history from its reposito
 
 History SHALL order events only by valid source event times within the displayed selected window. Undated evidence SHALL remain separate. Queue, running, human-wait and PR-wait intervals MUST require applicable versioned Lighthouse semantics and explicit source endpoints; otherwise they remain unknown gaps.
 
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Retained summary lacks event timestamps
 
@@ -48,7 +48,7 @@ History SHALL order events only by valid source event times within the displayed
 
 Repeated observations of the same exact source event SHALL not duplicate that event. Distinct attempts, source events and changed source observations SHALL retain their separate identity, outcomes and provenance. Unknown identity MUST NOT be guessed or silently merged.
 
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Repeat observation and retry
 
@@ -60,7 +60,7 @@ Repeated observations of the same exact source event SHALL not duplicate that ev
 
 Workflow execution SHALL remain distinct from validated stage results, review, merge and accepted delivery. Failed, skipped, blocked, missing and superseded evidence MUST remain inspectable; later success MUST NOT rewrite an earlier failure or gap.
 
-<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:5a56ea8e0030730dfdf0d8fd51027c45c2e6ddd65393b6d7726c85c27e543074" -->
+<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:ecd572d06d93eef6c4cf8eea48af99f5ad600023ac118073c0a922fbd92c5b36" -->
 
 #### Scenario: Successful workflow with blocked or absent result
 
@@ -81,7 +81,7 @@ Workflow execution SHALL remain distinct from validated stage results, review, m
 
 History SHALL expose unavailable/expired inputs, truncation, uncollected pages and retention limits independently of freshness. Missing history MUST NOT become zero duration, zero interventions, resolved waits or an autonomy rate.
 
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Expired output and missing event pages
 
@@ -93,7 +93,7 @@ History SHALL expose unavailable/expired inputs, truncation, uncollected pages a
 
 History SHALL show source-backed questions, intervention reasons and protected approvals separately. Ordinary comments, label removal and independent automated reviews MUST NOT establish a protected human decision or question resolution. Unavailable classification SHALL remain unknown.
 
-<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:5a56ea8e0030730dfdf0d8fd51027c45c2e6ddd65393b6d7726c85c27e543074" -->
+<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:ecd572d06d93eef6c4cf8eea48af99f5ad600023ac118073c0a922fbd92c5b36" -->
 
 #### Scenario: Intervention and protected approval have different meanings
 
@@ -110,7 +110,7 @@ History SHALL show source-backed questions, intervention reasons and protected a
 
 History SHALL collect read-only evidence for one configured repository and selected issue under current connected-user authority. Each read MUST disclose its bounds and partial coverage. Account replacement, scope denial or owner loss MUST stop affected collection and clear affected private projections.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Collection limits and cancellation
 
@@ -130,11 +130,11 @@ History SHALL collect read-only evidence for one configured repository and selec
 
 History across repository renames SHALL join only through source-confirmed immutable repository and issue identities. Original receipt repository strings MUST remain unchanged. Missing or conflicting stable identity MUST prevent cross-name joins.
 
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Historical repository name
 
-- **WHEN** source evidence confirms repository ID `1425429121` and the selected issue's identity across the retained `juangcarmona/sofa` name and current repository
+- **WHEN** source evidence confirms repository ID `1425429121` and the selected issue's identity across the retained `juangcarmona/lighthouse-control-center` name and current repository
 - **THEN** the verified association is inspectable while original receipt bindings remain unchanged
 - **AND** name similarity, redirects or matching issue numbers alone cannot join histories or authorize new source reads
 
@@ -142,7 +142,7 @@ History across repository renames SHALL join only through source-confirmed immut
 
 History SHALL render source text inertly with validated source links and usable keyboard focus in desktop and 390px light/dark layouts. Private or unsafe content MUST NOT enter published visual evidence.
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 #### Scenario: Long hostile source data and refresh
 

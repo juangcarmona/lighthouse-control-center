@@ -4,7 +4,7 @@
 
 The #48 candidate selects exact public CLI and SDLC versions in `package.json`; `.lighthouse/sdlc.json` and the installed router record their adopted contract and immutable source pin. The original issue-control adoption used CLI 0.12.61 / SDLC 0.22.0 at `d7ce30a91a9d6c195cc9b6a34e7a42a36737099d`; later adoption receipts belong in `docs/delivery/evidence/`. The source repository must adopt that contract before dispatch controls become eligible. Source policy and runtime own admission and execution; Lighthouse Control Center remains optional.
 
-Keep the existing development App, numeric `SoFa:GitHub:AppId`, owner identity and selected repository installation. Source controls require effective connected-user write permission together with App Issues/write and Actions/write; shared fact/provenance reads additionally need Contents/read, Pull requests/read and Variables/read. Metadata/read is retained. Administration/read is a separate runner-view concern. Never substitute the operator CLI, a PAT or an installation token for the acting user. Registration/install permission changes and GitHub user consent remain separate owner actions. A missing contract or grant remains visible and unavailable.
+Keep the existing development App, numeric `Lhcc:GitHub:AppId`, owner identity and selected repository installation. Source controls require effective connected-user write permission together with App Issues/write and Actions/write; shared fact/provenance reads additionally need Contents/read, Pull requests/read and Variables/read. Metadata/read is retained. Administration/read is a separate runner-view concern. Never substitute the operator CLI, a PAT or an installation token for the acting user. Registration/install permission changes and GitHub user consent remain separate owner actions. A missing contract or grant remains visible and unavailable.
 
 ## Private journal setup
 
@@ -12,10 +12,10 @@ Provision two distinct empty directories as the non-root application user, outsi
 
 ```json
 {
-  "SoFa": {
+  "LHCC": {
     "Controls": {
-      "JournalDirectory": "/private/operator-selected/sofa-control-state",
-      "KeyDirectory": "/private/operator-selected/sofa-control-keys"
+      "JournalDirectory": "/private/operator-selected/lhcc-control-state",
+      "KeyDirectory": "/private/operator-selected/lhcc-control-keys"
     }
   }
 }

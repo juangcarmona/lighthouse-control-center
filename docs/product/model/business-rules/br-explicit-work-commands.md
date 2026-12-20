@@ -16,9 +16,9 @@ uses-terms:
 
 ## Rule
 
-SoFa MUST distinguish issue state and lifecycle stage, requested command, source execution state, active work or reservation, and a wait for information, review or approval. It MUST preserve triage → refine → propose → implement → integrate → review; approvals are advancement conditions, not additional stages.
+LHCC MUST distinguish issue state and lifecycle stage, requested command, source execution state, active work or reservation, and a wait for information, review or approval. It MUST preserve triage → refine → propose → implement → integrate → review; approvals are advancement conditions, not additional stages.
 
-Command availability MUST follow the repository's current capabilities, permissions, evidence, reservations and shared Lighthouse rules. A recommendation, fixed stage sequence or isolated label MUST NOT establish authority. SoFa MUST recheck dependent state before a write and explain denial or uncertainty.
+Command availability MUST follow the repository's current capabilities, permissions, evidence, reservations and shared Lighthouse rules. A recommendation, fixed stage sequence or isolated label MUST NOT establish authority. LHCC MUST recheck dependent state before a write and explain denial or uncertainty.
 
 Submitting a command MUST NOT imply source admission, successful execution, an existing artifact or approval. Repeated submissions and uncertain results MUST be resolved without silently authorizing duplicate work. Ordinary comments MUST NOT implicitly request continuation; a reply that requests continuation MUST identify that effect before submission under the source's shared contract.
 
@@ -32,4 +32,4 @@ After valid refinement, Propose may be recommended. It still requires current so
 
 ## Exceptions
 
-None. Unsupported source semantics must be reported rather than approximated by a second SoFa workflow policy.
+None. Unsupported source semantics must be reported rather than approximated by a second LHCC workflow policy.

@@ -1,7 +1,7 @@
 # Product Change refinement memory
 
 **Change:** CHG-INITIAL  
-**Sitting:** Reconcile the proposed SoFa product with the maintainer's external roadmap  
+**Sitting:** Reconcile the proposed LHCC product with the maintainer's external roadmap  
 **Date:** 2026-10-22  
 **Status:** Draft refinement; nothing approved, applied, or archived.
 
@@ -14,9 +14,9 @@
 
 ## Evidence brought into this sitting
 
-- `/home/juan/Documents/SoFa-software-factory.md`: proposed SoFa vision, principles, bounded contexts, backlog, execution, scheduling, delivery, maintenance, runtime, security, and phased roadmap.
-- `/home/juan/Documents/lighthouse-sofa-execution.md`: proposed dependency order between Lighthouse and SoFa, milestones M0–M5, and the first recoverable engineering execution.
-- `/home/juan/Documents/lighthouse-engineering-foundation.md`: proposed Lighthouse boundary, standards, SDLC, evidence, and dogfooding roadmap.
+- The LHCC software-factory vision document: proposed LHCC vision, principles, bounded contexts, backlog, execution, scheduling, delivery, maintenance, runtime, security, and phased roadmap.
+- The Lighthouse and LHCC execution-order document: proposed dependency order between Lighthouse and LHCC, milestones M0–M5, and the first recoverable engineering execution.
+- The Lighthouse engineering-foundation document: proposed Lighthouse boundary, standards, SDLC, evidence, and dogfooding roadmap.
 
 These documents are maintainer-supplied product and roadmap evidence. They are not an accepted ProductShape baseline.
 
@@ -43,7 +43,7 @@ These documents are maintainer-supplied product and roadmap evidence. They are n
 
 - Workspace Management and Agent Runtime are separate logical components in the external roadmap, while the current change represents OpenCode and workspace references as actors/constraints inside Execution. This sitting parks them as internal capabilities rather than separate product contexts; future product treatment remains possible.
 - Evidence and Engineering Health are combined across Delivery and Runtime Operations in the current change. The external roadmap does not require a separate service or bounded context.
-- The external roadmap names ideas as an upstream input to the backlog. This sitting resolves that gap: SoFa may own ideas before promotion, but GitHub owns the promoted backlog and all subsequent flow.
+- The external roadmap names ideas as an upstream input to the backlog. This sitting resolves that gap: LHCC may own ideas before promotion, but GitHub owns the promoted backlog and all subsequent flow.
 
 ### Conscious exclusions
 
@@ -68,11 +68,11 @@ No further product question is queued for this sitting. Exact retention duration
 
 ### Idea intake ownership
 
-**Question:** Is SoFa expected to manage ideas before they become GitHub work, or is GitHub the only backlog input?
+**Question:** Is LHCC expected to manage ideas before they become GitHub work, or is GitHub the only backlog input?
 
 **Answer, verbatim:** “Ambas, pero no es tan completo, porque las ideas pueden (DEBEN) transformarse en issues y ya seguir el flujo habitual.”
 
-**Interpretation:** SoFa can capture and manage ideas before promotion. Promotion to or linkage with a GitHub issue is mandatory before normal backlog flow; GitHub remains authoritative after promotion.
+**Interpretation:** LHCC can capture and manage ideas before promotion. Promotion to or linkage with a GitHub issue is mandatory before normal backlog flow; GitHub remains authoritative after promotion.
 
 ### Project and runtime boundaries
 
@@ -112,7 +112,7 @@ No further product question is queued for this sitting. Exact retention duration
 
 **Answer, verbatim:** “3, porque producto y arquitectura están super ubicados y podemos establecer mecanismos de revisión, deteministas (code ownership) y semánticos, avisos, etcétera... Es decir, un trabajo que tenga impactos \"críticos\" podemos llevarlo aun human gate...”.
 
-**Interpretation:** SoFa does not impose a permanent human-only boundary for product, architecture, GitHub integration, or delivery. Those decisions may become autonomous when policy, deterministic checks, semantic review, code ownership, notifications, evidence, recovery, and emergency stop controls support them. Work classified as having critical impact must be routed to a human gate. The concrete critical-impact taxonomy remains a later refinement/configuration decision.
+**Interpretation:** LHCC does not impose a permanent human-only boundary for product, architecture, GitHub integration, or delivery. Those decisions may become autonomous when policy, deterministic checks, semantic review, code ownership, notifications, evidence, recovery, and emergency stop controls support them. Work classified as having critical impact must be routed to a human gate. The concrete critical-impact taxonomy remains a later refinement/configuration decision.
 
 ### Initial critical-impact taxonomy
 
@@ -132,15 +132,15 @@ No further product question is queued for this sitting. Exact retention duration
 
 ### Initial project scope
 
-**Question:** Should the first factory capability be restricted to SoFa, the five Attention repositories, or any project configured in SoFa?
+**Question:** Should the first factory capability be restricted to LHCC, the five Attention repositories, or any project configured in LHCC?
 
 **Answer, verbatim:** “3, creo que Attention no aporta nada y que podríamos quitarlo del producto...”.
 
-**Interpretation:** The factory is not limited to SoFa or to a fixed five-repository set. It may operate on any project configured in SoFa, subject to project policy, authorization, risk controls, and the applicable engineering baseline. The related suggestion to remove Repository Attention is resolved by the following scope decision.
+**Interpretation:** The factory is not limited to LHCC or to a fixed five-repository set. It may operate on any project configured in LHCC, subject to project policy, authorization, risk controls, and the applicable engineering baseline. The related suggestion to remove Repository Attention is resolved by the following scope decision.
 
 ### Repository Attention removal
 
-**Question:** Should Repository Attention remain in the SoFa product candidate, remain only as an internal diagnostic, or be removed from the product scope?
+**Question:** Should Repository Attention remain in the LHCC product candidate, remain only as an internal diagnostic, or be removed from the product scope?
 
 **Answer, verbatim:** “1”.
 
@@ -148,11 +148,11 @@ No further product question is queued for this sitting. Exact retention duration
 
 ### Minimum project configuration
 
-**Question:** What must be configured explicitly before SoFa can manage a project?
+**Question:** What must be configured explicitly before LHCC can manage a project?
 
 **Answer, verbatim:** “diría que 3”.
 
-**Interpretation:** Explicit configuration requires only repository identity and default branch. SoFa discovers additional project, engineering, workflow, policy, and delivery metadata from configured sources. Discovery results, gaps, and uncertainty must remain visible; unavailable metadata must not be silently treated as confirmed.
+**Interpretation:** Explicit configuration requires only repository identity and default branch. LHCC discovers additional project, engineering, workflow, policy, and delivery metadata from configured sources. Discovery results, gaps, and uncertainty must remain visible; unavailable metadata must not be silently treated as confirmed.
 
 ### Partial project discovery
 
@@ -160,11 +160,11 @@ No further product question is queued for this sitting. Exact retention duration
 
 **Answer, verbatim:** “1”.
 
-**Interpretation:** SoFa registers the project with the known repository and branch identity. It blocks only operations that depend on unavailable or conflicting metadata, records the reason, and keeps the known project evidence visible.
+**Interpretation:** LHCC registers the project with the known repository and branch identity. It blocks only operations that depend on unavailable or conflicting metadata, records the reason, and keeps the known project evidence visible.
 
 ### Incomplete baseline or risk policy
 
-**Question:** If the engineering baseline or risk policy is not discovered, should SoFa block all project activity, or only the operations that depend on that information?
+**Question:** If the engineering baseline or risk policy is not discovered, should LHCC block all project activity, or only the operations that depend on that information?
 
 **Answer, verbatim:** “1... Pero 3 no es mala tampoco, no descartemos”.
 
@@ -172,11 +172,11 @@ No further product question is queued for this sitting. Exact retention duration
 
 ### Missing priority defaults
 
-**Question:** If GitHub does not provide a project or issue priority, should SoFa block scheduling, use a local override, or apply a shared default?
+**Question:** If GitHub does not provide a project or issue priority, should LHCC block scheduling, use a local override, or apply a shared default?
 
 **Answer, verbatim:** “3”.
 
-**Interpretation:** SoFa applies a shared default priority for scheduling when GitHub has no priority. It preserves source priority when present, records whether the value was sourced or defaulted, and does not write the default back to GitHub.
+**Interpretation:** LHCC applies a shared default priority for scheduling when GitHub has no priority. It preserves source priority when present, records whether the value was sourced or defaulted, and does not write the default back to GitHub.
 
 ### Priority ordering
 
@@ -192,7 +192,7 @@ No further product question is queued for this sitting. Exact retention duration
 
 **Answer, verbatim:** “3”.
 
-**Interpretation:** SoFa derives live capacity from worker availability and active leases, applies a project-configurable capacity limit, and uses a shared default limit when no project override exists. Exact values remain configuration decisions.
+**Interpretation:** LHCC derives live capacity from worker availability and active leases, applies a project-configurable capacity limit, and uses a shared default limit when no project override exists. Exact values remain configuration decisions.
 
 ### Capacity unit and default
 
@@ -208,11 +208,11 @@ No further product question is queued for this sitting. Exact retention duration
 
 **Answer, verbatim:** “1”.
 
-**Interpretation:** SoFa continuously evaluates eligible work and may dispatch it automatically within accepted policies. It must support pause and revocation, and each automatic decision must remain observable and recoverable.
+**Interpretation:** LHCC continuously evaluates eligible work and may dispatch it automatically within accepted policies. It must support pause and revocation, and each automatic decision must remain observable and recoverable.
 
 ### Scheduler resume policy
 
-**Question:** After an automatic pause, should SoFa resume automatically or require Juan's decision?
+**Question:** After an automatic pause, should LHCC resume automatically or require Juan's decision?
 
 **Answer, verbatim:** “1”.
 
@@ -228,7 +228,7 @@ No further product question is queued for this sitting. Exact retention duration
 
 ### Risk classification
 
-**Question:** How should SoFa classify work-unit risk?
+**Question:** How should LHCC classify work-unit risk?
 
 **Answer, verbatim:** “1”.
 
@@ -240,7 +240,7 @@ No further product question is queued for this sitting. Exact retention duration
 
 **Answer, verbatim:** “1”.
 
-**Interpretation:** SoFa uses the higher risk classification and routes the work to a human gate. It preserves both assessments and the evidence of disagreement.
+**Interpretation:** LHCC uses the higher risk classification and routes the work to a human gate. It preserves both assessments and the evidence of disagreement.
 
 ### Execution recovery
 
@@ -248,7 +248,7 @@ No further product question is queued for this sitting. Exact retention duration
 
 **Answer, verbatim:** “1”.
 
-**Interpretation:** SoFa may retry or recover automatically from the latest valid checkpoint when policy, lease, fencing, and workspace evidence permit it. Any uncertainty stops recovery for a human decision.
+**Interpretation:** LHCC may retry or recover automatically from the latest valid checkpoint when policy, lease, fencing, and workspace evidence permit it. Any uncertainty stops recovery for a human decision.
 
 ### Recovery retry bounds
 
@@ -270,8 +270,8 @@ No further product question is queued for this sitting. Exact retention duration
 
 **Answer, verbatim:** “1”.
 
-**Interpretation:** Juan can always pause or revoke the scheduler. SoFa may also auto-pause or revoke dispatch when it detects critical security impact, loss of required runtime health, or lease/fencing anomalies. Each action must record its reason and affected scope.
+**Interpretation:** Juan can always pause or revoke the scheduler. LHCC may also auto-pause or revoke dispatch when it detects critical security impact, loss of required runtime health, or lease/fencing anomalies. Each action must record its reason and affected scope.
 
 ## Readiness conclusion for this sitting
 
-The external roadmap and the current draft are substantially aligned. The factory may operate on any project configured in SoFa, subject to project policy, authorization, risk controls, and the applicable engineering baseline. Idea intake is a pre-issue stage that must promote into GitHub before normal flow, Portfolio/Project Configuration is a product capability, Workspace Management and Agent Runtime remain internal capabilities, the first pilot verifies the integrated default-branch commit, pipelines, and artifacts without requiring production deployment, retention uses standards-bound project policies with a shared default, and unattended product, architecture, integration, and delivery decisions are a long-term target under explicit risk controls. Repository Attention is excluded from the product candidate. Initially, security, privileged operations, and destructive data actions require human gates; product and architecture changes do not automatically do so. No unresolved product-boundary questions remain for this sitting. The accepted planning defaults now guide the next configuration and implementation issues. Nothing is approved, applied, or archived.
+The external roadmap and the current draft are substantially aligned. The factory may operate on any project configured in LHCC, subject to project policy, authorization, risk controls, and the applicable engineering baseline. Idea intake is a pre-issue stage that must promote into GitHub before normal flow, Portfolio/Project Configuration is a product capability, Workspace Management and Agent Runtime remain internal capabilities, the first pilot verifies the integrated default-branch commit, pipelines, and artifacts without requiring production deployment, retention uses standards-bound project policies with a shared default, and unattended product, architecture, integration, and delivery decisions are a long-term target under explicit risk controls. Repository Attention is excluded from the product candidate. Initially, security, privileged operations, and destructive data actions require human gates; product and architecture changes do not automatically do so. No unresolved product-boundary questions remain for this sitting. The accepted planning defaults now guide the next configuration and implementation issues. Nothing is approved, applied, or archived.

@@ -6,7 +6,7 @@
     "issue48": "f8e3054092c45827e944c77e7829718934367baf",
     "issue52": "3870fea62b19d2325390fd3c7efc0d110dfbc5d8",
     "issue57": "74325167576113f0115b13c9ecdcb9b38b3ab0dc",
-    "defaultSourceContract": "https://github.com/juangcarmona/sofa/pull/115"
+    "defaultSourceContract": "https://github.com/juangcarmona/lighthouse-control-center/pull/115"
   },
   "fullVerify": {
     "command": "DOTNET_PROCESSOR_COUNT=4 npm run verify",

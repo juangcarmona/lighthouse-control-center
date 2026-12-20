@@ -29,7 +29,7 @@ The overview SHALL filter configured repositories to the caller's current read g
 
 On refresh failure, the overview SHALL retain the last view and observation times as stale only while the same identity, session, connection, and read scope remain valid. On authority loss it MUST clear affected records and derived counts.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 <!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
 #### Scenario: Failed refresh and initial failure

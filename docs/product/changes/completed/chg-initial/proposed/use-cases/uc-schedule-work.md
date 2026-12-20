@@ -24,10 +24,10 @@ The work unit is ready and its dependencies, risk profile, and execution policy 
 
 ## Main Flow
 
-1. SoFa filters blocked, leased, capacity-limited, and policy-ineligible work.
-2. SoFa orders eligible candidates using project and issue priority.
-3. SoFa dispatches within the accepted policy when authority is active, or records a recommendation when dispatch is not permitted.
-4. SoFa records the decision, pauses, or revokes dispatch when policy, Juan, or a fail-safe condition requires it.
+1. LHCC filters blocked, leased, capacity-limited, and policy-ineligible work.
+2. LHCC orders eligible candidates using project and issue priority.
+3. LHCC dispatches within the accepted policy when authority is active, or records a recommendation when dispatch is not permitted.
+4. LHCC records the decision, pauses, or revokes dispatch when policy, Juan, or a fail-safe condition requires it.
 
 ## Alternative Flows
 

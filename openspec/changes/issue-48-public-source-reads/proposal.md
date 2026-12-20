@@ -3,8 +3,8 @@
 
 Actual trusted development E2E reaches the linked user but receives source-read-commits-http-403 locally: SourceControlAccess rejects the read before GitHub is consulted because the App has no Contents grant. GitHub documents public-resource exceptions for Get a commit, Get repository content and List pull requests. The current synthetic refusal prevents ordinary comments despite independent issue-write authority.
 
-<!-- pdac:cite id="FR-ISSUE-CONVERSATION" digest="sha256:936e13fb5556657bf62b15f7b5fb8c943b1aaa00736100b5ba4bc6c51689e463" -->
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:097bc0b8e03247590799169e30b51a946c463f327c240a9ba9d1e41d98ea63ac" -->
+<!-- pdac:cite id="FR-ISSUE-CONVERSATION" digest="sha256:05c982cb8f3562b90ee02c80ac2685d989304e8e75382df7a01f9dac5bb59db4" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
 ## Bounded correction
 

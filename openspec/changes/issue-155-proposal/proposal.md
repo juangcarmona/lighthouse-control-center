@@ -14,7 +14,7 @@ Operators can inspect repository activity but cannot navigate from fleet health 
 - Add shared Health navigation with fleet, project and workflow-signal drill-down.
 - Explain exact source records, age, bounds and unsupported families; preserve denied and stale states.
 - Keep refresh read-only and omit scores and trends without comparable history.
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 ## Capabilities
 

@@ -9,7 +9,7 @@ Let operators inspect source-confirmed integration observations at their exact c
 ### Requirement: Exact integration observations
 
 The issue view SHALL distinguish PR-head evidence from confirmed integration and observations for the exact resulting commit.
-<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:5a56ea8e0030730dfdf0d8fd51027c45c2e6ddd65393b6d7726c85c27e543074" -->
+<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:ecd572d06d93eef6c4cf8eea48af99f5ad600023ac118073c0a922fbd92c5b36" -->
 
 #### Scenario: Squash result and advancing branch
 
@@ -41,7 +41,7 @@ The view SHALL preserve revision bindings and explicit evidence limits without i
 ### Requirement: Shared action boundary
 
 The issue view SHALL expose only actions supported by the adopted shared capability and receipt contract, preserving the six-stage lifecycle and existing supported controls.
-<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:f2639559cb8742b8f4642d3a5a3b5031b5b1bded58778bbc499067f44abd4ae5" -->
+<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:452e6b156c782c8592296c4cb0c7af90aed0700c902a1b1b1d47e57b2adb5922" -->
 
 #### Scenario: Later stages are not typed public actions
 

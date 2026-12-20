@@ -12,7 +12,7 @@ verification:
 
 ## Requirement
 
-SoFa MUST offer project detail and list/board views of source work, active executions, human waits, results, configuration and available health signals. A board MUST explain its grouping and keep issue state, lifecycle stage and human wait distinguishable. All cards MUST open the shared issue detail. The project view MUST show source collection limitations and MUST NOT change lifecycle or priority as a side effect of navigation.
+LHCC MUST offer project detail and list/board views of source work, active executions, human waits, results, configuration and available health signals. A board MUST explain its grouping and keep issue state, lifecycle stage and human wait distinguishable. All cards MUST open the shared issue detail. The project view MUST show source collection limitations and MUST NOT change lifecycle or priority as a side effect of navigation.
 
 ## Rationale
 

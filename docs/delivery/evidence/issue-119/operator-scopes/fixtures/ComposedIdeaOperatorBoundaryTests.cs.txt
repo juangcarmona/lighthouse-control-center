@@ -5,9 +5,9 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using System.Text.Encodings.Web;
-using JuanGCarmona.SoFa.Modules.Workspace;
-using JuanGCarmona.SoFa.Modules.Workspace.Identity;
-using JuanGCarmona.SoFa.Modules.Workspace.Source;
+using JuanGCarmona.Lhcc.Modules.Workspace;
+using JuanGCarmona.Lhcc.Modules.Workspace.Identity;
+using JuanGCarmona.Lhcc.Modules.Workspace.Source;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
@@ -21,7 +21,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace SoFa.Web.Tests;
+namespace Lhcc.Web.Tests;
 
 public sealed class ComposedIdeaOperatorBoundaryTests
 {
@@ -59,12 +59,12 @@ public sealed class ComposedIdeaOperatorBoundaryTests
         using var csrfJson = JsonDocument.Parse(await csrfResponse.Content.ReadAsStringAsync());
         var token = csrfJson.RootElement.GetProperty("token").GetString()!;
         var cookie = csrfResponse.Headers.GetValues("Set-Cookie")
-            .Single(value => value.StartsWith("__Host-SoFa.Csrf=", StringComparison.Ordinal)).Split(';', 2)[0];
+            .Single(value => value.StartsWith("__Host-Lhcc.Csrf=", StringComparison.Ordinal)).Split(';', 2)[0];
         using var save = new HttpRequestMessage(HttpMethod.Post, "/api/ideas")
         {
           Content = JsonContent(new { operation = "save", repository = "example/alpha", title = "Operator mutation", outcome = "Outcome", scope = "Scope" }),
         };
-        save.Headers.Add("X-SoFa-Csrf", token);
+        save.Headers.Add("X-Lhcc-Csrf", token);
         save.Headers.Add("Cookie", cookie);
         using var saved = await client.SendAsync(save);
         Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
@@ -138,13 +138,13 @@ public sealed class ComposedIdeaOperatorBoundaryTests
     using var csrfJson = JsonDocument.Parse(await csrfResponse.Content.ReadAsStringAsync());
     var token = csrfJson.RootElement.GetProperty("token").GetString()!;
     var antiforgeryCookie = csrfResponse.Headers.GetValues("Set-Cookie")
-        .Single(value => value.StartsWith("__Host-SoFa.Csrf=", StringComparison.Ordinal)).Split(';', 2)[0];
+        .Single(value => value.StartsWith("__Host-Lhcc.Csrf=", StringComparison.Ordinal)).Split(';', 2)[0];
 
     using var save = new HttpRequestMessage(HttpMethod.Post, "/api/ideas")
     {
       Content = JsonContent(new { operation = "save", repository = "example/alpha", title = "Owner draft", outcome = "Outcome", scope = "Scope" }),
     };
-    save.Headers.Add("X-SoFa-Csrf", token);
+    save.Headers.Add("X-Lhcc-Csrf", token);
     save.Headers.Add("Cookie", antiforgeryCookie);
     using var saved = await client.SendAsync(save);
     Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
@@ -168,28 +168,28 @@ public sealed class ComposedIdeaOperatorBoundaryTests
   {
     var values = new Dictionary<string, string?>
     {
-      ["SoFa:Origin"] = "https://workspace.invalid",
-      ["SoFa:Identity:Mode"] = "Development",
-      ["SoFa:Identity:SessionDirectory"] = root.Sessions,
-      ["SoFa:Identity:SessionKeyDirectory"] = root.SessionKeys,
-      ["SoFa:Identity:Development:Issuer"] = Issuer.AbsoluteUri,
-      ["SoFa:Identity:Development:ClientId"] = "sofa-development",
-      ["SoFa:Identity:Development:ClientSecret"] = "isolated-test-client-value",
-      ["SoFa:Identity:Development:OwnerSubject"] = ownerSubject,
-      ["SoFa:Repositories:0"] = "example/alpha",
-      ["SoFa:Controls:JournalDirectory"] = root.Journal,
-      ["SoFa:Controls:KeyDirectory"] = root.JournalKeys,
+      ["Lhcc:Origin"] = "https://workspace.invalid",
+      ["Lhcc:Identity:Mode"] = "Development",
+      ["Lhcc:Identity:SessionDirectory"] = root.Sessions,
+      ["Lhcc:Identity:SessionKeyDirectory"] = root.SessionKeys,
+      ["Lhcc:Identity:Development:Issuer"] = Issuer.AbsoluteUri,
+      ["Lhcc:Identity:Development:ClientId"] = "lhcc-development",
+      ["Lhcc:Identity:Development:ClientSecret"] = "isolated-test-client-value",
+      ["Lhcc:Identity:Development:OwnerSubject"] = ownerSubject,
+      ["Lhcc:Repositories:0"] = "example/alpha",
+      ["Lhcc:Controls:JournalDirectory"] = root.Journal,
+      ["Lhcc:Controls:KeyDirectory"] = root.JournalKeys,
     };
     if (explicitAccess)
     {
-      values["SoFa:Access:Projects:0:Id"] = "alpha";
-      values["SoFa:Access:Projects:0:Repository"] = "example/alpha";
+      values["Lhcc:Access:Projects:0:Id"] = "alpha";
+      values["Lhcc:Access:Projects:0:Repository"] = "example/alpha";
       foreach (var (index, subject) in new[] { (0, "operator-a"), (1, "operator-b") })
       {
-        values[$"SoFa:Access:Operators:{index}:Issuer"] = Issuer.AbsoluteUri;
-        values[$"SoFa:Access:Operators:{index}:Subject"] = subject;
-        values[$"SoFa:Access:Operators:{index}:Grants:0:Project"] = "alpha";
-        values[$"SoFa:Access:Operators:{index}:Grants:0:Permission"] = "read";
+        values[$"Lhcc:Access:Operators:{index}:Issuer"] = Issuer.AbsoluteUri;
+        values[$"Lhcc:Access:Operators:{index}:Subject"] = subject;
+        values[$"Lhcc:Access:Operators:{index}:Grants:0:Project"] = "alpha";
+        values[$"Lhcc:Access:Operators:{index}:Grants:0:Permission"] = "read";
       }
     }
     return values;

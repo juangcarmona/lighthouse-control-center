@@ -4,7 +4,7 @@
 
 ## Why
 
-The operations overview cannot explain an ordinary issue, a long conversation or a blocked proposal. The signed-in owner needs that context inside SoFa before deciding what to request.
+The operations overview cannot explain an ordinary issue, a long conversation or a blocked proposal. The signed-in owner needs that context inside LHCC before deciding what to request.
 
 ## What Changes
 
@@ -31,20 +31,20 @@ The existing .NET Workspace source adapter and browser assets gain an issue read
 
 The unchanged full product baseline reviewed for #49 remains authoritative. Direct dependencies and the expanded FR-ISSUE-CONTEXT graph identify the artifacts cited below. TERM-WORK-UNIT, TERM-WORK-COMMAND, TERM-EXECUTION-RUN and TERM-DELIVERY-EVIDENCE distinguish displayed facts; ACT-FACTORY-OWNER and BC-BACKLOG-TRIAGE provide context. Execution, scheduling and production identity neighbours are inspected and unchanged. No product-definition drift is proposed.
 
-Issue: <https://github.com/juangcarmona/sofa/issues/50>.
+Issue: <https://github.com/juangcarmona/lighthouse-control-center/issues/50>.
 
 ## Product grounding
 
 <!-- pdac:cite id="UC-OPERATE-ISSUE" digest="sha256:125cec42bb77d281e22920ae2b491eb2f43afe7dfd5f0a700fd289842af11d62" -->
 
-<!-- pdac:cite id="FR-ISSUE-CONTEXT" digest="sha256:131544b2398250b3ff601fca471bca8c9f9504876a670809cad21829baff4a73" -->
+<!-- pdac:cite id="FR-ISSUE-CONTEXT" digest="sha256:05e62d1262c9daf91927b0ef644a56b50f008072b42f55b371451e1bdb809bd7" -->
 
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
-<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:5d2f308b670bdf6e577d2205ebc246ec56505253d81d6a5a5efe0b92b55d735e" -->
+<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:452e6b156c782c8592296c4cb0c7af90aed0700c902a1b1b1d47e57b2adb5922" -->
 
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:097bc0b8e03247590799169e30b51a946c463f327c240a9ba9d1e41d98ea63ac" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->

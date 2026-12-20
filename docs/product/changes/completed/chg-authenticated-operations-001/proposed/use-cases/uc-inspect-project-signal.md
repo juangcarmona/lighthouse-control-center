@@ -24,9 +24,9 @@ The owner is authenticated. Configured source access and collection limitations 
 
 ## Main Flow
 
-1. SoFa shows available delivery, harness/workflow adoption, quality and resource signals alongside their availability and observation time.
+1. LHCC shows available delivery, harness/workflow adoption, quality and resource signals alongside their availability and observation time.
 2. The owner opens a signal to inspect its decision purpose, source records, calculation, time window, coverage and applicable limitations.
-3. For a trend or configuration deviation, SoFa identifies the comparison baseline and whether the samples are comparable.
+3. For a trend or configuration deviation, LHCC identifies the comparison baseline and whether the samples are comparable.
 4. The owner follows the source issue, run, check, configuration or artifact, or chooses to shape related work.
 
 ## Alternative Flows

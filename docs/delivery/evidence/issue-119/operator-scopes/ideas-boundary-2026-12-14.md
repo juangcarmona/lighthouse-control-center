@@ -4,7 +4,7 @@
 
 This dated receipt records the issue-119 guard against composing explicit project operators with the owner-scoped ideas journal. The tested source head is `940ed89b72a9cff91d572aa803a3b6b6e1537b33`. The guard is in `OwnerIdentity.Gate`: after session validation and the local-sign-out escape, explicit-access mode denies `/api/ideas` and `/workspace/ideas` (including descendants and case variants) before provider-session or route-handler resolution. It returns an empty 404. Legacy owner mode remains available. The final candidate retains the pre-existing `OperatorAccessTests.cs` byte-for-byte (`git blob cc4d1cd480f956acaf4111eb79ff43684a738f90`); the final source has all of its original assertions.
 
-The test surface also contains a private, reproducible composition fixture at [`fixtures/ComposedIdeaOperatorBoundaryTests.cs.txt`](fixtures/ComposedIdeaOperatorBoundaryTests.cs.txt). Its SHA-256, identical to the test file in both scratch compositions, is `6ed5de24f377b9d5c026a3359fbeb31f7006e50d370a3de0baded11ac9dbde1a`. It is evidence code, not a production feature or a compiled repository test. The durable guard regression remains `tests/SoFa.Web.Tests/IdeaOperatorBoundaryTests.cs` (`b30d9db5c0b6db500c7e27db0d057000bf3f4cd0`).
+The test surface also contains a private, reproducible composition fixture at [`fixtures/ComposedIdeaOperatorBoundaryTests.cs.txt`](fixtures/ComposedIdeaOperatorBoundaryTests.cs.txt). Its SHA-256, identical to the test file in both scratch compositions, is `6ed5de24f377b9d5c026a3359fbeb31f7006e50d370a3de0baded11ac9dbde1a`. It is evidence code, not a production feature or a compiled repository test. The durable guard regression remains `tests/Lhcc.Web.Tests/IdeaOperatorBoundaryTests.cs` (`b30d9db5c0b6db500c7e27db0d057000bf3f4cd0`).
 
 No push, GitHub update, provider call, real account admission, shared-runtime operation, or product-model approval occurred. The candidate proves local source behavior only. Real dual-account/app-user acceptance and hosted final-head CI remain pending.
 
@@ -43,18 +43,18 @@ receipt_repo="$(git rev-parse --show-toplevel)"
   # Install owned dependencies before normal hook-bearing merges.
   run_logged npm-ci npm ci
   run_logged baseline-merge git merge --no-ff 8eca4683bd6afa2837190e4b92a54a42ce85aa36 -m "chore: compose reviewed issue 55 candidate for isolation check"
-  mkdir -m 700 -p tests/SoFa.Web.Tests
-  cp "$receipt_repo/docs/delivery/evidence/issue-119/operator-scopes/fixtures/ComposedIdeaOperatorBoundaryTests.cs.txt" tests/SoFa.Web.Tests/ComposedIdeaOperatorBoundaryTests.cs
-  printf '6ed5de24f377b9d5c026a3359fbeb31f7006e50d370a3de0baded11ac9dbde1a  %s\n' tests/SoFa.Web.Tests/ComposedIdeaOperatorBoundaryTests.cs | sha256sum -c -
+  mkdir -m 700 -p tests/Lhcc.Web.Tests
+  cp "$receipt_repo/docs/delivery/evidence/issue-119/operator-scopes/fixtures/ComposedIdeaOperatorBoundaryTests.cs.txt" tests/Lhcc.Web.Tests/ComposedIdeaOperatorBoundaryTests.cs
+  printf '6ed5de24f377b9d5c026a3359fbeb31f7006e50d370a3de0baded11ac9dbde1a  %s\n' tests/Lhcc.Web.Tests/ComposedIdeaOperatorBoundaryTests.cs | sha256sum -c -
   test "$(git rev-parse HEAD^{tree})" = 29cddd9c5065dd22309c31fe1e4c4a45aa26abf2
 
   # Restore the locked solution, then run the filtered fixture with named inherited DB/runtime/port overrides removed for each child.
-  run_logged baseline-restore env -u SOFA_TEST_DATABASE -u SOFA_RUNTIME_TEST_SCOPE -u ASPNETCORE_URLS -u ASPNETCORE_HTTP_PORTS -u ASPNETCORE_HTTPS_PORTS -u DOTNET_HTTP_PORTS -u DOTNET_HTTPS_PORTS dotnet restore SoFa.slnx --locked-mode
-  run_logged baseline-test env -u SOFA_TEST_DATABASE -u SOFA_RUNTIME_TEST_SCOPE -u ASPNETCORE_URLS -u ASPNETCORE_HTTP_PORTS -u ASPNETCORE_HTTPS_PORTS -u DOTNET_HTTP_PORTS -u DOTNET_HTTPS_PORTS LCC_COMPOSED_IDEA_MODE=baseline dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter 'FullyQualifiedName~ComposedIdeaOperatorBoundaryTests'
+  run_logged baseline-restore env -u LHCC_TEST_DATABASE -u LHCC_RUNTIME_TEST_SCOPE -u ASPNETCORE_URLS -u ASPNETCORE_HTTP_PORTS -u ASPNETCORE_HTTPS_PORTS -u DOTNET_HTTP_PORTS -u DOTNET_HTTPS_PORTS dotnet restore LighthouseControlCenter.slnx --locked-mode
+  run_logged baseline-test env -u LHCC_TEST_DATABASE -u LHCC_RUNTIME_TEST_SCOPE -u ASPNETCORE_URLS -u ASPNETCORE_HTTP_PORTS -u ASPNETCORE_HTTPS_PORTS -u DOTNET_HTTP_PORTS -u DOTNET_HTTPS_PORTS LCC_COMPOSED_IDEA_MODE=baseline dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj --no-restore --filter 'FullyQualifiedName~ComposedIdeaOperatorBoundaryTests'
   run_logged guard-merge git merge --no-ff 6868944c14f830391e820e65d9db07d92a75f6a1 -m "chore: compose reviewed operator boundary guard"
   test "$(git rev-parse HEAD^{tree})" = ef75d44da3b185cd524e0312c45481f555bd88a9
-  run_logged guarded-restore env -u SOFA_TEST_DATABASE -u SOFA_RUNTIME_TEST_SCOPE -u ASPNETCORE_URLS -u ASPNETCORE_HTTP_PORTS -u ASPNETCORE_HTTPS_PORTS -u DOTNET_HTTP_PORTS -u DOTNET_HTTPS_PORTS dotnet restore SoFa.slnx --locked-mode
-  run_logged guarded-test env -u SOFA_TEST_DATABASE -u SOFA_RUNTIME_TEST_SCOPE -u ASPNETCORE_URLS -u ASPNETCORE_HTTP_PORTS -u ASPNETCORE_HTTPS_PORTS -u DOTNET_HTTP_PORTS -u DOTNET_HTTPS_PORTS LCC_COMPOSED_IDEA_MODE=guarded dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter 'FullyQualifiedName~ComposedIdeaOperatorBoundaryTests'
+  run_logged guarded-restore env -u LHCC_TEST_DATABASE -u LHCC_RUNTIME_TEST_SCOPE -u ASPNETCORE_URLS -u ASPNETCORE_HTTP_PORTS -u ASPNETCORE_HTTPS_PORTS -u DOTNET_HTTP_PORTS -u DOTNET_HTTPS_PORTS dotnet restore LighthouseControlCenter.slnx --locked-mode
+  run_logged guarded-test env -u LHCC_TEST_DATABASE -u LHCC_RUNTIME_TEST_SCOPE -u ASPNETCORE_URLS -u ASPNETCORE_HTTP_PORTS -u ASPNETCORE_HTTPS_PORTS -u DOTNET_HTTP_PORTS -u DOTNET_HTTPS_PORTS LCC_COMPOSED_IDEA_MODE=guarded dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj --no-restore --filter 'FullyQualifiedName~ComposedIdeaOperatorBoundaryTests'
 )
 ```
 
@@ -81,7 +81,7 @@ Earlier scratch attempts are retained as diagnostics, not acceptance evidence. T
 
 Toolchain: Node `v24.22.3`, npm `11.19.1`, .NET SDK `10.0.116`, VSTest `18.0.2`. The targeted whitespace verification passed after a formatting-only test-file commit (`940ed89`); its output SHA-256 is `6ca88628711816df77f26e5a87bd7ac7b6ae4765f8d67d7b4335ad71e2bd3a7e`. A preceding full verification at `ba60c2424f9a13fe991729acdc854413ad737fe4` stopped at profile whitespace validation with ten findings in the new nested test loop; it did not reach test execution (log SHA-256 `9119d47c9c9d64cb8d31a8800b7706304ae27758fce1ae6f99aea1f5951ea6cf`). The indentation-only fix was then checked directly and the full suite was run once on source `940ed89`.
 
-`npm run verify` completed with exit 0 at source `940ed89b72a9cff91d572aa803a3b6b6e1537b33`, with `SOFA_RUNTIME_TEST_SCOPE=all`, `SOFA_TEST_DATABASE` unset, and private temporary directories directly under `/tmp`. Results recorded in `/tmp/lcc119-full-verify-final.K7Ghns/npm-verify.log` (SHA-256 `6295f5f42c47bcedc8c613274d94e5c217d8bdacd652e8998075b17199cc222c`):
+`npm run verify` completed with exit 0 at source `940ed89b72a9cff91d572aa803a3b6b6e1537b33`, with `LHCC_RUNTIME_TEST_SCOPE=all`, `LHCC_TEST_DATABASE` unset, and private temporary directories directly under `/tmp`. Results recorded in `/tmp/lcc119-full-verify-final.K7Ghns/npm-verify.log` (SHA-256 `6295f5f42c47bcedc8c613274d94e5c217d8bdacd652e8998075b17199cc222c`):
 
 - Node tests: 162/162 passed.
 - Product validation: 0 errors and 4 existing `PRODUCT029` warnings in `chg-access-continuity-001`; ProductShape doctor reported 0 model warnings across 87 artifacts.
@@ -105,9 +105,9 @@ These Git blob IDs bind the reviewed source and tests at the tested head:
 
 | Path | Git blob |
 | --- | --- |
-| `src/SoFa.Modules.Workspace/Identity/OwnerIdentity.cs` | `8d858e207d806d2c03b5c23470ff0832925689db` |
-| `tests/SoFa.Web.Tests/IdeaOperatorBoundaryTests.cs` | `b30d9db5c0b6db500c7e27db0d057000bf3f4cd0` |
-| `tests/SoFa.Web.Tests/OwnerBoundaryTests.cs` | `dd57fa2da9bd3a0f87bd659e56e428a5c9ea431a` |
-| `tests/SoFa.Web.Tests/OperatorAccessTests.cs` | `cc4d1cd480f956acaf4111eb79ff43684a738f90` |
-| `tests/SoFa.Runtime.Tests/EngineTests.cs` | `f6bdfe72aedf99226d6ad6c0ba1d11ad259ed040` |
+| `src/Lhcc.Modules.Workspace/Identity/OwnerIdentity.cs` | `8d858e207d806d2c03b5c23470ff0832925689db` |
+| `tests/Lhcc.Web.Tests/IdeaOperatorBoundaryTests.cs` | `b30d9db5c0b6db500c7e27db0d057000bf3f4cd0` |
+| `tests/Lhcc.Web.Tests/OwnerBoundaryTests.cs` | `dd57fa2da9bd3a0f87bd659e56e428a5c9ea431a` |
+| `tests/Lhcc.Web.Tests/OperatorAccessTests.cs` | `cc4d1cd480f956acaf4111eb79ff43684a738f90` |
+| `tests/Lhcc.Runtime.Tests/EngineTests.cs` | `f6bdfe72aedf99226d6ad6c0ba1d11ad259ed040` |
 | `fixtures/ComposedIdeaOperatorBoundaryTests.cs.txt` (SHA-256, not a Git blob) | `6ed5de24f377b9d5c026a3359fbeb31f7006e50d370a3de0baded11ac9dbde1a` |

@@ -1,21 +1,21 @@
 ---
 id: ADR-0009
-title: Use .NET and Aspire for SoFa
+title: Use .NET and Aspire for LHCC
 status: Accepted
 date: "2026-10-31"
 deciders: [Juan García Carmona]
 ---
 
 <!-- markdownlint-disable-next-line MD025 -->
-# ADR-0009: Use .NET and Aspire for SoFa
+# ADR-0009: Use .NET and Aspire for LHCC
 
 ## Context
 
-SoFa needs an authenticated application while preserving independent repository delivery. The existing observer uses Node; its Aspire AppHost is currently empty.
+LHCC needs an authenticated application while preserving independent repository delivery. The existing observer uses Node; its Aspire AppHost is currently empty.
 
 ## Decision
 
-Use ASP.NET Core for SoFa's application and Aspire to compose its application components and development dependencies. Follow the Lighthouse .NET backend profile. GitHub workflows remain responsible for repository delivery, as stated in ADR-0006.
+Use ASP.NET Core for LHCC's application and Aspire to compose its application components and development dependencies. Follow the Lighthouse .NET backend profile. GitHub workflows remain responsible for repository delivery, as stated in ADR-0006.
 
 ## Alternatives considered
 

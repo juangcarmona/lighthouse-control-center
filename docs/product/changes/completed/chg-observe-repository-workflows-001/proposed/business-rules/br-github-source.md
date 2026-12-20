@@ -9,7 +9,7 @@ uses-terms: [TERM-IDEA, TERM-WORK-UNIT, TERM-DELIVERY-EVIDENCE]
 
 ## Rule
 
-SoFa MAY capture ideas before promotion. Normal repository work MUST have a GitHub issue identity. Issues, comments, pull requests, checks, workflow runs, source revisions and artifacts remain authoritative in GitHub. SoFa projections MUST retain source identities, timestamps and limitations. They MUST NOT replace source state or become a mandatory coordinator for execution.
+LHCC MAY capture ideas before promotion. Normal repository work MUST have a GitHub issue identity. Issues, comments, pull requests, checks, workflow runs, source revisions and artifacts remain authoritative in GitHub. LHCC projections MUST retain source identities, timestamps and limitations. They MUST NOT replace source state or become a mandatory coordinator for execution.
 
 ## Rationale
 
@@ -17,8 +17,8 @@ The owner supervises work across repositories without making that view a prerequ
 
 ## Examples
 
-An unavailable workflow is shown as unknown with its source link; no replacement execution starts in SoFa.
+An unavailable workflow is shown as unknown with its source link; no replacement execution starts in Lhcc.
 
 ## Exceptions
 
-None that makes SoFa an implicit execution authority.
+None that makes LHCC an implicit execution authority.

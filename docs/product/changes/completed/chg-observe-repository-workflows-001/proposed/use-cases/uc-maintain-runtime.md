@@ -24,8 +24,8 @@ Repository identity is configured; unavailable source access is explicit.
 
 ## Main Flow
 
-1. SoFa reads available runner and runtime observations.
-2. SoFa reports source, age, failure and missing evidence.
+1. LHCC reads available runner and runtime observations.
+2. LHCC reports source, age, failure and missing evidence.
 3. Juan operates the independent runtime through its own tools.
 4. Observation does not mutate execution or repository work.
 
@@ -39,4 +39,4 @@ An observation cannot authorize work or claim success without evidence.
 
 ## Postconditions
 
-The owner can inspect source-backed state without SoFa becoming an execution dependency.
+The owner can inspect source-backed state without LHCC becoming an execution dependency.

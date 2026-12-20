@@ -22,7 +22,7 @@ The workspace SHALL expose Health with every configured repository, project dril
 
 Health SHALL group source-linked, explained signals by family and expose missing evidence without fabrication.
 <!-- pdac:cite id="FR-PROJECT-HEALTH" digest="sha256:69da1f100227df86cc26fdad78c38a336e38d039bdedc1c097a1b6a5f4e8dceb" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: Inspect a workflow observation
 
@@ -38,8 +38,8 @@ Health SHALL group source-linked, explained signals by family and expose missing
 ### Requirement: Refresh retains source authority boundaries
 
 Health refresh SHALL only read existing authorized projections. Lost authority MUST clear affected records. Temporary failure SHALL retain old evidence only with original timestamps and a stale warning.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
-<!-- pdac:cite id="FR-RUNTIME-HEALTH" digest="sha256:f13856de8700ab35a6cca5fd6297e25a07719aa44f55f783d4079988eb535d7e" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
+<!-- pdac:cite id="FR-RUNTIME-HEALTH" digest="sha256:555ac9d38b44d047da6aa4ba888c4e1ec45191df1e68fdc533a8fbc902ca8a89" -->
 
 #### Scenario: Permission loss
 
@@ -49,7 +49,7 @@ Health refresh SHALL only read existing authorized projections. Lost authority M
 ### Requirement: Health supports keyboard and mobile inspection
 
 Health SHALL use the Lighthouse shell and remain keyboard reachable at desktop and 390px widths in light and dark appearance, including long names and textual evidence states. Demonstration evidence MUST be labelled.
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 #### Scenario: Narrow inspection
 

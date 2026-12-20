@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 test('session cleanup accepts exact absence but preserves real failures', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'sofa-cleanup-'));
+  const directory = await mkdtemp(join(tmpdir(), 'lhcc-cleanup-'));
   try {
     const binary = join(directory, 'opencode');
     for (const [response, code, expected] of [['Deleted', 0, 0], ['Session not found: ses_test', 1, 0], ['Session not found: ses_other', 1, 1], ['Database locked', 1, 1]]) {

@@ -9,7 +9,7 @@ uses-terms: [TERM-RETENTION-POLICY, TERM-DELIVERY-EVIDENCE]
 
 ## Rule
 
-SoFa MUST retain its own observations according to an explicit policy and report the retention and availability of source evidence. It MUST NOT delete repository or runtime evidence while refreshing observations. Missing retained evidence limits verification claims and cannot be interpreted as success.
+LHCC MUST retain its own observations according to an explicit policy and report the retention and availability of source evidence. It MUST NOT delete repository or runtime evidence while refreshing observations. Missing retained evidence limits verification claims and cannot be interpreted as success.
 
 ## Rationale
 
@@ -17,8 +17,8 @@ The owner supervises work across repositories without making that view a prerequ
 
 ## Examples
 
-An unavailable workflow is shown as unknown with its source link; no replacement execution starts in SoFa.
+An unavailable workflow is shown as unknown with its source link; no replacement execution starts in Lhcc.
 
 ## Exceptions
 
-None that makes SoFa an implicit execution authority.
+None that makes LHCC an implicit execution authority.

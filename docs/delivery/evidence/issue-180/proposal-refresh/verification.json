@@ -91,11 +91,11 @@
       "sha256": "f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/RepositoryAccess.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/RepositoryAccess.cs",
       "sha256": "bd5354f64af43365037582999ce409b070f060fe0e996994076fefc48b450ea9"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/SourceControlAccess.cs",
       "sha256": "3c6d1365977518ffffa966b7a842907865049c22080c4bd8f6870a0dd5d91a83"
     },
     {
@@ -208,8 +208,8 @@
       "internalTargets": [
         "../../runbooks/project-health.md",
         "../../product/model/use-cases/uc-inspect-project-signal.md",
-        "../../../src/SoFa.Modules.Workspace/Source/RepositoryAccess.cs",
-        "../../../src/SoFa.Modules.Workspace/Source/SourceControlAccess.cs"
+        "../../../src/Lhcc.Modules.Workspace/Source/RepositoryAccess.cs",
+        "../../../src/Lhcc.Modules.Workspace/Source/SourceControlAccess.cs"
       ],
       "logPath": "/tmp/lcc180-proposal.4qRHmo/proposal-link-check.log",
       "logSha256": "9119f5f6e0a6a252b28d760519bc3c29a707aba182e3cd39f8e87e48c6fd372c"

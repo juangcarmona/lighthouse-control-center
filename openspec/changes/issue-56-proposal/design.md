@@ -9,7 +9,7 @@ pdac-scope: cited
 See proposal.md for motivation. Current `IssueEvidence` follows at most ten source reports and ten explicit PR links from a consumed conversation page, with fresh authority checks, a twenty-second read budget and connection-generation guards. `RelatedPullRequests` reads PR-head checks and optional reviews; #158 history already projects merge metadata. Existing inert issue/conversation rendering supplies proposal text and source report inspection.
 
 The installed tuple is Lighthouse CLI 0.13.13, public SDLC SDK 0.24.2, and the separately pinned workflow manifest (not assumed identical to the SDK). The selected SDK has typed Refine/Propose, Comment and Continue, not Implement/Integrate/Review. No later-stage request may be approximated using labels, a comment or a local eligibility policy.
-<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:f2639559cb8742b8f4642d3a5a3b5031b5b1bded58778bbc499067f44abd4ae5" -->
+<!-- pdac:cite id="BR-EXPLICIT-WORK-COMMANDS" digest="sha256:452e6b156c782c8592296c4cb0c7af90aed0700c902a1b1b1d47e57b2adb5922" -->
 
 ## Goals / Non-Goals
 
@@ -24,7 +24,7 @@ The installed tuple is Lighthouse CLI 0.13.13, public SDLC SDK 0.24.2, and the s
 3. Read at most ten workflow executions filtered by exact commit and target default branch. Retain at most three valid repository-bound push runs and their first hundred artifact records, without downloading artifacts. Validate run revision, branch and event after the source filter. Missing, expired and partial inventories remain explicit; inventory shape is not artifact provenance. No successful workflow is promoted to accepted delivery.
 4. Reuse native disclosures and existing compact styling. Separate head checks/reviews from integration and source details. Keep required human decisions, verification applicability and deployment explicitly unestablished. Explain unavailable later-stage actions even when shared observation fails; add no submit control for them.
 5. Preserve all shared commands and their original receipt identities unchanged. A stale head cannot trigger a later-stage effect because none is exposed. Existing shared preparation, confirmation, revalidation and reconciliation remain owned by #48, not this projection.
-<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:5a56ea8e0030730dfdf0d8fd51027c45c2e6ddd65393b6d7726c85c27e543074" -->
+<!-- pdac:cite id="FR-DELIVERY-EVIDENCE" digest="sha256:ecd572d06d93eef6c4cf8eea48af99f5ad600023ac118073c0a922fbd92c5b36" -->
 <!-- pdac:cite id="BR-HUMAN-DECISION-BOUNDARIES" digest="sha256:e18b9a12d0dd80fe7a4f5ee7e7acc6a6329a6c07ec87cb6a59813f1eaea450f9" -->
 
 ## Verification and product traceability

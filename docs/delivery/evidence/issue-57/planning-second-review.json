@@ -17,7 +17,7 @@
       "path": "openspec/changes/issue-57-proposal/design.md",
       "lines": "29-31; openspec/changes/issue-57-proposal/tasks.md:12-13",
       "title": "Administration authority intersection lacks a positive and negative test matrix",
-      "detail": "The design correctly requires acting-user administration, the current installation's administration grant, and metadata authority. The test task only calls out denied administration with zero runner calls; it does not require demonstrating that all three conditions are conjunctive or that a grant from a different installation/account cannot authorize the query. This leaves the central App/user isolation rule under-tested against the existing `RepositoryAccess` permission-intersection pattern (`src/SoFa.Modules.Workspace/Source/RepositoryAccess.cs:36-84`).",
+      "detail": "The design correctly requires acting-user administration, the current installation's administration grant, and metadata authority. The test task only calls out denied administration with zero runner calls; it does not require demonstrating that all three conditions are conjunctive or that a grant from a different installation/account cannot authorize the query. This leaves the central App/user isolation rule under-tested against the existing `RepositoryAccess` permission-intersection pattern (`src/Lhcc.Modules.Workspace/Source/RepositoryAccess.cs:36-84`).",
       "minimal_fix": "Add table-driven tests for each missing conjunct (user not admin, App installation lacks administration read, metadata missing), mismatched installation/repository, and the all-granted case. Assert denied cases make zero `/actions/runners` calls and only the current connected user's matching installation can authorize a successful query."
     },
     {
@@ -26,7 +26,7 @@
       "path": "openspec/changes/issue-57-proposal/design.md",
       "lines": "19, 23, 31, 35",
       "title": "Local and projected response bounds are qualitative rather than enforceable",
-      "detail": "The `.runner` file has a 32 KiB cap and GitHub has a 2 MiB transport/page-of-100 limit, but the local helper's aggregate stdin/stdout, checkout file/command output sizes, and final runtime response have no numeric limits. 'Bounded' and 'bound every file/command' do not define what the .NET bridge must reject or what coverage the UI reports. Existing routes enforce a 2 MiB projected-response bound (`src/SoFa.Modules.Workspace/WorkspaceModule.cs:208-210`), but this new endpoint has no corresponding planned requirement. Large configured inputs or projection overhead can therefore exceed memory/response expectations or be mistaken for complete evidence.",
+      "detail": "The `.runner` file has a 32 KiB cap and GitHub has a 2 MiB transport/page-of-100 limit, but the local helper's aggregate stdin/stdout, checkout file/command output sizes, and final runtime response have no numeric limits. 'Bounded' and 'bound every file/command' do not define what the .NET bridge must reject or what coverage the UI reports. Existing routes enforce a 2 MiB projected-response bound (`src/Lhcc.Modules.Workspace/WorkspaceModule.cs:208-210`), but this new endpoint has no corresponding planned requirement. Large configured inputs or projection overhead can therefore exceed memory/response expectations or be mistaken for complete evidence.",
       "minimal_fix": "Set explicit maximum config/input bytes, per-file and per-command output bytes, helper stdout/stderr bytes, and serialized endpoint response bytes; reject/truncate only as unavailable/incomplete with original source coverage, never as empty or complete. Add boundary tests at and over each limit, including the final serialized response."
     }
   ],
@@ -93,5 +93,5 @@
   "requestedEffort": "high",
   "reviewedAt": "2026-11-07T21:26:14.402Z",
   "sourceReadOnly": true,
-  "requestPath": "/tmp/sofa-review-57-plan-93562601f7-bb0dce6b/context.json"
+  "requestPath": "/tmp/lhcc-review-57-plan-93562601f7-bb0dce6b/context.json"
 }

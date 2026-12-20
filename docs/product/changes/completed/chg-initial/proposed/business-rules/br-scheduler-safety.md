@@ -9,7 +9,7 @@ uses-terms: [TERM-EXECUTION-RUN, TERM-SCHEDULING-DECISION]
 
 ## Rule
 
-Juan MUST always be able to pause or revoke scheduler dispatch. SoFa MAY also auto-pause or revoke dispatch when it detects critical security impact, loss of required runtime health, or lease/fencing anomalies. A runtime-health pause MAY resume automatically only after verified recovery. Security-critical and lease/fencing anomaly pauses MUST remain stopped until Juan decides to resume or resolve them. Every pause, revocation, and resume MUST record its reason, scope, source, and observed time.
+Juan MUST always be able to pause or revoke scheduler dispatch. LHCC MAY also auto-pause or revoke dispatch when it detects critical security impact, loss of required runtime health, or lease/fencing anomalies. A runtime-health pause MAY resume automatically only after verified recovery. Security-critical and lease/fencing anomaly pauses MUST remain stopped until Juan decides to resume or resolve them. Every pause, revocation, and resume MUST record its reason, scope, source, and observed time.
 
 ## Rationale
 

@@ -12,7 +12,7 @@ verification:
 
 ## Requirement
 
-SoFa MUST provide a joint repository and issue view with search and combinable filters for repository, issue state, lifecycle stage, execution and human wait. Source identity MUST survive navigation and refresh. Collection coverage, pagination and filters MUST be visible; the owner MUST be able to open ordinary issues as well as attention items.
+LHCC MUST provide a joint repository and issue view with search and combinable filters for repository, issue state, lifecycle stage, execution and human wait. Source identity MUST survive navigation and refresh. Collection coverage, pagination and filters MUST be visible; the owner MUST be able to open ordinary issues as well as attention items.
 
 ## Rationale
 

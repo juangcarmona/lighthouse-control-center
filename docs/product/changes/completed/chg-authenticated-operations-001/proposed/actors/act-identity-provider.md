@@ -12,7 +12,7 @@ Authenticate the person accessing the factory through the configured external id
 
 ## Goals
 
-Provide a verifiable identity without SoFa operating its own password directory.
+Provide a verifiable identity without LHCC operating its own password directory.
 
 ## Responsibilities
 
@@ -20,4 +20,4 @@ Supply identity and authentication evidence within the configured trust boundary
 
 ## Boundaries
 
-Provider identity does not establish GitHub repository access, permission to request a stage, a human approval or domain authority in another application. SoFa remains responsible for admitting only its configured owner and protecting its own sessions.
+Provider identity does not establish GitHub repository access, permission to request a stage, a human approval or domain authority in another application. LHCC remains responsible for admitting only its configured owner and protecting its own sessions.

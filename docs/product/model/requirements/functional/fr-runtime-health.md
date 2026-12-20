@@ -5,7 +5,7 @@ title: Surface independent runtime health
 status: draft
 derived-from: [UC-MAINTAIN-RUNTIME, BR-RECOVERABLE-EXECUTION]
 uses-terms: [TERM-EXECUTION-RUN]
-verification: [{scenario: "Source observations preserve identity and limitations; stopping SoFa does not stop repository workflows; a read refresh cannot dispatch or publish work."}]
+verification: [{scenario: "Source observations preserve identity and limitations; stopping LHCC does not stop repository workflows; a read refresh cannot dispatch or publish work."}]
 ---
 
 ## Requirement

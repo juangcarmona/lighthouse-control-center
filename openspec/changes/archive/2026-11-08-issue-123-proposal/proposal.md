@@ -6,7 +6,7 @@ pdac-scope: cited
 
 ## Why
 
-The existing visible identity still says SoFa and software factory. Issue #123 requests a recognizable Lighthouse identity while retaining the maintainer-selected coastal composition.
+The existing visible identity still says LHCC and software factory. Issue #123 requests a recognizable Lighthouse identity while retaining the maintainer-selected coastal composition.
 
 ## What Changes
 
@@ -29,6 +29,6 @@ None. The existing `factory-overview` keyboard, theme and evidence requirements 
 ## Impact
 
 The preview preserves the keyboard and narrow-layout expectations of QR-MOBILE-OPERATIONS; it does not establish the full authenticated phone journey. Identity artwork is issue-authorized presentation work under CHG-LCC-EVOLUTION-001, not a new product entity. Source operations, identity admission and execution authority are unchanged.
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 Additive candidate assets under `assets/lighthouse-control-center/`, preview/export tooling under `src/identity/`, and identity documentation. Reuse installed Lighthouse UI 0.2.1; no dependency or installer update. The root, architecture and product READMEs use the approved banner. Application and GitHub social-setting activation remain deferred under #123. No product entity, permission, architecture or storage change.

@@ -14,7 +14,7 @@ verification:
 
 ## Requirement
 
-SoFa MUST provide an intervention inbox identifying the issue or run, type and reason for the wait, requested information or decision, responsible actor when known, age, source and available actions. Repeated observations MUST reconcile the same source request without duplicating it. Resolution MUST come from refreshed source evidence. Ordering MUST be explainable and MUST NOT invent urgency or authorization.
+LHCC MUST provide an intervention inbox identifying the issue or run, type and reason for the wait, requested information or decision, responsible actor when known, age, source and available actions. Repeated observations MUST reconcile the same source request without duplicating it. Resolution MUST come from refreshed source evidence. Ordering MUST be explainable and MUST NOT invent urgency or authorization.
 
 ## Rationale
 

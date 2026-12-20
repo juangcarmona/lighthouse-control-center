@@ -19,4 +19,4 @@ Own observation and explanation only. Work execution, workflow adoption, product
 
 ## External Relationships
 
-Read evidence from ACT-GITHUB and present it to ACT-JUAN. Preserve source links and distinguish source facts from SoFa’s classifications.
+Read evidence from ACT-GITHUB and present it to ACT-JUAN. Preserve source links and distinguish source facts from LHCC’s classifications.

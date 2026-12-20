@@ -12,7 +12,7 @@ verification:
 
 ## Requirement
 
-SoFa MUST show discovered workflow, harness and relevant configuration versions with their source revision and discovery time. A deviation MUST name the expected baseline and explain its origin; latest available and required by policy MUST remain different facts. Source-owned recommendations can link to relevant work, but viewing a deviation MUST NOT update packages or rewrite repository configuration.
+LHCC MUST show discovered workflow, harness and relevant configuration versions with their source revision and discovery time. A deviation MUST name the expected baseline and explain its origin; latest available and required by policy MUST remain different facts. Source-owned recommendations can link to relevant work, but viewing a deviation MUST NOT update packages or rewrite repository configuration.
 
 ## Rationale
 

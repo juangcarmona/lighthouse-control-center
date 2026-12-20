@@ -98,7 +98,7 @@ availability, connected-user requalification or application deployment. Existing
 automation variables and uncertain request #256 are preserved. No worker was
 dispatched and no unconfirmed source request was replayed.
 
-The current source observation found runner22, `bastion-sofa-gh-aw`, offline; it
+The current source observation found runner22, `bastion-lhcc-gh-aw`, offline; it
 is the registration carrying `lighthouse-workflow`. Runner21 is online with a
 different label set. No source runs were queued. `LIGHTHOUSE_AUTOMATION_ENABLED`
 and `LIGHTHOUSE_MAINTENANCE_ENABLED` remain `false`; recovery remains `true`

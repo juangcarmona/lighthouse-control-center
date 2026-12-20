@@ -21,7 +21,7 @@ installation, provider-operation or production criterion.
 
 ## Historical evolution plan
 
-Tracking issue: [#116](https://github.com/juangcarmona/sofa/issues/116). This is an incremental evolution of the existing repository. The name is decided; the [Product Change](../product/changes/completed/chg-lcc-evolution-001/change.md) and [Proposed ADR-0010](../architecture/09-architecture-decisions/0010-administer-independent-runtime-providers.md) remain review artifacts. No product apply, merge, deployment or remote rename is authorized by a green documentation check.
+Tracking issue: [#116](https://github.com/juangcarmona/lighthouse-control-center/issues/116). This is an incremental evolution of the existing repository. The name is decided; the [Product Change](../product/changes/completed/chg-lcc-evolution-001/change.md) and [Proposed ADR-0010](../architecture/09-architecture-decisions/0010-administer-independent-runtime-providers.md) remain review artifacts. No product apply, merge, deployment or remote rename is authorized by a green documentation check.
 
 ## Review package and owners
 
@@ -31,7 +31,7 @@ Tracking issue: [#116](https://github.com/juangcarmona/sofa/issues/116). This is
 | Target responsibilities, actors, journeys and bounded contexts | [CHG-LCC-EVOLUTION-001](../product/changes/completed/chg-lcc-evolution-001/change.md) and its complete proposed artifacts |
 | Target architecture | [Twelve ArcShape views](../architecture/README.md), explicitly proposed LCC sections; [ADR-0010](../architecture/09-architecture-decisions/0010-administer-independent-runtime-providers.md) |
 | Platform patterns, trade-offs and measurement catalog | [Research comparison](lighthouse-control-center-research.md) |
-| Ordered implementation and execution backlog | This roadmap, [#116](https://github.com/juangcarmona/sofa/issues/116) and native child links |
+| Ordered implementation and execution backlog | This roadmap, [#116](https://github.com/juangcarmona/lighthouse-control-center/issues/116) and native child links |
 | Independent source installation | [New-operator procedure](../runbooks/control-center-installation.md), with current-baseline and release gaps explicit |
 | Rename inventory and rollback | [Rename plan](lighthouse-control-center-rename.md) |
 | First end-to-end slice | [Existing source-controlled issue journey](../delivery/plans/116-lcc-first-vertical-slice.md) |
@@ -55,23 +55,23 @@ Issue #119 scoped multi-user access can follow Phase 2 without blocking the pers
 
 | Work | Owning issue | Status at inspection | Prerequisite / smallest next result |
 | --- | --- | --- | --- |
-| Evolution and review | [#116](https://github.com/juangcarmona/sofa/issues/116) | New tracker | Review product/architecture; it is never dispatched as one giant implementation |
-| Identity foundation | [#49](https://github.com/juangcarmona/sofa/issues/49) | Completed, merged #84 | Preserve existing boundary; production belongs to #58 |
-| Issue context and source evidence | [#50](https://github.com/juangcarmona/sofa/issues/50) | Active #100 | Actual connected-user read acceptance and explicit handling of exhausted automatic-review gate |
-| Refine/Propose/comments/Continue | [#47](https://github.com/juangcarmona/sofa/issues/47), [#48](https://github.com/juangcarmona/sofa/issues/48) | Active #112 after #100 | Exact source receipts and actual App-user effects; no separate #47 implementation loop |
-| Fleet and issue discovery | [#52](https://github.com/juangcarmona/sofa/issues/52) | Active #103 after #112 | Source-accepted configured repository list/board; later registration/grouping via a bounded follow-on |
-| Runtime inventory and usage | [#57](https://github.com/juangcarmona/sofa/issues/57) | Active #105 after #103 | Registration/GitHub inventory acceptance first; public telemetry/cursor ingestion, host measurements and capacity remain explicit follow-ons |
-| Intervention workspace | [#51](https://github.com/juangcarmona/sofa/issues/51) | Active #111 after #105 | Common controls and source-confirmed resolution; branch stacking is not an intrinsic dependency on physical runtime inventory |
-| Adoption/profiles/drift | [#53](https://github.com/juangcarmona/sofa/issues/53) | Existing open | Reuse #52/#57 declarations; supported-version map and baseline/intentional exceptions; Discovery → Foundations → Maintenance |
-| Proposal/integration/accepted delivery | [#56](https://github.com/juangcarmona/sofa/issues/56) | Existing open | Reuse #50/#48 receipts; show allowed source fallback for unsupported protected actions; exact merged head and post-merge acceptance |
-| Engineering health | [#54](https://github.com/juangcarmona/sofa/issues/54) | Existing open | Adopt the reviewed measurement catalog one family at a time; durable history only for defined retention |
-| Provider contract / local read adapter | [#117](https://github.com/juangcarmona/sofa/issues/117) | New missing increment | Product/ADR acceptance and #57; actual local read plus Kubernetes/VMSS contract doubles |
-| One safe provider operation | [#118](https://github.com/juangcarmona/sofa/issues/118) | New missing increment | #117, protected journal design and independent security review; start an allowlisted inactive service only |
-| Explicit multi-user scope | [#119](https://github.com/juangcarmona/sofa/issues/119) | New missing increment | #49/#48; two-user read/provider-scope isolation; no emulation of unsupported source actors |
-| Independent installation | [#120](https://github.com/juangcarmona/sofa/issues/120) | New missing increment | Workspace acceptance and #58 design; clean operator/origin/configuration rehearsal |
-| Remote rename gate | [#121](https://github.com/juangcarmona/sofa/issues/121) | New missing increment | Bounded repo/folder cutover and applicable source-name checks; #58/#120 distribution work continues independently |
-| Production identity/custody | [#58](https://github.com/juangcarmona/sofa/issues/58) | Existing open | Real external issuer, callback/permissions, protected persistence/key recovery and negative boundary evidence |
-| Idea promotion | [#55](https://github.com/juangcarmona/sofa/issues/55) | Existing open | Optional after source controls; does not block LCC operation |
+| Evolution and review | [#116](https://github.com/juangcarmona/lighthouse-control-center/issues/116) | New tracker | Review product/architecture; it is never dispatched as one giant implementation |
+| Identity foundation | [#49](https://github.com/juangcarmona/lighthouse-control-center/issues/49) | Completed, merged #84 | Preserve existing boundary; production belongs to #58 |
+| Issue context and source evidence | [#50](https://github.com/juangcarmona/lighthouse-control-center/issues/50) | Active #100 | Actual connected-user read acceptance and explicit handling of exhausted automatic-review gate |
+| Refine/Propose/comments/Continue | [#47](https://github.com/juangcarmona/lighthouse-control-center/issues/47), [#48](https://github.com/juangcarmona/lighthouse-control-center/issues/48) | Active #112 after #100 | Exact source receipts and actual App-user effects; no separate #47 implementation loop |
+| Fleet and issue discovery | [#52](https://github.com/juangcarmona/lighthouse-control-center/issues/52) | Active #103 after #112 | Source-accepted configured repository list/board; later registration/grouping via a bounded follow-on |
+| Runtime inventory and usage | [#57](https://github.com/juangcarmona/lighthouse-control-center/issues/57) | Active #105 after #103 | Registration/GitHub inventory acceptance first; public telemetry/cursor ingestion, host measurements and capacity remain explicit follow-ons |
+| Intervention workspace | [#51](https://github.com/juangcarmona/lighthouse-control-center/issues/51) | Active #111 after #105 | Common controls and source-confirmed resolution; branch stacking is not an intrinsic dependency on physical runtime inventory |
+| Adoption/profiles/drift | [#53](https://github.com/juangcarmona/lighthouse-control-center/issues/53) | Existing open | Reuse #52/#57 declarations; supported-version map and baseline/intentional exceptions; Discovery → Foundations → Maintenance |
+| Proposal/integration/accepted delivery | [#56](https://github.com/juangcarmona/lighthouse-control-center/issues/56) | Existing open | Reuse #50/#48 receipts; show allowed source fallback for unsupported protected actions; exact merged head and post-merge acceptance |
+| Engineering health | [#54](https://github.com/juangcarmona/lighthouse-control-center/issues/54) | Existing open | Adopt the reviewed measurement catalog one family at a time; durable history only for defined retention |
+| Provider contract / local read adapter | [#117](https://github.com/juangcarmona/lighthouse-control-center/issues/117) | New missing increment | Product/ADR acceptance and #57; actual local read plus Kubernetes/VMSS contract doubles |
+| One safe provider operation | [#118](https://github.com/juangcarmona/lighthouse-control-center/issues/118) | New missing increment | #117, protected journal design and independent security review; start an allowlisted inactive service only |
+| Explicit multi-user scope | [#119](https://github.com/juangcarmona/lighthouse-control-center/issues/119) | New missing increment | #49/#48; two-user read/provider-scope isolation; no emulation of unsupported source actors |
+| Independent installation | [#120](https://github.com/juangcarmona/lighthouse-control-center/issues/120) | New missing increment | Workspace acceptance and #58 design; clean operator/origin/configuration rehearsal |
+| Remote rename gate | [#121](https://github.com/juangcarmona/lighthouse-control-center/issues/121) | New missing increment | Bounded repo/folder cutover and applicable source-name checks; #58/#120 distribution work continues independently |
+| Production identity/custody | [#58](https://github.com/juangcarmona/lighthouse-control-center/issues/58) | Existing open | Real external issuer, callback/permissions, protected persistence/key recovery and negative boundary evidence |
+| Idea promotion | [#55](https://github.com/juangcarmona/lighthouse-control-center/issues/55) | Existing open | Optional after source controls; does not block LCC operation |
 
 Completed issues #33/#45/#49/#88/#90/#95/#99 are retained completion evidence, not recreated implementation issues. #16's obsolete supervisor is excluded from dependencies; owner retirement can preserve its negative/history evidence. Existing #60/#71 PRs and diagnostic #77/#80 issues remain intact. Native parent links supplement body links; existing parent relationships are preserved rather than forcibly reassigned. Operational bodies/PRs remain their delivery owners; this roadmap does not rewrite their current grants or acceptance claims.
 

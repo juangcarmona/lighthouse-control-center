@@ -9,7 +9,7 @@ uses-terms: [TERM-WORK-UNIT, TERM-EXECUTION-RUN]
 
 ## Rule
 
-A work unit with unknown or unresolved risk MAY be captured, triaged, and shaped, but MUST NOT be authorized for execution. Deterministic checks and semantic review MAY classify risk. Critical or ambiguous results MUST route to a human gate. When deterministic and semantic assessments disagree, SoFa MUST use the higher risk classification and route the work to a human gate while preserving both assessments. Execution requires a classified risk or an explicit decision that resolves the uncertainty and is recorded with the work unit.
+A work unit with unknown or unresolved risk MAY be captured, triaged, and shaped, but MUST NOT be authorized for execution. Deterministic checks and semantic review MAY classify risk. Critical or ambiguous results MUST route to a human gate. When deterministic and semantic assessments disagree, LHCC MUST use the higher risk classification and route the work to a human gate while preserving both assessments. Execution requires a classified risk or an explicit decision that resolves the uncertainty and is recorded with the work unit.
 
 ## Rationale
 

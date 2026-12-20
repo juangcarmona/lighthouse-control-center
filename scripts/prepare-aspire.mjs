@@ -12,8 +12,8 @@ export async function prepareAspire(environment = process.env) {
   if (process.platform !== 'linux' || process.arch !== 'x64') throw Error('The verified development host requires Linux x64.');
   const version = manifest.devDependencies['@microsoft/aspire-cli-linux-x64'];
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Pin the Aspire CLI to the AppHost SDK version.');
-  const home = join(root, 'node_modules', '.cache', 'sofa', 'aspire', version);
-  const runtimeHome = join(environment.XDG_CACHE_HOME || join(homedir(), '.cache'), 'sofa', 'aspire-runtime', version);
+  const home = join(root, 'node_modules', '.cache', 'lhcc', 'aspire', version);
+  const runtimeHome = join(environment.XDG_CACHE_HOME || join(homedir(), '.cache'), 'lhcc', 'aspire-runtime', version);
   // Public installer payloads must not compete with NuGet in the SDK capsule's
   // bounded temporary filesystem. Private runtime state remains outside checkout.
   const setup = { PATH: environment.PATH, HOME: environment.HOME || homedir(), ASPIRE_HOME: home,

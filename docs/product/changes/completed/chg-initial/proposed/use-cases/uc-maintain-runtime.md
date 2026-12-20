@@ -24,8 +24,8 @@ Runtime signals and durable run state are available or their absence is visible.
 
 ## Main Flow
 
-1. SoFa observes worker heartbeat, lease, database, OpenCode, and evidence health.
-2. SoFa records an operational finding and safe maintenance recommendation.
+1. LHCC observes worker heartbeat, lease, database, OpenCode, and evidence health.
+2. LHCC records an operational finding and safe maintenance recommendation.
 3. Juan decides whether to recover, pause, or change policy.
 
 ## Alternative Flows

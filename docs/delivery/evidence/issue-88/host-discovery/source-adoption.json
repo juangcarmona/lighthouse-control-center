@@ -1,6 +1,6 @@
 {
   "problem": "Fresh native run42399314092 halted during planning because the read-only model could not run required OpenSpec CLI discovery. No result from that run is called qualified.",
-  "failedRun": "https://github.com/juangcarmona/sofa/actions/runs/42399314092",
+  "failedRun": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42399314092",
   "upstreamRepair": "https://github.com/juangcarmona/lighthouse/pull/552",
   "reviewedHead": "72d7efde3a962c66f0269291a6a0c58cd6d2c194",
   "workflowSourceRevision": "7815b7c38d1dabed5ee4e84293bc7dd8f04103c1",

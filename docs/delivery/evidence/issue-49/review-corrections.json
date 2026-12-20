@@ -7,7 +7,7 @@
       {
         "id": "F1",
         "severity": "low",
-        "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs:109-111",
+        "path": "src/Lhcc.Modules.Workspace/WorkspaceModule.cs:109-111",
         "criterion": "openspec/changes/issue-49-proposal/specs/github-user-connection/spec.md:17-21",
         "issue": "The verified GitHub login and numeric user ID are displayed, but the required link to that user's GitHub profile is not rendered.",
         "consequence": "The owner cannot directly verify the connected acting account from the account page as required by the accepted connection behavior.",
@@ -16,7 +16,7 @@
       {
         "id": "F2",
         "severity": "medium",
-        "path": "src/SoFa.Modules.Workspace/Source/GitHubObservations.cs:39-44,63-89",
+        "path": "src/Lhcc.Modules.Workspace/Source/GitHubObservations.cs:39-44,63-89",
         "criterion": "openspec/changes/issue-49-proposal/design.md:25,81; README.md:19",
         "issue": "After a fresh repository-authority check succeeds, a transient run/issue collection failure returns an `unavailable` result and replaces the cache result; no last-known observation/source timestamps are returned with a stale indication. The supported README explicitly promises that temporary transport failure retains old source times with a stale warning.",
         "consequence": "A transient source outage drops the last-known evidence rather than preserving the documented stale/unavailable distinction, so the operational view loses useful context and does not meet the stated adapter behavior.",
@@ -42,7 +42,7 @@
       {
         "name": "Quality checks",
         "status": "pending-hosted-ci",
-        "evidence": "Current-head verify run https://github.com/juangcarmona/sofa/actions/runs/42402679485 and foundation run https://github.com/juangcarmona/sofa/actions/runs/42402679467 were reported running at preparation. Trusted host must settle both successfully before integration. The cold combined SDK-image qualification timed out; it belongs to #88 and is not claimed green here."
+        "evidence": "Current-head verify run https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42402679485 and foundation run https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42402679467 were reported running at preparation. Trusted host must settle both successfully before integration. The cold combined SDK-image qualification timed out; it belongs to #88 and is not claimed green here."
       },
       {
         "name": "Security",
@@ -86,14 +86,14 @@
     "requestedEffort": "high",
     "reviewedAt": "2026-11-07T18:59:04.314Z",
     "sourceReadOnly": true,
-    "requestPath": "/tmp/sofa-review-49-implementation-judgement-820872c2ed-143988fd/context.json"
+    "requestPath": "/tmp/lhcc-review-49-implementation-judgement-820872c2ed-143988fd/context.json"
   },
   "corrections": [
     "The account page links to the verified GitHub login on fixed github.com with an encoded path and safe rel attributes.",
     "After fresh repository authority, transient collection failures retain the same connection/generation observation with original source times and an explicit stale marker. Stale records are excluded from current counts. Authority denial or non-transient403/404 drops records; later temporary failure cannot resurrect them."
   ],
   "regression": {
-    "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj -c Release --no-restore --filter <changed-account-and-stale-cases>",
+    "command": "dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj -c Release --no-restore --filter <changed-account-and-stale-cases>",
     "red": {
       "failed": 3,
       "passed": 2,

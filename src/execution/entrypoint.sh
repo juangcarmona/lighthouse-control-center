@@ -9,5 +9,5 @@ if [ "${1:-}" = cleanup-session ]; then
   exit 1
 fi
 if [ "$#" -gt 0 ]; then exec opencode "$@"; fi
-: "${SOFA_SESSION:?}" "${SOFA_MODEL:?}"
-opencode run --standalone --auto --session "$SOFA_SESSION" --model "$SOFA_MODEL" --file /input/context.json 'Execute the single Lighthouse stage described in the attached trusted context. Read source only under /workspace. Write the complete JSON envelope to /output/envelope.json. Report missing context honestly and stop at the declared gate.' >/dev/null
+: "${LHCC_SESSION:?}" "${LHCC_MODEL:?}"
+opencode run --standalone --auto --session "$LHCC_SESSION" --model "$LHCC_MODEL" --file /input/context.json 'Execute the single Lighthouse stage described in the attached trusted context. Read source only under /workspace. Write the complete JSON envelope to /output/envelope.json. Report missing context honestly and stop at the declared gate.' >/dev/null

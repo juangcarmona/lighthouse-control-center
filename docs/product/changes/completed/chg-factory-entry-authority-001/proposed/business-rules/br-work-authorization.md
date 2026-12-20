@@ -9,9 +9,9 @@ uses-terms: [TERM-WORK-UNIT, TERM-EXECUTION-RUN, TERM-PROJECT]
 
 ## Rule
 
-SoFa MUST verify the requesting actor and effective repository capabilities through a trusted boundary before dispatching privileged work. It MUST distinguish admitted requester intake from authorized engineer entry without requiring a GitHub organization. Juan retains factory policy and revocation authority. A requester may submit and answer questions; an engineer may directly request refinement, implementation or planning within granted capabilities.
+LHCC MUST verify the requesting actor and effective repository capabilities through a trusted boundary before dispatching privileged work. It MUST distinguish admitted requester intake from authorized engineer entry without requiring a GitHub organization. Juan retains factory policy and revocation authority. A requester may submit and answer questions; an engineer may directly request refinement, implementation or planning within granted capabilities.
 
-SoFa MUST consume Lighthouse routing and stage contracts and retain the requester, authorizer, repository, work item, scope, source and policy revisions, permitted workflows and effects, limits, autonomy and separate integration authority. It MUST recheck applicable authority before dispatch and publication and reject revoked or stale grants. The engine and issue content cannot manufacture authorization.
+LHCC MUST consume Lighthouse routing and stage contracts and retain the requester, authorizer, repository, work item, scope, source and policy revisions, permitted workflows and effects, limits, autonomy and separate integration authority. It MUST recheck applicable authority before dispatch and publication and reject revoked or stale grants. The engine and issue content cannot manufacture authorization.
 
 Requester work MAY proceed automatically after triage under a previously authorized bounded intake policy. Engineers MAY skip requester triage while retaining the selected workflow's readiness, risk and evidence requirements. Planning-only authorization MUST NOT permit code application. Supervised or unattended progression MUST be a per-run authorization choice bounded by repository policy; it MUST NOT be inferred from job title or actor identity alone.
 

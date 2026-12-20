@@ -43,7 +43,7 @@ try {
       assert.equal(focus.width, '3px');
       assert.match(await page.locator('body').innerText(), /waiting-review/);
       assert.match(await page.locator('body').innerText(), /in_progress/);
-      assert.doesNotMatch(await page.locator('body').innerText(), /SoFa|Software factory/);
+      assert.doesNotMatch(await page.locator('body').innerText(), /Lhcc|Software factory/);
       await page.screenshot({ path: `${evidence}/shell-${theme}-${width}.png`, fullPage: true });
       results.push({ theme, width, axeViolations: 0, overflow: false, keyboardFocus: focus, textStatuses: true });
     }

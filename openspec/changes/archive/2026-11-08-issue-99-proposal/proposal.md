@@ -5,8 +5,8 @@
 ## Why
 
 Issue #99 addresses ambiguous workflow evidence: a source run link does not distinguish its retry attempt or triggering event. Show those facts consistently without treating an observed retry as successful recovery.
-<!-- pdac:cite id="FR-RECOVERABLE-EXECUTION" digest="sha256:02460c262c7ad33b35456a43d2f878a3791494aae51aa1b70f2578069054f176" -->
-<!-- pdac:cite id="BR-RECOVERABLE-EXECUTION" digest="sha256:91ee12d11c59c0ce7c865014a1d44f800b69733a8b915de25f57c4cb4631f014" -->
+<!-- pdac:cite id="FR-RECOVERABLE-EXECUTION" digest="sha256:f42f8e7fdba3c3dd1788ef27963c92022798a531112e7f31470f796cb9d298f1" -->
+<!-- pdac:cite id="BR-RECOVERABLE-EXECUTION" digest="sha256:e770e2f13015aa8dfe18212727b297e6b994a329c01228e018d0450b4f1f7045" -->
 
 ## What Changes
 
@@ -14,8 +14,8 @@ Issue #99 addresses ambiguous workflow evidence: a source run link does not dist
 - Validate the exact numeric source value before accepting an attempt; raw `1.00000000000000001` must remain unknown even when floating-point parsing would round it to 1.
 - Show both facts as inert text in every existing run card, retaining the existing run source link and repository/run identity.
 - Add focused Node, .NET metadata and browser coverage and update README.md; preserve all existing assertions and evidence limits.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:1b8ec288714357b03b030a921f70b7f1dd0e82a590d05430cc8b4bf638c933a9" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 <!-- pdac:cite id="TERM-EXECUTION-RUN" digest="sha256:642146e1d05adc446743fc42425532ad889bcc8ecb6b03d2e26fec133bb59ba6" -->
 
 ## Capabilities
@@ -32,15 +32,15 @@ This is observable behavior, so a delta is required; do not set `skip_specs`. Th
 
 ## Impact
 
-Implementation is limited to `src/observation/github.mjs`, `src/SoFa.Modules.Workspace/Source/GitHubObservations.cs` and `src/web/public/app.js`, with `src/web/public/app.css` and `src/web/public/index.html` only if needed for metadata text/layout. Documentation is limited to `README.md`; tests to `tests/observation.test.mjs`, `tests/browser/observation.spec.mjs` and metadata fixtures/assertions in `tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs`. Planning stays under this issue-specific root.
+Implementation is limited to `src/observation/github.mjs`, `src/Lhcc.Modules.Workspace/Source/GitHubObservations.cs` and `src/web/public/app.js`, with `src/web/public/app.css` and `src/web/public/index.html` only if needed for metadata text/layout. Documentation is limited to `README.md`; tests to `tests/observation.test.mjs`, `tests/browser/observation.spec.mjs` and metadata fixtures/assertions in `tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs`. Planning stays under this issue-specific root.
 
 Only additive .NET observation mapping is authorized. No new package, request, endpoint, persistence, migration, execution control or credential is needed. Preserve authentication, sessions, token transport, permissions, cache behavior and source guards. Do not change workflows, policies, packages, deployment, runtime administration or other verification inputs.
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:318c7d8d4d3b2e27109e24628f99dd1825494fa9858dc13410032d73650f1cc8" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:9f39dd08a392db995a75f26c9a30ed4d4ec43f73ad0ccafbdfaa3d0eabc1528a" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
-Repository execution remains independent of SoFa. Keep keyboard access, visible focus and mobile layout; this bounded change does not claim complete phone-journey acceptance.
-<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:3e183bdd765a663d966e19e3c645ee91e36c8e30b14dacc9f4724c670fd21a2d" -->
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+Repository execution remains independent of Lhcc. Keep keyboard access, visible focus and mobile layout; this bounded change does not claim complete phone-journey acceptance.
+<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 ### Product impact and authority
 

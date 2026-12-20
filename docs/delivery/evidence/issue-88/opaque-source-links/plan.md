@@ -2,7 +2,7 @@
 
 ## Failure and authorized scope
 
-Native [run 42440808113](https://github.com/juangcarmona/sofa/actions/runs/42440808113) passed planning, all three trusted host commands and independent candidate review. It created draft [PR #109](https://github.com/juangcarmona/sofa/pull/109), then stopped at the checked/published-tree guard. The tested tree omitted the 33 authenticated `.claude/skills` source links, while publication retained them. Removing those exact entries from the published tree reproduces the checked hash; the guard remains enforced and this attempt does not qualify #88.
+Native [run 42440808113](https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42440808113) passed planning, all three trusted host commands and independent candidate review. It created draft [PR #109](https://github.com/juangcarmona/lighthouse-control-center/pull/109), then stopped at the checked/published-tree guard. The tested tree omitted the 33 authenticated `.claude/skills` source links, while publication retained them. Removing those exact entries from the published tree reproduces the checked hash; the guard remains enforced and this attempt does not qualify #88.
 
 The owner has authorized autonomous completion, necessary dependencies and routine merges for #88/#51/#52/#57. This is a bounded technical workflow adoption under ADR-0006 and BR-HUMAN-DECISION-BOUNDARIES. The existing product, security, production and protected publication boundaries remain applicable.
 

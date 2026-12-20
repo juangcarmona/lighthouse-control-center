@@ -73,7 +73,7 @@
     "requestedEffort": "high",
     "reviewedAt": "2026-11-07T20:07:37.680Z",
     "sourceReadOnly": true,
-    "requestPath": "/tmp/sofa-review-52-scope-correction-checkpoint-bf38e90eec-af0f16dc/context.json"
+    "requestPath": "/tmp/lhcc-review-52-scope-correction-checkpoint-bf38e90eec-af0f16dc/context.json"
   },
   "correction": "Centralized repository denial clears only that repository and its evidence and redraws immediately, including page and evidence read failures. It does not wait for a slow sibling read. Global session loss now offers account recovery and never labels missing authority an empty backlog.",
   "red": {

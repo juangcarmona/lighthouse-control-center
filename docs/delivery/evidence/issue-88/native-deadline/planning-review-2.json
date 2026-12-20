@@ -31,7 +31,7 @@
     {
       "dimension": "Architecture / design conformance",
       "assessment": "covered",
-      "plannedCoverage": "The plan adopts independently reviewed Lighthouse #569 at immutable merge revision ee3f2e591b8ad78db87bc28e6242f1d0f0b7b34c, requires its post-merge checks before activation, and preserves ADR-0006 repository-owned execution with SoFa as observer."
+      "plannedCoverage": "The plan adopts independently reviewed Lighthouse #569 at immutable merge revision ee3f2e591b8ad78db87bc28e6242f1d0f0b7b34c, requires its post-merge checks before activation, and preserves ADR-0006 repository-owned execution with Lhcc as observer."
     },
     {
       "dimension": "Documentation",

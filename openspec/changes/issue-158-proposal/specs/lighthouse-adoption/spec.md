@@ -12,7 +12,7 @@ Let an admitted operator inspect repository Lighthouse adoption facts and compar
 
 The repository view SHALL label each available CLI, SDLC, workflow and harness fact by category, source path/link, exact revision and discovery time. Declared, installed, observed-run and current-policy facts MUST remain distinct.
 
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
 
 #### Scenario: Committed declarations are not installation receipts
 
@@ -30,7 +30,7 @@ The repository view SHALL label each available CLI, SDLC, workflow and harness f
 
 Every displayed deviation SHALL name the selected compatible baseline, its source and origin. Missing or incompatible baselines MUST produce no drift verdict. Selected, latest-available and required-by-policy baselines MUST remain distinct.
 
-<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:abb59ea4de5de304e41806960f9d7cc593cd9086082a2c04ce7fe1b4dc67eff7" -->
+<!-- pdac:cite id="FR-CONFIGURATION-DRIFT" digest="sha256:07e8442d58dd535660ae6f96f4c2815dcc0e2331f5958fb00867abe05444b566" -->
 
 #### Scenario: Compatible source baseline is supplied
 
@@ -47,7 +47,7 @@ Every displayed deviation SHALL name the selected compatible baseline, its sourc
 
 Unavailable adoption categories SHALL remain explicit unknowns with independent coverage and freshness. Missing adoption evidence MUST NOT prevent ordinary authorized issue navigation.
 
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
 
 #### Scenario: No configured checkout or installed receipt
 
@@ -65,7 +65,7 @@ Unavailable adoption categories SHALL remain explicit unknowns with independent 
 
 Adoption inspection SHALL remain read-only and restricted to authorized configured sources. Source values SHALL render inertly with validated repository-bound HTTPS links. Lost scope MUST remove affected private projections.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Permission loss and unsafe evidence
 
@@ -79,7 +79,7 @@ Adoption inspection SHALL remain read-only and restricted to authorized configur
 
 Adoption disclosures and source controls SHALL remain keyboard reachable with visible focus and usable desktop and 390px layouts in light and dark themes.
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 #### Scenario: Long adoption identifiers
 

@@ -2,7 +2,7 @@
 
 The optional stack in [`src/telemetry/`](../../src/telemetry/) receives OTLP through an OpenTelemetry Collector, stores Lighthouse SDLC events in Loki, scrapes native Claude Code metrics with Prometheus and provisions a Grafana dashboard. Control Center does not collect the events or take part in runner scheduling.
 
-Set `SoFa:Telemetry:DashboardUrl` to the Grafana HTTPS base URL to show its dashboard link in Control Center Health. Local development may use loopback HTTP. Health displays the link only in an authorized session; the Control Center sends no telemetry credentials or event data to Grafana.
+Set `Lhcc:Telemetry:DashboardUrl` to the Grafana HTTPS base URL to show its dashboard link in Control Center Health. Local development may use loopback HTTP. Health displays the link only in an authorized session; the Control Center sends no telemetry credentials or event data to Grafana.
 
 ## Run locally
 

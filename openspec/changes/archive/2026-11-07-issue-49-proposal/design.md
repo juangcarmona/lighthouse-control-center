@@ -20,7 +20,7 @@ ProductShape's applied CHG-AUTHENTICATED-OPERATIONS-001 and canonical access/sec
 
 Juan accepted the .NET and Aspire application direction on 2026-10-31; [ADR-0009](../../../docs/architecture/09-architecture-decisions/0009-dotnet-and-aspire.md) records the decision in this PR pending merge. The `dotnet-backend` profile is selected, but its runtime and specific verification checks still need implementation.
 
-Propose `src/SoFa.Web` on .NET 10, serving the existing observation assets plus a small server-rendered account shell and JSON routes. Use framework cookie/OIDC middleware and an authorization fallback policy, with explicit anonymous exceptions only for a data-free landing/sign-in page, static assets, protocol callbacks and minimal liveness. APIs return 401/403 rather than HTML redirects; access-denied responses contain no operational data. Authentication runs before observation retrieval or any cache lookup.
+Propose `src/Lhcc.Web` on .NET 10, serving the existing observation assets plus a small server-rendered account shell and JSON routes. Use framework cookie/OIDC middleware and an authorization fallback policy, with explicit anonymous exceptions only for a data-free landing/sign-in page, static assets, protocol callbacks and minimal liveness. APIs return 401/403 rather than HTML redirects; access-denied responses contain no operational data. Authentication runs before observation retrieval or any cache lookup.
 
 Use a small server-side GitHub HTTP adapter to produce the existing observation JSON contract from the connected user. Preserve configured repositories, source identities/times, bounded collection, unavailable/stale explanations and safe rendering. Scope caches by owner session, GitHub user ID, repository and connection generation; disconnect, source rejection and logout invalidate them. Keep the existing Node collector/CLI as separate legacy tooling, never as a credential fallback. AppHost starts no legacy anonymous HTTP listener.
 
@@ -34,7 +34,7 @@ The verified owner answer reports exact-image startup/discovery with authorizati
 
 Seed only a non-secret development realm, confidential client registration shape, exact redirect/logout URI templates and the client-specific assurance flow. Supply test credentials and TLS materials through operator-controlled local configuration, never committed realm users/passwords/client secrets. Start no PostgreSQL/execution store or supervisor. Test provider data is disposable; loss of the realm requires reconfirming the configured owner subject rather than email-based reassociation.
 
-Use fixed development HTTPS application/issuer hostnames and ports registered by the operator. Both browser and application must resolve the same issuer; do not substitute an internal container hostname as issuer. Configure Keycloak's HTTPS listener and hostname explicitly, using operator-supplied trusted development certificates. Configure separate named development/external issuer profiles, explicit mode selection and validation preventing mixed profile credentials/callbacks. External mode composes only SoFa, never provisions Keycloak, and is tested with synthetic configuration rather than a live production connection.
+Use fixed development HTTPS application/issuer hostnames and ports registered by the operator. Both browser and application must resolve the same issuer; do not substitute an internal container hostname as issuer. Configure Keycloak's HTTPS listener and hostname explicitly, using operator-supplied trusted development certificates. Configure separate named development/external issuer profiles, explicit mode selection and validation preventing mixed profile credentials/callbacks. External mode composes only LHCC, never provisions Keycloak, and is tested with synthetic configuration rather than a live production connection.
 
 Alternative: a dedicated Aspire Keycloak package can be evaluated later but adds a compatibility pin not covered by the supplied probes. Floating tags and disabled HTTPS validation are rejected. Concrete DNS names and certificate paths are setup values, not unmade product decisions.
 
@@ -62,7 +62,7 @@ Use a separately registered development GitHub App with user authorization, expi
 
 A protected anti-CSRF POST starts linking. Store single-use random callback state for at most five minutes, bound to the current owner session and connection generation; reject callbacks after logout, expiry, reuse or session mismatch. Exchange the code server-side with the app's confidential credentials. Verify `/user`, recording numeric ID and login rather than email. Show the verified profile and repository permission result; require explicit owner confirmation before replacing an already connected different account. A cancelled/failed replacement leaves the previous still-valid connection intact.
 
-Use only the user's token for configured-repository reads and source permission checks. Before each dependent data/action request verify current repository visibility and the permission needed by that request; expose write readiness only when user write/maintain/admin access and required app grants are both confirmed. No write endpoint is added. Recheck a displayed connection status at least every five minutes while active and label the check time. An unknown check is unavailable, not sufficient. Refresh an expiring user token server-side only within the original SoFa session; refresh cannot extend application lifetime. On revoked credentials, remove them; on reduced repository permission, disable affected access and invalidate related cached data.
+Use only the user's token for configured-repository reads and source permission checks. Before each dependent data/action request verify current repository visibility and the permission needed by that request; expose write readiness only when user write/maintain/admin access and required app grants are both confirmed. No write endpoint is added. Recheck a displayed connection status at least every five minutes while active and label the check time. An unknown check is unavailable, not sufficient. Refresh an expiring user token server-side only within the original LHCC session; refresh cannot extend application lifetime. On revoked credentials, remove them; on reduced repository permission, disable affected access and invalidate related cached data.
 
 Disconnect deletes local authority and caches; local logout drops the session-linked connection. Document GitHub's separate authorization-revocation UI: local disconnect does not claim to revoke the provider-wide grant. Restart requires explicit relinking, even if GitHub reuses an existing consent. No callback, connection operation or page load may post an issue comment, change labels or request a workflow. Future commands must still use Lighthouse/source policy; connection does not establish command eligibility.
 
@@ -107,14 +107,14 @@ There is no unresolved design choice hidden in the task list. Juan accepted .NET
 
 ## Product grounding
 
-<!-- pdac:cite id="UC-ACCESS-FACTORY" digest="sha256:0b58747905a775c38f02b058ea90e2a63481cf69e4708e9b14aabf79d1335170" -->
+<!-- pdac:cite id="UC-ACCESS-FACTORY" digest="sha256:a1636b3cd8f0bce9d58c51beca3b349491e8e1f50de2cd10366f9effc9ce46a7" -->
 
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:318c7d8d4d3b2e27109e24628f99dd1825494fa9858dc13410032d73650f1cc8" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
-<!-- pdac:cite id="CON-TRUSTED-LAN" digest="sha256:56eeb8a1f5a920882d473c57262a9c9da1de3c920c812570ae8ef45f4f3bfab8" -->
+<!-- pdac:cite id="CON-TRUSTED-LAN" digest="sha256:e9cb07b2f01016597b13223fa0f517b9be7f56b26354042f99fc79591e124edd" -->
 
-<!-- pdac:cite id="FR-AUTHORIZED-ENTRY" digest="sha256:9d9205257c47d81d2f01866ea9d643bc5f169f4295cf37a600086a405eab8463" -->
+<!-- pdac:cite id="FR-AUTHORIZED-ENTRY" digest="sha256:90943b9c51f1f2d1e3c32824b78cfbf0fd02388c5a4a6a8f4aacbd4d17f2a961" -->
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:9f39dd08a392db995a75f26c9a30ed4d4ec43f73ad0ccafbdfaa3d0eabc1528a" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->

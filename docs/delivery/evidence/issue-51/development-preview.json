@@ -6,7 +6,7 @@
     "pullRequest": 115,
     "mergedRevision": "4c457c337640795a31492f7219cb0e497df9e232"
   },
-  "service": "sofa-development-preview-controls.service",
+  "service": "lhcc-development-preview-controls.service",
   "origin": "https://192.168.0.3:5443",
   "checks": [
     {

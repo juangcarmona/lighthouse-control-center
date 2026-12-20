@@ -19,7 +19,7 @@ New identity assets SHALL use the canonical Lighthouse mark without altered geom
 
 ### Requirement: Coastal bench banner
 
-The banner candidate SHALL retain the selected source's bay, sea, lighthouse, boats and coastal viewpoint with a wooden slatted bench facing the water instead of a sofa. The supplied Loira photograph MUST inform final bench acceptance.
+The banner candidate SHALL retain the selected source's bay, sea, lighthouse, boats and coastal viewpoint with a wooden slatted bench facing the water instead of a lhcc. The supplied Loira photograph MUST inform final bench acceptance.
 
 #### Scenario: Candidate composition review
 
@@ -29,7 +29,7 @@ The banner candidate SHALL retain the selected source's bay, sea, lighthouse, bo
 ### Requirement: Practical accessible identity delivery
 
 The identity set SHALL include editable vector sources, transparent raster marks, favicon, touch/app icons and repository/social previews with documented dimensions and export instructions. Shell presentation MUST reuse Lighthouse themes, preserve keyboard focus, responsive layout and text status labels.
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 #### Scenario: Export and shell rehearsal
 

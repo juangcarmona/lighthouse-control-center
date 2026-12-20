@@ -24,10 +24,10 @@ The initial repository selection is known. Access may be valid, missing, or inco
 
 ## Main Flow
 
-1. Juan requests collection for ArcShape, ProductShape, DomusMind, Raccord, and SoFa.
-2. SoFa reads available issue, PR, review, check, and configured release evidence.
-3. SoFa classifies findings under BR-EVIDENCED-ATTENTION and reports each repository’s collection outcome, time, and category coverage.
-4. SoFa makes the attention list available for UC-REVIEW-ATTENTION, without mutating the sources under BR-OBSERVE-ONLY.
+1. Juan requests collection for ArcShape, ProductShape, DomusMind, Raccord, and Lhcc.
+2. LHCC reads available issue, PR, review, check, and configured release evidence.
+3. LHCC classifies findings under BR-EVIDENCED-ATTENTION and reports each repository’s collection outcome, time, and category coverage.
+4. LHCC makes the attention list available for UC-REVIEW-ATTENTION, without mutating the sources under BR-OBSERVE-ONLY.
 
 ## Alternative Flows
 

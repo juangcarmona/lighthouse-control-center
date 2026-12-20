@@ -11,7 +11,7 @@ See proposal.md for authorization and motivation. Health already exposes project
 ## Goals / Non-Goals
 
 Expose a bounded snapshot on explicit request, not fleet-wide automatic collection. Do not request billing grants, identify runner capacity, mutate Actions or create a history store.
-<!-- pdac:cite id="FR-RUNTIME-HEALTH" digest="sha256:f13856de8700ab35a6cca5fd6297e25a07719aa44f55f783d4079988eb535d7e" -->
+<!-- pdac:cite id="FR-RUNTIME-HEALTH" digest="sha256:555ac9d38b44d047da6aa4ba888c4e1ec45191df1e68fdc533a8fbc902ca8a89" -->
 
 ## Decisions
 

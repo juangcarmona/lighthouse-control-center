@@ -47,7 +47,7 @@ The system SHALL keep unimplemented producer families, billing/cost and cross-ru
 
 The system SHALL read the exact run artifact only under current connected-user Actions-read authority and clear the private value when that identity or authority changes.
 
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
 #### Scenario: Authority changes during read
 

@@ -1,6 +1,6 @@
 # #116 first vertical slice: operate one real mission through existing source controls
 
-Tracking: [#116](https://github.com/juangcarmona/sofa/issues/116). Implementation owners remain [#50](https://github.com/juangcarmona/sofa/issues/50), [#47/#48](https://github.com/juangcarmona/sofa/issues/48) and their existing OpenSpec/PRs. This plan reconciles an already implemented candidate journey; it does not introduce another execution path or claim final acceptance.
+Tracking: [#116](https://github.com/juangcarmona/lighthouse-control-center/issues/116). Implementation owners remain [#50](https://github.com/juangcarmona/lighthouse-control-center/issues/50), [#47/#48](https://github.com/juangcarmona/lighthouse-control-center/issues/48) and their existing OpenSpec/PRs. This plan reconciles an already implemented candidate journey; it does not introduce another execution path or claim final acceptance.
 
 ## Outcome and scope
 

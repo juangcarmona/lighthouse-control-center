@@ -103,8 +103,8 @@
   },
   "hosted": {
     "head": "955bc5eebf7a2eb416577297734c3c3c8f5f75dc",
-    "verify": "https://github.com/juangcarmona/sofa/actions/runs/42355830363",
-    "foundation": "https://github.com/juangcarmona/sofa/actions/runs/42355830396",
+    "verify": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42355830363",
+    "foundation": "https://github.com/juangcarmona/lighthouse-control-center/actions/runs/42355830396",
     "conclusion": "success"
   }
 }

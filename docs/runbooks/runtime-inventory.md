@@ -8,7 +8,7 @@ Add optional entries to the existing private application configuration, outside 
 
 ```json
 {
-  "SoFa": {
+  "LHCC": {
     "GitHub": { "AppId": 123 },
     "Runtime": {
       "TrustedGroupIds": [1000],
@@ -23,7 +23,7 @@ Add optional entries to the existing private application configuration, outside 
 }
 ```
 
-Checkouts must name repositories already configured in `SoFa:Repositories`. Select the intended local checkout: the observation describes its committed HEAD, including a feature or detached revision, and does not claim that it is the default branch, installed package or deployed application. No checkout is pulled, cloned, upgraded or modified. Missing configuration means unknown total coverage.
+Checkouts must name repositories already configured in `Lhcc:Repositories`. Select the intended local checkout: the observation describes its committed HEAD, including a feature or detached revision, and does not claim that it is the default branch, installed package or deployed application. No checkout is pulled, cloned, upgraded or modified. Missing configuration means unknown total coverage.
 
 The supported host reader requires Linux, Node and `/usr/bin/git`. Source paths are canonical absolute paths without control characters or symlink components. Linked worktrees support only a canonical absolute `.git/worktrees/name` target with its exact `../..` common-directory marker and an absolute `gitdir` backlink to the configured checkout. Common/worktrees/selected directories are pinned before reads; other redirects, relative targets and bare-repository layouts remain unavailable. Metadata must belong to the application Unix user or root. Explicitly list only trusted groups that may write selected source ancestors; default group trust is empty. Root-owned sticky ancestor directories retain their normal protection of owned children. Do not grant filesystem access or add a group merely to make an observation pass. Unsupported ownership/layout/storage returns unavailable evidence.
 

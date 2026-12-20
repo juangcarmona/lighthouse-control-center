@@ -31,7 +31,7 @@
     {
       "id": "6",
       "status": "pass",
-      "evidence": "Design follows accepted ProductShape and ADR-0006: GitHub remains source/execution authority; SoFa adds only read-only client projection and optional source timing. No new endpoint, auth, mutation, pagination, policy or authority is introduced."
+      "evidence": "Design follows accepted ProductShape and ADR-0006: GitHub remains source/execution authority; Lhcc adds only read-only client projection and optional source timing. No new endpoint, auth, mutation, pagination, policy or authority is introduced."
     },
     {
       "id": "7",

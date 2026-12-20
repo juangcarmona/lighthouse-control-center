@@ -20,8 +20,8 @@ Use the shared native shell for fleet, project and signal routes. No collector, 
 - Keep all four requested families visible. Name missing reports rather than inferring quality, autonomy or consumption. Link existing runtime inventory separately.
 - Omit charts until #54 supplies comparable samples. A sequence of unrelated workflow runs is not a trend.
 - Use native links, definition lists and the existing appearance controls with compact flat rows.
-<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:8b54c80507f22f6883aaad91a53f479da5892bcc8def4f0e836076d1cf2063d5" -->
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-EXPLAINABLE-SIGNALS" digest="sha256:f5ce7e5df63533388f3fb46215c921c1f9eac6d17cdada54dffc32c973e82f7f" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
 ## Risks / Trade-offs
 

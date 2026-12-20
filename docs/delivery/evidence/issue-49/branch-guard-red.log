@@ -16,7 +16,7 @@ not ok 3 - generated foundation guard and manifest admit the established automat
   ---
   duration_ms: 186.054918
   type: 'test'
-  location: '/srv/workspaces/juangcarmona/sofa/issue-49-proposal/tests/branch-name.test.mjs:20:1'
+  location: 'tests/branch-name.test.mjs:20:1'
   failureType: 'testCodeFailure'
   error: |-
     manifest: lighthouse/propose-49-2de94e5eefdb
@@ -29,7 +29,7 @@ not ok 3 - generated foundation guard and manifest admit the established automat
   actual: false
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///srv/workspaces/juangcarmona/sofa/issue-49-proposal/tests/branch-name.test.mjs:36:16)
+    TestContext.<anonymous> (file://tests/branch-name.test.mjs:36:16)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...

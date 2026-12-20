@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 
-const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
+const origin = `http://127.0.0.1:${process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'}`;
 async function fixture(page) {
   let ideas = [], deny = false, lost = false, sessionStatus = 0, csrfStatus = 0, ideasStatus = 0, ownerPostStatus = 0, dataScope = 'idea-fixture', deadlineMs = 60_000, delayIdeas = 0;
   const operations = [];
@@ -25,7 +25,7 @@ async function fixture(page) {
     const response = { availability: 'available', ideas, repositories: ['example/repository'] };
     if (route.request().method() === 'POST') {
       const input = route.request().postDataJSON(); operations.push(input.operation);
-      expect(route.request().headers()['x-sofa-csrf']).toBe('fixture-csrf');
+      expect(route.request().headers()['x-lhcc-csrf']).toBe('fixture-csrf');
       if (ownerPostStatus) return route.fulfill({ status: ownerPostStatus });
       let draft = ideas.find(value => value.id === input.id);
       if (input.operation === 'save') {

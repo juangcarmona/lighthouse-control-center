@@ -9,11 +9,11 @@
   "ownerAcceptance": "pending",
   "inputHashes": [
     {
-      "path": "src/SoFa.Modules.Workspace/Source/GetActionsUsageHandler.cs",
+      "path": "src/Lhcc.Modules.Workspace/Source/GetActionsUsageHandler.cs",
       "sha256": "41c438d411123222d7287b1a963aff210cdebca1e0b4a6ceb9db57ca0ca5f00e"
     },
     {
-      "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+      "path": "src/Lhcc.Modules.Workspace/WorkspaceModule.cs",
       "sha256": "04d14333e715b937b20b0bba4f0b82a506731c0872d375333b6dbce3afb6d2fe"
     },
     {
@@ -25,11 +25,11 @@
       "sha256": "631fcfd720982d156206cf3f337eb95e0ab4585f612c0c87510b7c45c62e6c2e"
     },
     {
-      "path": "tests/SoFa.Web.Tests/ActionsUsageTests.cs",
+      "path": "tests/Lhcc.Web.Tests/ActionsUsageTests.cs",
       "sha256": "f7f89989eefcd9e4b08a306fa162cb61f7337c5c9b34d6b51ea9b402a0550dee"
     },
     {
-      "path": "tests/SoFa.Web.Tests/IssueContextTests.cs",
+      "path": "tests/Lhcc.Web.Tests/IssueContextTests.cs",
       "sha256": "3fd8677087bf081a5ad4faa15d733c941de3daeec42531ac5237de15a0733763"
     },
     {

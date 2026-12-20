@@ -82,7 +82,7 @@
   "recovery": [
     "An initial full verify using shared /tmp mode 1777 stopped after 158/161 Node tests because three environment-sensitive tests failed (two development identity setup tests and one practice-history test reported an unsafe reporting parent).",
     "A subsequent verify attempt was cancelled during markdown lint before Node tests began; it is not counted as a verification result.",
-    "The next full verify with task-owned TMPDIR mode 0700 stopped at child dotnet restore with transient CLR error 0x80131506. A direct `dotnet restore SoFa.slnx --locked-mode` then passed.",
+    "The next full verify with task-owned TMPDIR mode 0700 stopped at child dotnet restore with transient CLR error 0x80131506. A direct `dotnet restore LighthouseControlCenter.slnx --locked-mode` then passed.",
     "The final complete, unmodified `npm run verify` with task-owned TMPDIR mode 0700 passed."
   ],
   "limitations": [

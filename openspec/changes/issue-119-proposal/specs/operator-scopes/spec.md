@@ -40,7 +40,7 @@ Explicit access configuration SHALL reject duplicate identities, ambiguous mappi
 
 Access configuration SHALL take effect only through validated application restart, which invalidates prior local sessions, connections and reusable authority. Editing configuration alone MUST NOT be represented as applied revocation. A removed identity or scope MUST be denied under the newly active configuration.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Grant removal is applied
 
@@ -110,7 +110,7 @@ Unsupported Lighthouse v1 non-owner writes and unimplemented provider operations
 
 Observations and coalesced reads SHALL be reusable only within the same admitted identity, live session, current connection generation and permitted scope. Current permission MUST be checked before reuse and before publishing completed reads. Sharing a GitHub user ID MUST NOT allow cross-identity or cross-session reuse.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Same source account with separate identities
 
@@ -126,7 +126,7 @@ Observations and coalesced reads SHALL be reusable only within the same admitted
 
 Intention confirmation, submission and receipt lookup SHALL verify identity, session, connection, scope and permission. Receipt IDs MUST NOT grant access, and invalidation MUST NOT make an uncertain request eligible for resubmission.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 <!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
 #### Scenario: Receipt replay from another binding
@@ -139,7 +139,7 @@ Intention confirmation, submission and receipt lookup SHALL verify identity, ses
 
 Logout, expiry, recognized revocation, applied scope removal, disconnect, permission loss and account replacement SHALL invalidate affected authority. Late reads or callbacks MUST NOT restore it or publish protected data under the old binding.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Concurrent replacement during a read
 
@@ -156,7 +156,7 @@ Logout, expiry, recognized revocation, applied scope removal, disconnect, permis
 
 All operators SHALL retain existing OIDC assurance, bounded session, CSRF, exact HTTPS host, no-store and server-side token custody protections. Provider outage or source permission loss MUST fail closed without extending sessions or using fallback authority. Access loss MUST NOT cancel independently admitted repository work.
 
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 #### Scenario: Outage and boundary regression
 
@@ -168,7 +168,7 @@ All operators SHALL retain existing OIDC assurance, bounded session, CSRF, exact
 
 Existing desktop and mobile views SHALL explain application admission, the connected source account and scoped capabilities without relying only on color or disabled controls, and without exposing excluded targets.
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 <!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
 #### Scenario: Keyboard and narrow-view explanation

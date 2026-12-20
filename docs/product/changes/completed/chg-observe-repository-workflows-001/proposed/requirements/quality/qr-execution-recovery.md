@@ -11,8 +11,8 @@ verification: [{scenario: "Given an interrupted run and a new Worker, the new Wo
 
 ## Requirement
 
-SoFa MUST expose source recovery evidence and uncertainty without owning execution or recovery. Its outage MUST NOT stop repository workflows.
+LHCC MUST expose source recovery evidence and uncertainty without owning execution or recovery. Its outage MUST NOT stop repository workflows.
 
 ## Measurement
 
-Stop SoFa during a repository execution and verify that the workflow still publishes its result. Refresh the observation and verify it preserves the original run and outcome.
+Stop LHCC during a repository execution and verify that the workflow still publishes its result. Refresh the observation and verify it preserves the original run and outcome.

@@ -9,7 +9,7 @@
       "browserTests": 12
     },
     {
-      "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --disable-build-servers",
+      "command": "dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj --disable-build-servers",
       "exitCode": 0,
       "tests": 12,
       "warningsAsErrors": true

@@ -8,13 +8,13 @@ pdac-scope: cited
 
 - [x] 1.1 Record the owner's existing PR #214 authorization for one exact run-attempt artifact and keep later families/history out of this slice.
 - [x] 1.2 Use only the approved usage summary and adjacent correlation records; require exact repository, issue, revision, run, attempt and one session ID.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
 ## 2. Bounded authenticated reader
 
 - [x] 2.1 Recheck connected-user Actions-read authority and exact run-attempt source metadata before reading the named artifact.
 - [x] 2.2 Reject absent/ambiguous/expired artifacts, unsupported summaries, inconsistent correlation, and archive/member bounds violations; never persist telemetry.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
 ## 3. Health run detail
 

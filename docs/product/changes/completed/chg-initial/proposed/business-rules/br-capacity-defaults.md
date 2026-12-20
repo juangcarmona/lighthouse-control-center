@@ -9,7 +9,7 @@ uses-terms: [TERM-PROJECT, TERM-EXECUTION-RUN, TERM-SCHEDULING-DECISION]
 
 ## Rule
 
-SoFa MUST measure capacity in concurrent work-unit executions and derive live capacity from worker availability and active leases. It MUST apply a project-configurable capacity limit, or a shared default of one active execution per project when no project override exists. A project override MUST NOT exceed live global worker capacity. Scheduling MUST record the capacity inputs and effective limit used for each decision.
+LHCC MUST measure capacity in concurrent work-unit executions and derive live capacity from worker availability and active leases. It MUST apply a project-configurable capacity limit, or a shared default of one active execution per project when no project override exists. A project override MUST NOT exceed live global worker capacity. Scheduling MUST record the capacity inputs and effective limit used for each decision.
 
 The planning default has no project override enabled. A project override is explicit configuration and remains bounded by healthy global worker capacity.
 

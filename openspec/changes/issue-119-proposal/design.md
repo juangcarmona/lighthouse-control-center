@@ -29,7 +29,7 @@ Implementation pickup for PR #196: the supplied verified owner answers approve t
 
 ### 1. Opt-in exact identities and restart-applied configuration
 
-Add an optional `SoFa:Access` section. Its presence selects explicit mode; it contains `Operators`, `Projects` and provider/resource references. Each operator has `Issuer`, `Subject` and `Grants`. Only the selected trusted profile issuer is valid; this does not introduce multiple simultaneous identity providers. Compare issuer/subject exactly using the validated provider identity, never email or group display claims. The external provider retains authentication and group authority; this increment does not map groups to grants.
+Add an optional `Lhcc:Access` section. Its presence selects explicit mode; it contains `Operators`, `Projects` and provider/resource references. Each operator has `Issuer`, `Subject` and `Grants`. Only the selected trusted profile issuer is valid; this does not introduce multiple simultaneous identity providers. Compare issuer/subject exactly using the validated provider identity, never email or group display claims. The external provider retains authentication and group authority; this increment does not map groups to grants.
 
 Each project reference maps a configuration-local stable ID to an existing configured repository. Retain the existing repository allowlist and its bounds. Resolve source numeric IDs through existing authorized discovery where available; a rename never silently retargets a grant. Provider references use the owning #117 contract's qualified provider/resource IDs, not an invented adapter schema. Missing providers are unavailable, not an invitation to create one. Malformed/ambiguous configured references fail startup. Provider doubles may supply identifiers in tests only.
 
@@ -40,7 +40,7 @@ Compile an immutable policy at startup and bind sessions to its instance/version
 Alternative: hot reload with per-identity epochs could avoid signing everyone out, but adds concurrent policy publication and rollback complexity. Restart application is the smallest explicit revocation model and preserves current process-memory custody. Alternative: provider groups as automatic grants creates a second synchronization/revocation dependency and is deferred.
 
 <!-- pdac:cite id="UC-ACCESS-FACTORY" digest="sha256:a1636b3cd8f0bce9d58c51beca3b349491e8e1f50de2cd10366f9effc9ce46a7" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 ### 2. Independent permissions, no role hierarchy
 
@@ -117,7 +117,7 @@ Extend `WorkspaceOptionsTests`, `OwnerAdmissionTests`, `OwnerSessionsTests`, `Ow
 
 Exercise existing browser suites at desktop and 390px in both themes: separate app/source identities, scoped filters/counts, read-only and unsupported explanations, access-loss clearing, keyboard focus and accessibility. Retain sanitized post-callback screenshots and accessibility results only; no HARs, callback queries, credentials or excluded target records. Screenshots prove presentation, not API isolation. Existing physical-phone limitations remain explicit; arrange authorized real-device acceptance where applicable rather than treating viewport emulation as device proof.
 
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 The publisher runs strict OpenSpec validation. The eventual implementation candidate runs `npm run verify`, required exact-head CI and `npm run product:citations`; separate real-provider identity E2E remains `npm run verify:identity:host`, outside PR/push CI. Real authorized source/provider read acceptance and independent security review are required before integration where those surfaces are supported. These are plans, not executed checks. Docker-in-Docker is unavailable in this proposal engine and no runtime acceptance is attempted here.
 

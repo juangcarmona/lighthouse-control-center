@@ -1,6 +1,6 @@
 # Presentations end-to-end pilot
 
-Historical runtime plan. [ADR-0006](../architecture/09-architecture-decisions/0006-observe-repository-owned-workflows.md) supersedes SoFa execution ownership; consult the current architecture before using this plan.
+Historical runtime plan. [ADR-0006](../architecture/09-architecture-decisions/0006-observe-repository-owned-workflows.md) supersedes LHCC execution ownership; consult the current architecture before using this plan.
 
 Juan selected `juangcarmona/presentations` on 2026-10-24. This document tracks the pilot acceptance boundary and links its recorded evidence. The first milestone is a story reaching triage/refine; the full pilot adds a recoverable implementation, a PR and authorized integration.
 
@@ -8,7 +8,7 @@ Juan selected `juangcarmona/presentations` on 2026-10-24. This document tracks t
 
 The consumer adopts published Lighthouse CLI `0.9.1` and SDLC `0.9.0` at source/workflow revision `f92952632d8c4852ae984e147bec82076bd2169e`. [PR #3](https://github.com/juangcarmona/presentations/pull/3) preserved and published the presentation improvements; [PR #5](https://github.com/juangcarmona/presentations/pull/5) established the pilot, followed by workflow and evidence-scope corrections. Typecheck and the full build, including both decks, passed. The original working directories retain their ongoing work.
 
-[development host] runs a dedicated repository runner, a persistent SoFa supervisor with PostgreSQL, and an isolated OpenCode 2.1.0 engine using the authorized OpenAI subscription. A real provider request passed. Host policy admits only `triage` and `refine`, one active execution and at most three attempts per issue/stage/source, with a ten-minute execution limit. This is the supervised rollout configuration, not a general factory sizing limit.
+[development host] runs a dedicated repository runner, a persistent LHCC supervisor with PostgreSQL, and an isolated OpenCode 2.1.0 engine using the authorized OpenAI subscription. A real provider request passed. Host policy admits only `triage` and `refine`, one active execution and at most three attempts per issue/stage/source, with a ten-minute execution limit. This is the supervised rollout configuration, not a general factory sizing limit.
 
 `lighthouse verify` reports no blocking failures or managed-file drift. The pilot explicitly records unconfigured ProductShape/ArcShape authorities, labels and evidence integration; these remain adoption work. The selected issue supplies product intent for this small additive change. Stage output is published as a validated issue comment; it does not install authorities, change labels or imply an owner gate decision.
 
@@ -19,17 +19,17 @@ The consumer adopts published Lighthouse CLI `0.9.1` and SDLC `0.9.0` at source/
 ## Milestone A: issue to refined story
 
 1. An authorized issue event enters the consumer's Lighthouse router. It resolves one route and one work item; a duplicate event produces no second execution.
-2. The repository runner invokes the local SoFa bridge. SoFa validates identity, package compatibility, source revision, policy and capacity before allocating a run, lease and workspace.
+2. The repository runner invokes the local LHCC bridge. LHCC validates identity, package compatibility, source revision, policy and capacity before allocating a run, lease and workspace.
 3. The engine executes the Lighthouse triage role. The trusted publisher validates and records the structured result and allowed GitHub effect. Missing information produces a specific question and a waiting state.
 4. A relevant authorized reply resumes that waiting run within its correction bound. An unrelated or bot comment does not restart it.
 5. Lighthouse records any required `triaged` decision before starting refine. Refine writes a candidate story with testable acceptance and scope; the publisher applies it to the intended GitHub issue and records its receipt.
-6. The run waits at `ready` when owner approval is required. Report links to the issue, workflow run, SoFa attempt, result and source revision. Do not call waiting a failure or approval.
+6. The run waits at `ready` when owner approval is required. Report links to the issue, workflow run, LHCC attempt, result and source revision. Do not call waiting a failure or approval.
 
 Pass requires an actually published story or actionable clarification, not just a JSON artifact. The engine uses the intended service account and provider; a mocked run does not count.
 
 ### Observed milestone A result — 2026-10-24
 
-[Triage Actions run 40118570862](https://github.com/juangcarmona/presentations/actions/runs/40118570862) completed with a passing `triaged` report and [published receipt](https://github.com/juangcarmona/presentations/issues/6#issuecomment-6387645389). The owner authorized refinement against that result. The first refinement published a blocked report because host-verified approval evidence was absent from engine context; [SoFa #20](https://github.com/juangcarmona/sofa/pull/20) corrected that gap after 35 runtime tests, repository CI and an independent audit passed.
+[Triage Actions run 40118570862](https://github.com/juangcarmona/presentations/actions/runs/40118570862) completed with a passing `triaged` report and [published receipt](https://github.com/juangcarmona/presentations/issues/6#issuecomment-6387645389). The owner authorized refinement against that result. The first refinement published a blocked report because host-verified approval evidence was absent from engine context; [LHCC #20](https://github.com/juangcarmona/lighthouse-control-center/pull/20) corrected that gap after 35 runtime tests, repository CI and an independent audit passed.
 
 [Refinement Actions run 40120599045](https://github.com/juangcarmona/presentations/actions/runs/40120599045) then passed and [published the refined story](https://github.com/juangcarmona/presentations/issues/6#issuecomment-6387924060). The result has no missing evidence, unavailable checks or pending review for refinement. Its operational state is `waiting-human` at `ready`. The story defines six acceptance criteria, scope, risks, dependencies and later implementation checks; it does not claim those later checks have run.
 
@@ -40,16 +40,16 @@ Pass requires an actually published story or actionable clarification, not just 
 | Refinement authorization | [Owner comment 6387898735](https://github.com/juangcarmona/presentations/issues/6#issuecomment-6387898735) |
 | Refinement attempt | `797feb06169c10945b0fc47d79834e46a46bce263a3d1311e21d8fff5bea177d` |
 | Refinement result SHA-256 | `c3ea295a92b8b75d7aab31830cf39de754a28b59d8d9867e5abbf3f9be45a619` |
-| Runtime source | SoFa `04024c1f5127a16ebedc1fffeb626b97c55c87bc` |
+| Runtime source | LHCC `04024c1f5127a16ebedc1fffeb626b97c55c87bc` |
 | Runtime assembly SHA-256 | `209cf90a9102c10d7ce0f27d329e19fa2c69f361bb3afea9e41c5904cdb2500b` |
 
 The operator compared the remote comment with the persisted publication intent, recomputed the result digest and matched the Actions artifact to the PostgreSQL request/result/receipt. The source revision remained unchanged; the engine container and temporary workspace were removed and the supervisor returned healthy. PostgreSQL retains the outcomes, including the blocked attempt; Actions artifacts expire after 14 days.
 
-Milestone A is demonstrated through real GitHub, runner, SoFa and OpenCode execution. The human `ready` decision remains pending. Only triage/refine are currently implemented and enabled; milestones B/C require proposal, implementation and integration adapters, their validation and explicit gate decisions. No product implementation PR or accepted delivery is claimed.
+Milestone A is demonstrated through real GitHub, runner, LHCC and OpenCode execution. The human `ready` decision remains pending. Only triage/refine are currently implemented and enabled; milestones B/C require proposal, implementation and integration adapters, their validation and explicit gate decisions. No product implementation PR or accepted delivery is claimed.
 
 ## Milestone B: proposal to verified PR
 
-After explicit gate decisions, Lighthouse proposes the change and records `planned`. SoFa admits implementation with a fresh attempt, approved scope and current revision. The engine changes its isolated workspace; the publisher opens one branch/PR only after validation and scoped checks. Record independent review and all required CI evidence. `integrate` retains the published `done` gate and does not create merge authority; `review` has no gate.
+After explicit gate decisions, Lighthouse proposes the change and records `planned`. LHCC admits implementation with a fresh attempt, approved scope and current revision. The engine changes its isolated workspace; the publisher opens one branch/PR only after validation and scoped checks. Record independent review and all required CI evidence. `integrate` retains the published `done` gate and does not create merge authority; `review` has no gate.
 
 Include these fault injections before claiming recoverability:
 
@@ -74,7 +74,7 @@ The acceptance report separates factory liveness, engine completion, stage evide
 
 The accepted direction is recorded in [ADR-0005](../architecture/09-architecture-decisions/0005-separate-entry-and-autonomy.md). Historical milestone A proves the supervised triage/refine slice only. Its manual predecessor approval and `ready` wait are historical pilot behavior, not mandatory stops for every future engineer instruction.
 
-[Presentations PR #9](https://github.com/juangcarmona/presentations/pull/9) contains a manually authored plan. It does not prove that SoFa executed OpenSpec proposal, implementation or publication. Preserve it as existing work; do not merge or overwrite it as an implementation outcome.
+[Presentations PR #9](https://github.com/juangcarmona/presentations/pull/9) contains a manually authored plan. It does not prove that LHCC executed OpenSpec proposal, implementation or publication. Preserve it as existing work; do not merge or overwrite it as an implementation outcome.
 
 The next acceptance run must distinguish these cases:
 

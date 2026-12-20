@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lhcc.AppHost/Lhcc.AppHost.csproj" />
+    <Project Path="src/Lhcc.Runtime/Lhcc.Runtime.csproj" />
+    <Project Path="src/Lhcc.Web/Lhcc.Web.csproj" />
+    <Project Path="src/Lhcc.Modules.Workspace/Lhcc.Modules.Workspace.csproj" />
+    <Project Path="src/dotnet/Lighthouse.Cqrs/Lighthouse.Cqrs.csproj" />
+    <Project Path="src/dotnet/Lighthouse.Analyzers/Lighthouse.Analyzers.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Lhcc.Runtime.Tests/Lhcc.Runtime.Tests.csproj" />
+    <Project Path="tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj" />
+  </Folder>
+</Solution>

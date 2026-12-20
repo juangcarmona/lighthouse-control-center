@@ -39,9 +39,9 @@ The 2:1 and 1200:630 crops retain the name, left lighthouse, boats and bench. Th
 | GitHub social preview | Repository setting, not controlled by tracked source | Maintainer uploads accepted `social-preview.png`; no setting changed here |
 | Workspace shell | `src/web/public/workspace-ui.js` and `lighthouse.svg`; static overview and authenticated account view | Canonical mark, ICO/touch exports and manifest are linked; shell layout is unchanged |
 | Historical Node host | `src/web/server.mjs` explicit route map | Exact routes serve ICO, touch icon, app icons and manifest from the existing exports |
-| Supported authenticated host | `WorkspaceModule.cs` explicit asset routes and `SoFa.Web.csproj` publish content | Exact routes include ICO, touch icon, app icons and manifest; no generic static route |
+| Supported authenticated host | `WorkspaceModule.cs` explicit asset routes and `Lhcc.Web.csproj` publish content | Exact routes include ICO, touch icon, app icons and manifest; no generic static route |
 | Sign-in and access-failure pages | `WorkspaceModule.Html()` and `Identity/OwnerIdentity.cs` | Reuse canonical SVG/ICO marks, touch export and manifest without changing authentication behavior |
-| Token delivery | `src/SoFa.Web/SoFa.Web.csproj` and host `/tokens.css` | Existing installed package; no edit required |
+| Token delivery | `src/Lhcc.Web/Lhcc.Web.csproj` and host `/tokens.css` | Existing installed package; no edit required |
 | App icons and manifest | `site.webmanifest`, `icon-192.png`, `icon-512.png` | Linked from the workspace and served as explicit public identity assets; this does not establish app installation or deployment |
 | Legacy artwork | Other files under `assets/` | All preserved; no local candidate selected by filename |
 

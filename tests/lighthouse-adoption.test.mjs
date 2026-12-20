@@ -30,21 +30,21 @@ test('native FF delegates routine work while retaining supervised decisions and 
   assert.deepEqual(entries['99'].paths, [
     'src/observation/github.mjs', 'src/web/public/app.js', 'src/web/public/app.css',
     'src/web/public/index.html', 'tests/observation.test.mjs', 'tests/browser/observation.spec.mjs',
-    'README.md', 'src/SoFa.Modules.Workspace/Source/GitHubObservations.cs',
-    'tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs',
+    'README.md', 'src/Lhcc.Modules.Workspace/Source/GitHubObservations.cs',
+    'tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs',
   ]);
   for (const path of entries['99'].paths) assert.ok(policy.paths.includes(path), path);
   assert.deepEqual(entries['99'].checks, implementation.checks);
-  assert.deepEqual(entries['99'].verification.paths, [...implementation.verification.paths, 'tests/observation.test.mjs', 'tests/browser/observation.spec.mjs', 'tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs']);
-  assert.deepEqual(Object.keys(entries['99'].verification.corrections).sort(), ['tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs', 'tests/browser/observation.spec.mjs', 'tests/observation.test.mjs']);
+  assert.deepEqual(entries['99'].verification.paths, [...implementation.verification.paths, 'tests/observation.test.mjs', 'tests/browser/observation.spec.mjs', 'tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs']);
+  assert.deepEqual(Object.keys(entries['99'].verification.corrections).sort(), ['tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs', 'tests/browser/observation.spec.mjs', 'tests/observation.test.mjs']);
   validateImplementationPolicy(entries['99'], 99);
   const boundedExceptions = {
-    53: ['tests/SoFa.Web.Tests/RepositoryConfigurationTests.cs'],
-    120: ['tests/SoFa.Web.Tests/OwnerSessionsTests.cs', 'tests/SoFa.Web.Tests/WorkspaceOptionsTests.cs'],
-    158: ['tests/README.md', 'tests/SoFa.Web.Tests/IssueEvidenceTests.cs', 'tests/browser/factory.spec.mjs',
+    53: ['tests/Lhcc.Web.Tests/RepositoryConfigurationTests.cs'],
+    120: ['tests/Lhcc.Web.Tests/OwnerSessionsTests.cs', 'tests/Lhcc.Web.Tests/WorkspaceOptionsTests.cs'],
+    158: ['tests/README.md', 'tests/Lhcc.Web.Tests/IssueEvidenceTests.cs', 'tests/browser/factory.spec.mjs',
       'tests/browser/issue-fixture-server.mjs', 'tests/browser/issue.spec.mjs', 'tests/evidence-projections.test.mjs',
       'tests/frontend-architecture.test.mjs'],
-    159: ['tests/SoFa.Web.Tests/ActionsUsageTests.cs', 'tests/browser/actions-usage.spec.mjs'],
+    159: ['tests/Lhcc.Web.Tests/ActionsUsageTests.cs', 'tests/browser/actions-usage.spec.mjs'],
   };
   for (const [issue, exact] of Object.entries(boundedExceptions)) {
     const entry = entries[issue];
@@ -52,10 +52,10 @@ test('native FF delegates routine work while retaining supervised decisions and 
     assert.deepEqual(entry.checks, implementation.checks, issue);
     assert.deepEqual(Object.keys(entry.verification.corrections).sort(), [...exact].sort(), issue);
     const expectedPaths = issue === '158' ? implementation.verification.paths.flatMap(path => ({
-      'src/SoFa.Web/SoFa.Web.csproj': ['src/SoFa.Web/'],
-      'src/SoFa.Web/packages.lock.json': [],
-      'src/SoFa.Modules.Workspace/SoFa.Modules.Workspace.csproj': ['src/SoFa.Modules.Workspace/'],
-      'src/SoFa.Modules.Workspace/packages.lock.json': [],
+      'src/Lhcc.Web/Lhcc.Web.csproj': ['src/Lhcc.Web/'],
+      'src/Lhcc.Web/packages.lock.json': [],
+      'src/Lhcc.Modules.Workspace/Lhcc.Modules.Workspace.csproj': ['src/Lhcc.Modules.Workspace/'],
+      'src/Lhcc.Modules.Workspace/packages.lock.json': [],
     }[path] ?? [path])) : implementation.verification.paths;
     assert.deepEqual(entry.verification.paths, [...expectedPaths, ...exact], issue);
     validateImplementationPolicy(entry, Number(issue));
@@ -73,8 +73,8 @@ test('native FF delegates routine work while retaining supervised decisions and 
   assert.equal(withinScope('src/web/public/app.js', scoped), true);
   assert.equal(withinScope('assets/lcc-banner.svg', scoped), true);
   assert.equal(withinScope('docs/runbooks/operator.md', scoped), true);
-  assert.equal(withinScope('src/SoFa.Modules.Workspace/Source/GitHubObservations.cs', scoped), true);
-  for (const path of ['src/SoFa.Runtime/Program.cs', 'docs/product/model/README.md', '.github/workflows/verify.yml', '.lighthouse/unattended.json', 'src/web/public/account.js', 'src/SoFa.Modules.Workspace/Identity/OwnerSessions.cs', 'src/SoFa.Modules.Workspace/Source/GitHubTransport.cs']) {
+  assert.equal(withinScope('src/Lhcc.Modules.Workspace/Source/GitHubObservations.cs', scoped), true);
+  for (const path of ['src/Lhcc.Runtime/Program.cs', 'docs/product/model/README.md', '.github/workflows/verify.yml', '.lighthouse/unattended.json', 'src/web/public/account.js', 'src/Lhcc.Modules.Workspace/Identity/OwnerSessions.cs', 'src/Lhcc.Modules.Workspace/Source/GitHubTransport.cs']) {
     assert.equal(withinScope(path, scoped), false, path);
   }
 });
@@ -84,7 +84,7 @@ test('verification integrity freezes Node, browser, .NET and CI inputs including
   assert.deepEqual(implementation.verification.corrections, {});
   const paths = [...implementation.verification.paths.filter(path => !path.endsWith('/')),
     'scripts/verify-runtime.mjs', 'scripts/verify-container.mjs', 'tests/browser/observation.spec.mjs',
-    'tests/SoFa.Runtime.Tests/packages.lock.json', 'src/tooling/security/check-secrets.mjs', '.github/workflows/verify.yml'];
+    'tests/Lhcc.Runtime.Tests/packages.lock.json', 'src/tooling/security/check-secrets.mjs', '.github/workflows/verify.yml'];
   const before = new Map(paths.map(path => [path, { mode: '100644', content: read(path) }]));
   const baselineSpec = 'openspec/specs/accepted/spec.md';
   before.set(baselineSpec, { mode: '100644', content: Buffer.from('Accepted delivery specification\n') });
@@ -101,8 +101,8 @@ test('verification integrity freezes Node, browser, .NET and CI inputs including
 
 test('the exact operational test corrections remain required and cannot open other verification inputs', () => {
   const granted = json('.lighthouse/implement.json')['99'];
-  const exact = ['tests/observation.test.mjs', 'tests/browser/observation.spec.mjs', 'tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs'];
-  const files = [...granted.verification.paths.filter(path => !path.endsWith('/')), 'tests/web.test.mjs', 'tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs'];
+  const exact = ['tests/observation.test.mjs', 'tests/browser/observation.spec.mjs', 'tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs'];
+  const files = [...granted.verification.paths.filter(path => !path.endsWith('/')), 'tests/web.test.mjs', 'tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs'];
   const before = new Map(files.map(path => [path, { mode: '100644', content: read(path) }]));
   for (const path of exact) {
     const extended = new Map(before).set(path, { mode: '100644', content: Buffer.concat([read(path), Buffer.from('\n// new behavior coverage\n')]) });
@@ -119,12 +119,12 @@ test('the exact operational test corrections remain required and cannot open oth
 test('issue-specific test exceptions admit only reviewed files and require each test to remain present', () => {
   const entries = json('.lighthouse/implement.json');
   const cases = {
-    53: ['tests/SoFa.Web.Tests/RepositoryConfigurationTests.cs'],
-    120: ['tests/SoFa.Web.Tests/OwnerSessionsTests.cs', 'tests/SoFa.Web.Tests/WorkspaceOptionsTests.cs'],
-    158: ['tests/README.md', 'tests/SoFa.Web.Tests/IssueEvidenceTests.cs', 'tests/browser/factory.spec.mjs',
+    53: ['tests/Lhcc.Web.Tests/RepositoryConfigurationTests.cs'],
+    120: ['tests/Lhcc.Web.Tests/OwnerSessionsTests.cs', 'tests/Lhcc.Web.Tests/WorkspaceOptionsTests.cs'],
+    158: ['tests/Lhcc.Web.Tests/IssueEvidenceTests.cs', 'tests/README.md', 'tests/browser/factory.spec.mjs',
       'tests/browser/issue-fixture-server.mjs', 'tests/browser/issue.spec.mjs', 'tests/evidence-projections.test.mjs',
       'tests/frontend-architecture.test.mjs'],
-    159: ['tests/SoFa.Web.Tests/ActionsUsageTests.cs', 'tests/browser/actions-usage.spec.mjs'],
+    159: ['tests/Lhcc.Web.Tests/ActionsUsageTests.cs', 'tests/browser/actions-usage.spec.mjs'],
   };
   for (const [issue, exact] of Object.entries(cases)) {
     const granted = entries[issue];
@@ -165,7 +165,7 @@ test('project profiles resolve distinct models and unavailable review capabiliti
 
 test('App preflight mints only a repository-scoped token, revokes it and creates no ref', async () => {
   const privateKey = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' });
-  const env = { GITHUB_REPOSITORY: 'juangcarmona/sofa', LIGHTHOUSE_CI_APP_CLIENT_ID: 'test-client', LIGHTHOUSE_CI_APP_PRIVATE_KEY: privateKey };
+  const env = { GITHUB_REPOSITORY: 'juangcarmona/lighthouse-control-center', LIGHTHOUSE_CI_APP_CLIENT_ID: 'test-client', LIGHTHOUSE_CI_APP_PRIVATE_KEY: privateKey };
   const now = Date.now();
   for (const excessiveScope of [false, true]) {
     const calls = [];
@@ -184,7 +184,7 @@ test('App preflight mints only a repository-scoped token, revokes it and creates
       assert.equal(receipt.ref, undefined);
       assert.equal(JSON.stringify(receipt).includes('synthetic-token'), false);
     }
-    assert.deepEqual(calls[1].body, { repositories: ['sofa'], permissions: { contents: 'write' } });
+    assert.deepEqual(calls[1].body, { repositories: ['lighthouse-control-center'], permissions: { contents: 'write' } });
     assert.equal(calls.at(-1).method, 'DELETE');
     assert.equal(calls.some(call => call.url.endsWith('/git/refs')), false);
   }

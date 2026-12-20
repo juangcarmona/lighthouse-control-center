@@ -92,9 +92,9 @@
     }
   ],
   "stopReason": null,
-  "pullRequest": "https://github.com/juangcarmona/sofa/pull/105",
+  "pullRequest": "https://github.com/juangcarmona/lighthouse-control-center/pull/105",
   "links": {
-    "issue": "https://github.com/juangcarmona/sofa/issues/57"
+    "issue": "https://github.com/juangcarmona/lighthouse-control-center/issues/57"
   },
   "limitations": [
     "Stacked #50/#52 acceptance and integration prerequisites remain open",

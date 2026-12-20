@@ -13,11 +13,11 @@ verification:
 
 ## Requirement
 
-SoFa MUST let the authorized owner read and publish issue comments attributed to the verified GitHub user. It MUST distinguish an ordinary comment from a reply that requests continuation, describe the latter effect before submission and preserve its association with the pending question and existing authority.
+LHCC MUST let the authorized owner read and publish issue comments attributed to the verified GitHub user. It MUST distinguish an ordinary comment from a reply that requests continuation, describe the latter effect before submission and preserve its association with the pending question and existing authority.
 
-If a repository cannot distinguish these effects, SoFa MUST explain the limitation and MUST NOT present a potentially resuming action as an ordinary comment. Supporting the complete journey requires the shared source contract to express that distinction; SoFa cannot bypass the source's rules. Confirmed comments retain source identity; uncertain publication requires reconciliation before a potentially duplicating retry.
+If a repository cannot distinguish these effects, LHCC MUST explain the limitation and MUST NOT present a potentially resuming action as an ordinary comment. Supporting the complete journey requires the shared source contract to express that distinction; LHCC cannot bypass the source's rules. Confirmed comments retain source identity; uncertain publication requires reconciliation before a potentially duplicating retry.
 
-The owner MUST be able to publish ordinary comments while an execution is active. When source policy treats the new comment as invalidating the execution input, SoFa MUST explain that consequence before submission and show the resulting source state. It MUST NOT promise that pending results remain publishable or silently request another execution.
+The owner MUST be able to publish ordinary comments while an execution is active. When source policy treats the new comment as invalidating the execution input, LHCC MUST explain that consequence before submission and show the resulting source state. It MUST NOT promise that pending results remain publishable or silently request another execution.
 
 ## Rationale
 

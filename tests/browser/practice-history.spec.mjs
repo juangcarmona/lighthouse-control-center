@@ -5,7 +5,7 @@ import { readPracticeAssessment } from '../../src/workspace-tools/practice-asses
 import { fixture as practiceSource } from '../fixtures/practice-source.mjs';
 import { appendPracticeAssessment } from '../../src/reporting/practice-history.mjs';
 import { practiceHistoryFixture } from '../fixtures/practice-history.mjs';
-const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
+const origin = `http://127.0.0.1:${process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'}`;
 const repository = 'example/a-long-repository-for-retained-engineering-evidence';
 const screenshots = process.env.LIGHTHOUSE_EVIDENCE_DIR || 'test-results/evidence/screenshots';
 async function fixture(page) {

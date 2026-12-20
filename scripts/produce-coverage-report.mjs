@@ -29,7 +29,7 @@ async function main() {
 
   const output = process.env.COVERAGE_OUTPUT ?? 'test-results/coverage-evidence';
   const raw = join(output, 'raw');
-  const test = spawnSync('dotnet', ['test', 'tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj', '--no-restore', '--collect:XPlat Code Coverage', '--settings', 'tests/coverage.runsettings', '--results-directory', raw], { encoding: 'utf8', stdio: 'inherit' });
+  const test = spawnSync('dotnet', ['test', 'tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj', '--no-restore', '--collect:XPlat Code Coverage', '--settings', 'tests/coverage.runsettings', '--results-directory', raw], { encoding: 'utf8', stdio: 'inherit' });
   if (test.status !== 0) throw new Error('The optional coverage test run did not complete.');
   const reports = [];
   async function find(directory) {
@@ -57,7 +57,7 @@ async function main() {
     runId,
     attempt,
     workflowPath: '.github/workflows/verify.yml',
-    scope: 'SoFa.Web.Tests exercising SoFa.Modules.Workspace and SoFa.Web',
+    scope: 'Lhcc.Web.Tests exercising Lhcc.Modules.Workspace and Lhcc.Web',
     tool: 'coverlet.collector 6.0.4 / Cobertura',
     generatedAt: new Date().toISOString(),
     ...counts,

@@ -8,9 +8,9 @@ applies-to: [UC-ACCESS-FACTORY, UC-OPERATE-ISSUE, UC-EXECUTE-WORK-UNIT, UC-VERIF
 uses-terms: [TERM-WORK-COMMAND, TERM-EXECUTION-RUN]
 verification:
   - scenario: An anonymous caller cannot read protected operational data or invoke a GitHub mutation, including by directly calling server routes.
-  - scenario: An identity outside the configured provider and owner boundary, a revoked GitHub connection and an expired SoFa session cannot authorize source operations.
+  - scenario: An identity outside the configured provider and owner boundary, a revoked GitHub connection and an expired LHCC session cannot authorize source operations.
   - scenario: Cross-site requests, forged identity associations and replayed authorization responses cannot create sessions or submit work.
-  - scenario: Sign-out ends access through the SoFa session without cancelling a repository execution already admitted by the source.
+  - scenario: Sign-out ends access through the LHCC session without cancelling a repository execution already admitted by the source.
 ---
 
 ## Requirement

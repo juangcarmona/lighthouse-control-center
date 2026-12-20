@@ -8,7 +8,7 @@ description: The system boundary, its users, and its external interfaces.
 
 The owner uses an authenticated Lighthouse Control Center browser workspace or GitHub directly. GitHub owns issue, conversation, run, PR and artifact records. Lighthouse owns shared lifecycle and evidence semantics; repository workflows and the independent executor own delivery.
 
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ flowchart LR
 | Lighthouse | Installed repository lifecycle and evidence contract | Shared command eligibility, correlation and continuation integration remain future work |
 | Runtime and infrastructure | Repository-operated execution and published evidence | No dependency on the workspace or its development provider |
 
-<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:097bc0b8e03247590799169e30b51a946c463f327c240a9ba9d1e41d98ea63ac" -->
+<!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
 
 The implemented blocks are in [section 05](../05-building-block-view/README.md); environment mapping is in [section 07](../07-deployment-view/README.md). The owner confirmed actual desktop GitHub connection and operational data for #49. Actual connected-user issue-reader acceptance remains open; physical-device rehearsal was owner-deferred and is not inferred from narrow browser tests.
 

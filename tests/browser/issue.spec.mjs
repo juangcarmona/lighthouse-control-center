@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
+const origin = `http://127.0.0.1:${process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'}`;
 
 for (const width of [1280, 390]) for (const theme of ['light', 'dark']) test(`history visual contract ${width} ${theme}: dated evidence and unknown gaps`, async ({ page }, info) => {
   await page.setViewportSize({ width, height: 900 });
@@ -629,7 +629,7 @@ for (const width of [1280, 390]) test(`explicit source action ${width}: confirma
   await page.route('**/api/controls/csrf', route => route.fulfill({ json: { token: 'browser-test-csrf' } }));
   await page.route('**/api/issues/**/controls', route => {
     if (route.request().method() === 'GET') return route.fallback();
-    expect(route.request().headers()['x-sofa-csrf']).toBe('browser-test-csrf');
+    expect(route.request().headers()['x-lhcc-csrf']).toBe('browser-test-csrf');
     const input = route.request().postDataJSON(); operations.push(input.operation);
     if (input.operation === 'prepare') entry = { availability: 'available', dataScope: 'fixture-71', actingUserId: 71,
       observedAt: '2026-11-08T08:00:00Z', id: 'a'.repeat(32), journalState: 'prepared',

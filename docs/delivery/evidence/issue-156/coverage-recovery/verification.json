@@ -49,15 +49,15 @@
         "sha256": "2be0deeefb0b5ba929d8f64b4b4708304f444defdb83ccf8d5d1ce723581037b"
       },
       {
-        "path": "src/SoFa.Modules.Workspace/Source/GetCoverageEvidenceHandler.cs",
+        "path": "src/Lhcc.Modules.Workspace/Source/GetCoverageEvidenceHandler.cs",
         "sha256": "1c0dd27e2aa14c1c6ef3cae64d4057bbe29ff778fe8e644c460dfc2216e4f115"
       },
       {
-        "path": "src/SoFa.Modules.Workspace/Source/GitHubArtifacts.cs",
+        "path": "src/Lhcc.Modules.Workspace/Source/GitHubArtifacts.cs",
         "sha256": "a89ca95c7de790d3b78f49298efaf99535765556f0527564afee22b7e63953ca"
       },
       {
-        "path": "src/SoFa.Modules.Workspace/WorkspaceModule.cs",
+        "path": "src/Lhcc.Modules.Workspace/WorkspaceModule.cs",
         "sha256": "7eea0dda27a12a318de97dcaf45a6dbdd70257bd36fe7dec34c123e03435e0a9"
       },
       {
@@ -69,23 +69,23 @@
         "sha256": "f187aa308682af042076539d0473938e8b42c129c4808a8a9fc46e8402ec6666"
       },
       {
-        "path": "tests/SoFa.Web.Tests/CoverageEvidenceTests.cs",
+        "path": "tests/Lhcc.Web.Tests/CoverageEvidenceTests.cs",
         "sha256": "849ec9432f2a6d976751647dddb09fced2de3f09fc8b0a6325f863d38e6e7437"
       },
       {
-        "path": "tests/SoFa.Web.Tests/GitHubAuthorizationTests.cs",
+        "path": "tests/Lhcc.Web.Tests/GitHubAuthorizationTests.cs",
         "sha256": "f3f9e2c1c645e78a3d70034efc67e9e4400feccd83c5afa33b4ed346689530c8"
       },
       {
-        "path": "tests/SoFa.Web.Tests/OwnerBoundaryTests.cs",
+        "path": "tests/Lhcc.Web.Tests/OwnerBoundaryTests.cs",
         "sha256": "a1ab5cea2f93ee10e761f0cc1fd6f3c3574c17f77327b340edbb20326985f46c"
       },
       {
-        "path": "tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj",
+        "path": "tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj",
         "sha256": "2ce72dcf80db7f29b9540e6dd5b41d7d68e86b683c20838a53af6d101463d102"
       },
       {
-        "path": "tests/SoFa.Web.Tests/packages.lock.json",
+        "path": "tests/Lhcc.Web.Tests/packages.lock.json",
         "sha256": "682755152073cbf169806f3af185aa7ac7b487b8d4a0f32c4fecf902b161bb45"
       },
       {
@@ -159,7 +159,7 @@
       }
     },
     "coverageTests": {
-      "command": "dotnet test tests/SoFa.Web.Tests/SoFa.Web.Tests.csproj --no-restore --filter FullyQualifiedName~Coverage",
+      "command": "dotnet test tests/Lhcc.Web.Tests/Lhcc.Web.Tests.csproj --no-restore --filter FullyQualifiedName~Coverage",
       "passed": 30,
       "failed": 0,
       "targetFramework": "net10.0"

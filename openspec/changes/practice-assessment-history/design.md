@@ -16,7 +16,7 @@ The monthly projection contains the original retained assessments and the shared
 
 ## Read boundary
 
-Add GET `/api/health/{owner}/{repository}/practice-history?month=YYYY-MM`. Use `OpenRepository` and the same current Actions/Contents capability requirements as current practices, before filesystem access. Read only the numeric-repository/month member under `SoFa:Reporting:Directory` with `PrivateJournalDirectory`. Enforce file/record/month/repository bounds, then recompute the SDK summary through the fixed tokenless bridge instead of trusting a supplied aggregate. Validate the source lease again before returning source-scoped facts. Missing/unsafe/unconfigured storage is unavailable; an empty collected population is not zero quality. No web write, credential fallback, new source grant or background request loop is added.
+Add GET `/api/health/{owner}/{repository}/practice-history?month=YYYY-MM`. Use `OpenRepository` and the same current Actions/Contents capability requirements as current practices, before filesystem access. Read only the numeric-repository/month member under `Lhcc:Reporting:Directory` with `PrivateJournalDirectory`. Enforce file/record/month/repository bounds, then recompute the SDK summary through the fixed tokenless bridge instead of trusting a supplied aggregate. Validate the source lease again before returning source-scoped facts. Missing/unsafe/unconfigured storage is unavailable; an empty collected population is not zero quality. No web write, credential fallback, new source grant or background request loop is added.
 
 ## Operate composition
 

@@ -5,7 +5,7 @@ title: Verify delivery from source evidence
 status: draft
 derived-from: [UC-VERIFY-DELIVERY, BR-GITHUB-SOURCE, BR-HUMAN-DECISION-BOUNDARIES]
 uses-terms: [TERM-EXECUTION-RUN, TERM-DELIVERY-EVIDENCE]
-verification: [{scenario: "Given a run, PR, CI result, authorized integration decision, and default-branch target, SoFa records the exact integrated commit, relevant pipeline runs, generated artifact identities, timestamps, and human approval separately."}, {scenario: "Given missing or stale delivery evidence, SoFa reports the limitation rather than claiming successful delivery."}]
+verification: [{scenario: "Given a run, PR, CI result, authorized integration decision, and default-branch target, LHCC records the exact integrated commit, relevant pipeline runs, generated artifact identities, timestamps, and human approval separately."}, {scenario: "Given missing or stale delivery evidence, LHCC reports the limitation rather than claiming successful delivery."}]
 ---
 
 ## Requirement

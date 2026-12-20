@@ -28,7 +28,7 @@ The existing producer names the GitHub artifact `lighthouse-telemetry-agent-<att
 The server rechecks Actions-read authority, retrieves metadata for the exact GitHub run attempt, verifies the run revision and repository, then finds exactly one unexpired matching artifact. It requires the artifact age and declared retention to be no more than 14 days. The archive reader accepts only the two exact member paths for this projection, rejects malformed/unsafe/oversized archives, and never returns a signed download URL. Existing issue-control artifact access remains unchanged.
 
 The artifact is read on demand through the existing connected-user GitHub transport. Only the summary's output-token field is projected. The adjacent records establish correlation; they are not exposed to the browser. GitHub source time and local observation time are shown separately. No output is cached or persisted by this feature.
-<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:fd8141424d5fead38ed55d54689511fc445467133706e875371cc3199af8ab1a" -->
+<!-- pdac:cite id="BR-GITHUB-SOURCE" digest="sha256:dac2543c33b0372b1f0b20d4055d0e2db850a8c649e80e366e6c252d6a62a0f6" -->
 
 ## Evidence states
 

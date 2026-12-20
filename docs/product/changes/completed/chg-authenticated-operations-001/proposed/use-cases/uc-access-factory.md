@@ -16,7 +16,7 @@ Read and operate the personal factory from desktop or phone with a verified iden
 
 ## Trigger
 
-The owner opens SoFa or must authenticate again after the current session is no longer valid.
+The owner opens LHCC or must authenticate again after the current session is no longer valid.
 
 ## Preconditions
 
@@ -24,15 +24,15 @@ The operator has configured the trusted identity provider and permitted owner. L
 
 ## Main Flow
 
-1. SoFa requires authentication before disclosing protected operational content.
-2. The external provider authenticates the person, and SoFa verifies that identity against its configured access boundary.
-3. SoFa establishes a bounded session and shows the signed-in identity and sign-out action.
-4. When an action needs GitHub access, the owner explicitly connects the intended GitHub account. SoFa verifies the association and the applicable source permissions instead of inferring them from the sign-in identity or matching email addresses.
+1. LHCC requires authentication before disclosing protected operational content.
+2. The external provider authenticates the person, and LHCC verifies that identity against its configured access boundary.
+3. LHCC establishes a bounded session and shows the signed-in identity and sign-out action.
+4. When an action needs GitHub access, the owner explicitly connects the intended GitHub account. LHCC verifies the association and the applicable source permissions instead of inferring them from the sign-in identity or matching email addresses.
 5. The owner opens repository work within the verified access boundary.
 
 ## Alternative Flows
 
-A valid existing session can continue according to the effective session policy. Missing or revoked GitHub access requires reconnection or a permission correction and blocks dependent actions with an explanation. Sign-out ends access through that SoFa session; it does not cancel admitted repository executions.
+A valid existing session can continue according to the effective session policy. Missing or revoked GitHub access requires reconnection or a permission correction and blocks dependent actions with an explanation. Sign-out ends access through that LHCC session; it does not cancel admitted repository executions.
 
 ## Failure Conditions
 

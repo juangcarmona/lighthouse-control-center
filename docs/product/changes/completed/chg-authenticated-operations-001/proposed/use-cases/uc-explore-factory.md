@@ -24,7 +24,7 @@ The owner is authenticated. Configured source access and collection limitations 
 
 ## Main Flow
 
-1. SoFa presents configured repositories, their source access, collection scope, active work and outstanding intervention.
+1. LHCC presents configured repositories, their source access, collection scope, active work and outstanding intervention.
 2. The owner searches by issue title or identity and filters by repository, issue state, lifecycle stage, human wait and execution state.
 3. The owner switches between an issue list and a project board, retaining selection and explicit filter scope.
 4. Opening a project shows its backlog, current work, evidence, configuration and health signals; opening a card enters the same issue operation journey.

@@ -4,16 +4,16 @@ pdac-scope: cited
 
 ## Context
 
-The native editing image has an executable /tmp and noexec /home/engine/.cache. Lighthouse already supplies XDG_CACHE_HOME=/tmp/cache to both the editing and trusted-check environments. SoFa's scanner currently ignores it. The trusted verification used HOME=/tmp and passed, so the native blocked result is preserved rather than rewritten. The separate editing container intentionally has no GitHub credentials.
+The native editing image has an executable /tmp and noexec /home/engine/.cache. Lighthouse already supplies XDG_CACHE_HOME=/tmp/cache to both the editing and trusted-check environments. LHCC's scanner currently ignores it. The trusted verification used HOME=/tmp and passed, so the native blocked result is preserved rather than rewritten. The separate editing container intentionally has no GitHub credentials.
 
 ## Goals and non-goals
 
 Restore the real scanner check in the actual editing environment and prepare a genuine bounded native delivery. Preserve all verification and independent execution ownership. Do not pass source tokens to the agent, make home caches executable, replace the scanner with a mock, relax checks, build authenticated controls or change product meaning.
-<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:3e183bdd765a663d966e19e3c645ee91e36c8e30b14dacc9f4724c670fd21a2d" -->
+<!-- pdac:cite id="CON-FACTORY-RUNTIME" digest="sha256:31409f2106c4b0abc626f54b05e1715289edf1e29dc9e653c72d3318a379e704" -->
 
 ## Decisions
 
-Use absolute XDG_CACHE_HOME on non-Windows systems and append sofa; ignore relative values and retain ~/.cache/sofa otherwise. Windows continues to use LOCALAPPDATA/SoFa/Cache. This is cache placement, not scanner trust: archive hash, binary hash/version, real secret detection and lock ownership remain unchanged.
+Use absolute XDG_CACHE_HOME on non-Windows systems and append lhcc; ignore relative values and retain ~/.cache/lhcc otherwise. Windows continues to use LOCALAPPDATA/Lhcc/Cache. This is cache placement, not scanner trust: archive hash, binary hash/version, real secret detection and lock ownership remain unchanged.
 
 Use official upgrade and workflow installation for the verified published tuple. Review ownership before apply and preserve project policies, ProductShape/ArcShape, pending proposals and future holds. No provider publication or private operator configuration change is needed.
 

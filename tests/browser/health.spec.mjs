@@ -4,14 +4,14 @@ import { readFile } from 'node:fs/promises';
 import { mkdir } from 'node:fs/promises';
 import { readPracticeAssessment } from '../../src/workspace-tools/practice-assessment.mjs';
 import { input, fixture as practiceSource } from '../fixtures/practice-source.mjs';
-const origin = `http://127.0.0.1:${process.env.SOFA_ISSUE_FIXTURE_PORT || '5171'}`;
+const origin = `http://127.0.0.1:${process.env.LHCC_ISSUE_FIXTURE_PORT || '5171'}`;
 const repository = 'example/a-very-long-repository-name-for-engineering-health-evidence-inspection';
 const observedAt = '2026-11-11T00:00:00Z';
 const screenshotDir = process.env.LIGHTHOUSE_EVIDENCE_DIR || 'test-results/evidence/screenshots';
 async function fixture(page) {
   const state = { denied: false, unavailable: false, accountUnavailable: false, tokenUnavailable: false, holdOutputResponse: false, outputRequests: 0, outputStarted: undefined, releaseOutputResponse: undefined, scope: 'health-demo', sourceScope: 'health-demo', runName: 'Verify workspace', methods: [], paths: [], coverage: {
     availability: 'available', percentage: 82.5, linesCovered: 165, linesValid: 200,
-    scope: 'SoFa.Web.Tests exercising SoFa.Modules.Workspace and SoFa.Web', sourceCommit: 'a'.repeat(40), testedCommit: 'b'.repeat(40),
+    scope: 'Lhcc.Web.Tests exercising Lhcc.Modules.Workspace and Lhcc.Web', sourceCommit: 'a'.repeat(40), testedCommit: 'b'.repeat(40),
     dataScope: 'health-demo', runId: 42, attempt: 2, observedAt, runUrl: 'https://github.com/' + repository + '/actions/runs/42'
   }, practiceScope: 'health-demo', practiceDenied: false, practiceUnavailable: false,
     practiceDelay: 0, dashboardUrl: null };

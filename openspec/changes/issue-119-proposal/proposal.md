@@ -21,7 +21,7 @@ The workspace admits one configured owner and reads a deployment-wide repository
 - Add two admitted operators and one denied identity to direct API, race and accessible UI acceptance. Document unsupported operations and personal migration.
 
 <!-- pdac:cite id="BR-LAN-PRIVILEGE-BOUNDARY" digest="sha256:9b0dcb3bc2da4b114ebba570c8c4b0d744f6258428ace6c8d9ffa84280950d3c" -->
-<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:314e97415b3211a4f4e6187bb16495661d31129062e6bda38ceb8a2a4d4e9790" -->
+<!-- pdac:cite id="QR-EXECUTION-SECURITY" digest="sha256:1c04a801f62645e0b690430a97f87331fcc4659c2730e87e7688f41bec43e0eb" -->
 
 ## Capabilities
 
@@ -51,7 +51,7 @@ Personal deployment simplicity and independent deployment remain constraints. Pr
 
 <!-- pdac:cite id="CON-DEPLOYMENT-INDEPENDENCE" digest="sha256:8e325bbc00521d12e730cb0d5faacbd737c749504b5bfe3888ce0d14e6c0b2c0" -->
 <!-- pdac:cite id="BR-PROVIDER-OPERATIONS" digest="sha256:d06fa121c5fe2a4e8b86bd728e8d243d152da6d9cdd004d8a25c296de7a580a1" -->
-<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:2485b5877f0872af3dbdaa0a7ac00ac7651b28173adf6e3cf8d9ed643029bb35" -->
+<!-- pdac:cite id="QR-MOBILE-OPERATIONS" digest="sha256:d55451f2a89f02d05bc95ae1b2315023c354118625f4ba05d18bfa756f34d18b" -->
 
 Impact neighbours checked include the external identity-provider actor, repository work authorization, runtime maintenance, daily operations, execution recovery, evidence correlation and engineering-health contexts. Their authentication, execution, operation, recovery and analytics contracts are not expanded: this change adds access ceilings to existing supported surfaces. Full discovery/boards, provider operations, analytics and upstream multi-actor writes remain their owning increments.
 

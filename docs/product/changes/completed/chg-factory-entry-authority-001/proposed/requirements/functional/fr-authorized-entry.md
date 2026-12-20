@@ -16,7 +16,7 @@ verification:
 
 ## Requirement
 
-SoFa MUST admit requester and engineering work using verified repository capabilities and the installed Lighthouse decision contract. It MUST retain the bounded authorization through queued work, execution, clarification, recovery and publication. Identity, workflow entry, autonomy and integration authority MUST remain independently inspectable. Unsupported contracts and missing capability evidence MUST stop dependent work before model execution.
+LHCC MUST admit requester and engineering work using verified repository capabilities and the installed Lighthouse decision contract. It MUST retain the bounded authorization through queued work, execution, clarification, recovery and publication. Identity, workflow entry, autonomy and integration authority MUST remain independently inspectable. Unsupported contracts and missing capability evidence MUST stop dependent work before model execution.
 
 ## Rationale
 

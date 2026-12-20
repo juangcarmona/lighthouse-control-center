@@ -11,7 +11,7 @@ tags: [control-plane, providers, authorization]
 
 ## Context
 
-The maintainer has decided to evolve the existing SoFa application into Lighthouse Control Center. Accepted ADR-0006 assigns delivery routing, concurrency, gates, publication and continuation to repository workflows using Lighthouse. It permits authenticated source actions and makes the application optional. Current identity is a .NET/Aspire workspace; open #57 inventory code reads local registrations and GitHub runner records. The accepted runtime product context is observation-only. The proposed Product Change explicitly adds separately authorized infrastructure operations and deployment-independent actors.
+The maintainer has decided to evolve the existing LHCC application into Lighthouse Control Center. Accepted ADR-0006 assigns delivery routing, concurrency, gates, publication and continuation to repository workflows using Lighthouse. It permits authenticated source actions and makes the application optional. Current identity is a .NET/Aspire workspace; open #57 inventory code reads local registrations and GitHub runner records. The accepted runtime product context is observation-only. The proposed Product Change explicitly adds separately authorized infrastructure operations and deployment-independent actors.
 
 ## Decision
 
@@ -28,7 +28,7 @@ ADR-0006 remains accepted and is extended, not superseded: its repository-delive
 ## Alternatives considered
 
 - Keep runtime permanently observation-only: fails the supplied product requirement for authorized infrastructure control.
-- Restore the old SoFa supervisor/admission store: makes delivery depend on LCC and conflicts with ADR-0006.
+- Restore the old LHCC supervisor/admission store: makes delivery depend on LCC and conflicts with ADR-0006.
 - Expose shell/Docker administrative access from the web process: grants excessive authority and cannot prove target/effect boundaries.
 - Start with Kubernetes, VMSS, an event broker and separate services: adds operational dependencies before a local provider proves the contract.
 - Build an LCC scaling/job-assignment loop: duplicates provider elasticity and GitHub scheduling; explicit provider requests are sufficient.
@@ -45,4 +45,4 @@ The existing delivery path keeps operating when LCC is stopped. Infrastructure a
 - [Building blocks and provider contract](../05-building-block-view/README.md)
 - [Runtime interactions](../06-runtime-view/README.md)
 - [Assessment](../../roadmap/lighthouse-control-center-assessment.md) and [research](../../roadmap/lighthouse-control-center-research.md)
-- [Tracking issue #116](https://github.com/juangcarmona/sofa/issues/116)
+- [Tracking issue #116](https://github.com/juangcarmona/lighthouse-control-center/issues/116)

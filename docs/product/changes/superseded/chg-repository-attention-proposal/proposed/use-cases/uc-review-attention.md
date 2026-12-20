@@ -26,7 +26,7 @@ A collection result is available, including a result containing only collection 
 
 1. Juan reads the list grouped by repository and attention reason, together with its observation time and collection coverage.
 2. Juan inspects an item’s explanation and source link.
-3. Juan follows the link to the source tool to investigate or act; SoFa does not perform the action.
+3. Juan follows the link to the source tool to investigate or act; LHCC does not perform the action.
 
 ## Alternative Flows
 

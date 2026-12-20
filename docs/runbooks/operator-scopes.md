@@ -1,8 +1,8 @@
 # Explicit operator scopes: correction candidate
 
-PR #196 preserves the single-owner default when `SoFa:Access` is absent. Its current correction slice supports exact operator admission and project **read** grants only. It is not completion of issue #119 or a production/team-write qualification.
+PR #196 preserves the single-owner default when `Lhcc:Access` is absent. Its current correction slice supports exact operator admission and project **read** grants only. It is not completion of issue #119 or a production/team-write qualification.
 
-The selected identity profile still owns issuer, client, assurance and authentication time. Its legacy `OwnerSubject` remains required for compatibility but is not automatically admitted in explicit mode. Email, groups and network reachability confer no grants. For example, add this synthetic section beneath `SoFa` alongside the existing identity and repository configuration:
+The selected identity profile still owns issuer, client, assurance and authentication time. Its legacy `OwnerSubject` remains required for compatibility but is not automatically admitted in explicit mode. Email, groups and network reachability confer no grants. For example, add this synthetic section beneath `Lhcc` alongside the existing identity and repository configuration:
 
 ```json
 {
