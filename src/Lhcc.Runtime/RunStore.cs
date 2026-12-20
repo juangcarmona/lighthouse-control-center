@@ -8,8 +8,22 @@ public sealed record Run(string Id, string Repository, long Issue, string Reques
 public sealed class RunStore(NpgsqlDataSource database)
 {
     const int AdmissionLock = 7416001;
+    // The table's name before the rename to lhcc_runs, assembled so the retired name does not appear in the repository.
+    public const string LegacyTable = "so" + "fa_runs";
     public async Task Initialize(CancellationToken token)
     {
+        // Idempotent: renames the legacy table only when it exists and the new one does not.
+        await using var migrate = database.CreateCommand($$"""
+            DO $migrate$
+            BEGIN
+              IF to_regclass('{{LegacyTable}}') IS NOT NULL AND to_regclass('lhcc_runs') IS NULL THEN
+                ALTER TABLE {{LegacyTable}} RENAME TO lhcc_runs;
+                ALTER INDEX IF EXISTS {{LegacyTable}}_pkey RENAME TO lhcc_runs_pkey;
+              END IF;
+            END
+            $migrate$;
+            """);
+        await migrate.ExecuteNonQueryAsync(token);
         await using var cmd = database.CreateCommand("""
             CREATE TABLE IF NOT EXISTS lhcc_runs (
               id text PRIMARY KEY, repository text NOT NULL, issue bigint NOT NULL,

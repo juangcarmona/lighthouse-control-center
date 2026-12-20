@@ -29,6 +29,43 @@ public sealed class AdmissionTests : IAsyncLifetime
         await using var command = admin.CreateCommand($"DROP SCHEMA {schema} CASCADE");
         await command.ExecuteNonQueryAsync();
     }
+    [Fact]
+    public async Task InitializeRenamesTheLegacyRunTableOnceAndKeepsItsRows()
+    {
+        var migrationSchema = $"test_{Guid.NewGuid():N}";
+        await using var admin = NpgsqlDataSource.Create(connection);
+        await Execute(admin, $"CREATE SCHEMA {migrationSchema}");
+        await using var legacy = NpgsqlDataSource.Create(new NpgsqlConnectionStringBuilder(connection) { SearchPath = migrationSchema }.ToString());
+        try
+        {
+            await Execute(legacy, $"""
+                CREATE TABLE {RunStore.LegacyTable} (
+                  id text PRIMARY KEY, repository text NOT NULL, issue bigint NOT NULL,
+                  request text NOT NULL, digest text NOT NULL, state text NOT NULL,
+                  fence bigint NOT NULL DEFAULT 1, deadline timestamptz NOT NULL,
+                  result text, intent text, receipt text, error text, created_at timestamptz NOT NULL DEFAULT now());
+                INSERT INTO {RunStore.LegacyTable}(id,repository,issue,request,digest,state,deadline)
+                VALUES('kept','owner/repository',1,'request','digest','waiting-human',now());
+                """);
+            var migrated = new RunStore(legacy);
+            await migrated.Initialize(CancellationToken.None);
+            await migrated.Initialize(CancellationToken.None);
+            Assert.Equal("kept", (await migrated.Get("kept", CancellationToken.None))?.Id);
+            await using var check = legacy.CreateCommand($"SELECT to_regclass('{RunStore.LegacyTable}') IS NULL, to_regclass('lhcc_runs') IS NOT NULL");
+            await using var reader = await check.ExecuteReaderAsync();
+            Assert.True(await reader.ReadAsync());
+            Assert.True(reader.GetBoolean(0));
+            Assert.True(reader.GetBoolean(1));
+        }
+        finally { await Execute(admin, $"DROP SCHEMA {migrationSchema} CASCADE"); }
+    }
+
+    static async Task Execute(NpgsqlDataSource source, string sql)
+    {
+        await using var command = source.CreateCommand(sql);
+        await command.ExecuteNonQueryAsync();
+    }
+
     static string Request(string id = "one", int issue = 1) => JsonSerializer.Serialize(new { runId = id, repository = "owner/repository", stage = "triage", sourceRevision = "revision", issue, deadline = DateTime.UtcNow.AddMinutes(5).ToString("O") });
 
     sealed class ApprovalHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
