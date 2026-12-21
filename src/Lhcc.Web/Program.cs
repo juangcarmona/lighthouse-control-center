@@ -1,4 +1,5 @@
 using JuanGCarmona.Lhcc.Modules.Workspace;
+using JuanGCarmona.Lhcc.Web.Telemetry;
 
 var builder = WebApplication.CreateBuilder(args);
 var privateConfiguration = Environment.GetEnvironmentVariable("LHCC_CONFIG_FILE");
@@ -14,6 +15,7 @@ builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.N
 builder.Logging.AddFilter("Microsoft.AspNetCore.Authentication", LogLevel.None);
 builder.Logging.AddFilter("Microsoft.IdentityModel", LogLevel.None);
 builder.Services.AddWorkspace();
+builder.AddApplicationTelemetry();
 var app = builder.Build();
 app.UseWorkspace();
 await app.RunAsync();
